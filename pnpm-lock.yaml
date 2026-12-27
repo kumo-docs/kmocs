@@ -376,8 +376,8 @@ catalogs:
       specifier: ^4.18.1
       version: 4.18.1
     mdast-util-directive:
-      specifier: 3.2.0
-      version: 3.2.0
+      specifier: 3.2.1
+      version: 3.2.1
     mdast-util-mdx:
       specifier: ^3.0.0
       version: 3.0.0
@@ -1545,7 +1545,7 @@ importers:
         version: 4.18.1
       mdast-util-directive:
         specifier: 'catalog:'
-        version: 3.2.0(supports-color@10.2.2)
+        version: 3.2.1(supports-color@10.2.2)
       rehype-stringify:
         specifier: catalog:dev
         version: 10.0.1
@@ -2657,7 +2657,7 @@ importers:
         version: 18.3.2
       mdast-util-directive:
         specifier: 'catalog:'
-        version: 3.2.0(supports-color@10.2.2)
+        version: 3.2.1(supports-color@10.2.2)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -9024,8 +9024,8 @@ packages:
   mathml-tag-names@4.0.0:
     resolution: {integrity: sha512-aa6AU2Pcx0VP/XWnh8IGL0SYSgQHDT6Ucror2j2mXeFAlN3ahaNs8EZtG1YiticMkSLj3Gt6VPFfZogt7G5iFQ==}
 
-  mdast-util-directive@3.2.0:
-    resolution: {integrity: sha512-Yxq+hH4pBEmtaLIJyMVcNbtBiCIKzdOK3HvDeM+JAqC8XVAT1e5PUYbHBpwFvQLIJuJfO2zCu7aNUXWoyZLmhw==}
+  mdast-util-directive@3.2.1:
+    resolution: {integrity: sha512-KAzmHyiPBxPEgX9dh+uk6a9xivmiQIqAvRnQSMm3xkk+iX/EsXEXHT1CTGsMc3jerKDCbQbOgLEejfrUjRTnaw==}
 
   mdast-util-find-and-replace@3.0.2:
     resolution: {integrity: sha512-Tmd1Vg/m3Xz43afeNxDIhWRtFZgM2VLyaf4vSTYwudTyeuTneoL3qtWMA5jeLyz/O1vDJmmV4QuScFCA2tBPwg==}
@@ -17935,7 +17935,7 @@ snapshots:
 
   mathml-tag-names@4.0.0: {}
 
-  mdast-util-directive@3.2.0(supports-color@10.2.2):
+  mdast-util-directive@3.2.1(supports-color@10.2.2):
     dependencies:
       '@types/mdast': 4.0.4
       '@types/unist': 3.0.3
@@ -19372,7 +19372,7 @@ snapshots:
   remark-directive@4.0.0(supports-color@10.2.2):
     dependencies:
       '@types/mdast': 4.0.4
-      mdast-util-directive: 3.2.0(supports-color@10.2.2)
+      mdast-util-directive: 3.2.1(supports-color@10.2.2)
       micromark-extension-directive: 4.0.0
       unified: 11.0.5
     transitivePeerDependencies:
