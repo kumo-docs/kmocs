@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/glob",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "File globbing, glob matching and file watching utilities for Docusaurus packages.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",

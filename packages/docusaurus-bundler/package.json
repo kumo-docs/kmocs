@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/bundler",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Docusaurus util package to abstract the current bundler.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",

@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/lqip-loader",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Low Quality Image Placeholders (LQIP) loader for webpack.",
   "main": "lib/index.js",
   "publishConfig": {

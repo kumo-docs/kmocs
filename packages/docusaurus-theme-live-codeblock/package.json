@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/theme-live-codeblock",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Docusaurus live code block component.",
   "main": "lib/index.js",
   "types": "src/theme-live-codeblock.d.ts",

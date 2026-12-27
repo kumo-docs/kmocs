@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/fs",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "File system utilities for Docusaurus packages.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",

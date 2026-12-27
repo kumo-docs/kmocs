@@ -1,6 +1,6 @@
 {
   "name": "stylelint-copyright",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Stylelint plugin to check CSS files for a copyright header.",
   "main": "lib/index.js",
   "type": "module",
