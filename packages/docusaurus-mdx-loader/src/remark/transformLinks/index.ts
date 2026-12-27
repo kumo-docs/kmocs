@@ -98,7 +98,7 @@ function toAssetRequireNode(
   assetPath: string,
   context: Context,
 ) {
-  // MdxJsxTextElement => see https://github.com/meta/docusaurus/pull/8288#discussion_r1125871405
+  // MdxJsxTextElement => see https://github.com/kumo-docs/kumodocs/pull/8288#discussion_r1125871405
   const jsxNode = node as unknown as MdxJsxTextElement;
   const attributes: MdxJsxTextElement['attributes'] = [];
 

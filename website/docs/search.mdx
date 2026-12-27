@@ -57,7 +57,7 @@ It is highly recommended to use our official [**Docusaurus v3 crawler configurat
 
 The crawler configuration contains a `initialIndexSettings`, which will only be used to initialize your Algolia index if it does not exist yet.
 
-If you update your `initialIndexSettings` crawler setting, it is possible to update the index manually through the interface, but [the Algolia team recommends to delete your index and then restart a crawl](https://github.com/meta/docusaurus/issues/9200#issuecomment-1667338492) to fully reinitialize it with the new settings.
+If you update your `initialIndexSettings` crawler setting, it is possible to update the index manually through the interface, but [the Algolia team recommends to delete your index and then restart a crawl](https://github.com/kumo-docs/kumodocs/issues/9200#issuecomment-1667338492) to fully reinitialize it with the new settings.
 
 :::
 
@@ -281,7 +281,7 @@ Your Ask AI agent searches its own index, set on its Algolia Search tool in Agen
 
 Agent Studio only accepts search filters keyed by index name, and Docusaurus doesn't know the name of your agent's index. With `askAi: 'YOUR_ALGOLIA_AGENT_ID'`, Ask AI doesn't apply [contextual search](#contextual-search): answers can come from any docs version and language.
 
-Until Docusaurus can apply it on its own ([#13334](https://github.com/meta/docusaurus/issues/13334)), we recommend this workaround: add your agent's index to `askAi.searchParameters`.
+Until Docusaurus can apply it on its own ([#13334](https://github.com/kumo-docs/kumodocs/issues/13334)), we recommend this workaround: add your agent's index to `askAi.searchParameters`.
 
 ```js title="docusaurus.config.js"
 export default {
@@ -452,7 +452,7 @@ Read a step-by-step walk-through of how to [run typesense-docsearch-scraper here
 
 You can use a local search plugin for websites where the search index is small and can be downloaded to your users' browsers when they visit your website.
 
-You'll find community-supported local search plugins in the [Plugins, Themes, Presets and Libs](https://github.com/meta/docusaurus/discussions/categories/plugins-themes-presets-and-libs) category of our GitHub Discussions.
+You'll find community-supported local search plugins in the [Plugins, Themes, Presets and Libs](https://github.com/kumo-docs/kumodocs/discussions/categories/plugins-themes-presets-and-libs) category of our GitHub Discussions.
 
 ## 👥 Using your own search {/* #using-your-own-search */}
 

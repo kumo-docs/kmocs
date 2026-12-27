@@ -140,7 +140,7 @@
   --ifm-font-color-base-inverse: var(--ifm-color-content-inverse);
   --ifm-font-color-secondary: var(--ifm-color-content-secondary);
   /* No system-ui: Windows in Chinese, Japanese or Korean resolves it to a UI font that ignores lang */
-  /* Details: https://github.com/meta/docusaurus/pull/13148 */
+  /* Details: https://github.com/kumo-docs/kumodocs/pull/13148 */
   /* -apple-system: Safari and Firefox on macOS and iOS */
   /* BlinkMacSystemFont: Chrome and Edge on macOS, which ignore -apple-system */
   /* 'Segoe UI': Windows */

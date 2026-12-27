@@ -9,7 +9,7 @@
 // a PR diff shows the dependencies it adds, removes or updates.
 // Init templates are workspace packages: pnpm reads their dependencies from
 // the lockfile, no need to install a site.
-// See https://github.com/meta/docusaurus/pull/13202
+// See https://github.com/kumo-docs/kumodocs/pull/13202
 
 import fs from 'node:fs/promises';
 import path from 'node:path';

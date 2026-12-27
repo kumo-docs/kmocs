@@ -35,7 +35,7 @@ export function createServeRequestHandler({
     // Browsers must revalidate every response, so that a rebuild or a config
     // change never leaves a stale page or redirect in their cache
     // Set here because serve-handler doesn't apply `headers` to its redirects
-    // See https://github.com/meta/docusaurus/pull/12903
+    // See https://github.com/kumo-docs/kumodocs/pull/12903
     res.setHeader('Cache-Control', 'no-cache');
 
     // Automatically redirect requests to /baseUrl/
@@ -60,7 +60,7 @@ export function createServeRequestHandler({
     });
     if (redirectLocation !== undefined) {
       // Permanent, like the serve-handler redirects and most static hosts
-      // See https://github.com/meta/docusaurus/pull/12907
+      // See https://github.com/kumo-docs/kumodocs/pull/12907
       redirect(res, 301, redirectLocation);
       return;
     }
@@ -70,7 +70,7 @@ export function createServeRequestHandler({
     // Note server-handler is really annoying here:
     // - no easy way to do rewrites such as "/baseUrl/:path" => "/:path"
     // - no easy way to "reapply" the baseUrl to the redirect "Location" header
-    // See also https://github.com/meta/docusaurus/pull/10090
+    // See also https://github.com/kumo-docs/kumodocs/pull/10090
     // Requests without url were redirected to the baseUrl
     req.url = req.url!.replace(baseUrl, '/');
 
@@ -85,7 +85,7 @@ export function createServeRequestHandler({
         // to /file, even when the file exists, and drops the baseUrl
         // We already did our clean URL redirects: only existing .html files and
         // paths with an encoded ".html" or "/index" get there
-        // See https://github.com/meta/docusaurus/pull/12916
+        // See https://github.com/kumo-docs/kumodocs/pull/12916
         cleanUrls: !hasCleanUrlSuffix(req.url),
         public: outDir,
         // We do the trailing slash redirects: serve-handler would decode
@@ -135,7 +135,7 @@ async function getRedirectLocation(
 ): Promise<string | undefined> {
   // We do all the redirects ourselves for a good reason
   // serve-handler redirects drop the /baseUrl/ and the query string
-  // See https://github.com/meta/docusaurus/issues/10078#issuecomment-2084932934
+  // See https://github.com/kumo-docs/kumodocs/issues/10078#issuecomment-2084932934
   const urlPath = parseRootURLPath(url);
   // ".." can resolve outside of the baseUrl
   // Like serve-handler, answer 400 to these paths
@@ -164,7 +164,7 @@ async function getRedirectLocation(
   }
 
   // Not super robust, but should be good enough for our use case
-  // See https://github.com/meta/docusaurus/pull/10090
+  // See https://github.com/kumo-docs/kumodocs/pull/10090
   const looksLikeAsset = !!pathname.match(/\.[a-z\d]+$/i);
   const isAsset =
     looksLikeAsset &&
@@ -214,7 +214,7 @@ function hasNullByte(url: string): boolean {
 
 // The page of a .html path that isn't a file, like the client redirect files
 // "old-page.html/index.html", or "old-page.html.html" with trailingSlash false
-// See https://github.com/meta/docusaurus/pull/12920
+// See https://github.com/kumo-docs/kumodocs/pull/12920
 async function getHtmlPathPageFileUrl(
   outDir: string,
   url: string,

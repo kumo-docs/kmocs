@@ -9,7 +9,7 @@ import {getHashes, hash} from 'node:crypto';
 import _ from 'lodash';
 import {shortName, isNameTooLong} from './pathUtils';
 
-// FIPS mode forbids MD5, see https://github.com/meta/docusaurus/pull/13007
+// FIPS mode forbids MD5, see https://github.com/kumo-docs/kumodocs/pull/13007
 const hashAlgorithm = getHashes().includes('md5') ? 'md5' : 'sha256';
 
 /** Hashes with MD5, or SHA-256 when MD5 is not available. */

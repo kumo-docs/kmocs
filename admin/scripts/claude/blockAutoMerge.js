@@ -9,7 +9,7 @@
 // Claude Code PreToolUse hook (see .claude/settings.json): blocks Bash
 // commands running `gh pr merge --auto`.
 // The repo doesn't use auto-merge, so --auto merges immediately, even with
-// running CI checks, see https://github.com/meta/docusaurus/pull/12511
+// running CI checks, see https://github.com/kumo-docs/kumodocs/pull/12511
 
 import {text} from 'node:stream/consumers';
 

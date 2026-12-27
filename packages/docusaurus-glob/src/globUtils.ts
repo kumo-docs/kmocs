@@ -40,13 +40,13 @@ export async function glob(
   );
   const files = await Tinyglobby.glob(expandedPatterns, {
     // Tinyglobby appends `/**` to all patterns, even `**/*.md`, unlike globby
-    // See https://github.com/meta/docusaurus/pull/13037
+    // See https://github.com/kumo-docs/kumodocs/pull/13037
     expandDirectories: false,
     // Other lib options are still forwarded at runtime for retro-compatibility
     ...options,
   });
   // Tinyglobby reads folders concurrently: their files come in a random order
-  // See https://github.com/meta/docusaurus/pull/13031
+  // See https://github.com/kumo-docs/kumodocs/pull/13031
   return files.sort();
 }
 
@@ -161,7 +161,7 @@ function posixPath(str: string): string {
 }
 
 // Glob that fix Windows path patterns
-// See https://github.com/meta/docusaurus/pull/4222#issuecomment-795517329
+// See https://github.com/kumo-docs/kumodocs/pull/4222#issuecomment-795517329
 export async function safeGlob(
   patterns: string[],
   options?: GlobOptions,

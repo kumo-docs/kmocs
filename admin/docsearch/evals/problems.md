@@ -1,6 +1,6 @@
 # Ask AI problems
 
-Current problems of the Ask AI agent of [docusaurus.io](https://docusaurus.io), last checked on 2026-12-22. See [#13361](https://github.com/meta/docusaurus/pull/13361) for the history and the problems already fixed.
+Current problems of the Ask AI agent of [docusaurus.io](https://docusaurus.io), last checked on 2026-12-22. See [#13361](https://github.com/kumo-docs/kumodocs/pull/13361) for the history and the problems already fixed.
 
 - Agent: `7ffbe201-3556-4bd1-b252-022b0ea594c4`
 - Index: `Docusaurus Crawler v2 - Markdown Index`

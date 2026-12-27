@@ -119,7 +119,7 @@ const sidebars = {
         {
           type: 'link',
           label: 'External link absolute',
-          href: 'https://github.com/meta/docusaurus',
+          href: 'https://github.com/kumo-docs/kumodocs',
         },
         {
           type: 'link',

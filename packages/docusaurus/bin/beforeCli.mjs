@@ -34,7 +34,7 @@ export default async function beforeCli() {
   await notifyUpdate(sitePkg);
 
   // Bun reports an older Node.js version than our requirement, like v26.12.1
-  // See https://github.com/meta/docusaurus/pull/13024
+  // See https://github.com/kumo-docs/kumodocs/pull/13024
   const bunVersion = process.versions.bun;
   const isBun = bunVersion !== undefined;
   const runtime = isBun

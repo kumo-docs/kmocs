@@ -285,7 +285,7 @@ export default function SearchBar(props: Partial<DocSearchProps>): ReactNode {
   const docSearchProps: DocSearchProps = {
     ...(siteConfig.themeConfig.algolia as DocSearchProps),
     // Let props override theme config
-    // See https://github.com/meta/docusaurus/pull/11581
+    // See https://github.com/kumo-docs/kumodocs/pull/11581
     ...props,
   };
 

@@ -449,7 +449,7 @@ function SearchPageContent(): ReactNode {
       <Head>
         {/*
          We should not index search pages
-          See https://github.com/meta/docusaurus/pull/3233
+          See https://github.com/kumo-docs/kumodocs/pull/3233
         */}
         <meta property="robots" content="noindex, follow" />
       </Head>

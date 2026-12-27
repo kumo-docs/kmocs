@@ -616,7 +616,7 @@ describe('createServeRequestHandler', () => {
       ).resolves.toBe('200 café.html');
     });
 
-    // See https://github.com/meta/docusaurus/issues/10078#issuecomment-2084932934
+    // See https://github.com/kumo-docs/kumodocs/issues/10078#issuecomment-2084932934
     it('keeps the baseUrl in clean URL redirects', async () => {
       await expect(
         serveRequest(
@@ -659,7 +659,7 @@ describe('createServeRequestHandler', () => {
         );
       });
 
-      // See https://github.com/meta/docusaurus/pull/12879#discussion_r4493075460
+      // See https://github.com/kumo-docs/kumodocs/pull/12879#discussion_r4493075460
       describe('with a baseUrl', () => {
         it('trailingSlash undefined', async () => {
           const result = await describeServing(

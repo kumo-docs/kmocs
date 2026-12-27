@@ -241,7 +241,7 @@ describe('base webpack config', () => {
     });
 
     // A warm client cache with a cold server cache hangs the build
-    // See https://github.com/meta/docusaurus/pull/13035
+    // See https://github.com/kumo-docs/kumodocs/pull/13035
     describe('evicts the client and server caches together', () => {
       it('evicts the client cache when the server Node.js target changes', async () => {
         stubServerNodeTarget('24.11.1');

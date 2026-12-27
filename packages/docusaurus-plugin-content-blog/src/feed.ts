@@ -190,7 +190,7 @@ export function getFeedItemContent({
   }
 
   // Make the urls of links, images, media and iframes absolute
-  // See https://github.com/meta/docusaurus/issues/9136
+  // See https://github.com/kumo-docs/kumodocs/issues/9136
   visitElements(container, (element) => makeUrlsAbsolute(element, baseUrl));
 
   return serializeInnerHtml(container);

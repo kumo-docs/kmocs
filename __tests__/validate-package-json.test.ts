@@ -52,7 +52,7 @@ describe('packages', () => {
       .forEach((packageJsonFile) => {
         expect(packageJsonFile.content.repository).toEqual({
           type: 'git',
-          url: 'https://github.com/meta/docusaurus.git',
+          url: 'https://github.com/kumo-docs/kumodocs.git',
           directory: packageJsonFile.file.replace(/\/package\.json$/, ''),
         });
       });

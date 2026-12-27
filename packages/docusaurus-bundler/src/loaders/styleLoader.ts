@@ -22,7 +22,7 @@ export async function createStyleLoadersFactory({
     } = {},
   ) {
     const cssOptions: {[key: string]: unknown} = {
-      // TODO turn esModule on later, see https://github.com/meta/docusaurus/pull/6424
+      // TODO turn esModule on later, see https://github.com/kumo-docs/kumodocs/pull/6424
       esModule: false,
       ...cssOptionsArg,
     };
@@ -68,7 +68,7 @@ export async function createStyleLoadersFactory({
             // We don't use postcss-preset-env anymore: the Lightning CSS
             // minimizer adds the vendor prefixes and lowers the CSS syntax
             // for the site's Browserslist targets, see ../minification.ts
-            // See https://github.com/meta/docusaurus/pull/13206
+            // See https://github.com/kumo-docs/kumodocs/pull/13206
             plugins: [],
           },
         },

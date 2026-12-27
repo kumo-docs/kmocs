@@ -80,7 +80,7 @@ function isBlacklisted(pathname: string) {
 }
 
 // Static hosts like Netlify also serve pages at their .html URL
-// See https://github.com/meta/docusaurus/pull/10059
+// See https://github.com/kumo-docs/kumodocs/pull/10059
 const ExtraPathnames = ['/tests.html'];
 
 function getPathnames(): string[] {
@@ -120,7 +120,7 @@ function pathnameToArgosName(pathname: string): string {
   return pathname;
 }
 
-// See https://github.com/meta/docusaurus/pull/9256
+// See https://github.com/kumo-docs/kumodocs/pull/9256
 // Docusaurus adds a <html data-has-hydrated="true">
 function waitForDocusaurusHydration() {
   return document.documentElement.dataset.hasHydrated === 'true';

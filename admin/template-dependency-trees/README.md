@@ -8,4 +8,4 @@ The trees are approximate: they are the monorepo's view of the TypeScript templa
 
 Don't edit them: run `pnpm lint:dependency-trees:fix`. The pre-commit hook does it when the lockfile changes.
 
-Details: https://github.com/meta/docusaurus/pull/13202
+Details: https://github.com/kumo-docs/kumodocs/pull/13202

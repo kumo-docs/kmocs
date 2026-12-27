@@ -85,7 +85,7 @@ jobs:
 
   ## TODO we should be able to use this new deploy-pages action
   ## However this requires a Meta admin to configure it here
-  ## https://github.com/meta/docusaurus/settings/pages
+  ## https://github.com/kumo-docs/kumodocs/settings/pages
   ## So for now we keep using the former method
   ## See https://docusaurus.io/docs/deployment#triggering-deployment-with-github-actions
   #deploy:

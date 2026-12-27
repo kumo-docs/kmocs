@@ -91,7 +91,7 @@ export {
   escapePath,
   addTrailingPathSeparator,
 } from './pathUtils';
-// No md5Hash export: FIPS mode forbids MD5, see https://github.com/meta/docusaurus/pull/13007
+// No md5Hash export: FIPS mode forbids MD5, see https://github.com/kumo-docs/kumodocs/pull/13007
 export {hashString, simpleHash, docuHash} from './hashUtils';
 export {
   getAssetRuleUtils,

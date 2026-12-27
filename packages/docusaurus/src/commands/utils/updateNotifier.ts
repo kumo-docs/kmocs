@@ -51,7 +51,7 @@ code=${upgradeCommand}`;
 
 function isUpdateNotifierDisabled(): boolean {
   // We don't want to display update message for canary releases.
-  // See https://github.com/meta/docusaurus/issues/5378
+  // See https://github.com/kumo-docs/kumodocs/issues/5378
   const isCanary = DOCUSAURUS_VERSION.includes('-canary-');
   return (
     isCanary ||

@@ -234,7 +234,7 @@ export function parseLocalURLPath(urlPath: string): URLPath | null {
   const unspecifiedProtocol = 'unspecified:';
 
   // Only URLs with a protocol or host can fail to parse, so they're not local
-  // See https://github.com/meta/docusaurus/issues/8641
+  // See https://github.com/kumo-docs/kumodocs/issues/8641
   const url = URL.parse(urlPath, `${unspecifiedProtocol}//`);
   // Ignore links with specified protocol / host
   // (usually fully qualified links starting with https://)
