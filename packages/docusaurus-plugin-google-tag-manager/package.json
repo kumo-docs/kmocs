@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/plugin-google-tag-manager",
-  "version": "4.0.0",
+  "name": "@kumodocs/plugin-google-tag-manager",
+  "version": "0.5.0",
   "description": "Google Tag Manager (gtm.js) plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -18,13 +18,13 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/core": "workspace:*",
-    "@docusaurus/types": "workspace:*",
-    "@docusaurus/utils-validation": "workspace:*",
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
     "tslib": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "workspace:*"
+    "@kumodocs/module-type-aliases": "workspace:*"
   },
   "peerDependencies": {
     "react": "catalog:",

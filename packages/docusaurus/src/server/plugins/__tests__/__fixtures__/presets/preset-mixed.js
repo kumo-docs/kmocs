@@ -7,7 +7,7 @@
 
 module.exports = function preset(context, opts = {}) {
   return {
-    themes: [['@docusaurus/theme-classic', opts.test], null],
-    plugins: [['@docusaurus/plugin-test', opts.test], false],
+    themes: [['@kumodocs/theme-classic', opts.test], null],
+    plugins: [['@kumodocs/plugin-test', opts.test], false],
   };
 };

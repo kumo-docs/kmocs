@@ -1,3 +1,3 @@
-# `@docusaurus/module-type-aliases`
+# `@kumodocs/module-type-aliases`
 
 Docusaurus module type aliases.

@@ -6,10 +6,10 @@
  */
 
 import type {ReactNode} from 'react';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {useAlternatePageUtils} from '@docusaurus/theme-common/internal';
-import {translate} from '@docusaurus/Translate';
-import {mergeSearchStrings, useHistorySelector} from '@docusaurus/theme-common';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import {useAlternatePageUtils} from '@kumodocs/theme-common/internal';
+import {translate} from '@kumodocs/Translate';
+import {mergeSearchStrings, useHistorySelector} from '@kumodocs/theme-common';
 import DropdownNavbarItem from '@theme/NavbarItem/DropdownNavbarItem';
 import IconLanguage from '@theme/Icon/Language';
 import type {LinkLikeNavbarItemProps} from '@theme/NavbarItem';

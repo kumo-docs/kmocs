@@ -6,7 +6,7 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {getVcsPreset} from '@docusaurus/utils';
+import {getVcsPreset} from '@kumodocs/utils';
 import {
   ConfigSchema,
   DEFAULT_CONFIG,
@@ -26,7 +26,7 @@ import type {
   I18nLocaleConfig,
   VcsConfig,
   VcsPreset,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 import type {DeepPartial} from 'utility-types';
 
 const baseConfig = {

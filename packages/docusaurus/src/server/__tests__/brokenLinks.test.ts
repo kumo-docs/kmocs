@@ -8,7 +8,7 @@
 import {describe, expect, it, vi} from 'vitest';
 import * as reactRouterConfig from 'react-router-config';
 import {handleBrokenLinks} from '../brokenLinks';
-import type {RouteConfig} from '@docusaurus/types';
+import type {RouteConfig} from '@kumodocs/types';
 
 vi.mock('react-router-config', async () => {
   const actual = await vi.importActual<typeof import('react-router-config')>(

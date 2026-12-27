@@ -7,8 +7,8 @@
 
 import path from 'node:path';
 import crypto from 'node:crypto';
-import logger from '@docusaurus/logger';
-import {fs, pathExists, realpath} from '@docusaurus/fs';
+import logger from '@kumodocs/logger';
+import {fs, pathExists, realpath} from '@kumodocs/fs';
 
 // Ensure the certificate and key provided are valid and if not
 // throw an easy to debug error.

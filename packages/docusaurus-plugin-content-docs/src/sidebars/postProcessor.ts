@@ -6,7 +6,7 @@
  */
 
 import _ from 'lodash';
-import {normalizeUrl} from '@docusaurus/utils';
+import {normalizeUrl} from '@kumodocs/utils';
 import type {
   SidebarItem,
   Sidebars,

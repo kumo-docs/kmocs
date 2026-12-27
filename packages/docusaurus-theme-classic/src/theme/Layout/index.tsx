@@ -7,12 +7,12 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import ErrorBoundary from '@docusaurus/ErrorBoundary';
+import ErrorBoundary from '@kumodocs/ErrorBoundary';
 import {
   PageMetadata,
   SkipToContentFallbackId,
   ThemeClassNames,
-} from '@docusaurus/theme-common';
+} from '@kumodocs/theme-common';
 import SkipToContent from '@theme/SkipToContent';
 import AnnouncementBar from '@theme/AnnouncementBar';
 import Navbar from '@theme/Navbar';

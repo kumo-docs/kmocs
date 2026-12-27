@@ -7,7 +7,7 @@
 
 import path from 'node:path';
 import rtlcss from 'rtlcss';
-import {readDefaultCodeTranslationMessages} from '@docusaurus/theme-translations';
+import {readDefaultCodeTranslationMessages} from '@kumodocs/theme-translations';
 import {getTranslationFiles, translateThemeConfig} from './translations';
 import {
   getThemeInlineScript,
@@ -15,10 +15,10 @@ import {
   DataAttributeQueryStringInlineJavaScript,
 } from './inlineScripts';
 import {SvgSpriteDefs} from './inlineSvgSprites';
-import type {LoadContext, Plugin} from '@docusaurus/types';
-import type {ThemeConfig} from '@docusaurus/theme-common';
+import type {LoadContext, Plugin} from '@kumodocs/types';
+import type {ThemeConfig} from '@kumodocs/theme-common';
 import type {Plugin as PostCssPlugin} from 'postcss';
-import type {PluginOptions} from '@docusaurus/theme-classic';
+import type {PluginOptions} from '@kumodocs/theme-classic';
 
 export default function themeClassic(
   context: LoadContext,
@@ -65,7 +65,7 @@ export default function themeClassic(
 
     getClientModules() {
       const modules = [
-        require.resolve('@docusaurus/infima/infima.css'),
+        require.resolve('@kumodocs/infima/infima.css'),
         './prism-include-languages',
         './nprogress',
       ];

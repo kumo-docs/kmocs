@@ -131,7 +131,7 @@ We will outline what accounts as the public API surface.
 - Plugin lifecycle APIs
 - Theme config
 - Core plugins route component props
-- `@docusaurus/types` TypeScript types
+- `@kumodocs/types` TypeScript types
   - We still retain the freedom to make types stricter (which may break type-checking).
 
 ❌ Our public API **excludes**:
@@ -178,12 +178,12 @@ In this case, please [report your customization use case](https://github.com/kum
 - The DOM structure
 - CSS module class names with a hash suffix (usually targeted with `[class*='myClassName']` selectors)
 - React components that are [unsafe or forbidden to swizzle](/docs/swizzling#what-is-safe-to-swizzle)
-- React components that import from `@docusaurus/theme-common/internal`
+- React components that import from `@kumodocs/theme-common/internal`
 - The exact visual appearance of the theme
 
 :::note
 
-When [swizzling](/docs/swizzling) safe components, you might encounter components that import undocumented APIs from `@docusaurus/theme-common` (without the `/internal` subpath).
+When [swizzling](/docs/swizzling) safe components, you might encounter components that import undocumented APIs from `@kumodocs/theme-common` (without the `/internal` subpath).
 
 We still maintain retro-compatibility on those APIs (hence they are marked as "safe"), but we don't encourage a direct usage.
 

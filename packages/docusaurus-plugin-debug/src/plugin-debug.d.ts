@@ -5,10 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-/// <reference types="@docusaurus/module-type-aliases" />
+/// <reference types="@kumodocs/module-type-aliases" />
 
-declare module '@docusaurus/plugin-debug' {
-  import type {LoadContext, Plugin} from '@docusaurus/types';
+declare module '@kumodocs/plugin-debug' {
+  import type {LoadContext, Plugin} from '@kumodocs/types';
 
   export default function pluginDebug(context: LoadContext): Plugin<undefined>;
 }
@@ -21,7 +21,7 @@ declare module '@theme/DebugConfig' {
 
 declare module '@theme/DebugContent' {
   import type {ReactNode} from 'react';
-  import type {AllContent} from '@docusaurus/types';
+  import type {AllContent} from '@kumodocs/types';
 
   export interface Props {
     readonly allContent: AllContent;

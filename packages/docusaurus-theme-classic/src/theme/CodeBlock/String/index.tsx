@@ -6,13 +6,13 @@
  */
 
 import type {ReactNode} from 'react';
-import {useThemeConfig} from '@docusaurus/theme-common';
+import {useThemeConfig} from '@kumodocs/theme-common';
 import {
   CodeBlockContextProvider,
   type CodeBlockMetadata,
   createCodeBlockMetadata,
   useCodeWordWrap,
-} from '@docusaurus/theme-common/internal';
+} from '@kumodocs/theme-common/internal';
 import type {Props} from '@theme/CodeBlock/String';
 import CodeBlockLayout from '@theme/CodeBlock/Layout';
 

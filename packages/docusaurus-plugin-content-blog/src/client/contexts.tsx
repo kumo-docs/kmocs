@@ -6,13 +6,13 @@
  */
 
 import React, {useMemo, type ReactNode, useContext} from 'react';
-import {ReactContextError} from '@docusaurus/theme-common';
-import useRouteContext from '@docusaurus/useRouteContext';
+import {ReactContextError} from '@kumodocs/theme-common';
+import useRouteContext from '@kumodocs/useRouteContext';
 
 import type {
   PropBlogPostContent,
   BlogMetadata,
-} from '@docusaurus/plugin-content-blog';
+} from '@kumodocs/plugin-content-blog';
 
 export function useBlogMetadata(): BlogMetadata {
   const routeContext = useRouteContext();

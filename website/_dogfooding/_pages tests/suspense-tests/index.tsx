@@ -6,7 +6,7 @@
  */
 
 import React, {type ReactNode, Suspense} from 'react';
-import BrowserOnly from '@docusaurus/BrowserOnly';
+import BrowserOnly from '@kumodocs/BrowserOnly';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 

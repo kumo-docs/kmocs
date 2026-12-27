@@ -8,12 +8,12 @@
 import path from 'node:path';
 import webpack from 'webpack';
 import {rspack} from '@rspack/core';
-import {getCurrentBundler} from '@docusaurus/bundler';
+import {getCurrentBundler} from '@kumodocs/bundler';
 import {createConfigureWebpackUtils} from '../configure';
 import {loadSiteFixture} from '../../server/__tests__/testUtils';
 import type {Configuration} from 'webpack';
 import type {Configuration as RspackConfiguration} from '@rspack/core';
-import type {CurrentBundler, DocusaurusConfig, Props} from '@docusaurus/types';
+import type {CurrentBundler, DocusaurusConfig, Props} from '@kumodocs/types';
 
 type BundlerName = CurrentBundler['name'];
 

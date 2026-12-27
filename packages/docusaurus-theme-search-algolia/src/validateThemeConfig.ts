@@ -5,12 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {Joi} from '@docusaurus/utils-validation';
-import type {ThemeConfigValidationContext} from '@docusaurus/types';
+import {Joi} from '@kumodocs/utils-validation';
+import type {ThemeConfigValidationContext} from '@kumodocs/types';
 import type {
   ThemeConfig,
   ThemeConfigAlgolia,
-} from '@docusaurus/theme-search-algolia';
+} from '@kumodocs/theme-search-algolia';
 
 export const DEFAULT_CONFIG = {
   // Enabled by default, as it makes sense in most cases

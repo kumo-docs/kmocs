@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/theme-live-codeblock",
-  "version": "4.0.0",
+  "name": "@kumodocs/theme-live-codeblock",
+  "version": "0.5.0",
   "description": "Docusaurus live code block component.",
   "main": "lib/index.js",
   "types": "src/theme-live-codeblock.d.ts",
@@ -35,18 +35,18 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/core": "workspace:*",
-    "@docusaurus/theme-classic": "workspace:*",
-    "@docusaurus/theme-common": "workspace:*",
-    "@docusaurus/theme-translations": "workspace:*",
-    "@docusaurus/utils-validation": "workspace:*",
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/theme-classic": "workspace:*",
+    "@kumodocs/theme-common": "workspace:*",
+    "@kumodocs/theme-translations": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
     "clsx": "catalog:",
     "react-live": "catalog:",
     "tslib": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "workspace:*",
-    "@docusaurus/types": "workspace:*"
+    "@kumodocs/module-type-aliases": "workspace:*",
+    "@kumodocs/types": "workspace:*"
   },
   "peerDependencies": {
     "react": "catalog:",

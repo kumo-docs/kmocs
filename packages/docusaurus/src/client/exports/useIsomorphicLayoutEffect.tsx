@@ -16,7 +16,7 @@ import {useLayoutEffect} from 'react';
  * See https://github.com/facebook/react/pull/26395
  *
  * We only keep it for retro-compatibility, because third-party code might
- * import `@docusaurus/useIsomorphicLayoutEffect`.
+ * import `@kumodocs/useIsomorphicLayoutEffect`.
  *
  * @deprecated Use React's `useLayoutEffect` instead.
  */

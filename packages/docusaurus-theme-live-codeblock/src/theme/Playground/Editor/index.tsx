@@ -7,8 +7,8 @@
 
 import type {ReactNode} from 'react';
 import {LiveEditor} from 'react-live';
-import useIsBrowser from '@docusaurus/useIsBrowser';
-import Translate from '@docusaurus/Translate';
+import useIsBrowser from '@kumodocs/useIsBrowser';
+import Translate from '@kumodocs/Translate';
 import PlaygroundHeader from '@theme/Playground/Header';
 import ResetButton from '@theme/Playground/Buttons/ResetButton';
 import styles from './styles.module.css';

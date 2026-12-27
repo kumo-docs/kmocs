@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {mergeGlobalData} from '../pluginsUtils';
-import type {GlobalData} from '@docusaurus/types';
+import type {GlobalData} from '@kumodocs/types';
 
 describe('mergeGlobalData', () => {
   it('no global data', () => {

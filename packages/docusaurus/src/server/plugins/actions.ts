@@ -6,14 +6,14 @@
  */
 
 import path from 'node:path';
-import {generate, posixPath} from '@docusaurus/utils';
+import {generate, posixPath} from '@kumodocs/utils';
 import {applyRouteTrailingSlash} from './routeConfig';
 import type {
   InitializedPlugin,
   PluginContentLoadedActions,
   PluginRouteContext,
   RouteConfig,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 type PluginActionUtils = {
   getRoutes: () => RouteConfig[];

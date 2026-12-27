@@ -9,14 +9,14 @@ import path from 'node:path';
 import _ from 'lodash';
 import Joi from 'joi';
 import * as YAML from 'js-yaml';
-import {getContentPathList, getDataFilePath} from '@docusaurus/utils';
-import {fs} from '@docusaurus/fs';
+import {getContentPathList, getDataFilePath} from '@kumodocs/utils';
+import {fs} from '@kumodocs/fs';
 import type {
   ContentPaths,
   TagsFile,
   TagsFileInput,
   TagsPluginOptions,
-} from '@docusaurus/utils';
+} from '@kumodocs/utils';
 
 const TagsFileInputSchema = Joi.object<TagsFileInput>().pattern(
   Joi.string(),

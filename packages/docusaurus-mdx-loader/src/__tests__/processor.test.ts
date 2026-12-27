@@ -12,7 +12,7 @@ import _ from 'lodash';
 import * as runtime from 'react/jsx-runtime';
 import {run} from '@mdx-js/mdx';
 import {visit} from 'unist-util-visit';
-import {DEFAULT_PARSE_FRONT_MATTER} from '@docusaurus/utils';
+import {DEFAULT_PARSE_FRONT_MATTER} from '@kumodocs/utils';
 import {compileToJSX} from '../utils';
 import type {Options} from '../options';
 import type {Root} from 'mdast';

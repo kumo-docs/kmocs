@@ -7,9 +7,9 @@
 
 import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
-import Head from '@docusaurus/Head';
-import useRouteContext from '@docusaurus/useRouteContext';
-import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import Head from '@kumodocs/Head';
+import useRouteContext from '@kumodocs/useRouteContext';
+import {useBaseUrlUtils} from '@kumodocs/useBaseUrl';
 import {useTitleFormatter} from './titleFormatterUtils';
 
 type PageMetadataProps = {

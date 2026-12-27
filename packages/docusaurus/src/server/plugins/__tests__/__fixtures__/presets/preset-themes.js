@@ -8,8 +8,8 @@
 module.exports = function preset(context, opts = {}) {
   return {
     themes: [
-      ['@docusaurus/theme-live-codeblock', opts.codeblock],
-      ['@docusaurus/theme-algolia', opts.algolia],
+      ['@kumodocs/theme-live-codeblock', opts.codeblock],
+      ['@kumodocs/theme-algolia', opts.algolia],
     ],
   };
 };

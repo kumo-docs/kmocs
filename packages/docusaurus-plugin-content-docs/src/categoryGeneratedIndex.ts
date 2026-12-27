@@ -10,7 +10,7 @@ import {createDocsByIdIndex} from './docs';
 import type {
   CategoryGeneratedIndexMetadata,
   DocMetadataBase,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 import type {SidebarItemCategoryWithGeneratedIndex} from './sidebars/types';
 
 function getCategoryGeneratedIndexMetadata({

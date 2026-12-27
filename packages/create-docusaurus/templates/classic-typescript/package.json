@@ -1,6 +1,6 @@
 {
   "name": "docusaurus-classic-typescript-template",
-  "version": "4.0.0",
+  "version": "0.5.0",
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
@@ -15,8 +15,8 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@docusaurus/core": "workspace:*",
-    "@docusaurus/preset-classic": "workspace:*",
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/preset-classic": "workspace:*",
     "@mdx-js/react": "^3.1.1",
     "clsx": "^2.1.1",
     "prism-react-renderer": "^2.4.1",
@@ -24,9 +24,9 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "workspace:*",
-    "@docusaurus/tsconfig": "workspace:*",
-    "@docusaurus/types": "workspace:*",
+    "@kumodocs/module-type-aliases": "workspace:*",
+    "@kumodocs/tsconfig": "workspace:*",
+    "@kumodocs/types": "workspace:*",
     "@types/node": "^26.6.1",
     "@types/react": "^19.3.3",
     "typescript": "~7.1.2"

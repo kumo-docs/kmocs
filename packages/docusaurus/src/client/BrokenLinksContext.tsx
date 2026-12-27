@@ -6,7 +6,7 @@
  */
 
 import React, {type ReactNode, useContext} from 'react';
-import type {BrokenLinks} from '@docusaurus/useBrokenLinks';
+import type {BrokenLinks} from '@kumodocs/useBrokenLinks';
 
 export type StatefulBrokenLinks = BrokenLinks & {
   getCollectedLinks: () => string[];

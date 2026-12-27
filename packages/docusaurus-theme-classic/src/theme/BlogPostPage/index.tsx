@@ -6,11 +6,11 @@
  */
 
 import type {ReactNode} from 'react';
-import {HtmlClassNameProvider, ThemeClassNames} from '@docusaurus/theme-common';
+import {HtmlClassNameProvider, ThemeClassNames} from '@kumodocs/theme-common';
 import {
   BlogPostProvider,
   useBlogPost,
-} from '@docusaurus/plugin-content-blog/client';
+} from '@kumodocs/plugin-content-blog/client';
 import BlogLayout from '@theme/BlogLayout';
 import BlogPostItem from '@theme/BlogPostItem';
 import BlogPostPaginator from '@theme/BlogPostPaginator';
@@ -19,7 +19,7 @@ import BlogPostPageStructuredData from '@theme/BlogPostPage/StructuredData';
 import TOC from '@theme/TOC';
 import ContentVisibility from '@theme/ContentVisibility';
 import type {Props} from '@theme/BlogPostPage';
-import type {BlogSidebar} from '@docusaurus/plugin-content-blog';
+import type {BlogSidebar} from '@kumodocs/plugin-content-blog';
 
 function BlogPostPageContent({
   sidebar,

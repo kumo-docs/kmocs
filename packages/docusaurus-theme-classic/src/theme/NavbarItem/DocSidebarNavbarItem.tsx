@@ -9,7 +9,7 @@ import type {ReactNode} from 'react';
 import {
   useActiveDocContext,
   useLayoutDocsSidebar,
-} from '@docusaurus/plugin-content-docs/client';
+} from '@kumodocs/plugin-content-docs/client';
 import DefaultNavbarItem from '@theme/NavbarItem/DefaultNavbarItem';
 import type {Props} from '@theme/NavbarItem/DocSidebarNavbarItem';
 

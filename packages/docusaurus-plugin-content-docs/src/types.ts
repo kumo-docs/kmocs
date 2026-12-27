@@ -5,12 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {TagMetadata} from '@docusaurus/utils';
+import type {TagMetadata} from '@kumodocs/utils';
 import type {
   LoadedVersion,
   CategoryGeneratedIndexMetadata,
   DocMetadata,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 import type {SidebarsUtils} from './sidebars/utils';
 
 export type DocFile = {

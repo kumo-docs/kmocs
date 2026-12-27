@@ -12,9 +12,9 @@ import path from 'node:path';
 // create-docusaurus CLI should be as lightweight as possible
 
 // TODO try to remove these third-party dependencies if possible
-import {logger} from '@docusaurus/logger';
+import {logger} from '@kumodocs/logger';
 import {type Choice} from 'prompts';
-import {fs, pathExists, readJSON} from '@docusaurus/fs';
+import {fs, pathExists, readJSON} from '@kumodocs/fs';
 import {
   LockfileNames,
   PackageManagers,

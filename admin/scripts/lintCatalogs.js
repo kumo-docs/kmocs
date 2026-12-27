@@ -14,7 +14,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {load as loadYaml} from 'js-yaml';
-import {logger} from '@docusaurus/logger';
+import {logger} from '@kumodocs/logger';
 
 const RootDir = path.resolve(import.meta.dirname, '../..');
 

@@ -22,16 +22,16 @@ import {
   getContentPathList,
   getLocaleConfig,
   type ContentPaths,
-} from '@docusaurus/utils';
-import {glob} from '@docusaurus/glob';
-import {fs} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import {glob} from '@kumodocs/glob';
+import {fs} from '@kumodocs/fs';
 import {validatePageFrontMatter} from './frontMatter';
-import type {LoadContext} from '@docusaurus/types';
+import type {LoadContext} from '@kumodocs/types';
 import type {
   PluginOptions,
   Metadata,
   LoadedContent,
-} from '@docusaurus/plugin-content-pages';
+} from '@kumodocs/plugin-content-pages';
 
 export function createPagesContentPaths({
   context,

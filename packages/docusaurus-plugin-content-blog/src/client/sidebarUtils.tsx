@@ -6,10 +6,10 @@
  */
 
 import {type ReactNode, useMemo} from 'react';
-import {useLocation} from '@docusaurus/router';
-import Link from '@docusaurus/Link';
-import {isSamePath} from '@docusaurus/theme-common/internal';
-import type {BlogSidebarItem} from '@docusaurus/plugin-content-blog';
+import {useLocation} from '@kumodocs/router';
+import Link from '@kumodocs/Link';
+import {isSamePath} from '@kumodocs/theme-common/internal';
+import type {BlogSidebarItem} from '@kumodocs/plugin-content-blog';
 
 function isVisible(item: BlogSidebarItem, pathname: string): boolean {
   if (item.unlisted && !isSamePath(item.permalink, pathname)) {

@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import {useNavbarMobileSidebar} from '@docusaurus/theme-common/internal';
-import {translate} from '@docusaurus/Translate';
+import {useNavbarMobileSidebar} from '@kumodocs/theme-common/internal';
+import {translate} from '@kumodocs/Translate';
 import NavbarColorModeToggle from '@theme/Navbar/ColorModeToggle';
 import IconClose from '@theme/Icon/Close';
 import NavbarLogo from '@theme/Navbar/Logo';

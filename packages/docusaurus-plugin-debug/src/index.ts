@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {normalizeUrl} from '@docusaurus/utils';
-import type {LoadContext, Plugin} from '@docusaurus/types';
+import {normalizeUrl} from '@kumodocs/utils';
+import type {LoadContext, Plugin} from '@kumodocs/types';
 
 export default function pluginDebug({
   siteConfig: {baseUrl},

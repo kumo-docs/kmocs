@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 import {useEffect, type ReactNode} from 'react';
-import {useHistory} from '@docusaurus/router';
+import {useHistory} from '@kumodocs/router';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 

@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {normalizeSocials} from '../authorsSocials';
-import type {AuthorSocials} from '@docusaurus/plugin-content-blog';
+import type {AuthorSocials} from '@kumodocs/plugin-content-blog';
 
 describe('normalizeSocials', () => {
   it('only username', () => {

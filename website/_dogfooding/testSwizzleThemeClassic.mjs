@@ -8,17 +8,17 @@
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {logger} from '@docusaurus/logger';
+import {logger} from '@kumodocs/logger';
 
-import classicTheme from '@docusaurus/theme-classic';
+import classicTheme from '@kumodocs/theme-classic';
 
 // Unsafe imports
 import {
   readComponentNames,
   getMissingIntermediateComponentFolderNames,
-} from '@docusaurus/core/lib/commands/swizzle/components.js';
-import {normalizeSwizzleConfig} from '@docusaurus/core/lib/commands/swizzle/config.js';
-import {wrap, eject} from '@docusaurus/core/lib/commands/swizzle/actions.js';
+} from '@kumodocs/core/lib/commands/swizzle/components.js';
+import {normalizeSwizzleConfig} from '@kumodocs/core/lib/commands/swizzle/config.js';
+import {wrap, eject} from '@kumodocs/core/lib/commands/swizzle/actions.js';
 
 const swizzleConfig = normalizeSwizzleConfig(classicTheme.getSwizzleConfig());
 

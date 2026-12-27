@@ -9,7 +9,7 @@ import {describe, expect, it} from 'vitest';
 import path from 'node:path';
 import {fromPartial} from '@total-typescript/shoehorn';
 import {collectAllSiteMessages} from '../siteMessages';
-import type {DocusaurusConfig} from '@docusaurus/types';
+import type {DocusaurusConfig} from '@kumodocs/types';
 
 function siteDirFixture(name: string) {
   return path.resolve(__dirname, '__fixtures__', 'siteMessages', name);

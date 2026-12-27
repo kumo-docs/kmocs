@@ -8,7 +8,7 @@
 // This file is for types that are common between client/server
 // In particular the interface between SSG and serverEntry code
 
-import type {RouteBuildMetadata} from '@docusaurus/types';
+import type {RouteBuildMetadata} from '@kumodocs/types';
 
 export type AppRenderResult = {
   html: string;

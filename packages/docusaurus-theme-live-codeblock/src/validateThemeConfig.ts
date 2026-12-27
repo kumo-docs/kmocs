@@ -5,11 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {Joi} from '@docusaurus/utils-validation';
-import type {
-  ThemeConfig,
-  ThemeConfigValidationContext,
-} from '@docusaurus/types';
+import {Joi} from '@kumodocs/utils-validation';
+import type {ThemeConfig, ThemeConfigValidationContext} from '@kumodocs/types';
 
 export const DEFAULT_CONFIG = {
   playgroundPosition: 'bottom',

@@ -11,8 +11,8 @@ import {
   serializeURLPath,
   toMessageRelativeFilePath,
   type URLPath,
-} from '@docusaurus/utils';
-import logger from '@docusaurus/logger';
+} from '@kumodocs/utils';
+import logger from '@kumodocs/logger';
 
 import {formatNodePositionExtraMessage} from '../utils';
 import type {Plugin, Transformer} from 'unified';
@@ -20,7 +20,7 @@ import type {Definition, Link, Root} from 'mdast';
 import type {
   MarkdownConfig,
   OnBrokenMarkdownLinksFunction,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 type ResolveMarkdownLinkParams = {
   /**

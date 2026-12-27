@@ -69,5 +69,5 @@ export interface PluginDocs {
 
 export const createRule = ESLintUtils.RuleCreator<PluginDocs>(
   (name) =>
-    `https://docusaurus.io/docs/api/misc/@docusaurus/eslint-plugin/${name}`,
+    `https://docusaurus.io/docs/api/misc/@kumodocs/eslint-plugin/${name}`,
 );

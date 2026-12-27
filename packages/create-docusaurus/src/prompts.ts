@@ -6,7 +6,7 @@
  */
 
 import prompts, {type Answers, type PromptObject} from 'prompts';
-import {logger} from '@docusaurus/logger';
+import {logger} from '@kumodocs/logger';
 
 /**
  * Same as `prompts()`, but throws when no answer can come, like when stdin is

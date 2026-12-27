@@ -26,7 +26,7 @@ On average, the agent does 2.6 searches per answer, and gets 51 kB of search res
 | ✅         | ✅          | ✅         | ✅         | ✅             | What is new in Docusaurus 3.9? | `/blog/releases/3.9` | `DocSearch v4` |
 | ✅         | ✅          | ✅         | ✅         | ✅             |  |  |  |
 | ✅         | ✅          | ✅         | ✅         | ✅             |  |  |  |
-| ✅         | ✅          | ✅         | ✅         | ✅             | mermaid | `/docs/markdown-features/diagrams` | `@docusaurus/theme-mermaid` |
+| ✅         | ✅          | ✅         | ✅         | ✅             | mermaid | `/docs/markdown-features/diagrams` | `@kumodocs/theme-mermaid` |
 | ✅         | ✅          | ✅         | ✅         | ✅             |  |  |  |
 | ❌         | ❌          | ❌         | ❌         | ✅             |  |  |  |
 | ✅         | ✅          | ✅         | ✅         | ✅             | How do I let visitors comment on my blog posts? | `/docs/swizzling` | `BlogPostItem` |
@@ -80,6 +80,6 @@ On average, the agent does 2.6 searches per answer, and gets 51 kB of search res
 | ❌         | ❌          | ✅         | ✅         | ✅             | Qual versão do Node.js é necessária? | `/pt-BR/docs/installation` | `20.0` |
 | ❌         | ❌          | ✅         | ✅         | ✅             |  |  |  |
 | ❌         | ❌          | ✅         | ✅         | ✅             |  |  |  |
-| ✅         | ✅          | ✅         | ✅         | ✅             | 如何在文档中添加 Mermaid 图表？ | `/zh-CN/docs/markdown-features/diagrams` | `@docusaurus/theme-mermaid` |
+| ✅         | ✅          | ✅         | ✅         | ✅             | 如何在文档中添加 Mermaid 图表？ | `/zh-CN/docs/markdown-features/diagrams` | `@kumodocs/theme-mermaid` |
 | ❌         | ❌          | ✅         | ✅         | ✅             |  |  |  |
 | ❌         | ❌          | ❌         | ❌         | ✅             |  |  |  |

@@ -6,9 +6,9 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {normalizePluginOptions} from '@docusaurus/utils-validation';
+import {normalizePluginOptions} from '@kumodocs/utils-validation';
 import {validateOptions, DEFAULT_OPTIONS} from '../options';
-import type {Options} from '@docusaurus/plugin-content-pages';
+import type {Options} from '@kumodocs/plugin-content-pages';
 
 function testValidate(options: Options) {
   return validateOptions({validate: normalizePluginOptions, options});

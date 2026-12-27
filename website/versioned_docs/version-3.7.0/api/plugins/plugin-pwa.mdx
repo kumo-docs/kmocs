@@ -1,6 +1,6 @@
 ---
 sidebar_position: 9
-slug: /api/plugins/@docusaurus/plugin-pwa
+slug: /api/plugins/@kumodocs/plugin-pwa
 ---
 
 # 📦 plugin-pwa
@@ -10,7 +10,7 @@ Docusaurus Plugin to add PWA support using [Workbox](https://developers.google.c
 ## Installation {/* #installation */}
 
 ```bash npm2yarn
-npm install --save @docusaurus/plugin-pwa
+npm install --save @kumodocs/plugin-pwa
 ```
 
 ## Configuration {/* #configuration */}
@@ -23,7 +23,7 @@ Modify `docusaurus.config.js` with a minimal PWA config, like:
 export default {
   plugins: [
     [
-      '@docusaurus/plugin-pwa',
+      '@kumodocs/plugin-pwa',
       {
         debug: true,
         offlineModeActivationStrategies: [
@@ -151,7 +151,7 @@ The [`standalone` strategy](https://petelepage.com/blog/2019/07/is-my-pwa-instal
 export default {
   plugins: [
     [
-      '@docusaurus/plugin-pwa',
+      '@kumodocs/plugin-pwa',
       {
         injectManifestConfig: {
           manifestTransforms: [
@@ -182,7 +182,7 @@ Array of objects containing `tagName` and key-value pairs for attributes to inje
 export default {
   plugins: [
     [
-      '@docusaurus/plugin-pwa',
+      '@kumodocs/plugin-pwa',
       {
         pwaHead: [
           {

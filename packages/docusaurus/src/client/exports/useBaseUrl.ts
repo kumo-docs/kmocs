@@ -8,8 +8,8 @@
 import {useCallback} from 'react';
 import useDocusaurusContext from './useDocusaurusContext';
 import {hasProtocol} from './isInternalUrl';
-import type {BaseUrlOptions, BaseUrlUtils} from '@docusaurus/useBaseUrl';
-import type {RouterType} from '@docusaurus/types';
+import type {BaseUrlOptions, BaseUrlUtils} from '@kumodocs/useBaseUrl';
+import type {RouterType} from '@kumodocs/types';
 
 export function addBaseUrl({
   siteUrl,

@@ -6,10 +6,10 @@
  */
 
 import {useCallback} from 'react';
-import {isRegexpStringMatch} from '@docusaurus/theme-common';
-import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import {isRegexpStringMatch} from '@kumodocs/theme-common';
+import {useBaseUrlUtils} from '@kumodocs/useBaseUrl';
 import {useAlgoliaThemeConfig} from './useAlgoliaThemeConfig';
-import type {ThemeConfig} from '@docusaurus/theme-search-algolia';
+import type {ThemeConfig} from '@kumodocs/theme-search-algolia';
 
 function replacePathname(
   pathname: string,

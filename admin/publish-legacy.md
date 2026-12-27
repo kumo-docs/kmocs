@@ -161,21 +161,21 @@ npm access ls-packages
  <summary>The list of packages which need access (as of April 2020)</summary>
  <pre>
 {
-  "@docusaurus/plugin-sitemap": "read-write",
-  "@docusaurus/mdx-loader": "read-write",
-  "@docusaurus/utils": "read-write",
-  "@docusaurus/core": "read-write",
-  "@docusaurus/plugin-content-blog": "read-write",
-  "@docusaurus/plugin-content-docs": "read-write",
-  "@docusaurus/plugin-content-pages": "read-write",
-  "@docusaurus/preset-classic": "read-write",
-  "@docusaurus/theme-search-algolia": "read-write",
-  "@docusaurus/theme-classic": "read-write",
-  "@docusaurus/theme-live-codeblock": "read-write",
-  "@docusaurus/plugin-google-gtag": "read-write",
-  "@docusaurus/plugin-content-docs-legacy": "read-write",
-  "@docusaurus/plugin-ideal-image": "read-write",
-  "@docusaurus/types": "read-write",
+  "@kumodocs/plugin-sitemap": "read-write",
+  "@kumodocs/mdx-loader": "read-write",
+  "@kumodocs/utils": "read-write",
+  "@kumodocs/core": "read-write",
+  "@kumodocs/plugin-content-blog": "read-write",
+  "@kumodocs/plugin-content-docs": "read-write",
+  "@kumodocs/plugin-content-pages": "read-write",
+  "@kumodocs/preset-classic": "read-write",
+  "@kumodocs/theme-search-algolia": "read-write",
+  "@kumodocs/theme-classic": "read-write",
+  "@kumodocs/theme-live-codeblock": "read-write",
+  "@kumodocs/plugin-google-gtag": "read-write",
+  "@kumodocs/plugin-content-docs-legacy": "read-write",
+  "@kumodocs/plugin-ideal-image": "read-write",
+  "@kumodocs/types": "read-write",
   "create-docusaurus": "read-write",
   "docusaurus": "read-write",
   "stylelint-copyright": "read-write"
@@ -183,7 +183,7 @@ npm access ls-packages
 </pre>
 </details>
 
-It can happen that some accesses are not granted, as an admin might add you to the @docusaurus npm organization, but you don't have access to the packages that are not in that organization.
+It can happen that some accesses are not granted, as an admin might add you to the @kumodocs npm organization, but you don't have access to the packages that are not in that organization.
 
 Please **double-check your permissions on these packages**, otherwise you'll publish a half-release and will have to release a new version.
 

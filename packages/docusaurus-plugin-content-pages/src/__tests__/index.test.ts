@@ -7,8 +7,8 @@
 
 import {describe, expect, it} from 'vitest';
 import path from 'node:path';
-import {loadContext} from '@docusaurus/core/src/server/site';
-import {normalizePluginOptions} from '@docusaurus/utils-validation';
+import {loadContext} from '@kumodocs/core/src/server/site';
+import {normalizePluginOptions} from '@kumodocs/utils-validation';
 
 import pluginContentPages from '../index';
 import {validateOptions} from '../options';

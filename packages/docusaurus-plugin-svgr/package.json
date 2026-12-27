@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/plugin-svgr",
-  "version": "4.0.0",
+  "name": "@kumodocs/plugin-svgr",
+  "version": "0.5.0",
   "description": "SVGR plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -18,16 +18,16 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/core": "workspace:*",
-    "@docusaurus/types": "workspace:*",
-    "@docusaurus/utils": "workspace:*",
-    "@docusaurus/utils-validation": "workspace:*",
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
     "@svgr/webpack": "catalog:",
     "tslib": "catalog:",
     "webpack": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "workspace:*",
+    "@kumodocs/module-type-aliases": "workspace:*",
     "@svgr/core": "catalog:dev",
     "@svgr/plugin-jsx": "catalog:dev",
     "@svgr/plugin-svgo": "catalog:dev"

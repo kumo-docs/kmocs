@@ -10,7 +10,7 @@ import {
   normalizeUrl,
   docuHash,
   aliasedSitePathToRelativePath,
-} from '@docusaurus/utils';
+} from '@kumodocs/utils';
 import {paginateBlogPosts, shouldBeListed} from './blogUtils';
 
 import {
@@ -24,7 +24,7 @@ import type {
   PluginContentLoadedActions,
   RouteConfig,
   RouteMetadata,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 import type {
   BlogPostMetadata,
   BlogTag,
@@ -33,7 +33,7 @@ import type {
   PluginOptions,
   BlogPost,
   AuthorWithKey,
-} from '@docusaurus/plugin-content-blog';
+} from '@kumodocs/plugin-content-blog';
 
 type CreateAllRoutesParam = {
   baseUrl: string;

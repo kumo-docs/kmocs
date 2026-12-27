@@ -7,8 +7,8 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import {ThemeClassNames} from '@docusaurus/theme-common';
-import {useDoc} from '@docusaurus/plugin-content-docs/client';
+import {ThemeClassNames} from '@kumodocs/theme-common';
+import {useDoc} from '@kumodocs/plugin-content-docs/client';
 
 import TOCCollapsible from '@theme/TOCCollapsible';
 

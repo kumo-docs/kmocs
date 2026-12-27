@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import {ThemeClassNames} from '@docusaurus/theme-common';
-import {useDoc} from '@docusaurus/plugin-content-docs/client';
+import {ThemeClassNames} from '@kumodocs/theme-common';
+import {useDoc} from '@kumodocs/plugin-content-docs/client';
 
 import TOC from '@theme/TOC';
 

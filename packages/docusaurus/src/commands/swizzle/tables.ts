@@ -6,11 +6,11 @@
  */
 
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {SwizzleActions} from './actions';
 import {actionStatusColor, actionStatusLabel} from './common';
 import {formatTable} from './formatTable';
-import type {SwizzleActionStatus} from '@docusaurus/types';
+import type {SwizzleActionStatus} from '@kumodocs/types';
 import type {ThemeComponents} from './components';
 
 function tableStatusLabel(status: SwizzleActionStatus): string {

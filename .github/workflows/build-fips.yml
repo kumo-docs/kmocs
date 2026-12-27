@@ -44,13 +44,13 @@ jobs:
       - name: Add the PWA plugin to test-website project
         working-directory: test-website-in-workspace
         run: |
-          version=$(node -p "require('./package.json').dependencies['@docusaurus/core']")
-          npm pkg set "dependencies.@docusaurus/plugin-pwa=$version"
+          version=$(node -p "require('./package.json').dependencies['@kumodocs/core']")
+          npm pkg set "dependencies.@kumodocs/plugin-pwa=$version"
 
           mv docusaurus.config.js docusaurus.config.base.js
           cat > docusaurus.config.js <<'EOF'
           import config from './docusaurus.config.base.js';
-          export default {...config, plugins: ['@docusaurus/plugin-pwa']};
+          export default {...config, plugins: ['@kumodocs/plugin-pwa']};
           EOF
       - name: Install test-website project
         run: pnpm install --no-frozen-lockfile --ignore-scripts
@@ -125,13 +125,13 @@ jobs:
 
       # Run the Docusaurus CLI with Node.js directly: pnpm doesn't need to support FIPS mode
       - name: Start test-website project
-        run: node node_modules/@docusaurus/core/bin/docusaurus.mjs start --no-open
+        run: node node_modules/@kumodocs/core/bin/docusaurus.mjs start --no-open
         working-directory: test-website-in-workspace
         env:
           NODE_OPTIONS: --enable-fips
           E2E_TEST: true
       - name: Build test-website project
-        run: node node_modules/@docusaurus/core/bin/docusaurus.mjs build
+        run: node node_modules/@kumodocs/core/bin/docusaurus.mjs build
         working-directory: test-website-in-workspace
         env:
           NODE_OPTIONS: --enable-fips

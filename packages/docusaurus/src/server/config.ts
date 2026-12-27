@@ -6,15 +6,15 @@
  */
 
 import path from 'node:path';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {
   DEFAULT_CONFIG_FILE_NAME,
   findAsyncSequential,
   loadFreshModule,
-} from '@docusaurus/utils';
-import {pathExists} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import {pathExists} from '@kumodocs/fs';
 import {validateConfig} from './configValidation';
-import type {LoadContext} from '@docusaurus/types';
+import type {LoadContext} from '@kumodocs/types';
 
 async function findConfig(siteDir: string) {
   // We could support .mjs, .ts, etc. in the future

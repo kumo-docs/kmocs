@@ -11,9 +11,9 @@ import {
   isRegexpStringMatch,
   useCollapsible,
   Collapsible,
-} from '@docusaurus/theme-common';
-import {isSamePath, useLocalPathname} from '@docusaurus/theme-common/internal';
-import {translate} from '@docusaurus/Translate';
+} from '@kumodocs/theme-common';
+import {isSamePath, useLocalPathname} from '@kumodocs/theme-common/internal';
+import {translate} from '@kumodocs/Translate';
 import NavbarNavLink from '@theme/NavbarItem/NavbarNavLink';
 import NavbarItem, {type LinkLikeNavbarItemProps} from '@theme/NavbarItem';
 import type {Props} from '@theme/NavbarItem/DropdownNavbarItem/Mobile';

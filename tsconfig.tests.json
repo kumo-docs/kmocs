@@ -16,10 +16,10 @@
     "types": ["node"],
     // Mirror the Vitest aliases resolving some packages to their sources
     "paths": {
-      "@docusaurus/utils": ["./packages/docusaurus-utils/src/index.ts"],
-      "@docusaurus/glob": ["./packages/docusaurus-glob/src/index.ts"],
-      "@docusaurus/fs": ["./packages/docusaurus-fs/src/index.ts"],
-      "@docusaurus/utils-validation": [
+      "@kumodocs/utils": ["./packages/docusaurus-utils/src/index.ts"],
+      "@kumodocs/glob": ["./packages/docusaurus-glob/src/index.ts"],
+      "@kumodocs/fs": ["./packages/docusaurus-fs/src/index.ts"],
+      "@kumodocs/utils-validation": [
         "./packages/docusaurus-utils-validation/src/index.ts"
       ]
     }

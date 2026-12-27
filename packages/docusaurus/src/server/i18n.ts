@@ -6,16 +6,16 @@
  */
 
 import path from 'node:path';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import combinePromises from 'combine-promises';
-import {normalizeUrl} from '@docusaurus/utils';
-import {pathExists} from '@docusaurus/fs';
+import {normalizeUrl} from '@kumodocs/utils';
+import {pathExists} from '@kumodocs/fs';
 import type {
   I18n,
   DocusaurusConfig,
   I18nLocaleConfig,
   I18nConfig,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 function inferLanguageDisplayName(locale: string) {
   const tryLocale = (l: string) => {

@@ -6,8 +6,8 @@
  */
 
 import path from 'node:path';
-import {BABEL_CONFIG_FILE_NAME} from '@docusaurus/utils';
-import {pathExists} from '@docusaurus/fs';
+import {BABEL_CONFIG_FILE_NAME} from '@kumodocs/utils';
+import {pathExists} from '@kumodocs/fs';
 import type {TransformOptions} from '@babel/core';
 
 export async function getCustomBabelConfigFilePath(
@@ -43,7 +43,7 @@ export function getBabelOptions({
     };
   }
   return {
-    presets: [require.resolve('@docusaurus/babel/preset')],
+    presets: [require.resolve('@kumodocs/babel/preset')],
     babelrc: false,
     configFile: false,
     caller,

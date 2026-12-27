@@ -6,7 +6,7 @@
  */
 
 import {useBrokenLinksContext} from '../BrokenLinksContext';
-import type {BrokenLinks} from '@docusaurus/useBrokenLinks';
+import type {BrokenLinks} from '@kumodocs/useBrokenLinks';
 
 export default function useBrokenLinks(): BrokenLinks {
   return useBrokenLinksContext();

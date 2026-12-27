@@ -7,9 +7,9 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import Translate from '@docusaurus/Translate';
-import {ThemeClassNames} from '@docusaurus/theme-common';
-import {useDocsVersion} from '@docusaurus/plugin-content-docs/client';
+import Translate from '@kumodocs/Translate';
+import {ThemeClassNames} from '@kumodocs/theme-common';
+import {useDocsVersion} from '@kumodocs/plugin-content-docs/client';
 import type {Props} from '@theme/DocVersionBadge';
 
 export default function DocVersionBadge({className}: Props): ReactNode {

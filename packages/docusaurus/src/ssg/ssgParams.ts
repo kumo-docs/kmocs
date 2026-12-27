@@ -5,12 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {DOCUSAURUS_VERSION} from '@docusaurus/utils';
-import {PerfLogger} from '@docusaurus/logger';
-import {readJSON} from '@docusaurus/fs';
+import {DOCUSAURUS_VERSION} from '@kumodocs/utils';
+import {PerfLogger} from '@kumodocs/logger';
+import {readJSON} from '@kumodocs/fs';
 import DefaultSSGTemplate from './ssgTemplate.html';
 import type {Manifest} from 'react-loadable-ssr-addon-v5-slorber';
-import type {Props} from '@docusaurus/types';
+import type {Props} from '@kumodocs/types';
 
 // Keep these params serializable
 // This makes it possible to use workers

@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import {listTagsByLetters, type TagLetterEntry} from '@docusaurus/theme-common';
+import {listTagsByLetters, type TagLetterEntry} from '@kumodocs/theme-common';
 import Tag from '@theme/Tag';
 import type {Props} from '@theme/TagsListByLetter';
 import Heading from '@theme/Heading';

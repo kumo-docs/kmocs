@@ -9,9 +9,9 @@ import {createRequire} from 'node:module';
 import path from 'node:path';
 import {compileFunction} from 'node:vm';
 import pMap from 'p-map';
-import logger, {PerfLogger} from '@docusaurus/logger';
-import {getHtmlMinifier} from '@docusaurus/bundler';
-import {fs} from '@docusaurus/fs';
+import logger, {PerfLogger} from '@kumodocs/logger';
+import {getHtmlMinifier} from '@kumodocs/bundler';
+import {fs} from '@kumodocs/fs';
 import {
   compileSSGTemplate,
   renderSSGTemplate,
@@ -25,7 +25,7 @@ import type {
   PageCollectedData,
   PageCollectedDataInternal,
 } from '../common';
-import type {HtmlMinifier} from '@docusaurus/bundler';
+import type {HtmlMinifier} from '@kumodocs/bundler';
 
 export type SSGSuccess = {
   success: true;

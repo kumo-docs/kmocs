@@ -9,11 +9,11 @@ import {afterEach, describe, expect, it} from 'vitest';
 import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs/promises';
-import {getCurrentBundler} from '@docusaurus/bundler';
-import {outputFile} from '@docusaurus/fs';
+import {getCurrentBundler} from '@kumodocs/bundler';
+import {outputFile} from '@kumodocs/fs';
 import {createStaticDirectoriesCopyPlugin} from '../StaticDirectoriesCopyPlugin';
 import type webpack from 'webpack';
-import type {CurrentBundler, Props} from '@docusaurus/types';
+import type {CurrentBundler, Props} from '@kumodocs/types';
 
 const tempDirs: string[] = [];
 

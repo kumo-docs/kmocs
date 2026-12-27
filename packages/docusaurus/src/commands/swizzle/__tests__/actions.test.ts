@@ -9,10 +9,10 @@ import {describe, expect, it} from 'vitest';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import {tree} from 'tree-node-cli';
-import {posixPath} from '@docusaurus/utils';
+import {posixPath} from '@kumodocs/utils';
 import {eject, wrap} from '../actions';
 import {ThemePath, Components, createTempSiteDir} from './testUtils';
-import type {SwizzleAction} from '@docusaurus/types';
+import type {SwizzleAction} from '@kumodocs/types';
 
 function relativeCreatedFiles(
   siteThemePath: string,

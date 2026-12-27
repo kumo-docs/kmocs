@@ -25,7 +25,7 @@ export function getNamePatterns(
   }
   return [
     moduleName,
-    `@docusaurus/${moduleType}-${moduleName}`,
+    `@kumodocs/${moduleType}-${moduleName}`,
     `docusaurus-${moduleType}-${moduleName}`,
   ];
 }

@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import path from 'node:path';
-import {readJSON} from '@docusaurus/fs';
+import {readJSON} from '@kumodocs/fs';
 import {
   codeTranslationLocalesToTry,
   readDefaultCodeTranslationMessages,

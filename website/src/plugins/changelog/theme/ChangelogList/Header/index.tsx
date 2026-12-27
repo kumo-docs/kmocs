@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import Translate from '@docusaurus/Translate';
-import Link from '@docusaurus/Link';
+import Translate from '@kumodocs/Translate';
+import Link from '@kumodocs/Link';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 

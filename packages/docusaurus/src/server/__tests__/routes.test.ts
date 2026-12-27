@@ -7,7 +7,7 @@
 
 import {describe, expect, it, vi} from 'vitest';
 import {handleDuplicateRoutes} from '../routes';
-import type {RouteConfig} from '@docusaurus/types';
+import type {RouteConfig} from '@kumodocs/types';
 
 describe('handleDuplicateRoutes', () => {
   const routes: RouteConfig[] = [

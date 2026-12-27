@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {useLocation} from '@docusaurus/router';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {useLocation} from '@kumodocs/router';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
 
 /**
  * Get the pathname of current route, without the optional site baseUrl.

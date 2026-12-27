@@ -17,8 +17,8 @@ import {
   applyProcessBlogPosts,
   reportUntruncatedBlogPosts,
 } from '../blogUtils';
-import type {BlogPost} from '@docusaurus/plugin-content-blog';
-import type {VcsConfig} from '@docusaurus/types';
+import type {BlogPost} from '@kumodocs/plugin-content-blog';
+import type {VcsConfig} from '@kumodocs/types';
 
 describe('truncate', () => {
   it('truncates texts', () => {

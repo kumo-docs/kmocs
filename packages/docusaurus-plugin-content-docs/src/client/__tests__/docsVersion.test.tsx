@@ -8,9 +8,9 @@
 import {describe, expect, it} from 'vitest';
 import type {ReactNode} from 'react';
 import {renderHook} from '@testing-library/react';
-import {RouteContextProvider} from '@docusaurus/core/src/client/routeContext';
+import {RouteContextProvider} from '@kumodocs/core/src/client/routeContext';
 import {useDocsVersion} from '../docsVersion';
-import type {PropVersionMetadata} from '@docusaurus/plugin-content-docs';
+import type {PropVersionMetadata} from '@kumodocs/plugin-content-docs';
 
 function testVersion(data?: Partial<PropVersionMetadata>): PropVersionMetadata {
   return {

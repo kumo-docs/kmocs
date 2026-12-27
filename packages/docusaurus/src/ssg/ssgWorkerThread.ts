@@ -6,7 +6,7 @@
  */
 
 import {workerData} from 'node:worker_threads';
-import logger, {PerfLogger} from '@docusaurus/logger';
+import logger, {PerfLogger} from '@kumodocs/logger';
 import {loadSSGRenderer, type SSGResult} from './ssgRenderer.js';
 import type {SSGParams} from './ssgParams.js';
 

@@ -6,14 +6,14 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {normalizePluginOptions} from '@docusaurus/utils-validation';
+import {normalizePluginOptions} from '@kumodocs/utils-validation';
 import {
   validateOptions,
   type PluginOptions,
   type Options,
   DEFAULT_OPTIONS,
 } from '../options';
-import type {Validate} from '@docusaurus/types';
+import type {Validate} from '@kumodocs/types';
 
 function validate(options?: Options) {
   return validateOptions({

@@ -6,10 +6,7 @@
  */
 
 import React, {isValidElement, type ReactNode} from 'react';
-import type {
-  InterpolateProps,
-  InterpolateValues,
-} from '@docusaurus/Interpolate';
+import type {InterpolateProps, InterpolateValues} from '@kumodocs/Interpolate';
 
 /*
 Minimal implementation of a React interpolate component.

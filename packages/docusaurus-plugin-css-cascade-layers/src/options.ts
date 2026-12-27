@@ -4,10 +4,10 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import {Joi} from '@docusaurus/utils-validation';
-import {posixPath} from '@docusaurus/utils';
+import {Joi} from '@kumodocs/utils-validation';
+import {posixPath} from '@kumodocs/utils';
 import {isValidLayerName} from './layers';
-import type {OptionValidationContext} from '@docusaurus/types';
+import type {OptionValidationContext} from '@kumodocs/types';
 
 export type PluginOptions = {
   id: string; // plugin id
@@ -31,38 +31,38 @@ function layerFor(...params: string[]) {
 const DEFAULT_LAYERS: PluginOptions['layers'] = {
   'docusaurus.infima': layerFor(
     'packages/docusaurus-infima/dist',
-    'node_modules/@docusaurus/infima/dist',
+    'node_modules/@kumodocs/infima/dist',
   ),
   'docusaurus.theme-common': layerFor(
     'packages/docusaurus-theme-common/lib',
-    'node_modules/@docusaurus/theme-common/lib',
+    'node_modules/@kumodocs/theme-common/lib',
   ),
   'docusaurus.theme-classic': layerFor(
     'packages/docusaurus-theme-classic/lib',
-    'node_modules/@docusaurus/theme-classic/lib',
+    'node_modules/@kumodocs/theme-classic/lib',
   ),
   'docusaurus.core': layerFor(
     'packages/docusaurus/lib',
-    'node_modules/@docusaurus/core/lib',
+    'node_modules/@kumodocs/core/lib',
   ),
   'docusaurus.plugin-debug': layerFor(
     'packages/docusaurus-plugin-debug/lib',
-    'node_modules/@docusaurus/plugin-debug/lib',
+    'node_modules/@kumodocs/plugin-debug/lib',
   ),
   'docusaurus.theme-mermaid': layerFor(
     'packages/docusaurus-theme-mermaid/lib',
-    'node_modules/@docusaurus/theme-mermaid/lib',
+    'node_modules/@kumodocs/theme-mermaid/lib',
   ),
   'docusaurus.theme-live-codeblock': layerFor(
     'packages/docusaurus-theme-live-codeblock/lib',
-    'node_modules/@docusaurus/theme-live-codeblock/lib',
+    'node_modules/@kumodocs/theme-live-codeblock/lib',
   ),
   'docusaurus.theme-search-algolia.docsearch': layerFor(
     'node_modules/@docsearch/css/dist',
   ),
   'docusaurus.theme-search-algolia': layerFor(
     'packages/docusaurus-theme-search-algolia/lib',
-    'node_modules/@docusaurus/theme-search-algolia/lib',
+    'node_modules/@kumodocs/theme-search-algolia/lib',
   ),
   // docusaurus.website layer ? (declare it, even if empty?)
 };

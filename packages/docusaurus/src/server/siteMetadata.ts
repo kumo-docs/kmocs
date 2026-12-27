@@ -6,13 +6,13 @@
  */
 
 import path from 'node:path';
-import {DOCUSAURUS_VERSION} from '@docusaurus/utils';
-import {fs, pathExists, readJSON} from '@docusaurus/fs';
+import {DOCUSAURUS_VERSION} from '@kumodocs/utils';
+import {fs, pathExists, readJSON} from '@kumodocs/fs';
 import type {
   LoadedPlugin,
   PluginVersionInformation,
   SiteMetadata,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 type PackageJson = {
   name?: string;
@@ -77,7 +77,7 @@ export async function loadPluginVersion(
 }
 
 /**
- * We want all `@docusaurus/*` packages to have the exact same version!
+ * We want all `@kumodocs/*` packages to have the exact same version!
  * @see https://github.com/kumo-docs/kumodocs/issues/3371
  * @see https://github.com/kumo-docs/kumodocs/pull/3386
  */
@@ -87,12 +87,12 @@ function checkDocusaurusPackagesVersion(siteMetadata: SiteMetadata) {
     ([plugin, versionInfo]) => {
       if (
         versionInfo.type === 'package' &&
-        versionInfo.name?.startsWith('@docusaurus/') &&
+        versionInfo.name?.startsWith('@kumodocs/') &&
         versionInfo.version &&
         versionInfo.version !== docusaurusVersion
       ) {
         throw new Error(`Invalid name=${plugin} version number=${versionInfo.version}.
-All official @docusaurus/* packages should have the exact same version as @docusaurus/core (number=${docusaurusVersion}).
+All official @kumodocs/* packages should have the exact same version as @kumodocs/core (number=${docusaurusVersion}).
 Maybe you want to check, or regenerate your yarn.lock or package-lock.json file?`);
       }
     },

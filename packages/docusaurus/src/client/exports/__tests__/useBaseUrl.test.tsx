@@ -10,8 +10,8 @@ import {renderHook} from '@testing-library/react';
 import {fromPartial} from '@total-typescript/shoehorn';
 import useBaseUrl, {addBaseUrl, useBaseUrlUtils} from '../useBaseUrl';
 import {Context} from '../../docusaurusContext';
-import type {DocusaurusContext, FutureConfig} from '@docusaurus/types';
-import type {BaseUrlOptions} from '@docusaurus/useBaseUrl';
+import type {DocusaurusContext, FutureConfig} from '@kumodocs/types';
+import type {BaseUrlOptions} from '@kumodocs/useBaseUrl';
 
 type AddBaseUrlParams = Parameters<typeof addBaseUrl>[0];
 

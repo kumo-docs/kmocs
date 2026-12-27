@@ -7,8 +7,8 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import {getCustomBabelConfigFilePath} from '@docusaurus/babel';
-import logger from '@docusaurus/logger';
+import {getCustomBabelConfigFilePath} from '@kumodocs/babel';
+import logger from '@kumodocs/logger';
 import type {Site} from './site';
 
 type Params = {site: Site};

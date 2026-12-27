@@ -42,24 +42,24 @@ export default {
 
     {
       label: 'Ignore broad ESLint peerDep range in ESLint plugin',
-      packages: ['@docusaurus/eslint-plugin'],
+      packages: ['@kumodocs/eslint-plugin'],
       dependencyTypes: ['peer'],
       dependencies: ['eslint'],
       isIgnored: true,
     },
 
     {
-      label: 'Ignore >= TS range in @docusaurus/tsconfig',
-      packages: ['@docusaurus/tsconfig'],
+      label: 'Ignore >= TS range in @kumodocs/tsconfig',
+      packages: ['@kumodocs/tsconfig'],
       dependencyTypes: ['peer'],
       isIgnored: true,
     },
 
     {
       label:
-        'Internal @docusaurus/* monorepo packages use the workspace:* protocol',
+        'Internal @kumodocs/* monorepo packages use the workspace:* protocol',
       dependencies: [
-        '@docusaurus/**',
+        '@kumodocs/**',
         'create-docusaurus',
         'stylelint-copyright',
 
@@ -67,7 +67,7 @@ export default {
         '!@docusaurus/responsive-loader',
       ],
       // Skip the "local" dependency type, which is each monorepo package's
-      // own "version" field (e.g. "version": "4.0.0" in its package.json).
+      // own "version" field (e.g. "version": "0.5.0" in its package.json).
       // It can't be pinned to workspace:*, and since syncpack v15 including
       // it prints a RefuseToPinLocal warning for every internal package.
       dependencyTypes: ['!local'],

@@ -12,7 +12,7 @@ import type {
   AuthorAttributes,
   AuthorsMap,
   BlogPost,
-} from '@docusaurus/plugin-content-blog';
+} from '@kumodocs/plugin-content-blog';
 
 function post(partial: PartialDeep<BlogPost>): BlogPost {
   return fromPartial(partial);

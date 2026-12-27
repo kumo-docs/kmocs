@@ -1,4 +1,4 @@
-# `@docusaurus/theme-classic`
+# `@kumodocs/theme-classic`
 
 The classic theme for Docusaurus.
 
@@ -7,9 +7,9 @@ The classic theme for Docusaurus.
 Add `docusaurus/theme-classic` to your package:
 
 ```bash
-npm i @docusaurus/theme-classic
+npm i @kumodocs/theme-classic
 # or
-yarn add @docusaurus/theme-classic
+yarn add @kumodocs/theme-classic
 ```
 
 Modify your `docusaurus.config.js`:
@@ -17,7 +17,7 @@ Modify your `docusaurus.config.js`:
 ```diff
 module.exports = {
   ...
-+ themes: ['@docusaurus/theme-classic'],
++ themes: ['@kumodocs/theme-classic'],
   ...
 }
 ```
@@ -25,7 +25,7 @@ module.exports = {
 ## Swizzling components
 
 ```bash
-$ npm swizzle @docusaurus/theme-classic [component name]
+$ npm swizzle @kumodocs/theme-classic [component name]
 ```
 
 All components used by this theme can be found [here](https://github.com/kumo-docs/kumodocs/tree/main/packages/docusaurus-theme-classic/src/theme)

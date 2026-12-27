@@ -9,7 +9,7 @@
 
 import fs from 'node:fs/promises';
 import {x} from 'tinyexec';
-import {readJSON} from '@docusaurus/fs';
+import {readJSON} from '@kumodocs/fs';
 
 /**
  * Generate one example per init template

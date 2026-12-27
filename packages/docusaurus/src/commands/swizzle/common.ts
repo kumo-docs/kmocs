@@ -6,14 +6,14 @@
  */
 
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import leven from 'leven';
 import type {NormalizedPluginConfig} from '../../server/plugins/configs';
 import type {
   InitializedPlugin,
   SwizzleAction,
   SwizzleActionStatus,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 export const SwizzleActions: SwizzleAction[] = ['wrap', 'eject'];
 

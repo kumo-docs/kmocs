@@ -8,7 +8,7 @@
 import {describe, expect, it} from 'vitest';
 import {remark} from 'remark';
 import mdx from 'remark-mdx';
-import {escapeMarkdownHeadingIds} from '@docusaurus/utils';
+import {escapeMarkdownHeadingIds} from '@kumodocs/utils';
 import plugin from '../index';
 
 async function process(

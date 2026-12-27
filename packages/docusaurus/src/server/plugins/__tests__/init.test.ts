@@ -55,7 +55,7 @@ describe('initPlugins', () => {
       Example valid plugin config:
       {
         plugins: [
-          ["@docusaurus/plugin-content-docs",options],
+          ["@kumodocs/plugin-content-docs",options],
           "./myPlugin",
           ["./myPlugin",{someOption: 42}],
           function myPlugin() { },
@@ -67,7 +67,7 @@ describe('initPlugins', () => {
       Example valid plugin config:
       {
         plugins: [
-          ["@docusaurus/plugin-content-docs",options],
+          ["@kumodocs/plugin-content-docs",options],
           "./myPlugin",
           ["./myPlugin",{someOption: 42}],
           function myPlugin() { },

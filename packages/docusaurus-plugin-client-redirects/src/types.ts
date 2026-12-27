@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {Props} from '@docusaurus/types';
+import type {Props} from '@kumodocs/types';
 import type {PluginOptions} from './options';
 
 /**

@@ -12,14 +12,14 @@ import _ from 'lodash';
 import {isMatch} from 'picomatch';
 import {Command} from 'commander';
 import webpack from 'webpack';
-import {loadContext} from '@docusaurus/core/src/server/site';
+import {loadContext} from '@kumodocs/core/src/server/site';
 import {
   applyConfigureWebpack,
   createConfigureWebpackUtils,
-} from '@docusaurus/core/src/webpack/configure';
-import {sortRoutes} from '@docusaurus/core/src/server/plugins/routeConfig';
-import {getLocaleConfig, posixPath} from '@docusaurus/utils';
-import {normalizePluginOptions} from '@docusaurus/utils-validation';
+} from '@kumodocs/core/src/webpack/configure';
+import {sortRoutes} from '@kumodocs/core/src/server/plugins/routeConfig';
+import {getLocaleConfig, posixPath} from '@kumodocs/utils';
+import {normalizePluginOptions} from '@kumodocs/utils-validation';
 
 import pluginContentDocs from '../index';
 import {toSidebarsProp} from '../props';
@@ -29,13 +29,13 @@ import cliDocs from '../cli';
 import {validateOptions} from '../options';
 import {toFullVersion} from '../versions/version';
 
-import type {RouteConfig, Validate, Plugin} from '@docusaurus/types';
+import type {RouteConfig, Validate, Plugin} from '@kumodocs/types';
 import type {
   LoadedVersion,
   Options,
   PluginOptions,
   PropSidebarItemLink,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 import type {
   SidebarItemsGeneratorOption,
   NormalizedSidebar,

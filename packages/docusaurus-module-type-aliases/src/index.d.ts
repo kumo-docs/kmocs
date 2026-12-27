@@ -6,35 +6,35 @@
  */
 
 declare module '@generated/client-modules' {
-  import type {ClientModule} from '@docusaurus/types';
+  import type {ClientModule} from '@kumodocs/types';
 
   const clientModules: readonly (ClientModule & {default?: ClientModule})[];
   export default clientModules;
 }
 
 declare module '@generated/docusaurus.config' {
-  import type {DocusaurusConfig} from '@docusaurus/types';
+  import type {DocusaurusConfig} from '@kumodocs/types';
 
   const config: DocusaurusConfig;
   export default config;
 }
 
 declare module '@generated/site-metadata' {
-  import type {SiteMetadata} from '@docusaurus/types';
+  import type {SiteMetadata} from '@kumodocs/types';
 
   const siteMetadata: SiteMetadata;
   export = siteMetadata;
 }
 
 declare module '@generated/site-storage' {
-  import type {SiteStorage} from '@docusaurus/types';
+  import type {SiteStorage} from '@kumodocs/types';
 
   const siteStorage: SiteStorage;
   export = siteStorage;
 }
 
 declare module '@generated/registry' {
-  import type {Registry} from '@docusaurus/types';
+  import type {Registry} from '@kumodocs/types';
 
   const registry: Registry;
   export default registry;
@@ -53,28 +53,28 @@ declare module '@generated/routes' {
 }
 
 declare module '@generated/routesChunkNames' {
-  import type {RouteChunkNames} from '@docusaurus/types';
+  import type {RouteChunkNames} from '@kumodocs/types';
 
   const routesChunkNames: RouteChunkNames;
   export = routesChunkNames;
 }
 
 declare module '@generated/globalData' {
-  import type {GlobalData} from '@docusaurus/types';
+  import type {GlobalData} from '@kumodocs/types';
 
   const globalData: GlobalData;
   export = globalData;
 }
 
 declare module '@generated/i18n' {
-  import type {I18n} from '@docusaurus/types';
+  import type {I18n} from '@kumodocs/types';
 
   const i18n: I18n;
   export = i18n;
 }
 
 declare module '@generated/codeTranslations' {
-  import type {CodeTranslations} from '@docusaurus/types';
+  import type {CodeTranslations} from '@kumodocs/types';
 
   const codeTranslations: CodeTranslations;
   export = codeTranslations;
@@ -85,7 +85,7 @@ declare module '@theme-init/*';
 
 declare module '@theme/Error' {
   import type {ReactNode} from 'react';
-  import type {FallbackParams} from '@docusaurus/ErrorBoundary';
+  import type {FallbackParams} from '@kumodocs/ErrorBoundary';
 
   export interface Props extends FallbackParams {}
   export default function Error(props: Props): ReactNode;
@@ -137,11 +137,11 @@ declare module '@theme/SiteMetadata' {
   export default function SiteMetadata(): ReactNode;
 }
 
-declare module '@docusaurus/constants' {
+declare module '@kumodocs/constants' {
   export const DEFAULT_PLUGIN_ID: 'default';
 }
 
-declare module '@docusaurus/ErrorBoundary' {
+declare module '@kumodocs/ErrorBoundary' {
   import type {ReactNode} from 'react';
 
   export type FallbackParams = {
@@ -158,7 +158,7 @@ declare module '@docusaurus/ErrorBoundary' {
   export default function ErrorBoundary(props: Props): ReactNode;
 }
 
-declare module '@docusaurus/Head' {
+declare module '@kumodocs/Head' {
   import type {ReactNode} from 'react';
   import type {HelmetProps} from 'react-helmet-async';
 
@@ -167,7 +167,7 @@ declare module '@docusaurus/Head' {
   export default function Head(props: Props): ReactNode;
 }
 
-declare module '@docusaurus/Link' {
+declare module '@kumodocs/Link' {
   import type {CSSProperties, ComponentProps, ReactNode} from 'react';
   import type {NavLinkProps as RRNavLinkProps} from 'react-router-dom';
 
@@ -187,7 +187,7 @@ declare module '@docusaurus/Link' {
   export default function Link(props: Props): ReactNode;
 }
 
-declare module '@docusaurus/Interpolate' {
+declare module '@kumodocs/Interpolate' {
   import type {ReactNode} from 'react';
 
   export type ExtractInterpolatePlaceholders<Str extends string> =
@@ -221,9 +221,9 @@ declare module '@docusaurus/Interpolate' {
   ): ReactNode;
 }
 
-declare module '@docusaurus/Translate' {
+declare module '@kumodocs/Translate' {
   import type {ReactNode} from 'react';
-  import type {InterpolateValues} from '@docusaurus/Interpolate';
+  import type {InterpolateValues} from '@kumodocs/Interpolate';
 
   // TS type to ensure that at least one of id or message is always provided
   // (Generic permits to handled message provided as React children)
@@ -259,12 +259,12 @@ declare module '@docusaurus/Translate' {
   ): ReactNode;
 }
 
-declare module '@docusaurus/router' {
+declare module '@kumodocs/router' {
   export {useHistory, useLocation, Redirect, matchPath} from 'react-router-dom';
 }
 
 // TODO Docusaurus v5: remove this deprecated hook
-declare module '@docusaurus/useIsomorphicLayoutEffect' {
+declare module '@kumodocs/useIsomorphicLayoutEffect' {
   import type {useLayoutEffect} from 'react';
 
   /**
@@ -274,19 +274,19 @@ declare module '@docusaurus/useIsomorphicLayoutEffect' {
   export default useIsomorphicLayoutEffect;
 }
 
-declare module '@docusaurus/useDocusaurusContext' {
-  import type {DocusaurusContext} from '@docusaurus/types';
+declare module '@kumodocs/useDocusaurusContext' {
+  import type {DocusaurusContext} from '@kumodocs/types';
 
   export default function useDocusaurusContext(): DocusaurusContext;
 }
 
-declare module '@docusaurus/useRouteContext' {
-  import type {PluginRouteContext} from '@docusaurus/types';
+declare module '@kumodocs/useRouteContext' {
+  import type {PluginRouteContext} from '@kumodocs/types';
 
   export default function useRouteContext(): PluginRouteContext;
 }
 
-declare module '@docusaurus/useBrokenLinks' {
+declare module '@kumodocs/useBrokenLinks' {
   export type BrokenLinks = {
     collectLink: (link: string | undefined) => void;
     collectAnchor: (anchor: string | undefined) => void;
@@ -295,11 +295,11 @@ declare module '@docusaurus/useBrokenLinks' {
   export default function useBrokenLinks(): BrokenLinks;
 }
 
-declare module '@docusaurus/useIsBrowser' {
+declare module '@kumodocs/useIsBrowser' {
   export default function useIsBrowser(): boolean;
 }
 
-declare module '@docusaurus/useBaseUrl' {
+declare module '@kumodocs/useBaseUrl' {
   export type BaseUrlOptions = {
     forcePrependBaseUrl?: boolean;
     absolute?: boolean;
@@ -317,7 +317,7 @@ declare module '@docusaurus/useBaseUrl' {
   ): string;
 }
 
-declare module '@docusaurus/ExecutionEnvironment' {
+declare module '@kumodocs/ExecutionEnvironment' {
   const ExecutionEnvironment: {
     canUseDOM: boolean;
     canUseEventListeners: boolean;
@@ -327,7 +327,7 @@ declare module '@docusaurus/ExecutionEnvironment' {
   export default ExecutionEnvironment;
 }
 
-declare module '@docusaurus/ComponentCreator' {
+declare module '@kumodocs/ComponentCreator' {
   import type Loadable from 'react-loadable';
 
   export default function ComponentCreator(
@@ -336,7 +336,7 @@ declare module '@docusaurus/ComponentCreator' {
   ): ReturnType<typeof Loadable>;
 }
 
-declare module '@docusaurus/BrowserOnly' {
+declare module '@kumodocs/BrowserOnly' {
   import type {ReactNode} from 'react';
 
   export interface Props {
@@ -346,23 +346,23 @@ declare module '@docusaurus/BrowserOnly' {
   export default function BrowserOnly(props: Props): ReactNode | null;
 }
 
-declare module '@docusaurus/isInternalUrl' {
+declare module '@kumodocs/isInternalUrl' {
   export function hasProtocol(url: string): boolean;
   export default function isInternalUrl(url?: string): boolean;
 }
 
-declare module '@docusaurus/Noop' {
+declare module '@kumodocs/Noop' {
   export default function (): null;
 }
 
-declare module '@docusaurus/renderRoutes' {
+declare module '@kumodocs/renderRoutes' {
   import {renderRoutes} from 'react-router-config';
 
   export default renderRoutes;
 }
 
-declare module '@docusaurus/useGlobalData' {
-  import type {GlobalData, UseDataOptions} from '@docusaurus/types';
+declare module '@kumodocs/useGlobalData' {
+  import type {GlobalData, UseDataOptions} from '@kumodocs/types';
 
   export function useAllPluginInstancesData(
     pluginName: string,

@@ -19,14 +19,14 @@ import {
   isDraft,
   readLastUpdateData,
   normalizeTags,
-} from '@docusaurus/utils';
-import {glob} from '@docusaurus/glob';
-import {fs} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import {glob} from '@kumodocs/glob';
+import {fs} from '@kumodocs/fs';
 import {validateDocFrontMatter} from './frontMatter';
 import getSlug from './slug';
 import {stripPathNumberPrefixes} from './numberPrefix';
 import {toDocNavigationLink, toNavigationLink} from './sidebars/utils';
-import type {TagsFile} from '@docusaurus/utils';
+import type {TagsFile} from '@kumodocs/utils';
 import type {
   MetadataOptions,
   PluginOptions,
@@ -35,8 +35,8 @@ import type {
   DocMetadata,
   PropNavigationLink,
   VersionMetadata,
-} from '@docusaurus/plugin-content-docs';
-import type {LoadContext} from '@docusaurus/types';
+} from '@kumodocs/plugin-content-docs';
+import type {LoadContext} from '@kumodocs/types';
 import type {SidebarsUtils} from './sidebars/utils';
 import type {DocFile} from './types';
 

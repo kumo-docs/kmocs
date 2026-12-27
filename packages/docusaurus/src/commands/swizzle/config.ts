@@ -5,11 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import logger from '@docusaurus/logger';
-import {Joi} from '@docusaurus/utils-validation';
+import logger from '@kumodocs/logger';
+import {Joi} from '@kumodocs/utils-validation';
 import {SwizzleActions, SwizzleActionsStatuses} from './common';
 import {getPluginByThemeName} from './themes';
-import type {SwizzleComponentConfig, SwizzleConfig} from '@docusaurus/types';
+import type {SwizzleComponentConfig, SwizzleConfig} from '@kumodocs/types';
 import type {SwizzlePlugin} from './common';
 
 function getModuleSwizzleConfig(

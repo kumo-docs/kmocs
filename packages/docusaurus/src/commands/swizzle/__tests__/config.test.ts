@@ -11,7 +11,7 @@ import type {
   InitializedPlugin,
   PluginModule,
   SwizzleConfig,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 import type {SwizzlePlugin} from '../common';
 
 describe('normalizeSwizzleConfig', () => {

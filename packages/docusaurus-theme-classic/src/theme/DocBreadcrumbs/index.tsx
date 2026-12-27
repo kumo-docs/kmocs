@@ -7,11 +7,11 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import {ThemeClassNames} from '@docusaurus/theme-common';
-import {useSidebarBreadcrumbs} from '@docusaurus/plugin-content-docs/client';
-import {useHomePageRoute} from '@docusaurus/theme-common/internal';
-import Link from '@docusaurus/Link';
-import {translate} from '@docusaurus/Translate';
+import {ThemeClassNames} from '@kumodocs/theme-common';
+import {useSidebarBreadcrumbs} from '@kumodocs/plugin-content-docs/client';
+import {useHomePageRoute} from '@kumodocs/theme-common/internal';
+import Link from '@kumodocs/Link';
+import {translate} from '@kumodocs/Translate';
 import HomeBreadcrumbItem from '@theme/DocBreadcrumbs/Items/Home';
 import DocBreadcrumbsStructuredData from '@theme/DocBreadcrumbs/StructuredData';
 

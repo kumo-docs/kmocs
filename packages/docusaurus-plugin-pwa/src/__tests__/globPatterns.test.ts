@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {getGlobPatterns} from '../globPatterns';
-import type {PluginOptions} from '@docusaurus/plugin-pwa';
+import type {PluginOptions} from '@kumodocs/plugin-pwa';
 
 function testGlobPatterns(globPatterns?: string[]) {
   return getGlobPatterns({

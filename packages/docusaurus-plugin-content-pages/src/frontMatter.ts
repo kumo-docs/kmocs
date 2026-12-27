@@ -12,8 +12,8 @@ import {
   ContentVisibilitySchema,
   URISchema,
   FrontMatterLastUpdateSchema,
-} from '@docusaurus/utils-validation';
-import type {PageFrontMatter} from '@docusaurus/plugin-content-pages';
+} from '@kumodocs/utils-validation';
+import type {PageFrontMatter} from '@kumodocs/plugin-content-pages';
 /* eslint-disable camelcase */
 
 const PageFrontMatterSchema = Joi.object<PageFrontMatter>({

@@ -6,8 +6,8 @@
  */
 
 import path from 'node:path';
-import {PerfLogger} from '@docusaurus/logger';
-import {fs} from '@docusaurus/fs';
+import {PerfLogger} from '@kumodocs/logger';
+import {fs} from '@kumodocs/fs';
 
 /**
  * @param pathToClear

@@ -8,15 +8,15 @@
 import path from 'node:path';
 import merge from 'webpack-merge';
 import ReactLoadableSSRAddon from 'react-loadable-ssr-addon-v5-slorber';
-import {getProgressBarPlugin} from '@docusaurus/bundler';
-import {getLocaleConfig} from '@docusaurus/utils';
+import {getProgressBarPlugin} from '@kumodocs/bundler';
+import {getLocaleConfig} from '@kumodocs/utils';
 import {createBaseConfig} from './base';
 import ChunkAssetPlugin from './plugins/ChunkAssetPlugin';
 import ForceTerminatePlugin from './plugins/ForceTerminatePlugin';
 import DevHtmlPlugin from './plugins/DevHtmlPlugin';
 import {createStaticDirectoriesCopyPlugin} from './plugins/StaticDirectoriesCopyPlugin';
 import {renderDevHtml} from './templates/dev.html.template';
-import type {ConfigureWebpackUtils, Props} from '@docusaurus/types';
+import type {ConfigureWebpackUtils, Props} from '@kumodocs/types';
 import type {Configuration} from 'webpack';
 
 async function createBaseClientConfig({
@@ -90,7 +90,7 @@ export async function createStartClientConfig({
     }),
     {
       watchOptions: {
-        ignored: /node_modules\/(?!@docusaurus)/,
+        ignored: /node_modules\/(?!@kumodocs)/,
         poll,
       },
       infrastructureLogging: {

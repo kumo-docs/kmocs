@@ -6,10 +6,10 @@
  */
 
 import type {ReactNode} from 'react';
-import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
-import isInternalUrl from '@docusaurus/isInternalUrl';
-import {isRegexpStringMatch} from '@docusaurus/theme-common';
+import Link from '@kumodocs/Link';
+import useBaseUrl from '@kumodocs/useBaseUrl';
+import isInternalUrl from '@kumodocs/isInternalUrl';
+import {isRegexpStringMatch} from '@kumodocs/theme-common';
 import IconExternalLink from '@theme/Icon/ExternalLink';
 import type {Props} from '@theme/NavbarItem/NavbarNavLink';
 

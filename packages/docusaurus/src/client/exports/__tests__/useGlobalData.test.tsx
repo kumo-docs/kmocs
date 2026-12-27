@@ -12,7 +12,7 @@ import useGlobalData, {
   usePluginData,
 } from '../useGlobalData';
 import {Context} from '../../docusaurusContext';
-import type {DocusaurusContext} from '@docusaurus/types';
+import type {DocusaurusContext} from '@kumodocs/types';
 
 describe('useGlobalData', () => {
   it('returns global data from context', () => {

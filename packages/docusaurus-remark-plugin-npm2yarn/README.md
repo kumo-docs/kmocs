@@ -1,4 +1,4 @@
-# `@docusaurus/remark-plugin-npm2yarn`
+# `@kumodocs/remark-plugin-npm2yarn`
 
 ## Motivation:
 
@@ -21,7 +21,7 @@ Becomes:
 ## Install
 
 ```bash
-npm install @docusaurus/remark-plugin-npm2yarn
+npm install @kumodocs/remark-plugin-npm2yarn
 ```
 
 It is a Remark plugin, **not a Docusaurus plugin**, so you have to install it as a Remark plugin in the config of your Docusaurus plugins.
@@ -30,24 +30,24 @@ It is a Remark plugin, **not a Docusaurus plugin**, so you have to install it as
 module.exports = {
   presets: [
     [
-      '@docusaurus/preset-classic',
+      '@kumodocs/preset-classic',
       {
         docs: {
           // ...
           remarkPlugins: [
-            [require('@docusaurus/remark-plugin-npm2yarn'), {sync: true}],
+            [require('@kumodocs/remark-plugin-npm2yarn'), {sync: true}],
           ],
         },
         blog: {
           // ...
           remarkPlugins: [
-            [require('@docusaurus/remark-plugin-npm2yarn'), {sync: true}],
+            [require('@kumodocs/remark-plugin-npm2yarn'), {sync: true}],
           ],
         },
         pages: {
           // ...
           remarkPlugins: [
-            [require('@docusaurus/remark-plugin-npm2yarn'), {sync: true}],
+            [require('@kumodocs/remark-plugin-npm2yarn'), {sync: true}],
           ],
         },
         // ...
@@ -77,7 +77,7 @@ type CustomConverter = [name: string, cb: (npmCode: string) => string];
 {
   remarkPlugins: [
     [
-      require('@docusaurus/remark-plugin-npm2yarn'),
+      require('@kumodocs/remark-plugin-npm2yarn'),
       {
         sync: true,
         converters: [

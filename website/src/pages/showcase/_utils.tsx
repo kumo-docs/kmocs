@@ -5,12 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 import {useCallback, useMemo} from 'react';
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 import {
   usePluralForm,
   useQueryString,
   useQueryStringList,
-} from '@docusaurus/theme-common';
+} from '@kumodocs/theme-common';
 import type {TagType, User} from '@site/src/data/users';
 import {sortedUsers} from '@site/src/data/users';
 

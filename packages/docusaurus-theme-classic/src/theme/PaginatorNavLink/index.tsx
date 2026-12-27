@@ -7,7 +7,7 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import Link from '@docusaurus/Link';
+import Link from '@kumodocs/Link';
 import type {Props} from '@theme/PaginatorNavLink';
 
 export default function PaginatorNavLink(props: Props): ReactNode {

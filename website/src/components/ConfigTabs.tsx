@@ -6,9 +6,9 @@
  */
 
 import type {ReactNode} from 'react';
-import Link from '@docusaurus/Link';
-import {useActiveVersion} from '@docusaurus/plugin-content-docs/client';
-import Translate, {translate} from '@docusaurus/Translate';
+import Link from '@kumodocs/Link';
+import {useActiveVersion} from '@kumodocs/plugin-content-docs/client';
+import Translate, {translate} from '@kumodocs/Translate';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import CodeBlock from '@theme/CodeBlock';
@@ -51,7 +51,7 @@ export default function ConfigTabs({
           {`module.exports = {
   presets: [
     [
-      '@docusaurus/preset-classic',
+      '@kumodocs/preset-classic',
       {
         // highlight-start
         ${presetOptionName}: ${code.replace(/\n/g, '\n        ')},

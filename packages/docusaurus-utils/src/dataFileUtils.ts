@@ -6,9 +6,9 @@
  */
 
 import path from 'node:path';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import * as Yaml from 'js-yaml';
-import {fs, pathExists} from '@docusaurus/fs';
+import {fs, pathExists} from '@kumodocs/fs';
 import {findAsyncSequential} from './index';
 import type {ContentPaths} from './markdownLinks';
 

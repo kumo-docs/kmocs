@@ -6,7 +6,7 @@
  */
 import path from 'node:path';
 
-import npm2yarn from '@docusaurus/remark-plugin-npm2yarn';
+import npm2yarn from '@kumodocs/remark-plugin-npm2yarn';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import configTabs from './src/remark/configTabs';
@@ -26,15 +26,15 @@ import PrismLight from './src/utils/prismLight';
 import PrismDark from './src/utils/prismDark';
 
 import {isArgosBuild, argosBuildPlugin} from './_dogfooding/argosBuild';
-import type {Config, DocusaurusConfig, VcsPreset} from '@docusaurus/types';
+import type {Config, DocusaurusConfig, VcsPreset} from '@kumodocs/types';
 
-import type * as Preset from '@docusaurus/preset-classic';
-import type {Options as DocsOptions} from '@docusaurus/plugin-content-docs';
-import type {Options as BlogOptions} from '@docusaurus/plugin-content-blog';
-import type {Options as PageOptions} from '@docusaurus/plugin-content-pages';
-import type {Options as IdealImageOptions} from '@docusaurus/plugin-ideal-image';
-import type {Options as ClientRedirectsOptions} from '@docusaurus/plugin-client-redirects';
-import type {ThemeConfig as LiveCodeBlockThemeConfig} from '@docusaurus/theme-live-codeblock';
+import type * as Preset from '@kumodocs/preset-classic';
+import type {Options as DocsOptions} from '@kumodocs/plugin-content-docs';
+import type {Options as BlogOptions} from '@kumodocs/plugin-content-blog';
+import type {Options as PageOptions} from '@kumodocs/plugin-content-pages';
+import type {Options as IdealImageOptions} from '@kumodocs/plugin-ideal-image';
+import type {Options as ClientRedirectsOptions} from '@kumodocs/plugin-client-redirects';
+import type {ThemeConfig as LiveCodeBlockThemeConfig} from '@kumodocs/theme-live-codeblock';
 
 type ThemeConfig = Preset.ThemeConfig & LiveCodeBlockThemeConfig;
 
@@ -469,7 +469,7 @@ export default async function createConfigAsync() {
           ],
         },
       ],
-      '@docusaurus/theme-mermaid',
+      '@kumodocs/theme-mermaid',
       './src/plugins/featureRequests/FeatureRequestsPlugin.js',
       ...dogfoodingPluginInstances,
       argosBuildPlugin,

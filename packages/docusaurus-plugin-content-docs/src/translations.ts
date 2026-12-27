@@ -6,8 +6,8 @@
  */
 
 import _ from 'lodash';
-import {mergeTranslations} from '@docusaurus/utils';
-import logger from '@docusaurus/logger';
+import {mergeTranslations} from '@kumodocs/utils';
+import logger from '@kumodocs/logger';
 import {CURRENT_VERSION_NAME} from './constants';
 import {
   collectSidebarCategories,
@@ -16,10 +16,7 @@ import {
   collectSidebarDocItems,
   collectSidebarRefs,
 } from './sidebars/utils';
-import type {
-  LoadedVersion,
-  LoadedContent,
-} from '@docusaurus/plugin-content-docs';
+import type {LoadedVersion, LoadedContent} from '@kumodocs/plugin-content-docs';
 import type {
   Sidebar,
   SidebarItemCategory,
@@ -30,7 +27,7 @@ import type {
   TranslationFileContent,
   TranslationFile,
   TranslationMessage,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 function getVersionFileName(versionName: string): string {
   if (versionName === CURRENT_VERSION_NAME) {

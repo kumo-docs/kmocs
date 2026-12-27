@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {readDefaultCodeTranslationMessages} from '@docusaurus/theme-translations';
-import type {LoadContext, Plugin} from '@docusaurus/types';
+import {readDefaultCodeTranslationMessages} from '@kumodocs/theme-translations';
+import type {LoadContext, Plugin} from '@kumodocs/types';
 
 export default function themeLiveCodeblock(context: LoadContext): Plugin {
   const {

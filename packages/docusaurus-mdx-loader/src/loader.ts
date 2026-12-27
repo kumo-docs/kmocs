@@ -5,19 +5,19 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {
   aliasedSitePath,
   DEFAULT_PARSE_FRONT_MATTER,
   getWebpackLoaderCompilerName,
-} from '@docusaurus/utils';
+} from '@kumodocs/utils';
 import {
   compileToJSX,
   createAssetsExportCode,
   extractContentTitleData,
 } from './utils';
 import {serializeJS} from './serializeJS';
-import type {WebpackCompilerName} from '@docusaurus/utils';
+import type {WebpackCompilerName} from '@kumodocs/utils';
 import type {Options} from './options';
 import type {LoaderContext} from 'webpack';
 export type {MDXPlugin} from './processor';

@@ -10,8 +10,8 @@ import {
   getPluginI18nPath,
   getLocaleConfig,
   DEFAULT_PLUGIN_ID,
-} from '@docusaurus/utils';
-import {pathExists, readJSON} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import {pathExists, readJSON} from '@kumodocs/fs';
 import {
   VERSIONS_JSON_FILE,
   VERSIONED_DOCS_DIR,
@@ -22,7 +22,7 @@ import {validateVersionNames} from './validation';
 import type {
   PluginOptions,
   VersionMetadata,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 import type {VersionContext} from './version';
 
 /** Add a prefix like `community_version-1.0.0`. No-op for default instance. */

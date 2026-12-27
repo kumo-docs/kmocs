@@ -13,7 +13,7 @@ import React, {
   useContext,
   type ReactNode,
 } from 'react';
-import useIsBrowser from '@docusaurus/useIsBrowser';
+import useIsBrowser from '@kumodocs/useIsBrowser';
 import {createStorageSlot} from '../utils/storageUtils';
 import {ReactContextError} from '../utils/reactUtils';
 import {useThemeConfig} from '../utils/useThemeConfig';

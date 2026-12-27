@@ -7,8 +7,8 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
-import {addTrailingSlash} from '@docusaurus/utils-common';
+import logger from '@kumodocs/logger';
+import {addTrailingSlash} from '@kumodocs/utils-common';
 import {createDocsByIdIndex, toCategoryIndexMatcherParam} from '../docs';
 import type {
   SidebarItemDoc,

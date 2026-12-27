@@ -58,7 +58,7 @@ This is useful to ensure a consistent theme when embedding an existing Docusauru
 
 ### Remark plugin npm2yarn upgrade {/* #remark-plugin-npm2yarn-upgrade */}
 
-In [#8690](https://github.com/facebook/docusaurus/pull/8690), we upgraded our Remark plugin [@docusaurus/remark-plugin-npm2yarn](https://github.com/facebook/docusaurus/tree/main/packages/docusaurus-remark-plugin-npm2yarn) with many conversion bug fixes, first-class support for pnpm, and the ability to register custom converters producing new tabs.
+In [#8690](https://github.com/facebook/docusaurus/pull/8690), we upgraded our Remark plugin [@kumodocs/remark-plugin-npm2yarn](https://github.com/facebook/docusaurus/tree/main/packages/docusaurus-remark-plugin-npm2yarn) with many conversion bug fixes, first-class support for pnpm, and the ability to register custom converters producing new tabs.
 
 ````markdown
 Run these commands!
@@ -82,13 +82,13 @@ npm run myCustomScript -- --some-arg
 
 ### gtag support for multiple tracking IDs {/* #gtag-support-for-multiple-tracking-ids */}
 
-In [#8620](https://github.com/facebook/docusaurus/pull/8620) we added support for the [@docusaurus/plugin-google-gtag](/docs/api/plugins/@docusaurus/plugin-google-gtag) plugin to declare multiple tracking IDs.
+In [#8620](https://github.com/facebook/docusaurus/pull/8620) we added support for the [@kumodocs/plugin-google-gtag](/docs/api/plugins/@kumodocs/plugin-google-gtag) plugin to declare multiple tracking IDs.
 
 ```js title="docusaurus.config.js"
 module.exports = {
   presets: [
     [
-      '@docusaurus/preset-classic',
+      '@kumodocs/preset-classic',
       {
         gtag: {
           trackingID: [

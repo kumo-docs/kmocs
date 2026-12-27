@@ -9,7 +9,7 @@ import {describe, expect, it} from 'vitest';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import {outputFile} from '@docusaurus/fs';
+import {outputFile} from '@kumodocs/fs';
 import writeRedirectFiles, {
   toRedirectFiles,
   createToUrl,

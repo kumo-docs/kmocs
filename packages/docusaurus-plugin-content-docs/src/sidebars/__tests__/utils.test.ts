@@ -20,7 +20,7 @@ import type {Sidebar, Sidebars} from '../types';
 import type {
   DocMetadataBase,
   PropNavigationLink,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 
 describe('createSidebarsUtils', () => {
   const sidebar1: Sidebar = [

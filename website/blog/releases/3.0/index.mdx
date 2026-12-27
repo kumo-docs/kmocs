@@ -56,10 +56,10 @@ A typical `package.json` dependency upgrade looks like:
  {
    "dependencies": {
      // upgrade to Docusaurus v3
--    "@docusaurus/core": "2.4.3",
--    "@docusaurus/preset-classic": "2.4.3",
-+    "@docusaurus/core": "3.0.0",
-+    "@docusaurus/preset-classic": "3.0.0",
+-    "@kumodocs/core": "2.4.3",
+-    "@kumodocs/preset-classic": "2.4.3",
++    "@kumodocs/core": "3.0.0",
++    "@kumodocs/preset-classic": "3.0.0",
      // upgrade to MDX v3
 -    "@mdx-js/react": "^1.6.22",
 +    "@mdx-js/react": "^3.0.0",
@@ -74,10 +74,10 @@ A typical `package.json` dependency upgrade looks like:
    },
    "devDependencies": {
      // upgrade Docusaurus dev dependencies to v3
--    "@docusaurus/module-type-aliases": "2.4.3",
--    "@docusaurus/types": "2.4.3"
-+    "@docusaurus/module-type-aliases": "3.0.0",
-+    "@docusaurus/types": "3.0.0"
+-    "@kumodocs/module-type-aliases": "2.4.3",
+-    "@kumodocs/types": "2.4.3"
++    "@kumodocs/module-type-aliases": "3.0.0",
++    "@kumodocs/types": "3.0.0"
    }
    "engines": {
      // require Node.js 18.0+
@@ -151,8 +151,8 @@ In [#9317](https://github.com/facebook/docusaurus/pull/9317), we added support f
 Here are 2 TypeScript examples, giving you a modern experience with IDE autocompletion:
 
 ```ts title="docusaurus.config.ts"
-import type {Config} from '@docusaurus/types';
-import type * as Preset from '@docusaurus/preset-classic';
+import type {Config} from '@kumodocs/types';
+import type * as Preset from '@kumodocs/preset-classic';
 
 const config: Config = {
   title: 'My Site',
@@ -175,7 +175,7 @@ export default config;
 ```
 
 ```ts title="sidebars.ts"
-import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+import type {SidebarsConfig} from '@kumodocs/plugin-content-docs';
 
 const sidebars: SidebarsConfig = {
   docs: ['introduction'],
@@ -259,7 +259,7 @@ We re-internalized the base recommended TypeScript config to a new official pack
 ```diff title="tsconfig.json"
  {
 -  "extends": "@tsconfig/docusaurus/tsconfig.json",
-+  "extends": "@docusaurus/tsconfig",
++  "extends": "@kumodocs/tsconfig",
    "compilerOptions": {
      "baseUrl": "."
    }
@@ -269,9 +269,9 @@ We re-internalized the base recommended TypeScript config to a new official pack
 We also have cleaner, normalized exports for Docusaurus core type, plugin, and preset options, which you can use within the brand-new [TypeScript config files](#esm-ts-configs):
 
 ```ts title="docusaurus.config.ts"
-import type {Config} from '@docusaurus/types';
-import type {Options, ThemeConfig} from '@docusaurus/preset-classic';
-import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+import type {Config} from '@kumodocs/types';
+import type {Options, ThemeConfig} from '@kumodocs/preset-classic';
+import type {SidebarsConfig} from '@kumodocs/plugin-content-docs';
 ```
 
 ### Code blocks {/* #code-blocks */}
@@ -377,8 +377,8 @@ Other new features worth mentioning:
 - [#9189](https://github.com/facebook/docusaurus/pull/9189): new blog `feedOptions.limit` option
 - [#9071](https://github.com/facebook/docusaurus/pull/9071): add normalized SEO front matter support for the pages plugin
 - [#9171](https://github.com/facebook/docusaurus/pull/9028): the client-redirects plugin now supports fully qualified urls and query-string/hash in destination url
-- [#9171](https://github.com/facebook/docusaurus/pull/9171): new ESLint rule [`no-html-links`](/docs/api/misc/@docusaurus/eslint-plugin/no-html-links)
-- [#8384](https://github.com/facebook/docusaurus/pull/8384): new ESLint rule [`prefer-docusaurus-heading`](/docs/api/misc/@docusaurus/eslint-plugin/prefer-docusaurus-heading)
+- [#9171](https://github.com/facebook/docusaurus/pull/9171): new ESLint rule [`no-html-links`](/docs/api/misc/@kumodocs/eslint-plugin/no-html-links)
+- [#8384](https://github.com/facebook/docusaurus/pull/8384): new ESLint rule [`prefer-docusaurus-heading`](/docs/api/misc/@kumodocs/eslint-plugin/prefer-docusaurus-heading)
 
 Read [**Docusaurus v3.0.0 release notes**](https://github.com/facebook/docusaurus/releases/tag/v3.0.0) for an exhaustive list of changes.
 

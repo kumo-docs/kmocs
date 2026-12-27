@@ -5,5 +5,5 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-/// <reference types="@docusaurus/plugin-ideal-image" />
-/// <reference types="@docusaurus/plugin-google-gtag" />
+/// <reference types="@kumodocs/plugin-ideal-image" />
+/// <reference types="@kumodocs/plugin-google-gtag" />

@@ -7,7 +7,7 @@
 
 import type {ComponentProps, ReactNode} from 'react';
 import clsx from 'clsx';
-import Link from '@docusaurus/Link';
+import Link from '@kumodocs/Link';
 
 export default function ProductHuntCard({
   className,

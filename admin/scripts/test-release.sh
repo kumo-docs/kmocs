@@ -62,7 +62,7 @@ echo Generating test-website in `pwd`
 
 # Build skeleton website with new version
 pnpm_config_registry="$CUSTOM_REGISTRY_URL" \
-  pnpm_config_minimum_release_age_exclude='["create-docusaurus","@docusaurus/*","stylelint-copyright"]' \
+  pnpm_config_minimum_release_age_exclude='["create-docusaurus","@kumodocs/*","stylelint-copyright"]' \
   pnpm --loglevel debug dlx create-docusaurus@"$NEW_VERSION" test-website classic --javascript $EXTRA_OPTS
 
 

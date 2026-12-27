@@ -11,7 +11,7 @@ import {fromPartial} from '@total-typescript/shoehorn';
 import {buildAllRoutes} from '../routes';
 import {DEFAULT_OPTIONS} from '../options';
 import type {PartialDeep} from '@total-typescript/shoehorn';
-import type {BlogPost, BlogPostMetadata} from '@docusaurus/plugin-content-blog';
+import type {BlogPost, BlogPostMetadata} from '@kumodocs/plugin-content-blog';
 
 type Params = Parameters<typeof buildAllRoutes>[0];
 

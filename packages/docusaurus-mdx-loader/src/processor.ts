@@ -29,7 +29,7 @@ import admonitionTitle from './rehype/admonitionTitle';
 import unusedDirectives from './remark/unusedDirectives';
 import codeCompatPlugin from './remark/mdx1Compat/codeCompatPlugin';
 import {getFormat} from './format';
-import type {WebpackCompilerName} from '@docusaurus/utils';
+import type {WebpackCompilerName} from '@kumodocs/utils';
 import type {MDXFrontMatter} from './frontMatter';
 import type {Options} from './options';
 import type {AdmonitionOptions} from './remark/admonitions';

@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 import {memo, type ReactNode} from 'react';
-import {useThemeConfig} from '@docusaurus/theme-common';
-import {groupBlogSidebarItemsByYear} from '@docusaurus/plugin-content-blog/client';
+import {useThemeConfig} from '@kumodocs/theme-common';
+import {groupBlogSidebarItemsByYear} from '@kumodocs/plugin-content-blog/client';
 import Heading from '@theme/Heading';
 import type {Props} from '@theme/BlogSidebar/Content';
 

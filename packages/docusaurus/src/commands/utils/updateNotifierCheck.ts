@@ -8,7 +8,7 @@
 // Detached process spawned by updateNotifier.ts, the CLI doesn't wait for it
 
 import semver from 'semver';
-import {outputFile} from '@docusaurus/fs';
+import {outputFile} from '@kumodocs/fs';
 import type {UpdateCheckCache} from './updateNotifier';
 
 const FetchTimeoutMs = 10_000;
@@ -21,7 +21,7 @@ async function main(cacheFilePath: string): Promise<void> {
 
 async function fetchLatestVersion(): Promise<string> {
   const response = await fetch(
-    'https://registry.npmjs.org/-/package/@docusaurus/core/dist-tags',
+    'https://registry.npmjs.org/-/package/@kumodocs/core/dist-tags',
     {signal: AbortSignal.timeout(FetchTimeoutMs)},
   );
   const {latest} = (await response.json()) as {latest?: string};

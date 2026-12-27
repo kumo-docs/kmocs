@@ -57,7 +57,7 @@ module.exports = {
 ```
 
 ```ts title="docusaurus.config.ts"
-import type {Config} from '@docusaurus/types';
+import type {Config} from '@kumodocs/types';
 
 export default {
   title: 'Docusaurus',
@@ -146,10 +146,10 @@ List the [themes](./using-plugins.mdx#using-themes), [plugins](./using-plugins.m
 export default {
   // ...
   plugins: [
-    '@docusaurus/plugin-content-blog',
-    '@docusaurus/plugin-content-pages',
+    '@kumodocs/plugin-content-blog',
+    '@kumodocs/plugin-content-pages',
   ],
-  themes: ['@docusaurus/theme-classic'],
+  themes: ['@kumodocs/theme-classic'],
 };
 ```
 
@@ -198,14 +198,14 @@ export default {
 };
 ```
 
-To specify options for a plugin or theme that is bundled in a preset, pass the options through the `presets` field. In this example, `docs` refers to `@docusaurus/plugin-content-docs` and `theme` refers to `@docusaurus/theme-classic`.
+To specify options for a plugin or theme that is bundled in a preset, pass the options through the `presets` field. In this example, `docs` refers to `@kumodocs/plugin-content-docs` and `theme` refers to `@kumodocs/theme-classic`.
 
 ```js title="docusaurus.config.js"
 export default {
   // ...
   presets: [
     [
-      '@docusaurus/preset-classic',
+      '@kumodocs/preset-classic',
       {
         docs: {
           sidebarPath: './sidebars.js',
@@ -255,7 +255,7 @@ Basic example:
 ```jsx
 import React from 'react';
 // highlight-next-line
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
 
 const Hello = () => {
   // highlight-start
@@ -280,14 +280,14 @@ Docusaurus transpiles your site's source code using Babel by default. If you wan
 To use the built-in preset as a base configuration, install the following package and use it
 
 ```bash npm2yarn
-npm install --save @docusaurus/babel
+npm install --save @kumodocs/babel
 ```
 
 Then use the preset in your `babel.config.js` file:
 
 ```js title="babel.config.js"
 export default {
-  presets: ['@docusaurus/babel/preset'],
+  presets: ['@kumodocs/babel/preset'],
 };
 ```
 

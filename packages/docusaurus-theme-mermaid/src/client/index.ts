@@ -6,11 +6,11 @@
  */
 
 import {useState, useEffect, useMemo, useId, useRef} from 'react';
-import {useColorMode, useThemeConfig} from '@docusaurus/theme-common';
+import {useColorMode, useThemeConfig} from '@kumodocs/theme-common';
 import {loadMermaid} from './loadMermaid';
 
 import type {RenderResult, MermaidConfig} from 'mermaid';
-import type {ThemeConfig} from '@docusaurus/theme-mermaid';
+import type {ThemeConfig} from '@kumodocs/theme-mermaid';
 
 // Stable className to allow users to easily target with CSS
 export const MermaidContainerClassName = 'docusaurus-mermaid-container';

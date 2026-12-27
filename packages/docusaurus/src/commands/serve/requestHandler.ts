@@ -7,12 +7,12 @@
 
 import path from 'node:path';
 import serveHandler from 'serve-handler';
-import {fs, pathExists} from '@docusaurus/fs';
-import {applyTrailingSlash} from '@docusaurus/utils-common';
-import {parseURLPath, serializeURLPath} from '@docusaurus/utils';
-import type {URLPath} from '@docusaurus/utils';
+import {fs, pathExists} from '@kumodocs/fs';
+import {applyTrailingSlash} from '@kumodocs/utils-common';
+import {parseURLPath, serializeURLPath} from '@kumodocs/utils';
+import type {URLPath} from '@kumodocs/utils';
 import type http from 'node:http';
-import type {DocusaurusConfig} from '@docusaurus/types';
+import type {DocusaurusConfig} from '@kumodocs/types';
 
 type ServeRequestHandler = (
   req: http.IncomingMessage,

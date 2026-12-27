@@ -11,8 +11,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import fs from 'node:fs/promises';
 import _ from 'lodash';
-import {logger} from '@docusaurus/logger';
-import {pathExists, outputFile, readJSON} from '@docusaurus/fs';
+import {logger} from '@kumodocs/logger';
+import {pathExists, outputFile, readJSON} from '@kumodocs/fs';
 import {getThemes, extractThemeCodeMessages} from './lib/utils.js';
 
 const LocalesDirPath = fileURLToPath(new URL('locales', import.meta.url));

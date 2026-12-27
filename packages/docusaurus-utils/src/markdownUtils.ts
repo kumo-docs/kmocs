@@ -5,13 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import matter from '@11ty/gray-matter';
 
-import type {
-  ParseFrontMatter,
-  DefaultParseFrontMatter,
-} from '@docusaurus/types';
+import type {ParseFrontMatter, DefaultParseFrontMatter} from '@kumodocs/types';
 
 // Some utilities for parsing Markdown content. These things are only used on
 // server-side when we infer metadata like `title` and `description` from the

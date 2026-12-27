@@ -7,9 +7,9 @@
 
 import {describe, expect, it} from 'vitest';
 import path from 'node:path';
-import {DOCUSAURUS_VERSION} from '@docusaurus/utils';
+import {DOCUSAURUS_VERSION} from '@kumodocs/utils';
 import {loadPluginVersion, createSiteMetadata} from '../siteMetadata';
-import type {LoadedPlugin} from '@docusaurus/types';
+import type {LoadedPlugin} from '@kumodocs/types';
 
 describe('loadPluginVersion', () => {
   it('detects external packages plugins versions', async () => {
@@ -47,14 +47,14 @@ describe('createSiteMetadata', () => {
             version: {
               type: 'package',
               version: '1.0.0',
-              name: '@docusaurus/plugin-content-docs',
+              name: '@kumodocs/plugin-content-docs',
             },
           },
         ] as LoadedPlugin[],
         siteVersion: 'some-random-version',
       }),
     ).toThrow(`Invalid name=docusaurus-plugin-content-docs version number=1.0.0.
-All official @docusaurus/* packages should have the exact same version as @docusaurus/core (number=${DOCUSAURUS_VERSION}).
+All official @kumodocs/* packages should have the exact same version as @kumodocs/core (number=${DOCUSAURUS_VERSION}).
 Maybe you want to check, or regenerate your yarn.lock or package-lock.json file?`);
   });
 });

@@ -6,17 +6,17 @@
  */
 
 import path from 'node:path';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {
   writeMarkdownHeadingId,
   type WriteHeadingIDOptions,
   type HeadingIdSyntax,
-} from '@docusaurus/utils';
-import {safeGlob} from '@docusaurus/glob';
-import {fs, realpath} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import {safeGlob} from '@kumodocs/glob';
+import {fs, realpath} from '@kumodocs/fs';
 import {loadContext} from '../../server/site';
 import {initPlugins} from '../../server/plugins/init';
-import type {LoadContext, MarkdownConfig} from '@docusaurus/types';
+import type {LoadContext, MarkdownConfig} from '@kumodocs/types';
 
 export const HeadingIdSyntaxes = [
   'classic',

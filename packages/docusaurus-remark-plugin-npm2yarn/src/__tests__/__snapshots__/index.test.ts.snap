@@ -69,25 +69,25 @@ echo "no npm2yarn here"
 <Tabs>
   <TabItem value="npm">
     \`\`\`bash
-    yarn add @docusaurus/core
+    yarn add @kumodocs/core
     \`\`\`
   </TabItem>
 
   <TabItem value="yarn" label="Yarn">
     \`\`\`bash
-    yarn add @docusaurus/core
+    yarn add @kumodocs/core
     \`\`\`
   </TabItem>
 
   <TabItem value="pnpm" label="pnpm">
     \`\`\`bash
-    yarn add @docusaurus/core
+    yarn add @kumodocs/core
     \`\`\`
   </TabItem>
 
   <TabItem value="bun" label="Bun">
     \`\`\`bash
-    yarn add @docusaurus/core
+    yarn add @kumodocs/core
     \`\`\`
   </TabItem>
 </Tabs>

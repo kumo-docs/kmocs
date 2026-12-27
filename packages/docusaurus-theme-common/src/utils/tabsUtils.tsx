@@ -15,8 +15,8 @@ import React, {
   type ReactNode,
   type ReactElement,
 } from 'react';
-import {useHistory} from '@docusaurus/router';
-import {useQueryStringValue} from '@docusaurus/theme-common/internal';
+import {useHistory} from '@kumodocs/router';
+import {useQueryStringValue} from '@kumodocs/theme-common/internal';
 import {duplicates, useStorageSlot} from '../index';
 
 /**

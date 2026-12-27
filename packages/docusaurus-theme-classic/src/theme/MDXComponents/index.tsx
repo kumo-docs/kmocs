@@ -6,7 +6,7 @@
  */
 
 import type {ComponentProps} from 'react';
-import Head from '@docusaurus/Head';
+import Head from '@kumodocs/Head';
 import MDXCode from '@theme/MDXComponents/Code';
 import MDXA from '@theme/MDXComponents/A';
 import MDXPre from '@theme/MDXComponents/Pre';

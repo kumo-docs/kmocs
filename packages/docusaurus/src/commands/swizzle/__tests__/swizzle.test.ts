@@ -9,8 +9,8 @@ import {describe, expect, it, vi} from 'vitest';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import {tree} from 'tree-node-cli';
-import {escapePath, posixPath} from '@docusaurus/utils';
-import {glob} from '@docusaurus/glob';
+import {escapePath, posixPath} from '@kumodocs/utils';
+import {glob} from '@kumodocs/glob';
 import {ThemePath, createTempSiteDir, Components} from './testUtils';
 import {swizzle} from '../swizzle';
 

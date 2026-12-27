@@ -6,8 +6,8 @@
  */
 
 import _ from 'lodash';
-import {readDataFile, normalizeUrl} from '@docusaurus/utils';
-import {Joi, URISchema} from '@docusaurus/utils-validation';
+import {readDataFile, normalizeUrl} from '@kumodocs/utils';
+import {Joi, URISchema} from '@kumodocs/utils-validation';
 import {AuthorSocialsSchema, normalizeSocials} from './authorsSocials';
 import {normalizeImageUrl} from './authors';
 import type {BlogContentPaths} from './types';
@@ -16,7 +16,7 @@ import type {
   AuthorPage,
   AuthorsMap,
   AuthorWithKey,
-} from '@docusaurus/plugin-content-blog';
+} from '@kumodocs/plugin-content-blog';
 
 type AuthorInput = AuthorAttributes & {
   page?: boolean | AuthorPage;

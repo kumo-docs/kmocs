@@ -7,9 +7,9 @@
 
 import url from 'node:url';
 import _ from 'lodash';
-import {normalizeUrl} from '@docusaurus/utils';
-import logger, {PerfLogger} from '@docusaurus/logger';
-import {realpath} from '@docusaurus/fs';
+import {normalizeUrl} from '@kumodocs/utils';
+import logger, {PerfLogger} from '@kumodocs/logger';
+import {realpath} from '@kumodocs/fs';
 import {getHostPort} from '../../server/getHostPort';
 import getHttpsConfig, {
   type HttpsConfig,
@@ -22,7 +22,7 @@ import {
 } from '../../server/site';
 import {formatPluginName} from '../../server/plugins/pluginsUtils';
 import type {StartCLIOptions} from './start';
-import type {LoadedPlugin, RouterType} from '@docusaurus/types';
+import type {LoadedPlugin, RouterType} from '@kumodocs/types';
 
 // This code was historically in CRA/react-dev-utils (deprecated in 2025)
 // We internalized it, refactored and removed useless code paths

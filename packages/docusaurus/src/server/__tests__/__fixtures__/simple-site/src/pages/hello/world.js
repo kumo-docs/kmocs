@@ -6,7 +6,7 @@
  */
 
 import React from 'react';
-import Head from '@docusaurus/Head';
+import Head from '@kumodocs/Head';
 
 export default class World extends React.Component {
   render() {

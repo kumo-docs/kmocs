@@ -1,13 +1,13 @@
 {
   // This file is not used in compilation. It is here just for a nice editor experience.
-  "extends": "@docusaurus/tsconfig",
+  "extends": "@kumodocs/tsconfig",
   "compilerOptions": {
     "lib": ["DOM", "ESNext"],
     "resolveJsonModule": true,
     "allowArbitraryExtensions": true,
 
     // Duplicated from the root config, because TS does not support extending
-    // multiple configs and we want to dogfood the @docusaurus/tsconfig one
+    // multiple configs and we want to dogfood the @kumodocs/tsconfig one
     "allowUnreachableCode": false,
     "exactOptionalPropertyTypes": false,
     "noFallthroughCasesInSwitch": true,

@@ -6,7 +6,7 @@
  */
 
 import {type ReactNode, useRef} from 'react';
-import Link from '@docusaurus/Link';
+import Link from '@kumodocs/Link';
 import Layout from '@theme/Layout';
 
 export default function LinkTest(): ReactNode {

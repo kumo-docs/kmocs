@@ -6,11 +6,11 @@
  */
 
 import {useMemo} from 'react';
-import {useLocation} from '@docusaurus/router';
+import {useLocation} from '@kumodocs/router';
 import {
   useAllPluginInstancesData,
   usePluginData,
-} from '@docusaurus/useGlobalData';
+} from '@kumodocs/useGlobalData';
 
 import {
   getActivePlugin,
@@ -20,7 +20,7 @@ import {
   getAlternateDocVersions,
   getDocVersionSuggestions,
 } from './docsClientUtils';
-import type {UseDataOptions} from '@docusaurus/types';
+import type {UseDataOptions} from '@kumodocs/types';
 
 export {
   useDocById,

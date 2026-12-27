@@ -7,14 +7,11 @@
 
 import {describe, expect, it, vi} from 'vitest';
 import path from 'node:path';
-import {createSlugger} from '@docusaurus/utils';
+import {createSlugger} from '@kumodocs/utils';
 import {loadSidebars, DisabledSidebars} from '../index';
 import {DefaultSidebarItemsGenerator} from '../generator';
 import type {SidebarProcessorParams} from '../types';
-import type {
-  DocMetadata,
-  VersionMetadata,
-} from '@docusaurus/plugin-content-docs';
+import type {DocMetadata, VersionMetadata} from '@kumodocs/plugin-content-docs';
 
 describe('loadSidebars', () => {
   const fixtureDir = path.join(__dirname, '__fixtures__', 'sidebars');

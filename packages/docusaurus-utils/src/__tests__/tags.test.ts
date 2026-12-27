@@ -10,7 +10,7 @@ import {
   reportInlineTags,
   groupTaggedItems,
   getTagVisibility,
-} from '@docusaurus/utils';
+} from '@kumodocs/utils';
 import {normalizeTag} from '../tags';
 import type {TagMetadata, TagsFile} from '../tags';
 

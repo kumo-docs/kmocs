@@ -9,7 +9,7 @@ import {describe, expect, it, vi} from 'vitest';
 import path from 'node:path';
 import {mkdtempDisposable, realpath} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {outputFile, readJSON} from '@docusaurus/fs';
+import {outputFile, readJSON} from '@kumodocs/fs';
 import {
   writePluginTranslations,
   writeCodeTranslations,
@@ -24,7 +24,7 @@ import type {
   LoadedPlugin,
   TranslationFile,
   TranslationFileContent,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 async function createTmpSiteDir() {
   return mkdtempDisposable(

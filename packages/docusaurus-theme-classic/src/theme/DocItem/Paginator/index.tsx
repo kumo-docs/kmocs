@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import {useDoc} from '@docusaurus/plugin-content-docs/client';
+import {useDoc} from '@kumodocs/plugin-content-docs/client';
 import DocPaginator from '@theme/DocPaginator';
 
 /**

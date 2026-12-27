@@ -30,7 +30,7 @@ packages:
     publish: $all
     proxy: npmjs
   # Group and isolate all local packages, avoid being proxy from outside
-  '@docusaurus/*':
+  '@kumodocs/*':
     access: $all
     publish: $all
   # Our unscoped packages also exist on npm: Verdaccio 7 refuses to publish them if proxied (409)

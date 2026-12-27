@@ -447,7 +447,7 @@ Upgrade your Docusaurus v2 site to TypeScript 5 before upgrading to Docusaurus v
 
 ### TypeScript base config {/* #typescript-base-config */}
 
-The official Docusaurus TypeScript config has been re-internalized from the external package [`@tsconfig/docusaurus`](https://www.npmjs.com/package/@tsconfig/docusaurus) to our new monorepo package [`@docusaurus/tsconfig`](https://www.npmjs.com/package/@docusaurus/tsconfig).
+The official Docusaurus TypeScript config has been re-internalized from the external package [`@tsconfig/docusaurus`](https://www.npmjs.com/package/@tsconfig/docusaurus) to our new monorepo package [`@kumodocs/tsconfig`](https://www.npmjs.com/package/@kumodocs/tsconfig).
 
 This new package is versioned alongside all the other Docusaurus core packages, and will be used to ensure TypeScript retro-compatibility and breaking changes on major version upgrades.
 
@@ -459,7 +459,7 @@ The new Docusaurus v3 TypeScript config is sensibly the same as the former Docus
  {
    "devDependencies": {
 -    "@tsconfig/docusaurus": "^1.0.7",
-+    "@docusaurus/tsconfig": "^3.0.0-beta.0",
++    "@kumodocs/tsconfig": "^3.0.0-beta.0",
    }
  }
 ```
@@ -467,7 +467,7 @@ The new Docusaurus v3 TypeScript config is sensibly the same as the former Docus
 ```diff title="tsconfig.json"
  {
 -  "extends": "@tsconfig/docusaurus/tsconfig.json",
-+  "extends": "@docusaurus/tsconfig",
++  "extends": "@kumodocs/tsconfig",
    "compilerOptions": {
      "baseUrl": "."
    }
@@ -544,11 +544,11 @@ For most sites, the upgrade should be easy. If you prepared your site ahead of t
 ```diff title="package.json"
  {
    "dependencies": {
--    "@docusaurus/core": "2.4.3",
--    "@docusaurus/preset-classic": "2.4.3",
+-    "@kumodocs/core": "2.4.3",
+-    "@kumodocs/preset-classic": "2.4.3",
 -    "@mdx-js/react": "^1.6.22",
-+    "@docusaurus/core": "3.0.0-beta.0",
-+    "@docusaurus/preset-classic": "3.0.0-beta.0",
++    "@kumodocs/core": "3.0.0-beta.0",
++    "@kumodocs/preset-classic": "3.0.0-beta.0",
 +    "@mdx-js/react": "^3.0.0",
      "clsx": "^2.0.0",
      "prism-react-renderer": "^1.3.5",
@@ -558,8 +558,8 @@ For most sites, the upgrade should be easy. If you prepared your site ahead of t
 +    "react-dom": "^18.2.0"
    },
    "devDependencies": {
--    "@docusaurus/module-type-aliases": "2.4.3"
-+    "@docusaurus/module-type-aliases": "3.0.0-beta.0"
+-    "@kumodocs/module-type-aliases": "2.4.3"
++    "@kumodocs/module-type-aliases": "3.0.0-beta.0"
    }
  }
 ```

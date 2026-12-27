@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {RouteBuildMetadata} from '@docusaurus/types';
+import type {RouteBuildMetadata} from '@kumodocs/types';
 
 // Maybe we want to add a routeConfig.metadata.noIndex instead?
 // But using Helmet is more reliable for third-party plugins...

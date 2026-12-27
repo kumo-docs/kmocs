@@ -139,7 +139,7 @@ We provide several more reliable ways to escape SSR.
 If you need to render some component in browser only (for example, because the component relies on browser specifics to be functional at all), one common approach is to wrap your component with [`<BrowserOnly>`](../docusaurus-core.mdx#browseronly) to make sure it's invisible during SSR and only rendered in CSR.
 
 ```jsx
-import BrowserOnly from '@docusaurus/BrowserOnly';
+import BrowserOnly from '@kumodocs/BrowserOnly';
 
 function MyComponent(props) {
   return (
@@ -159,7 +159,7 @@ function MyComponent(props) {
 It's important to realize that the children of `<BrowserOnly>` is not a JSX element, but a function that _returns_ an element. This is a design decision. Consider this code:
 
 ```jsx
-import BrowserOnly from '@docusaurus/BrowserOnly';
+import BrowserOnly from '@kumodocs/BrowserOnly';
 
 function MyComponent() {
   return (
@@ -180,7 +180,7 @@ While you may expect that `BrowserOnly` hides away the children during server-si
 You can also use the `useIsBrowser()` hook to test if the component is currently in a browser environment. It returns `false` in SSR and `true` is CSR, after first client render. Use this hook if you only need to perform certain conditional operations on client-side, but not render an entirely different UI.
 
 ```jsx
-import useIsBrowser from '@docusaurus/useIsBrowser';
+import useIsBrowser from '@kumodocs/useIsBrowser';
 
 function MyComponent() {
   const isBrowser = useIsBrowser();
@@ -210,7 +210,7 @@ The [`ExecutionEnvironment`](../docusaurus-core.mdx#executionenvironment) namesp
 Beware that it essentially checked `typeof window !== 'undefined'` under the hood, so you should not use it for rendering-related logic, but only imperative code, like reacting to user input by sending web requests, or dynamically importing libraries, where DOM isn't updated at all.
 
 ```js title="a-client-module.js"
-import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import ExecutionEnvironment from '@kumodocs/ExecutionEnvironment';
 
 if (ExecutionEnvironment.canUseDOM) {
   document.title = "I'm loaded!";

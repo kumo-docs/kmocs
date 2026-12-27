@@ -14,8 +14,8 @@ import React, {
   useRef,
   type ReactNode,
 } from 'react';
-import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
-import useIsBrowser from '@docusaurus/useIsBrowser';
+import ExecutionEnvironment from '@kumodocs/ExecutionEnvironment';
+import useIsBrowser from '@kumodocs/useIsBrowser';
 import {useEvent, ReactContextError} from './reactUtils';
 
 type ScrollController = {

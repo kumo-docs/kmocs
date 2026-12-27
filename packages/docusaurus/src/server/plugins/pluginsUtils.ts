@@ -6,7 +6,7 @@
  */
 
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import type {
   AllContent,
   GlobalData,
@@ -15,7 +15,7 @@ import type {
   PluginIdentifier,
   PluginRouteConfig,
   RouteConfig,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 export function getPluginByIdentifier<P extends InitializedPlugin>({
   plugins,

@@ -6,18 +6,15 @@
  */
 
 import nodePath from 'node:path';
-import logger from '@docusaurus/logger';
-import {SRC_DIR_NAME} from '@docusaurus/utils';
-import {globTranslatableSourceFiles} from '@docusaurus/glob';
+import logger from '@kumodocs/logger';
+import {SRC_DIR_NAME} from '@kumodocs/utils';
+import {globTranslatableSourceFiles} from '@kumodocs/glob';
 import {
   getBabelOptions,
   getCustomBabelConfigFilePath,
   extractAllSourceCodeFileTranslations,
-} from '@docusaurus/babel';
-import type {
-  InitializedPlugin,
-  TranslationFileContent,
-} from '@docusaurus/types';
+} from '@kumodocs/babel';
+import type {InitializedPlugin, TranslationFileContent} from '@kumodocs/types';
 
 function getSiteSourceCodeFilePaths(siteDir: string): string[] {
   return [nodePath.join(siteDir, SRC_DIR_NAME)];

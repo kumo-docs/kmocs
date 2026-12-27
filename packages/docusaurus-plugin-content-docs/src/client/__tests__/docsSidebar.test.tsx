@@ -8,7 +8,7 @@
 import {describe, expect, it} from 'vitest';
 import {renderHook} from '@testing-library/react';
 import {useDocsSidebar, DocsSidebarProvider} from '../docsSidebar';
-import type {PropSidebar} from '@docusaurus/plugin-content-docs';
+import type {PropSidebar} from '@kumodocs/plugin-content-docs';
 
 describe('useDocsSidebar', () => {
   it('throws if context provider is missing', () => {

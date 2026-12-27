@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import logger from '@docusaurus/logger';
-import {realpath} from '@docusaurus/fs';
+import logger from '@kumodocs/logger';
+import {realpath} from '@kumodocs/fs';
 import {
   getThemeName,
   getThemePath,
@@ -23,7 +23,7 @@ import {
   askSwizzlePreferredLanguage,
 } from './prompts';
 import {initSwizzleContext} from './context';
-import type {SwizzleAction, SwizzleComponentConfig} from '@docusaurus/types';
+import type {SwizzleAction, SwizzleComponentConfig} from '@kumodocs/types';
 import type {SwizzleCLIOptions, SwizzlePlugin} from './common';
 import type {ActionResult} from './actions';
 

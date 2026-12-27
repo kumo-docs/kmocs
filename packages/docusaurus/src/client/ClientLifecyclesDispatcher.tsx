@@ -7,7 +7,7 @@
 
 import {useLayoutEffect, type ReactElement, type ReactNode} from 'react';
 import clientModules from '@generated/client-modules';
-import type {ClientModule} from '@docusaurus/types';
+import type {ClientModule} from '@kumodocs/types';
 import type {Location} from 'history';
 
 export function dispatchLifecycleAction<K extends keyof ClientModule>(

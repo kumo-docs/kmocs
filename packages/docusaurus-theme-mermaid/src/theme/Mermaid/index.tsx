@@ -6,12 +6,12 @@
  */
 
 import {useEffect, useRef, type ReactNode} from 'react';
-import ErrorBoundary from '@docusaurus/ErrorBoundary';
-import {ErrorBoundaryErrorMessageFallback} from '@docusaurus/theme-common';
+import ErrorBoundary from '@kumodocs/ErrorBoundary';
+import {ErrorBoundaryErrorMessageFallback} from '@kumodocs/theme-common';
 import {
   MermaidContainerClassName,
   useMermaidRenderResult,
-} from '@docusaurus/theme-mermaid/client';
+} from '@kumodocs/theme-mermaid/client';
 import type {Props} from '@theme/Mermaid';
 import type {RenderResult} from 'mermaid';
 

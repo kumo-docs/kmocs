@@ -9,8 +9,8 @@ import {
   isValidPathname,
   DEFAULT_PLUGIN_ID,
   type FrontMatterLastUpdate,
-} from '@docusaurus/utils';
-import {addLeadingSlash} from '@docusaurus/utils-common';
+} from '@kumodocs/utils';
+import {addLeadingSlash} from '@kumodocs/utils-common';
 import Joi from './Joi';
 import {JoiFrontMatter} from './JoiFrontMatter';
 
@@ -112,7 +112,7 @@ export const RouteBasePathSchema = Joi
 const FrontMatterTagSchema = JoiFrontMatter.string().messages({
   'string.base': `{{#label}} does not look like a valid tag: front matter tags must be strings.
 Tag objects with a custom label or permalink are not supported anymore: declare tags in a tags file (usually tags.yml) and reference them by key instead.
-See https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-content-docs#tags-file`,
+See https://docusaurus.io/docs/api/plugins/@kumodocs/plugin-content-docs#tags-file`,
 });
 
 export const FrontMatterTagsSchema = JoiFrontMatter.array()

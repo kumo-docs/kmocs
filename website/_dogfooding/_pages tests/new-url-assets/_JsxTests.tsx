@@ -55,7 +55,7 @@ export default function JsxTests(): React.JSX.Element {
       </li>
       <li>
         {/* Assets are not routes: a regular link is expected here */}
-        {/* eslint-disable-next-line @docusaurus/no-html-links */}
+        {/* eslint-disable-next-line @kumodocs/no-html-links */}
         <a
           id="jsx-pdf-link"
           target="_blank"

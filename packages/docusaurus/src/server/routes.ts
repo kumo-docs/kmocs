@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import logger from '@docusaurus/logger';
-import {normalizeUrl, flattenRoutes} from '@docusaurus/utils';
-import type {RouteConfig, ReportingSeverity} from '@docusaurus/types';
+import logger from '@kumodocs/logger';
+import {normalizeUrl, flattenRoutes} from '@kumodocs/utils';
+import type {RouteConfig, ReportingSeverity} from '@kumodocs/types';
 
 export function handleDuplicateRoutes(
   routes: RouteConfig[],

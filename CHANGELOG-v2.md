@@ -1642,7 +1642,7 @@ Bad npm publish, please use 2.0.1
 - `docusaurus-theme-search-algolia`
   - [#6407](https://github.com/facebook/docusaurus/pull/6407) feat(search): enable contextual search by default ([@slorber](https://github.com/slorber))
 - `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-search-algolia`
-  - [#6289](https://github.com/facebook/docusaurus/pull/6289) refactor: move @theme/hooks to @docusaurus/theme-common ([@slorber](https://github.com/slorber))
+  - [#6289](https://github.com/facebook/docusaurus/pull/6289) refactor: move @theme/hooks to @kumodocs/theme-common ([@slorber](https://github.com/slorber))
 - `docusaurus-theme-classic`
   - [#6283](https://github.com/facebook/docusaurus/pull/6283) refactor(theme-classic): apply import/no-named-export eslint rule ([@slorber](https://github.com/slorber))
 - `docusaurus-plugin-sitemap`
@@ -1848,9 +1848,9 @@ Bad npm publish, please use 2.0.1
 - `create-docusaurus`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-migrate`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-analytics`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-sitemap`, `docusaurus-preset-classic`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-utils-common`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `lqip-loader`, `stylelint-copyright`
   - [#6286](https://github.com/facebook/docusaurus/pull/6286) misc: convert all internal scripts to ESM ([@Josh-Cena](https://github.com/Josh-Cena))
 - `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-search-algolia`
-  - [#6289](https://github.com/facebook/docusaurus/pull/6289) refactor: move @theme/hooks to @docusaurus/theme-common ([@slorber](https://github.com/slorber))
+  - [#6289](https://github.com/facebook/docusaurus/pull/6289) refactor: move @theme/hooks to @kumodocs/theme-common ([@slorber](https://github.com/slorber))
 - `docusaurus-plugin-content-docs`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-search-algolia`
-  - [#6287](https://github.com/facebook/docusaurus/pull/6287) refactor: new @docusaurus/plugin-content-docs/client interface ([@slorber](https://github.com/slorber))
+  - [#6287](https://github.com/facebook/docusaurus/pull/6287) refactor: new @kumodocs/plugin-content-docs/client interface ([@slorber](https://github.com/slorber))
 - `docusaurus`
   - [#6279](https://github.com/facebook/docusaurus/pull/6279) refactor(core): use native types from webpack-dev-server ([@RDIL](https://github.com/RDIL))
 - `docusaurus-plugin-content-docs`
@@ -3082,7 +3082,7 @@ Bad npm publish, use beta.13 instead
 - `docusaurus-plugin-sitemap`
   - [#5068](https://github.com/facebook/docusaurus/pull/5068) fix(v2): sitemap should respect the global trailingSlash config option. ([@taylorreece](https://github.com/taylorreece))
 - `docusaurus-types`
-  - [#5058](https://github.com/facebook/docusaurus/pull/5058) fix(v2): fix bad @docusaurus/types Plugin type generics ([@jsamr](https://github.com/jsamr))
+  - [#5058](https://github.com/facebook/docusaurus/pull/5058) fix(v2): fix bad @kumodocs/types Plugin type generics ([@jsamr](https://github.com/jsamr))
 
 #### :memo: Documentation
 
@@ -4275,7 +4275,7 @@ Starting with this release for a proper work of i18n functionality, you need to 
 - [#3856](https://github.com/facebook/docusaurus/pull/3856) docs(v2): typo ([@borool](https://github.com/borool))
 - [#3891](https://github.com/facebook/docusaurus/pull/3891) docs(v2): Wrap section about custom domains in :::info ([@Alex1304](https://github.com/Alex1304))
 - [#3871](https://github.com/facebook/docusaurus/pull/3871) docs(v2): missing `<ColorGenerator/>` mdx import ([@slorber](https://github.com/slorber))
-- [#3873](https://github.com/facebook/docusaurus/pull/3873) docs(v2): From docusaurus-migrate to @docusaurus/migrate ([@manzinello](https://github.com/manzinello))
+- [#3873](https://github.com/facebook/docusaurus/pull/3873) docs(v2): From docusaurus-migrate to @kumodocs/migrate ([@manzinello](https://github.com/manzinello))
 - [#3867](https://github.com/facebook/docusaurus/pull/3867) docs(v2): Add docusaurus-plugin-moesif to community plugins ([@dgilling](https://github.com/dgilling))
 - [#3851](https://github.com/facebook/docusaurus/pull/3851) docs(v2): Fixed Typo: Hided => Hidden ([@woodrufs](https://github.com/woodrufs))
 - [#3832](https://github.com/facebook/docusaurus/pull/3832) docs(v2): Add wasp to showcase ([@matijaSos](https://github.com/matijaSos))
@@ -4783,7 +4783,7 @@ Failed release
 - `docusaurus-types`, `docusaurus`
   - [#3387](https://github.com/facebook/docusaurus/pull/3387) feat(v2): allow users to specify a custom ssr HTML template ([@mpsq](https://github.com/mpsq))
 - `docusaurus-plugin-debug`
-  - [#3392](https://github.com/facebook/docusaurus/pull/3392) feat(v2): officially release @docusaurus/plugin-debug ([@slorber](https://github.com/slorber))
+  - [#3392](https://github.com/facebook/docusaurus/pull/3392) feat(v2): officially release @kumodocs/plugin-debug ([@slorber](https://github.com/slorber))
 - `docusaurus-theme-classic`
   - [#3388](https://github.com/facebook/docusaurus/pull/3388) feat(v2): add isCloseable property for theme-classic announcement bar ([@Simek](https://github.com/Simek))
 - `docusaurus-plugin-content-docs`, `docusaurus-theme-classic`
@@ -5332,7 +5332,7 @@ Failed release
   - [#2854](https://github.com/facebook/docusaurus/pull/2854) fix(v2): fix broken build when swizzled NotFound component exist ([@lex111](https://github.com/lex111))
   - [#2829](https://github.com/facebook/docusaurus/pull/2829) fix(v2): Fix plugin path resolution ([@SamChou19815](https://github.com/SamChou19815))
 - `docusaurus-preset-classic`
-  - [#2944](https://github.com/facebook/docusaurus/pull/2944) fix(v2): Declare @docusaurus-plugin-debug as dependency of preset classic ([@SamChou19815](https://github.com/SamChou19815))
+  - [#2944](https://github.com/facebook/docusaurus/pull/2944) fix(v2): Declare @kumodocs-plugin-debug as dependency of preset classic ([@SamChou19815](https://github.com/SamChou19815))
 - `docusaurus-init`
   - [#2902](https://github.com/facebook/docusaurus/pull/2902) feat(v2): add nojekyll file to static folder for all templates ([@teikjun](https://github.com/teikjun))
 - `docusaurus-theme-bootstrap`
@@ -5436,8 +5436,8 @@ Bad release, check ## 2.0.0-alpha.58
 - If you refer to modules (plugins) in your config file in a string form, you will need to replace them with `require.resolve` calls, for example:
 
 ```diff
-- plugins: ['@docusaurus/plugin-google-analytics']
-+ plugins: [require.resolve('@docusaurus/plugin-google-analytics')]
+- plugins: ['@kumodocs/plugin-google-analytics']
++ plugins: [require.resolve('@kumodocs/plugin-google-analytics')]
 ```
 
 - `docusaurus-theme-classic`
@@ -5700,7 +5700,7 @@ Bad release, check ## 2.0.0-alpha.58
 - [#2659](https://github.com/facebook/docusaurus/pull/2659) fix(docs): mention that appID is optional ([@s-pace](https://github.com/s-pace))
 - [#2596](https://github.com/facebook/docusaurus/pull/2596) docs(v2): remove duplicated package.json in installation directory structure ([@jaylees14](https://github.com/jaylees14))
 - [#2572](https://github.com/facebook/docusaurus/pull/2572) docs(v2): mention that `plugin-ideal-image` only perform compression on a production build ([@Noah-Silvera](https://github.com/Noah-Silvera))
-- [#2570](https://github.com/facebook/docusaurus/pull/2570) docs(v2): fix syntax error for @docusaurus/plugin-ideal-image example ([@Noah-Silvera](https://github.com/Noah-Silvera))
+- [#2570](https://github.com/facebook/docusaurus/pull/2570) docs(v2): fix syntax error for @kumodocs/plugin-ideal-image example ([@Noah-Silvera](https://github.com/Noah-Silvera))
 - [#2566](https://github.com/facebook/docusaurus/pull/2566) docs(v2): be more polite ([@lex111](https://github.com/lex111))
 - [#2559](https://github.com/facebook/docusaurus/pull/2559) doc(v2): remove legacy blog metadata ([@RDIL](https://github.com/RDIL))
 - [#2549](https://github.com/facebook/docusaurus/pull/2549) docs(v2): command for swizzling all components ([@fanny](https://github.com/fanny))
@@ -6040,7 +6040,7 @@ Bad release, check ## 2.0.0-alpha.58
 #### :rocket: New Feature
 
 - `docusaurus-init`, `docusaurus-preset-classic`, `docusaurus-theme-classic`
-  - [#2224](https://github.com/facebook/docusaurus/pull/2224) feat(v2): add remark-admonitions to @docusaurus/preset-classic ([@elviswolcott](https://github.com/elviswolcott))
+  - [#2224](https://github.com/facebook/docusaurus/pull/2224) feat(v2): add remark-admonitions to @kumodocs/preset-classic ([@elviswolcott](https://github.com/elviswolcott))
 - `docusaurus-theme-classic`, `docusaurus`
   - [#2263](https://github.com/facebook/docusaurus/pull/2263) feat(v2): pluralize posts on tag's page ([@lex111](https://github.com/lex111))
 - `docusaurus-theme-classic`
@@ -6551,7 +6551,7 @@ For example, if you've swizzled `@theme/DocItem`. You'll have to update
 
 ```js
 import React from 'react';
-import {Redirect} from '@docusaurus/router';
+import {Redirect} from '@kumodocs/router';
 
 function Home() {
   return <Redirect to="/docs/test" />;
@@ -6576,7 +6576,7 @@ function Home() {
 - Fix algolia styling bug, previously search suggestion result is sometimes hidden. ([#1915](https://github.com/facebook/Docusaurus/issues/1915))
 - Changed the way we read the `USE_SSH` env variable during deployment to be the same as in v1.
 - Fix accessing `docs/` or `/docs/xxxx` that does not match any existing doc page should return 404 (Not found) page, not blank page. ([#1903](https://github.com/facebook/Docusaurus/issues/1903))
-- Prioritize `@docusaurus/core` dependencies/ node_modules over user's node_modules. This fix a bug whereby if user has core-js@3 on its own node_modules but docusaurus depends on core-js@2, we previously encounter `Module not found: core-js/modules/xxxx` (because core-js@3 doesn't have that).
+- Prioritize `@kumodocs/core` dependencies/ node_modules over user's node_modules. This fix a bug whereby if user has core-js@3 on its own node_modules but docusaurus depends on core-js@2, we previously encounter `Module not found: core-js/modules/xxxx` (because core-js@3 doesn't have that).
 - Fix a bug where docs plugin add `/docs` route even if docs folder is empty. We also improved docs plugin test coverage to 100% for stability before working on docs versioning. ([#1912](https://github.com/facebook/Docusaurus/issues/1912))
 
 #### Performance Improvement
@@ -6617,7 +6617,7 @@ If you are still encountering the error. Please check whether you use `module.ex
 
 **HOTFIX for 2.0.0-alpha.28**.
 
-- Fix missing `core-js` dependencies on `@docusaurus/core`.
+- Fix missing `core-js` dependencies on `@kumodocs/core`.
 - Fix wrong `@babel/env` preset configuration that causes build compilation error.
 - New UI for webpack compilation progress bar.
 
@@ -6632,7 +6632,7 @@ If you are still encountering the error. Please check whether you use `module.ex
 - Add the option `--no-open` for `start` command.
 - Set `@babel/env` useBuiltins to `usage`. This will automatically use browserlist and import polyfills required.
 - Modified TerserWebpackPlugin `terserOptions` for better cross-browser compatibility.
-- **BREAKING** `withBaseUrl` is renamed to `useBaseUrl` because its a React Hooks. Make sure you import/rename it correctly. Eg: `import useBaseUrl from '@docusaurus/useBaseUrl`;
+- **BREAKING** `withBaseUrl` is renamed to `useBaseUrl` because its a React Hooks. Make sure you import/rename it correctly. Eg: `import useBaseUrl from '@kumodocs/useBaseUrl`;
 - Fix potential security vulnerability because we're exposing the directory structure of the host machine.
 - Upgrade dependencies.
 
@@ -6685,13 +6685,13 @@ If you are still encountering the error. Please check whether you use `module.ex
 
 ## 2.0.0-alpha.22 (2019-07-20)
 
-- Add missing dependencies on `@docusaurus/preset-classic`
-- New plugin `@docusaurus/plugin-ideal-image` to generate an almost ideal image (responsive, lazy-loading, and low quality placeholder)
+- Add missing dependencies on `@kumodocs/preset-classic`
+- New plugin `@kumodocs/plugin-ideal-image` to generate an almost ideal image (responsive, lazy-loading, and low quality placeholder)
 - Better Twitter/discord image preview. Previously the size is too zoomed
 - Allow prism syntax highlighting theme customization. Refer to https://docusaurus.io/docs/markdown-features#syntax-highlighting
 - CSS is now autoprefixed using postcss
 - Faster, lighter webpack bundle size
-- `@docusaurus/theme-live-codeblock` is now much smaller in size and no longer only load on viewport
+- `@kumodocs/theme-live-codeblock` is now much smaller in size and no longer only load on viewport
 - Blog markdown files now support using the id field to specify the path
 
 ## 2.0.0-alpha.21 (2019-07-14)
@@ -6705,7 +6705,7 @@ If you are still encountering the error. Please check whether you use `module.ex
 - Move source components to `/src`. Please create a `website/src` directory and move your `/pages` and `/theme` code into it. This is to make it easier to integrate your website with external build/static analysis tooling (you can now just pass in `src/**/*.js` as the path to process).
 - Adde more documentation thanks to @wgao19.
 - Deprecate the current docs plugin. The docs plugin as of 2.0.0-alpha.19 is heavily based on V1 specifications and we intend to create a better one that fixes some of the inconsistencies in V1. If you have swizzled any doc components, you will have to update their names. You are highly encourages to not swizzle the legacy doc components until we have completed the new docs plugin.
-- Separate v2 init command to new package @docusaurus/init
+- Separate v2 init command to new package @kumodocs/init
 - Render 404.html page
 - Improve SEO
 - Clicking on the logo in the mobile sliding navigation will now bring you to the homepage.
@@ -6733,7 +6733,7 @@ If you are still encountering the error. Please check whether you use `module.ex
 ```
 presets: [
   [
-    '@docusaurus/preset-classic',
+    '@kumodocs/preset-classic',
     {
       theme: {
         customCss: require.resolve('./css/custom.css'),
@@ -6747,8 +6747,8 @@ presets: [
 - Allow passing remark and rehype plugins to mdx-loader for docs and blog plugin
 - Move themes component of docs and blog to be part of theme-classic
 - Use composition style for prism syntax highlighting instead of doing it via rehype plugin
-- Pass MDXProvider to docs and blog. To change the provided MDX components, run `docusaurus swizzle @docusaurus/theme-classic MDXComponents`
-- Add @docusaurus/theme-livecodeblock plugin
+- Pass MDXProvider to docs and blog. To change the provided MDX components, run `docusaurus swizzle @kumodocs/theme-classic MDXComponents`
+- Add @kumodocs/theme-livecodeblock plugin
 - Better run-time code generation & webpack splitchunks optimization
 - Minify css for production build
 - Fix weird scrolling problem when navigating to a route with a `hash` location

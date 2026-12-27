@@ -6,9 +6,9 @@
  */
 
 import type {ReactNode} from 'react';
-import {PageMetadata} from '@docusaurus/theme-common';
-import {useCurrentSidebarCategory} from '@docusaurus/plugin-content-docs/client';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import {PageMetadata} from '@kumodocs/theme-common';
+import {useCurrentSidebarCategory} from '@kumodocs/plugin-content-docs/client';
+import useBaseUrl from '@kumodocs/useBaseUrl';
 import DocCardList from '@theme/DocCardList';
 import DocPaginator from '@theme/DocPaginator';
 import DocVersionBanner from '@theme/DocVersionBanner';

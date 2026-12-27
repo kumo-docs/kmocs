@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/plugin-vercel-analytics",
-  "version": "4.0.0",
+  "name": "@kumodocs/plugin-vercel-analytics",
+  "version": "0.5.0",
   "description": "Global vercel analytics plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -18,12 +18,12 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/core": "workspace:*",
-    "@docusaurus/logger": "workspace:*",
-    "@docusaurus/module-type-aliases": "workspace:*",
-    "@docusaurus/types": "workspace:*",
-    "@docusaurus/utils": "workspace:*",
-    "@docusaurus/utils-validation": "workspace:*",
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/module-type-aliases": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
     "@vercel/analytics": "catalog:",
     "tslib": "catalog:"
   },

@@ -14,13 +14,13 @@ import {
   type ReactNode,
 } from 'react';
 import {NavLink, Link as RRLink} from 'react-router-dom';
-import {applyTrailingSlash} from '@docusaurus/utils-common';
+import {applyTrailingSlash} from '@kumodocs/utils-common';
 import useDocusaurusContext from './useDocusaurusContext';
 import isInternalUrl from './isInternalUrl';
 import ExecutionEnvironment from './ExecutionEnvironment';
 import useBrokenLinks from './useBrokenLinks';
 import {useBaseUrlUtils} from './useBaseUrl';
-import type {Props} from '@docusaurus/Link';
+import type {Props} from '@kumodocs/Link';
 
 // TODO all this wouldn't be necessary if we used ReactRouter basename feature
 // We don't automatically add base urls to all links,
@@ -183,7 +183,7 @@ function Link({
       : {};
 
   return isRegularHtmlLink ? (
-    // eslint-disable-next-line jsx-a11y/anchor-has-content, @docusaurus/no-html-links
+    // eslint-disable-next-line jsx-a11y/anchor-has-content, @kumodocs/no-html-links
     <a
       ref={innerRef}
       href={targetLink}

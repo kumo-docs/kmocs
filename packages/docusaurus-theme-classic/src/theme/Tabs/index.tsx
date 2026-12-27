@@ -8,15 +8,15 @@
 import type React from 'react';
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import {ThemeClassNames} from '@docusaurus/theme-common';
+import {ThemeClassNames} from '@kumodocs/theme-common';
 import {
   useScrollPositionBlocker,
   useTabsContextValue,
   useTabs,
   sanitizeTabsChildren,
   TabsProvider,
-} from '@docusaurus/theme-common/internal';
-import useIsBrowser from '@docusaurus/useIsBrowser';
+} from '@kumodocs/theme-common/internal';
+import useIsBrowser from '@kumodocs/useIsBrowser';
 import type {Props} from '@theme/Tabs';
 import styles from './styles.module.css';
 

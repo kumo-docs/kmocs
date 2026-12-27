@@ -116,7 +116,7 @@ After adding `additionalLanguages`, restart Docusaurus.
 If you want to add highlighting for languages not yet supported by Prism, you can swizzle `prism-include-languages`:
 
 ```bash npm2yarn
-npm run swizzle @docusaurus/theme-classic prism-include-languages
+npm run swizzle @kumodocs/theme-classic prism-include-languages
 ```
 
 It will produce `prism-include-languages.js` in your `src/theme` folder. You can add highlighting support for custom languages by editing `prism-include-languages.js`:
@@ -385,7 +385,7 @@ Every magic comment entry will contain three keys: `className` (required), `line
 Using CSS to target the class can already do a lot, but you can unlock the full potential of this feature through [swizzling](../../swizzling.mdx).
 
 ```bash npm2yarn
-npm run swizzle @docusaurus/theme-classic CodeBlock/Line
+npm run swizzle @kumodocs/theme-classic CodeBlock/Line
 ```
 
 The `Line` component will receive the list of class names, based on which you can conditionally render different markup.
@@ -436,10 +436,10 @@ export default MyComponent;
 
 (Powered by [React Live](https://github.com/FormidableLabs/react-live))
 
-You can create an interactive coding editor with the `@docusaurus/theme-live-codeblock` plugin. First, add the plugin to your package.
+You can create an interactive coding editor with the `@kumodocs/theme-live-codeblock` plugin. First, add the plugin to your package.
 
 ```bash npm2yarn
-npm install --save @docusaurus/theme-live-codeblock
+npm install --save @kumodocs/theme-live-codeblock
 ```
 
 You will also need to add the plugin to your `docusaurus.config.js`.
@@ -447,7 +447,7 @@ You will also need to add the plugin to your `docusaurus.config.js`.
 ```js {3}
 export default {
   // ...
-  themes: ['@docusaurus/theme-live-codeblock'],
+  themes: ['@kumodocs/theme-live-codeblock'],
   // ...
 };
 ```
@@ -523,7 +523,7 @@ It is not possible to import components directly from the react-live code editor
 By default, all React imports are available. If you need more imports available, swizzle the react-live scope:
 
 ```bash npm2yarn
-npm run swizzle @docusaurus/theme-live-codeblock ReactLiveScope -- --eject
+npm run swizzle @kumodocs/theme-live-codeblock ReactLiveScope -- --eject
 ```
 
 ```jsx title="src/theme/ReactLiveScope/index.js"
@@ -752,34 +752,34 @@ If you have multiple of these multi-language code tabs, and you want to sync the
 Displaying CLI commands in both npm and Yarn is a very common need, for example:
 
 ```bash npm2yarn
-npm install @docusaurus/remark-plugin-npm2yarn
+npm install @kumodocs/remark-plugin-npm2yarn
 ```
 
-Docusaurus provides such a utility out of the box, freeing you from using the `Tabs` component every time. To enable this feature, first install the `@docusaurus/remark-plugin-npm2yarn` package as above, and then in `docusaurus.config.js`, for the plugins where you need this feature (doc, blog, pages, etc.), register it in the `remarkPlugins` option. (See [Docs configuration](../../api/plugins/plugin-content-docs.mdx#ex-config) for more details on configuration format)
+Docusaurus provides such a utility out of the box, freeing you from using the `Tabs` component every time. To enable this feature, first install the `@kumodocs/remark-plugin-npm2yarn` package as above, and then in `docusaurus.config.js`, for the plugins where you need this feature (doc, blog, pages, etc.), register it in the `remarkPlugins` option. (See [Docs configuration](../../api/plugins/plugin-content-docs.mdx#ex-config) for more details on configuration format)
 
 ```js title="docusaurus.config.js"
 export default {
   // ...
   presets: [
     [
-      '@docusaurus/preset-classic',
+      '@kumodocs/preset-classic',
       {
         docs: {
           // highlight-start
           remarkPlugins: [
-            [require('@docusaurus/remark-plugin-npm2yarn'), {sync: true}],
+            [require('@kumodocs/remark-plugin-npm2yarn'), {sync: true}],
           ],
           // highlight-end
         },
         pages: {
           // highlight-next-line
-          remarkPlugins: [require('@docusaurus/remark-plugin-npm2yarn')],
+          remarkPlugins: [require('@kumodocs/remark-plugin-npm2yarn')],
         },
         blog: {
           // highlight-start
           remarkPlugins: [
             [
-              require('@docusaurus/remark-plugin-npm2yarn'),
+              require('@kumodocs/remark-plugin-npm2yarn'),
               {converters: ['pnpm']},
             ],
           ],
@@ -796,7 +796,7 @@ And then use it by adding the `npm2yarn` key to the code block:
 
 ````md
 ```bash npm2yarn
-npm install @docusaurus/remark-plugin-npm2yarn
+npm install @kumodocs/remark-plugin-npm2yarn
 ```
 ````
 

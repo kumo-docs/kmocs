@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
-import {createStorageSlot} from '@docusaurus/theme-common';
+import ExecutionEnvironment from '@kumodocs/ExecutionEnvironment';
+import {createStorageSlot} from '@kumodocs/theme-common';
 
 // First: read the env variables (provided by Webpack)
 

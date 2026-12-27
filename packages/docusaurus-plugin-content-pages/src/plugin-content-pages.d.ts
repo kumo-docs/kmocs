@@ -5,14 +5,14 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-declare module '@docusaurus/plugin-content-pages' {
-  import type {MDXOptions} from '@docusaurus/mdx-loader';
+declare module '@kumodocs/plugin-content-pages' {
+  import type {MDXOptions} from '@kumodocs/mdx-loader';
   import type {
     LoadContext,
     Plugin,
     OptionValidationContext,
-  } from '@docusaurus/types';
-  import type {FrontMatterLastUpdate, LastUpdateData} from '@docusaurus/utils';
+  } from '@kumodocs/types';
+  import type {FrontMatterLastUpdate, LastUpdateData} from '@kumodocs/utils';
 
   export type Assets = {
     image?: string;
@@ -95,12 +95,12 @@ declare module '@docusaurus/plugin-content-pages' {
 
 declare module '@theme/MDXPage' {
   import type {ReactNode} from 'react';
-  import type {LoadedMDXContent} from '@docusaurus/mdx-loader';
+  import type {LoadedMDXContent} from '@kumodocs/mdx-loader';
   import type {
     MDXPageMetadata,
     PageFrontMatter,
     Assets,
-  } from '@docusaurus/plugin-content-pages';
+  } from '@kumodocs/plugin-content-pages';
 
   export interface Props {
     readonly content: LoadedMDXContent<

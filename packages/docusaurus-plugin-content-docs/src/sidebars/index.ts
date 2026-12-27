@@ -7,17 +7,17 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
-import {loadFreshModule} from '@docusaurus/utils';
-import {glob} from '@docusaurus/glob';
+import logger from '@kumodocs/logger';
+import {loadFreshModule} from '@kumodocs/utils';
+import {glob} from '@kumodocs/glob';
 import * as Yaml from 'js-yaml';
 import combinePromises from 'combine-promises';
-import {fs, pathExists} from '@docusaurus/fs';
+import {fs, pathExists} from '@kumodocs/fs';
 import {validateSidebars, validateCategoryMetadataFile} from './validation';
 import {normalizeSidebars} from './normalization';
 import {processSidebars} from './processor';
 import {postProcessSidebars} from './postProcessor';
-import type {PluginOptions} from '@docusaurus/plugin-content-docs';
+import type {PluginOptions} from '@kumodocs/plugin-content-docs';
 import type {SidebarsConfig, Sidebars, SidebarProcessorParams} from './types';
 
 export const DefaultSidebars: SidebarsConfig = {

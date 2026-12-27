@@ -6,7 +6,7 @@
  */
 
 import path from 'node:path';
-import {outputFile} from '@docusaurus/fs';
+import {outputFile} from '@kumodocs/fs';
 
 /**
  * Multiple versions may be published on the same day, causing the order to be

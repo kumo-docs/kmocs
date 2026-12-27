@@ -11,8 +11,8 @@ import {
   formatStatsErrorMessage,
   printStatsWarnings,
   RspackDevServer,
-} from '@docusaurus/bundler';
-import logger from '@docusaurus/logger';
+} from '@kumodocs/bundler';
+import logger from '@kumodocs/logger';
 import {createPollingOptions} from './watcher';
 import {
   createConfigureWebpackUtils,
@@ -24,7 +24,7 @@ import type {
   ConfigureWebpackUtils,
   CurrentBundler,
   Props,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 import type {Compiler} from 'webpack';
 import type WebpackDevServer from 'webpack-dev-server';
 import type {Configuration as DevServerConfig} from 'webpack-dev-server';
@@ -102,7 +102,7 @@ function createDevServerConfig({
         // Useful options for our own monorepo using symlinks!
         // See https://github.com/webpack/webpack/issues/11612#issuecomment-879259806
         followSymlinks: true,
-        ignored: /node_modules\/(?!@docusaurus)/,
+        ignored: /node_modules\/(?!@kumodocs)/,
         ...{pollingOptions},
       },
     })),

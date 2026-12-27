@@ -10,7 +10,7 @@ main {
   width: 100%;
   margin: 2rem auto;
   max-width: 800px;
-  /* Same stack as --ifm-font-family-base in @docusaurus/infima */
+  /* Same stack as --ifm-font-family-base in @kumodocs/infima */
   /* stylelint-disable-next-line font-family-name-quotes */
   font-family:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Ubuntu Sans', Ubuntu,

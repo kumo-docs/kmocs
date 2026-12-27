@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {VcsConfig, VcsChangeInfo} from '@docusaurus/types';
+import type {VcsConfig, VcsChangeInfo} from '@kumodocs/types';
 
 export const VCS_HARDCODED_CREATION_INFO: VcsChangeInfo = {
   timestamp: 1490997600000, // 1st Apr 2017

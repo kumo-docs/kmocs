@@ -29,7 +29,7 @@ Check the release notes for [**Docusaurus v3.0.0**](https://github.com/facebook/
 
 ## Upgrading Dependencies {/* #upgrading-dependencies */}
 
-Upgrading to Docusaurus v3 requires upgrading core Docusaurus dependencies (`@docusaurus/name`), but also other related packages.
+Upgrading to Docusaurus v3 requires upgrading core Docusaurus dependencies (`@kumodocs/name`), but also other related packages.
 
 Docusaurus v3 now uses the following dependencies:
 
@@ -56,10 +56,10 @@ A typical `package.json` dependency upgrade example:
  {
    "dependencies": {
      // upgrade to Docusaurus v3
--    "@docusaurus/core": "2.4.3",
--    "@docusaurus/preset-classic": "2.4.3",
-+    "@docusaurus/core": "3.0.0",
-+    "@docusaurus/preset-classic": "3.0.0",
+-    "@kumodocs/core": "2.4.3",
+-    "@kumodocs/preset-classic": "2.4.3",
++    "@kumodocs/core": "3.0.0",
++    "@kumodocs/preset-classic": "3.0.0",
      // upgrade to MDX v3
 -    "@mdx-js/react": "^1.6.22",
 +    "@mdx-js/react": "^3.0.0",
@@ -74,10 +74,10 @@ A typical `package.json` dependency upgrade example:
    },
    "devDependencies": {
      // upgrade Docusaurus dev dependencies to v3
--    "@docusaurus/module-type-aliases": "2.4.3",
--    "@docusaurus/types": "2.4.3"
-+    "@docusaurus/module-type-aliases": "3.0.0",
-+    "@docusaurus/types": "3.0.0"
+-    "@kumodocs/module-type-aliases": "2.4.3",
+-    "@kumodocs/types": "2.4.3"
++    "@kumodocs/module-type-aliases": "3.0.0",
++    "@kumodocs/types": "3.0.0"
    }
    "engines": {
      // require Node.js 18.0+
@@ -94,7 +94,7 @@ For TypeScript users:
    "devDependencies": {
      // swap the external TypeScript config package for the new official one
 -    "@tsconfig/docusaurus": "^1.0.7",
-+    "@docusaurus/tsconfig": "3.0.0",
++    "@kumodocs/tsconfig": "3.0.0",
      // upgrade React types to v18.0+
 -    "@types/react": "^17.0.69",
 +    "@types/react": "^18.2.29",
@@ -670,7 +670,7 @@ const siteConfig = {
 
 ### React-Live v4.0+ {/* #react-live-v40 */}
 
-For users of the `@docusaurus/theme-live-codeblock` package, Docusaurus v3 upgrades [`react-live`](https://github.com/FormidableLabs/react-live) to v4.0+.
+For users of the `@kumodocs/theme-live-codeblock` package, Docusaurus v3 upgrades [`react-live`](https://github.com/FormidableLabs/react-live) to v4.0+.
 
 :::info How to upgrade
 
@@ -694,7 +694,7 @@ Most Docusaurus users have nothing to do. Users of emoji shortcodes should read 
 
 ### Mermaid v10.4+ {/* #mermaid-v104 */}
 
-For users of the `@docusaurus/theme-mermaid` package, Docusaurus v3 upgrades [`mermaid`](https://github.com/mermaid-js/mermaid) to v10.4+.
+For users of the `@kumodocs/theme-mermaid` package, Docusaurus v3 upgrades [`mermaid`](https://github.com/mermaid-js/mermaid) to v10.4+.
 
 :::info How to upgrade
 
@@ -725,7 +725,7 @@ Upgrade your dependencies to use TypeScript 5+
 
 ### TypeScript base config {/* #typescript-base-config */}
 
-The official Docusaurus TypeScript config has been re-internalized from the external package [`@tsconfig/docusaurus`](https://www.npmjs.com/package/@tsconfig/docusaurus) to our new monorepo package [`@docusaurus/tsconfig`](https://www.npmjs.com/package/@docusaurus/tsconfig).
+The official Docusaurus TypeScript config has been re-internalized from the external package [`@tsconfig/docusaurus`](https://www.npmjs.com/package/@tsconfig/docusaurus) to our new monorepo package [`@kumodocs/tsconfig`](https://www.npmjs.com/package/@kumodocs/tsconfig).
 
 This new package is versioned alongside all the other Docusaurus core packages, and will be used to ensure TypeScript retro-compatibility and breaking changes on major version upgrades.
 
@@ -737,7 +737,7 @@ Swap the external TypeScript config package for the new official one
  {
    "devDependencies": {
 -    "@tsconfig/docusaurus": "^1.0.7",
-+    "@docusaurus/tsconfig": "3.0.0",
++    "@kumodocs/tsconfig": "3.0.0",
    }
  }
 ```
@@ -747,7 +747,7 @@ Use it in your `tsconfig.json` file:
 ```diff title="tsconfig.json"
  {
 -  "extends": "@tsconfig/docusaurus/tsconfig.json",
-+  "extends": "@docusaurus/tsconfig",
++  "extends": "@kumodocs/tsconfig",
    "compilerOptions": {
      "baseUrl": "."
    }
@@ -825,7 +825,7 @@ Remove the useless versioned prefix from your versioned sidebars.
 
 ### Blog Feed Limit {/* #blog-feed-limit */}
 
-The `@docusaurus/plugin-content-blog` now limits the RSS feed to the last 20 entries by default. For large Docusaurus blogs, this is a more sensible default value to avoid an increasingly large RSS file.
+The `@kumodocs/plugin-content-blog` now limits the RSS feed to the last 20 entries by default. For large Docusaurus blogs, this is a more sensible default value to avoid an increasingly large RSS file.
 
 :::info How to upgrade
 
@@ -887,8 +887,8 @@ export default {
 ```
 
 ```ts title="docusaurus.config.ts"
-import type {Config} from '@docusaurus/types';
-import type * as Preset from '@docusaurus/preset-classic';
+import type {Config} from '@kumodocs/types';
+import type * as Preset from '@kumodocs/preset-classic';
 
 const config: Config = {
   title: 'My Site',

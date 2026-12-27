@@ -7,12 +7,12 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import Head from '@docusaurus/Head';
+import Head from '@kumodocs/Head';
 import {
   ThemeClassNames,
   UnlistedBannerTitle,
   UnlistedBannerMessage,
-} from '@docusaurus/theme-common';
+} from '@kumodocs/theme-common';
 import Admonition from '@theme/Admonition';
 import type {Props} from '@theme/ContentVisibility/Unlisted';
 

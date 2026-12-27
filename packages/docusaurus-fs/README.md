@@ -1,4 +1,4 @@
-# `@docusaurus/fs`
+# `@kumodocs/fs`
 
 File system utilities for Docusaurus packages.
 

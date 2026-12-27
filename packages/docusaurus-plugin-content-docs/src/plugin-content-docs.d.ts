@@ -5,10 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-/// <reference types="@docusaurus/module-type-aliases" />
+/// <reference types="@kumodocs/module-type-aliases" />
 
-declare module '@docusaurus/plugin-content-docs' {
-  import type {MDXOptions, LoadedMDXContent} from '@docusaurus/mdx-loader';
+declare module '@kumodocs/plugin-content-docs' {
+  import type {MDXOptions, LoadedMDXContent} from '@kumodocs/mdx-loader';
 
   import type {
     ContentPaths,
@@ -18,12 +18,12 @@ declare module '@docusaurus/plugin-content-docs' {
     LastUpdateData,
     TagMetadata,
     TagsPluginOptions,
-  } from '@docusaurus/utils';
+  } from '@kumodocs/utils';
   import type {
     Plugin,
     LoadContext,
     OptionValidationContext,
-  } from '@docusaurus/types';
+  } from '@kumodocs/types';
   import type {Overwrite, Required} from 'utility-types';
 
   export type Assets = {
@@ -578,7 +578,7 @@ declare module '@docusaurus/plugin-content-docs' {
 
 declare module '@theme/DocItem' {
   import type {ReactNode} from 'react';
-  import type {PropDocContent} from '@docusaurus/plugin-content-docs';
+  import type {PropDocContent} from '@kumodocs/plugin-content-docs';
 
   export type DocumentRoute = {
     readonly component: () => ReactNode;
@@ -597,7 +597,7 @@ declare module '@theme/DocItem' {
 
 declare module '@theme/DocCategoryGeneratedIndexPage' {
   import type {ReactNode} from 'react';
-  import type {PropCategoryGeneratedIndex} from '@docusaurus/plugin-content-docs';
+  import type {PropCategoryGeneratedIndex} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly categoryGeneratedIndex: PropCategoryGeneratedIndex;
@@ -610,7 +610,7 @@ declare module '@theme/DocCategoryGeneratedIndexPage' {
 
 declare module '@theme/DocTagsListPage' {
   import type {ReactNode} from 'react';
-  import type {PropTagsListPage} from '@docusaurus/plugin-content-docs';
+  import type {PropTagsListPage} from '@kumodocs/plugin-content-docs';
 
   export interface Props extends PropTagsListPage {}
   export default function DocTagsListPage(props: Props): ReactNode;
@@ -618,7 +618,7 @@ declare module '@theme/DocTagsListPage' {
 
 declare module '@theme/DocTagDocListPage' {
   import type {ReactNode} from 'react';
-  import type {PropTagDocList} from '@docusaurus/plugin-content-docs';
+  import type {PropTagDocList} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly tag: PropTagDocList;

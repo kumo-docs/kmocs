@@ -60,7 +60,7 @@ export const questions: Question[] = [
     question: 'mermaid',
     locale: 'en',
     expectedPage: '/docs/markdown-features/diagrams',
-    expectedFact: '@docusaurus/theme-mermaid',
+    expectedFact: '@kumodocs/theme-mermaid',
   },
 
   // Docusaurus has no such feature, but an example of the swizzling docs shows
@@ -196,6 +196,6 @@ export const questions: Question[] = [
     question: '如何在文档中添加 Mermaid 图表？',
     locale: 'zh-CN',
     expectedPage: '/zh-CN/docs/markdown-features/diagrams',
-    expectedFact: '@docusaurus/theme-mermaid',
+    expectedFact: '@kumodocs/theme-mermaid',
   },
 ];

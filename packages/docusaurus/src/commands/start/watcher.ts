@@ -6,10 +6,10 @@
  */
 
 import path from 'node:path';
-import {watch} from '@docusaurus/glob';
-import {posixPath} from '@docusaurus/utils';
+import {watch} from '@kumodocs/glob';
+import {posixPath} from '@kumodocs/utils';
 import type {StartCLIOptions} from './start';
-import type {LoadedPlugin, Props} from '@docusaurus/types';
+import type {LoadedPlugin, Props} from '@kumodocs/types';
 
 type PollingOptions = {
   usePolling: boolean;

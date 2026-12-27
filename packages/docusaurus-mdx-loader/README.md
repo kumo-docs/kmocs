@@ -1,11 +1,11 @@
-# `@docusaurus/mdx-loader`
+# `@kumodocs/mdx-loader`
 
 Docusaurus webpack loader for [MDX](https://github.com/mdx-js/mdx).
 
 ## Installation
 
 ```sh
-yarn add @docusaurus/mdx-loader
+yarn add @kumodocs/mdx-loader
 ```
 
 ## Usage
@@ -19,7 +19,7 @@ module: {
       test: /\.mdx?$/,
       use: [
         {
-          loader: '@docusaurus/mdx-loader',
+          loader: '@kumodocs/mdx-loader',
           options: {
             // .. See options
           },
@@ -50,7 +50,7 @@ The global Docusaurus Markdown config (`config.markdown`), that plugin authors s
 
 ```js
 const loader = {
-  loader: require.resolve('@docusaurus/mdx-loader'),
+  loader: require.resolve('@kumodocs/mdx-loader'),
   options: {
     markdownConfig: siteConfig.markdown,
   },

@@ -48,18 +48,18 @@ describe('pinWorkspaceDependencies', () => {
       name: 'docusaurus-classic-template',
       version: '4.0.0',
       dependencies: {
-        '@docusaurus/core': 'workspace:*',
+        '@kumodocs/core': 'workspace:*',
         react: '^19.3.1',
       },
       devDependencies: {
-        '@docusaurus/types': 'workspace:*',
+        '@kumodocs/types': 'workspace:*',
         typescript: '~7.0.2',
       },
       peerDependencies: {
-        '@docusaurus/plugin-content-docs': 'workspace:*',
+        '@kumodocs/plugin-content-docs': 'workspace:*',
       },
       optionalDependencies: {
-        '@docusaurus/faster': 'workspace:*',
+        '@kumodocs/faster': 'workspace:*',
       },
     };
 
@@ -67,18 +67,18 @@ describe('pinWorkspaceDependencies', () => {
       name: 'docusaurus-classic-template',
       version: '4.0.0',
       dependencies: {
-        '@docusaurus/core': '4.1.0-canary-123',
+        '@kumodocs/core': '4.1.0-canary-123',
         react: '^19.3.1',
       },
       devDependencies: {
-        '@docusaurus/types': '4.1.0-canary-123',
+        '@kumodocs/types': '4.1.0-canary-123',
         typescript: '~7.0.2',
       },
       peerDependencies: {
-        '@docusaurus/plugin-content-docs': '4.1.0-canary-123',
+        '@kumodocs/plugin-content-docs': '4.1.0-canary-123',
       },
       optionalDependencies: {
-        '@docusaurus/faster': '4.1.0-canary-123',
+        '@kumodocs/faster': '4.1.0-canary-123',
       },
     });
   });

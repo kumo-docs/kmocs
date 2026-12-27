@@ -7,8 +7,8 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import Translate from '@docusaurus/Translate';
-import Link from '@docusaurus/Link';
+import Translate from '@kumodocs/Translate';
+import Link from '@kumodocs/Link';
 import Image from '@theme/IdealImage';
 import Heading from '@theme/Heading';
 

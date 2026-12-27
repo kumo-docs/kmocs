@@ -5,16 +5,16 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {normalizeUrl} from '@docusaurus/utils';
-import {readDefaultCodeTranslationMessages} from '@docusaurus/theme-translations';
+import {normalizeUrl} from '@kumodocs/utils';
+import {readDefaultCodeTranslationMessages} from '@kumodocs/theme-translations';
 import {
   createOpenSearchFile,
   createOpenSearchHeadTags,
   shouldCreateOpenSearchFile,
 } from './opensearch';
 
-import type {LoadContext, Plugin} from '@docusaurus/types';
-import type {ThemeConfig} from '@docusaurus/theme-search-algolia';
+import type {LoadContext, Plugin} from '@kumodocs/types';
+import type {ThemeConfig} from '@kumodocs/theme-search-algolia';
 
 export default function themeSearchAlgolia(context: LoadContext): Plugin<void> {
   const {

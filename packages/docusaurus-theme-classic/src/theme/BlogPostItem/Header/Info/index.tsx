@@ -7,10 +7,10 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import {translate} from '@docusaurus/Translate';
-import {usePluralForm} from '@docusaurus/theme-common';
-import {useDateTimeFormat} from '@docusaurus/theme-common/internal';
-import {useBlogPost} from '@docusaurus/plugin-content-blog/client';
+import {translate} from '@kumodocs/Translate';
+import {usePluralForm} from '@kumodocs/theme-common';
+import {useDateTimeFormat} from '@kumodocs/theme-common/internal';
+import {useBlogPost} from '@kumodocs/plugin-content-blog/client';
 import type {Props} from '@theme/BlogPostItem/Header/Info';
 
 import styles from './styles.module.css';

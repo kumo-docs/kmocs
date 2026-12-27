@@ -6,7 +6,7 @@
  */
 
 import {useMemo} from 'react';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
 
 // We want to ensurer a stable plural form order in all cases
 // It is more convenient and natural to handle "small values" first

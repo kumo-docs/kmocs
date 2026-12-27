@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-declare module '@docusaurus/plugin-pwa' {
+declare module '@kumodocs/plugin-pwa' {
   import type {InjectManifestOptions} from 'workbox-build';
 
   export type PluginOptions = {

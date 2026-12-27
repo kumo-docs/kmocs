@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/babel",
-  "version": "4.0.0",
+  "name": "@kumodocs/babel",
+  "version": "0.5.0",
   "description": "Docusaurus package for Babel-related utils.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -36,10 +36,10 @@
     "@babel/preset-typescript": "catalog:",
     "@babel/runtime": "catalog:",
     "@babel/traverse": "catalog:",
-    "@docusaurus/fs": "workspace:*",
-    "@docusaurus/logger": "workspace:*",
-    "@docusaurus/types": "workspace:*",
-    "@docusaurus/utils": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
     "tslib": "catalog:"
   },
   "devDependencies": {

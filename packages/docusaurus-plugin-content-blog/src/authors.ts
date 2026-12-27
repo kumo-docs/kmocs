@@ -6,7 +6,7 @@
  */
 
 import _ from 'lodash';
-import {normalizeUrl} from '@docusaurus/utils';
+import {normalizeUrl} from '@kumodocs/utils';
 import {normalizeSocials} from './authorsSocials';
 import type {
   Author,
@@ -14,7 +14,7 @@ import type {
   BlogPost,
   BlogPostFrontMatter,
   BlogPostFrontMatterAuthor,
-} from '@docusaurus/plugin-content-blog';
+} from '@kumodocs/plugin-content-blog';
 
 type AuthorsParam = {
   frontMatter: BlogPostFrontMatter;

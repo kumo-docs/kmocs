@@ -37,9 +37,9 @@ const publicApiConfig: KnipConfiguration = {
       'exports',
     ],
     // Core has no package entry point: Docusaurus loads its files by path or
-    // through the @docusaurus/* and @theme/* aliases
+    // through the @kumodocs/* and @theme/* aliases
     'packages/docusaurus/**': ['exports', 'types'],
-    // Knip doesn't link the imports of @docusaurus/types to this package
+    // Knip doesn't link the imports of @kumodocs/types to this package
     'packages/docusaurus-types/**': ['exports', 'types'],
   },
 };
@@ -64,9 +64,9 @@ const config: KnipConfig = ({
   ignore: ['**/__fixtures__/**'],
   ignoreDependencies: [
     // Docusaurus client API aliases, see packages/docusaurus/src/client/exports
-    // Plugins and themes depend on @docusaurus/core for these aliases
-    /^@docusaurus\/(?:BrowserOnly|ComponentCreator|constants|ErrorBoundary|ExecutionEnvironment|Head|Interpolate|isInternalUrl|Link|Noop|renderRoutes|router|Translate|use[A-Z]\w*)$/,
-    '@docusaurus/core',
+    // Plugins and themes depend on @kumodocs/core for these aliases
+    /^@kumodocs\/(?:BrowserOnly|ComponentCreator|constants|ErrorBoundary|ExecutionEnvironment|Head|Interpolate|isInternalUrl|Link|Noop|renderRoutes|router|Translate|use[A-Z]\w*)$/,
+    '@kumodocs/core',
     // Docusaurus theme aliases and generated modules
     /^@(?:theme|theme-init|theme-original|generated)\//,
     /^@site\//,
@@ -88,8 +88,8 @@ const config: KnipConfig = ({
       ignore: ['examples/**'],
       ignoreDependencies: [
         // Resolved by tests through Vitest aliases
-        '@docusaurus/plugin-content-blog',
-        '@docusaurus/plugin-content-pages',
+        '@kumodocs/plugin-content-blog',
+        '@kumodocs/plugin-content-pages',
       ],
       ignoreBinaries: [
         // False positives, not binaries
@@ -125,7 +125,7 @@ const config: KnipConfig = ({
       ],
       ignoreDependencies: [
         // Resolved from the site dir, only when using a theme
-        '@docusaurus/theme-common',
+        '@kumodocs/theme-common',
       ],
     },
     'packages/docusaurus-module-type-aliases': {
@@ -185,10 +185,10 @@ const config: KnipConfig = ({
       ],
       ignoreDependencies: [
         // Plugins and themes referenced by short name in docusaurus.config.ts
-        '@docusaurus/plugin-rsdoctor',
-        '@docusaurus/theme-mermaid',
+        '@kumodocs/plugin-rsdoctor',
+        '@kumodocs/theme-mermaid',
         // Used by theme components ejected in CI, see testSwizzleThemeClassic.mjs
-        '@docusaurus/utils-common',
+        '@kumodocs/utils-common',
         '@types/prismjs',
         'copy-text-to-clipboard',
         'prismjs',

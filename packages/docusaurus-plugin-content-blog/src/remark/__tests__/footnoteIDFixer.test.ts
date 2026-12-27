@@ -11,7 +11,7 @@ import {compile} from '@mdx-js/mdx';
 import gfm from 'remark-gfm';
 import {read} from 'to-vfile';
 
-import {simpleHash} from '@docusaurus/utils';
+import {simpleHash} from '@kumodocs/utils';
 import footnoteIDFixer from '../footnoteIDFixer';
 
 const processFixture = async (name: string) => {

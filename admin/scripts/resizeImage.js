@@ -9,7 +9,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {program} from 'commander';
-import {logger} from '@docusaurus/logger';
+import {logger} from '@kumodocs/logger';
 import sharp from 'sharp';
 import {imageSizeFromFile} from 'image-size/fromFile';
 

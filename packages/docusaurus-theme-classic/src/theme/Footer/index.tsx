@@ -7,7 +7,7 @@
 
 import React, {type ReactNode} from 'react';
 
-import {useThemeConfig} from '@docusaurus/theme-common';
+import {useThemeConfig} from '@kumodocs/theme-common';
 import FooterLinks from '@theme/Footer/Links';
 import FooterLogo from '@theme/Footer/Logo';
 import FooterCopyright from '@theme/Footer/Copyright';

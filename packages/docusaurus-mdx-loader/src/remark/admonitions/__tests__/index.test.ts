@@ -14,7 +14,7 @@ import {read} from 'to-vfile';
 import preprocessor from '../../../preprocessor';
 import plugin, {DefaultAdmonitionOptions} from '../index';
 import type {AdmonitionOptions} from '../index';
-import type {MarkdownConfig} from '@docusaurus/types';
+import type {MarkdownConfig} from '@kumodocs/types';
 
 const processFixture = async (
   name: string,

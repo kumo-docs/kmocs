@@ -13,4 +13,4 @@
 // TODO later the mermaid theme should be able to register its MDX component
 // see https://github.com/kumo-docs/kumodocs/pull/7490#issuecomment-1279117288
 
-export {default} from '@docusaurus/Noop';
+export {default} from '@kumodocs/Noop';

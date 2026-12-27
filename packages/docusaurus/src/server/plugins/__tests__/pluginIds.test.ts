@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {ensureUniquePluginInstanceIds} from '../pluginIds';
-import type {InitializedPlugin} from '@docusaurus/types';
+import type {InitializedPlugin} from '@kumodocs/types';
 
 function createTestPlugin(name: string, id?: string) {
   return {

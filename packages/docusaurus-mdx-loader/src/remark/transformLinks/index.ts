@@ -16,9 +16,9 @@ import {
   parseURLOrPath,
   canParseURLOrPath,
   parseLocalURLPath,
-} from '@docusaurus/utils';
-import logger from '@docusaurus/logger';
-import {fs} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import logger from '@kumodocs/logger';
+import {fs} from '@kumodocs/fs';
 import {
   assetRequireAttributeValue,
   formatNodePositionExtraMessage,
@@ -31,7 +31,7 @@ import type {Link, Root} from 'mdast';
 import type {
   MarkdownConfig,
   OnBrokenMarkdownLinksFunction,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 export type PluginOptions = {
   staticDirs: string[];

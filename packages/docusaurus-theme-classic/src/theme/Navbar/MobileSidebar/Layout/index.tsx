@@ -7,8 +7,8 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import {useNavbarSecondaryMenu} from '@docusaurus/theme-common/internal';
-import {ThemeClassNames} from '@docusaurus/theme-common';
+import {useNavbarSecondaryMenu} from '@kumodocs/theme-common/internal';
+import {ThemeClassNames} from '@kumodocs/theme-common';
 import type {Props} from '@theme/Navbar/MobileSidebar/Layout';
 
 function NavbarMobileSidebarPanel({

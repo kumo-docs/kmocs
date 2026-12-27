@@ -7,8 +7,8 @@
 
 import {createContext, useContext} from 'react';
 import type {ReactNode} from 'react';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import useRouteContext from '@docusaurus/useRouteContext';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import useRouteContext from '@kumodocs/useRouteContext';
 import {ReactContextError} from './reactUtils';
 
 type TitleFormatterParams = {

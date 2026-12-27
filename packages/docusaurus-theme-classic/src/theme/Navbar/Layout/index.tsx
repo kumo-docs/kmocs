@@ -7,12 +7,12 @@
 
 import type {ComponentProps, ReactNode} from 'react';
 import clsx from 'clsx';
-import {ThemeClassNames, useThemeConfig} from '@docusaurus/theme-common';
+import {ThemeClassNames, useThemeConfig} from '@kumodocs/theme-common';
 import {
   useHideableNavbar,
   useNavbarMobileSidebar,
-} from '@docusaurus/theme-common/internal';
-import {translate} from '@docusaurus/Translate';
+} from '@kumodocs/theme-common/internal';
+import {translate} from '@kumodocs/Translate';
 import NavbarMobileSidebar from '@theme/Navbar/MobileSidebar';
 import type {Props} from '@theme/Navbar/Layout';
 

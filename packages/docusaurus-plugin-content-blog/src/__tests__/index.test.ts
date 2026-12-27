@@ -7,9 +7,9 @@
 
 import {describe, expect, it, vi} from 'vitest';
 import * as path from 'node:path';
-import {normalizePluginOptions} from '@docusaurus/utils-validation';
-import {posixPath, getLocaleConfig, TEST_VCS} from '@docusaurus/utils';
-import {DEFAULT_FUTURE_CONFIG} from '@docusaurus/core/src/server/configValidation';
+import {normalizePluginOptions} from '@kumodocs/utils-validation';
+import {posixPath, getLocaleConfig, TEST_VCS} from '@kumodocs/utils';
+import {DEFAULT_FUTURE_CONFIG} from '@kumodocs/core/src/server/configValidation';
 import {fromPartial} from '@total-typescript/shoehorn';
 import pluginContentBlog from '../index';
 import {validateOptions} from '../options';
@@ -20,13 +20,13 @@ import type {
   Validate,
   MarkdownConfig,
   I18nLocaleConfig,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 import type {
   BlogPost,
   Options,
   PluginOptions,
   EditUrlFunction,
-} from '@docusaurus/plugin-content-blog';
+} from '@kumodocs/plugin-content-blog';
 
 async function getFileCreationDate(filePath: string): Promise<Date> {
   return new Date((await TEST_VCS.getFileCreationInfo(filePath))!.timestamp);

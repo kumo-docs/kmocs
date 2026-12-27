@@ -6,9 +6,9 @@
  */
 
 import type {ReactNode} from 'react';
-import Translate from '@docusaurus/Translate';
-import {ThemeClassNames} from '@docusaurus/theme-common';
-import {useDateTimeFormat} from '@docusaurus/theme-common/internal';
+import Translate from '@kumodocs/Translate';
+import {ThemeClassNames} from '@kumodocs/theme-common';
+import {useDateTimeFormat} from '@kumodocs/theme-common/internal';
 import type {Props} from '@theme/LastUpdated';
 
 function LastUpdatedAtDate({
@@ -87,7 +87,7 @@ export default function LastUpdated({
       </Translate>
       {process.env.NODE_ENV === 'development' && (
         <div>
-          {/* eslint-disable-next-line @docusaurus/no-untranslated-text */}
+          {/* eslint-disable-next-line @kumodocs/no-untranslated-text */}
           <small> (Simulated during dev for better perf)</small>
         </div>
       )}

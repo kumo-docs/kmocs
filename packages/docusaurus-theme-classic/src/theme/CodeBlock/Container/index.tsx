@@ -7,8 +7,8 @@
 
 import type {ComponentProps, ReactNode} from 'react';
 import clsx from 'clsx';
-import {ThemeClassNames, usePrismTheme} from '@docusaurus/theme-common';
-import {getPrismCssVariables} from '@docusaurus/theme-common/internal';
+import {ThemeClassNames, usePrismTheme} from '@kumodocs/theme-common';
+import {getPrismCssVariables} from '@kumodocs/theme-common/internal';
 import styles from './styles.module.css';
 
 export default function CodeBlockContainer<T extends 'div' | 'pre'>({

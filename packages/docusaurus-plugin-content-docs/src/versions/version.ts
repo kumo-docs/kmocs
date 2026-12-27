@@ -6,7 +6,7 @@
  */
 
 import path from 'node:path';
-import {getContentPathList, normalizeUrl, posixPath} from '@docusaurus/utils';
+import {getContentPathList, normalizeUrl, posixPath} from '@kumodocs/utils';
 import {CURRENT_VERSION_NAME} from '../constants';
 import {validateVersionsOptions} from './validation';
 import {
@@ -18,13 +18,13 @@ import {createSidebarsUtils} from '../sidebars/utils';
 import {getCategoryGeneratedIndexMetadataList} from '../categoryGeneratedIndex';
 import {addDocNavigation} from '../docs';
 import type {FullVersion} from '../types';
-import type {LoadContext} from '@docusaurus/types';
+import type {LoadContext} from '@kumodocs/types';
 import type {
   LoadedVersion,
   PluginOptions,
   VersionBanner,
   VersionMetadata,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 
 export type VersionContext = {
   /** The version name to get banner of. */

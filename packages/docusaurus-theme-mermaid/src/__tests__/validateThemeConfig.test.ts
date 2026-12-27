@@ -10,8 +10,8 @@ import {
   validateThemeConfig,
   DEFAULT_THEME_CONFIG,
 } from '../validateThemeConfig';
-import type {Joi} from '@docusaurus/utils-validation';
-import type {ThemeConfig, UserThemeConfig} from '@docusaurus/theme-mermaid';
+import type {Joi} from '@kumodocs/utils-validation';
+import type {ThemeConfig, UserThemeConfig} from '@kumodocs/theme-mermaid';
 
 function testValidateThemeConfig(themeConfig: UserThemeConfig) {
   function validate(

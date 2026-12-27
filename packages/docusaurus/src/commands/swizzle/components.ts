@@ -7,9 +7,9 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
-import {posixPath} from '@docusaurus/utils';
-import {fs, pathExists} from '@docusaurus/fs';
+import logger from '@kumodocs/logger';
+import {posixPath} from '@kumodocs/utils';
+import {fs, pathExists} from '@kumodocs/fs';
 import {askComponentName} from './prompts';
 import {findClosestValue, findStringIgnoringCase} from './common';
 import {helpTables, themeComponentsTable} from './tables';
@@ -19,7 +19,7 @@ import type {
   SwizzleActionStatus,
   SwizzleComponentConfig,
   SwizzleConfig,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 export type ThemeComponents = {
   themeName: string;

@@ -6,7 +6,7 @@
  */
 
 import path from 'node:path';
-import type {LoadedPlugin} from '@docusaurus/types';
+import type {LoadedPlugin} from '@kumodocs/types';
 
 /**
  * Runs the `getClientModules` lifecycle. The returned file paths are all

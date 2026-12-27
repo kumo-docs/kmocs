@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {Plugin} from '@docusaurus/types';
+import type {Plugin} from '@kumodocs/types';
 
 export default function themeMermaid(): Plugin<void> {
   return {

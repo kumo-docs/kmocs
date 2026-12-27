@@ -15,9 +15,9 @@ import React, {
 import {
   useVersions,
   useDocsPreferredVersion,
-} from '@docusaurus/plugin-content-docs/client';
-import Translate from '@docusaurus/Translate';
-import Link from '@docusaurus/Link';
+} from '@kumodocs/plugin-content-docs/client';
+import Translate from '@kumodocs/Translate';
+import Link from '@kumodocs/Link';
 import CodeBlock from '@theme/CodeBlock';
 import versions from '@site/versions.json';
 
@@ -43,7 +43,7 @@ export function VersionsProvider({children}: {children: ReactNode}): ReactNode {
     };
   }, []);
   useEffect(() => {
-    fetch('https://registry.npmjs.org/@docusaurus/core')
+    fetch('https://registry.npmjs.org/@kumodocs/core')
       .then((res) => res.json())
       .then(
         (data: {versions: string[]; time: {[versionName: string]: string}}) => {
@@ -144,10 +144,10 @@ export function PackageJSONDiff(): ReactNode {
   const stableVersion = useStableVersion();
   return (
     <CodeBlock language="diff">
-      {`-  "@docusaurus/core": "^${stableVersion}",
--  "@docusaurus/preset-classic": "^${stableVersion}",
-+  "@docusaurus/core": "${canaryVersion}",
-+  "@docusaurus/preset-classic": "${canaryVersion}",
+      {`-  "@kumodocs/core": "^${stableVersion}",
+-  "@kumodocs/preset-classic": "^${stableVersion}",
++  "@kumodocs/core": "${canaryVersion}",
++  "@kumodocs/preset-classic": "${canaryVersion}",
 `}
     </CodeBlock>
   );

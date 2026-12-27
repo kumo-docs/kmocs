@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/monorepo-scripts",
-  "version": "4.0.0",
+  "name": "@kumodocs/monorepo-scripts",
+  "version": "0.5.0",
   "description": "Scripts used in various places of Docusaurus maintenance",
   "private": true,
   "license": "MIT",
@@ -10,8 +10,8 @@
     "format-gitignored-files": "formatGitignoredFiles.js"
   },
   "dependencies": {
-    "@docusaurus/fs": "workspace:*",
-    "@docusaurus/logger": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
     "commander": "catalog:",
     "image-size": "catalog:",
     "js-yaml": "catalog:",

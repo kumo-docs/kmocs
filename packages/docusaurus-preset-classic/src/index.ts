@@ -10,7 +10,7 @@ import type {
   LoadContext,
   PluginConfig,
   PluginOptions,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 import type {Options, ThemeConfig} from './options';
 
 function makePluginConfig(
@@ -46,17 +46,17 @@ export default function preset(
   } = opts;
 
   const themes: PluginConfig[] = [];
-  themes.push(makePluginConfig('@docusaurus/theme-classic', theme));
+  themes.push(makePluginConfig('@kumodocs/theme-classic', theme));
   if (algolia) {
-    themes.push(require.resolve('@docusaurus/theme-search-algolia'));
+    themes.push(require.resolve('@kumodocs/theme-search-algolia'));
   }
   // TODO Docusaurus v5: remove
   if ('googleAnalytics' in opts || 'googleAnalytics' in themeConfig) {
     throw new Error(
       `In Docusaurus v4, the Google Analytics plugin has been removed.
 You can now use either:
-- @docusaurus/plugin-google-gtag - presetOptions.gtag
-- @docusaurus/plugin-google-tag-manager - presetOptions.googleTagManager
+- @kumodocs/plugin-google-gtag - presetOptions.gtag
+- @kumodocs/plugin-google-tag-manager - presetOptions.googleTagManager
 
 See also: https://github.com/kumo-docs/kumodocs/issues/7221`,
     );
@@ -66,41 +66,35 @@ See also: https://github.com/kumo-docs/kumodocs/issues/7221`,
 
   if (cssCascadeLayers !== false) {
     plugins.push(
-      makePluginConfig(
-        '@docusaurus/plugin-css-cascade-layers',
-        cssCascadeLayers,
-      ),
+      makePluginConfig('@kumodocs/plugin-css-cascade-layers', cssCascadeLayers),
     );
   }
 
   if (docs !== false) {
-    plugins.push(makePluginConfig('@docusaurus/plugin-content-docs', docs));
+    plugins.push(makePluginConfig('@kumodocs/plugin-content-docs', docs));
   }
   if (blog !== false) {
-    plugins.push(makePluginConfig('@docusaurus/plugin-content-blog', blog));
+    plugins.push(makePluginConfig('@kumodocs/plugin-content-blog', blog));
   }
   if (pages !== false) {
-    plugins.push(makePluginConfig('@docusaurus/plugin-content-pages', pages));
+    plugins.push(makePluginConfig('@kumodocs/plugin-content-pages', pages));
   }
   if (debug || (debug === undefined && !isProd)) {
-    plugins.push(require.resolve('@docusaurus/plugin-debug'));
+    plugins.push(require.resolve('@kumodocs/plugin-debug'));
   }
   if (gtag) {
-    plugins.push(makePluginConfig('@docusaurus/plugin-google-gtag', gtag));
+    plugins.push(makePluginConfig('@kumodocs/plugin-google-gtag', gtag));
   }
   if (googleTagManager) {
     plugins.push(
-      makePluginConfig(
-        '@docusaurus/plugin-google-tag-manager',
-        googleTagManager,
-      ),
+      makePluginConfig('@kumodocs/plugin-google-tag-manager', googleTagManager),
     );
   }
   if (sitemap !== false && (isProd || debug)) {
-    plugins.push(makePluginConfig('@docusaurus/plugin-sitemap', sitemap));
+    plugins.push(makePluginConfig('@kumodocs/plugin-sitemap', sitemap));
   }
   if (svgr !== false) {
-    plugins.push(makePluginConfig('@docusaurus/plugin-svgr', svgr));
+    plugins.push(makePluginConfig('@kumodocs/plugin-svgr', svgr));
   }
   if (Object.keys(rest).length > 0) {
     throw new Error(

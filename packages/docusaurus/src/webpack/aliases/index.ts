@@ -7,15 +7,10 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import {
-  THEME_PATH,
-  fileToPath,
-  posixPath,
-  normalizeUrl,
-} from '@docusaurus/utils';
-import {glob} from '@docusaurus/glob';
-import {fs, pathExists} from '@docusaurus/fs';
-import type {LoadedPlugin} from '@docusaurus/types';
+import {THEME_PATH, fileToPath, posixPath, normalizeUrl} from '@kumodocs/utils';
+import {glob} from '@kumodocs/glob';
+import {fs, pathExists} from '@kumodocs/fs';
+import type {LoadedPlugin} from '@kumodocs/types';
 
 /**
  * Aliases used for Webpack resolution (useful for implementing swizzling)
@@ -134,7 +129,7 @@ export function loadThemeAliases({
 }
 
 /**
- * Note: a `@docusaurus` alias would also catch `@docusaurus/theme-common`, so
+ * Note: a `@kumodocs` alias would also catch `@kumodocs/theme-common`, so
  * instead of naively aliasing this to `client/exports`, we use fine-grained
  * aliases instead.
  */
@@ -151,7 +146,7 @@ export async function loadDocusaurusAliases(): Promise<ThemeAliases> {
         fileName,
         path.extname(fileName),
       );
-      const aliasName = `@docusaurus/${fileNameWithoutExtension}`;
+      const aliasName = `@kumodocs/${fileNameWithoutExtension}`;
       aliases[aliasName] = path.resolve(dirPath, fileName);
     });
 

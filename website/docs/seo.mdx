@@ -115,7 +115,7 @@ For JSX pages, you can use the Docusaurus [`<Head>`](docusaurus-core.mdx#head) c
 ```jsx title="my-react-page.jsx"
 import React from 'react';
 import Layout from '@theme/Layout';
-import Head from '@docusaurus/Head';
+import Head from '@kumodocs/Head';
 
 export default function page() {
   return (
@@ -193,7 +193,7 @@ To prevent a single page from being indexed, use `<meta name="robots" content="n
 
 ## Sitemap file {/* #sitemap-file */}
 
-Docusaurus provides the [`@docusaurus/plugin-sitemap`](./api/plugins/plugin-sitemap.mdx) plugin, which is shipped with `preset-classic` by default. It autogenerates a `sitemap.xml` file which will be available at `https://example.com/[baseUrl]/sitemap.xml` after the production build. This sitemap metadata helps search engine crawlers crawl your site more accurately.
+Docusaurus provides the [`@kumodocs/plugin-sitemap`](./api/plugins/plugin-sitemap.mdx) plugin, which is shipped with `preset-classic` by default. It autogenerates a `sitemap.xml` file which will be available at `https://example.com/[baseUrl]/sitemap.xml` after the production build. This sitemap metadata helps search engine crawlers crawl your site more accurately.
 
 :::tip
 

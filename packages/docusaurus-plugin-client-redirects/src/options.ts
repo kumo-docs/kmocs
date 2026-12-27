@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {Joi, PathnameSchema} from '@docusaurus/utils-validation';
-import type {OptionValidationContext} from '@docusaurus/types';
+import {Joi, PathnameSchema} from '@kumodocs/utils-validation';
+import type {OptionValidationContext} from '@kumodocs/types';
 
 export type RedirectOption = {
   /** Pathname of an existing Docusaurus page */

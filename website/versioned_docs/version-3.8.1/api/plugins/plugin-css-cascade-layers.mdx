@@ -1,6 +1,6 @@
 ---
 sidebar_position: 9
-slug: /api/plugins/@docusaurus/plugin-css-cascade-layers
+slug: /api/plugins/@kumodocs/plugin-css-cascade-layers
 ---
 
 # 📦 plugin-css-cascade-layers
@@ -29,12 +29,12 @@ To use this plugin properly, it's recommended to have a solid understanding of [
 ## Installation {/* #installation */}
 
 ```bash npm2yarn
-npm install --save @docusaurus/plugin-css-cascade-layers
+npm install --save @kumodocs/plugin-css-cascade-layers
 ```
 
 :::tip
 
-If you use the preset `@docusaurus/preset-classic`, this plugin is automatically configured for you with the [`siteConfig.future.v4.useCssCascadeLayers`](../docusaurus.config.js.mdx#future) flag.
+If you use the preset `@kumodocs/preset-classic`, this plugin is automatically configured for you with the [`siteConfig.future.v4.useCssCascadeLayers`](../docusaurus.config.js.mdx#future) flag.
 
 :::
 
@@ -89,7 +89,7 @@ const options = {
     'docusaurus.infima': (filePath) =>
       filePath.includes('/node_modules/infima/dist'),
     'docusaurus.theme-classic': (filePath) =>
-      filePath.includes('/node_modules/@docusaurus/theme-classic/lib'),
+      filePath.includes('/node_modules/@kumodocs/theme-classic/lib'),
   },
 };
 ```

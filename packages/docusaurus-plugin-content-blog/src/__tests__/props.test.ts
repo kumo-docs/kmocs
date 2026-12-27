@@ -8,7 +8,7 @@
 import {describe, expect, it} from 'vitest';
 import {fromPartial} from '@total-typescript/shoehorn';
 import {toBlogSidebarProp, toTagsProp} from '../props';
-import type {BlogPost} from '@docusaurus/plugin-content-blog';
+import type {BlogPost} from '@kumodocs/plugin-content-blog';
 
 describe('toTagsProp', () => {
   type Tags = Parameters<typeof toTagsProp>[0]['blogTags'];

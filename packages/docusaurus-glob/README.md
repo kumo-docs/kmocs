@@ -1,4 +1,4 @@
-# `@docusaurus/glob`
+# `@kumodocs/glob`
 
 File globbing, glob matching and file watching utilities for Docusaurus packages.
 

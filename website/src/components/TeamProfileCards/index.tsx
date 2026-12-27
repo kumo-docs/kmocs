@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import Translate from '@docusaurus/Translate';
-import Link from '@docusaurus/Link';
+import Translate from '@kumodocs/Translate';
+import Link from '@kumodocs/Link';
 import Heading from '@theme/Heading';
 
 function WebsiteLink({to, children}: {to: string; children?: ReactNode}) {
@@ -152,7 +152,7 @@ export function HonoraryAlumniTeamRow(): ReactNode {
         githubUrl="https://github.com/endiliey"
         xUrl="https://x.com/endiliey">
         <Translate id="team.profile.Endilie Yacop Sucipto.body">
-          Maintainer @docusaurus · 🔥🔥🔥
+          Maintainer @kumodocs · 🔥🔥🔥
         </Translate>
       </TeamProfileCardCol>
       <TeamProfileCardCol

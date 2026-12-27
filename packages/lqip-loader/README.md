@@ -1,11 +1,11 @@
-# `@docusaurus/lqip-loader`
+# `@kumodocs/lqip-loader`
 
 Low Quality Image Placeholders (LQIP) loader for webpack.
 
 ## Installation
 
 ```bash
-npm install --save-dev @docusaurus/lqip-loader
+npm install --save-dev @kumodocs/lqip-loader
 ```
 
 ## Example
@@ -24,7 +24,7 @@ The LQIP loader must be chained after a loader exporting the image URL as a JS m
   // Loaders produce a JS module, not an asset
   type: 'javascript/auto',
   use: [
-    '@docusaurus/lqip-loader',
+    '@kumodocs/lqip-loader',
     {
       loader: '@docusaurus/responsive-loader',
       options: {

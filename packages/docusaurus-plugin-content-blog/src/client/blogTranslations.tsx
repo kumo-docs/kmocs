@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import Translate, {translate} from '@docusaurus/Translate';
-import {usePluralForm} from '@docusaurus/theme-common';
+import Translate, {translate} from '@kumodocs/Translate';
+import {usePluralForm} from '@kumodocs/theme-common';
 
 // Only used locally
 function useBlogPostsPlural(): (count: number) => string {

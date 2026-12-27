@@ -6,7 +6,7 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {updateTranslationFileMessages} from '@docusaurus/utils';
+import {updateTranslationFileMessages} from '@kumodocs/utils';
 import {CURRENT_VERSION_NAME} from '../constants';
 import {
   getLoadedContentTranslationFiles,
@@ -17,7 +17,7 @@ import type {
   DocMetadataBase,
   LoadedContent,
   LoadedVersion,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 import type {Sidebar} from '../sidebars/types';
 
 function createSampleDoc(

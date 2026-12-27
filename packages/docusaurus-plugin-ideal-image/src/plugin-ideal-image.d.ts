@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-/// <reference types="@docusaurus/module-type-aliases" />
+/// <reference types="@kumodocs/module-type-aliases" />
 
-declare module '@docusaurus/plugin-ideal-image' {
+declare module '@kumodocs/plugin-ideal-image' {
   export type PluginOptions = {
     /**
      * Filename template for output files.

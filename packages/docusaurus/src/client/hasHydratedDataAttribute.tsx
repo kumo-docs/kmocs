@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import Head from '@docusaurus/Head';
-import useIsBrowser from '@docusaurus/useIsBrowser';
+import Head from '@kumodocs/Head';
+import useIsBrowser from '@kumodocs/useIsBrowser';
 
 // See https://github.com/kumo-docs/kumodocs/pull/9256
 // Docusaurus adds a <html data-has-hydrated="true"> after hydration

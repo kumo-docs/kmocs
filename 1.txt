@@ -1,0 +1,80 @@
+📦 @kumodocs/infima@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/infima@0.5.0 (dry run)
+📦 @kumodocs/remark-plugin-npm2yarn@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/remark-plugin-npm2yarn@0.5.0 (dry run)
+📦 @kumodocs/tsconfig@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/tsconfig@0.5.0 (dry run)
+📦 @kumodocs/types@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/types@0.5.0 (dry run)
+📦 @kumodocs/eslint-plugin@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/eslint-plugin@0.5.0 (dry run)
+📦 stylelint-copyright@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing stylelint-copyright@0.5.0 (dry run)
+📦 @kumodocs/logger@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/logger@0.5.0 (dry run)
+📦 @kumodocs/module-type-aliases@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/module-type-aliases@0.5.0 (dry run)
+📦 @kumodocs/utils-common@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/utils-common@0.5.0 (dry run)
+📦 @kumodocs/fs@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/fs@0.5.0 (dry run)
+📦 @kumodocs/lqip-loader@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/lqip-loader@0.5.0 (dry run)
+📦 create-docusaurus@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing create-docusaurus@0.5.0 (dry run)
+📦 @kumodocs/glob@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/glob@0.5.0 (dry run)
+📦 @kumodocs/utils@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/utils@0.5.0 (dry run)
+📦 @kumodocs/babel@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/babel@0.5.0 (dry run)
+📦 @kumodocs/utils-validation@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/utils-validation@0.5.0 (dry run)
+📦 @kumodocs/bundler@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/bundler@0.5.0 (dry run)
+📦 @kumodocs/theme-translations@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/theme-translations@0.5.0 (dry run)
+📦 @kumodocs/mdx-loader@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/mdx-loader@0.5.0 (dry run)
+📦 @kumodocs/core@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/core@0.5.0 (dry run)
+📦 @kumodocs/plugin-client-redirects@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-client-redirects@0.5.0 (dry run)
+📦 @kumodocs/plugin-content-pages@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-content-pages@0.5.0 (dry run)
+📦 @kumodocs/plugin-css-cascade-layers@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-css-cascade-layers@0.5.0 (dry run)
+📦 @kumodocs/plugin-debug@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-debug@0.5.0 (dry run)
+📦 @kumodocs/plugin-google-gtag@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-google-gtag@0.5.0 (dry run)
+📦 @kumodocs/plugin-google-tag-manager@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-google-tag-manager@0.5.0 (dry run)
+📦 @kumodocs/plugin-ideal-image@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-ideal-image@0.5.0 (dry run)
+📦 @kumodocs/plugin-rsdoctor@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-rsdoctor@0.5.0 (dry run)
+📦 @kumodocs/plugin-sitemap@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-sitemap@0.5.0 (dry run)
+📦 @kumodocs/plugin-svgr@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-svgr@0.5.0 (dry run)
+📦 @kumodocs/plugin-vercel-analytics@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-vercel-analytics@0.5.0 (dry run)
+📦 @kumodocs/theme-common@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/theme-common@0.5.0 (dry run)
+📦 @kumodocs/plugin-content-blog@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-content-blog@0.5.0 (dry run)
+📦 @kumodocs/plugin-content-docs@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-content-docs@0.5.0 (dry run)
+📦 @kumodocs/plugin-pwa@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/plugin-pwa@0.5.0 (dry run)
+📦 @kumodocs/theme-mermaid@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/theme-mermaid@0.5.0 (dry run)
+📦 @kumodocs/theme-classic@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/theme-classic@0.5.0 (dry run)
+📦 @kumodocs/theme-live-codeblock@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/theme-live-codeblock@0.5.0 (dry run)
+📦 @kumodocs/theme-search-algolia@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/theme-search-algolia@0.5.0 (dry run)
+📦 @kumodocs/preset-classic@0.5.0 → https://registry.npmjs.org/
+[WARN] Skip publishing @kumodocs/preset-classic@0.5.0 (dry run)

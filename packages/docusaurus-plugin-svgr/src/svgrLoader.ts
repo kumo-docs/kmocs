@@ -11,7 +11,7 @@ import {
   findAssetRule,
   posixPath,
   simpleHash,
-} from '@docusaurus/utils';
+} from '@kumodocs/utils';
 
 import type {SVGRConfig, SVGOConfig} from './options';
 import type {Configuration, RuleSetRule} from 'webpack';

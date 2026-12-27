@@ -7,7 +7,7 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import Translate from '@docusaurus/Translate';
+import Translate from '@kumodocs/Translate';
 import {sortedUsers, type User} from '@site/src/data/users';
 import Heading from '@theme/Heading';
 import FavoriteIcon from '../FavoriteIcon';

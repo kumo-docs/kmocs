@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import Translate from '@docusaurus/Translate';
+import Translate from '@kumodocs/Translate';
 
 export function UnlistedBannerTitle(): ReactNode {
   return (

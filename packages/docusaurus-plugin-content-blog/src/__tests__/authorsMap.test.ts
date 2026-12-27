@@ -13,7 +13,7 @@ import {
   getAuthorsMap,
   validateAuthorsMapInput,
 } from '../authorsMap';
-import type {AuthorsMap} from '@docusaurus/plugin-content-blog';
+import type {AuthorsMap} from '@kumodocs/plugin-content-blog';
 
 describe('checkAuthorsMapPermalinkCollisions', () => {
   it('do not throw when permalinks are unique', () => {

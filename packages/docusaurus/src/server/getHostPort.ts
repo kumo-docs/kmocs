@@ -7,9 +7,9 @@
 
 import {exec} from 'node:child_process';
 import {promisify} from 'node:util';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import detect from 'detect-port';
-import {DEFAULT_PORT} from '@docusaurus/utils';
+import {DEFAULT_PORT} from '@kumodocs/utils';
 import prompts from 'prompts';
 
 const execAsync = promisify(exec);

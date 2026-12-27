@@ -7,10 +7,10 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
-import {normalizeUrl} from '@docusaurus/utils';
+import logger from '@kumodocs/logger';
+import {normalizeUrl} from '@kumodocs/utils';
 
-import {pathExists, outputFile} from '@docusaurus/fs';
+import {pathExists, outputFile} from '@kumodocs/fs';
 import createRedirectPageContent from './createRedirectPageContent';
 
 import type {PluginContext, RedirectItem} from './types';

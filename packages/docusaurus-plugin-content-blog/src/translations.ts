@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {TranslationFile} from '@docusaurus/types';
-import type {PluginOptions, BlogContent} from '@docusaurus/plugin-content-blog';
+import type {TranslationFile} from '@kumodocs/types';
+import type {PluginOptions, BlogContent} from '@kumodocs/plugin-content-blog';
 
 export function getTranslationFiles(options: PluginOptions): TranslationFile[] {
   return [

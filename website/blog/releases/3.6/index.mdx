@@ -75,7 +75,7 @@ This new infrastructure is a breaking change, but it is opt-in and does not requ
 Before using Docusaurus Faster, add this new package:
 
 ```bash npm2yarn
-npm install @docusaurus/faster
+npm install @kumodocs/faster
 ```
 
 To help you **adopt it incrementally under Docusaurus v3**, we're introducing a set of feature flags that you can activate progressively.
@@ -169,7 +169,7 @@ In [#10588](https://github.com/facebook/docusaurus/pull/10588), we created a Doc
 
 ![Loader timeline example](./img/rsdoctor.jpg)
 
-To use it, install the new [`@docusaurus/plugin-rsdoctor`](/docs/api/plugins/@docusaurus/plugin-rsdoctor) package, and then use the plugin in your config:
+To use it, install the new [`@kumodocs/plugin-rsdoctor`](/docs/api/plugins/@kumodocs/plugin-rsdoctor) package, and then use the plugin in your config:
 
 ```ts title="docusaurus.config.js"
 export default {
@@ -231,7 +231,7 @@ Other notable changes include:
 - [#10600](https://github.com/facebook/docusaurus/pull/10600): `docusaurus build` and `docusaurus deploy` now support multiple `--locale` CLI args.
 - [#10454](https://github.com/facebook/docusaurus/pull/10454): `docusaurus-remark-plugin-npm2yarn` upgrades to [`npm-to-yarn` v3](https://github.com/nebrelbug/npm-to-yarn/releases/tag/v3.0.0) and can convert `npx` commands.
 - [#10612](https://github.com/facebook/docusaurus/pull/10612): Canary releases will use `3.5.2-canary-<number>` instead of `0.0.0-canary-<number>` to respect plugins `peerDependency` constraints.
-- [#10547](https://github.com/facebook/docusaurus/pull/10547): `@docusaurus/tsconfig` upgrades to `target: 'es2022'`.
+- [#10547](https://github.com/facebook/docusaurus/pull/10547): `@kumodocs/tsconfig` upgrades to `target: 'es2022'`.
 - [#10514](https://github.com/facebook/docusaurus/pull/10514): Remove `babel.config.js` from Docusaurus init templates to discourage customizing Babel.
 
 Check the **[3.6.0 changelog entry](/changelog/3.6.0)** for an exhaustive list of changes.

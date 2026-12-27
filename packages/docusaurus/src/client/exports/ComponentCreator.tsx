@@ -12,7 +12,7 @@ import registry from '@generated/registry';
 import Loading from '@theme/Loading';
 import flat from '../flat';
 import {RouteContextProvider} from '../routeContext';
-import type {RouteContext} from '@docusaurus/types';
+import type {RouteContext} from '@kumodocs/types';
 
 export default function ComponentCreator(
   path: string,

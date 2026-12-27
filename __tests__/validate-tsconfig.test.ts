@@ -6,9 +6,9 @@
  */
 
 import {describe, it} from 'vitest';
-import {glob} from '@docusaurus/glob';
-import {Joi} from '@docusaurus/utils-validation';
-import {readJSON} from '@docusaurus/fs';
+import {glob} from '@kumodocs/glob';
+import {Joi} from '@kumodocs/utils-validation';
+import {readJSON} from '@kumodocs/fs';
 
 type TsconfigFile = {
   file: string;

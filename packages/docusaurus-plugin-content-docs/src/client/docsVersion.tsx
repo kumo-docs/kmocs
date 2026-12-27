@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import useRouteContext from '@docusaurus/useRouteContext';
-import type {PropVersionMetadata} from '@docusaurus/plugin-content-docs';
+import useRouteContext from '@kumodocs/useRouteContext';
+import type {PropVersionMetadata} from '@kumodocs/plugin-content-docs';
 
 /**
  * Gets the version metadata of the current doc page.

@@ -3,7 +3,7 @@
 These example projects are generated with the init CLI:
 
 ```bash
-npx @docusaurus/init@latest init examples/<templateName> <templateName>`
+npx @kumodocs/init@latest init examples/<templateName> <templateName>`
 ```
 
 You can run them in CodeSandbox:

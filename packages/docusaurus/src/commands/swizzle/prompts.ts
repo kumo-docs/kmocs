@@ -5,11 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import prompts, {type Choice} from 'prompts';
 import {actionStatusSuffix, PartiallySafeHint} from './common';
 import type {ThemeComponents} from './components';
-import type {SwizzleAction, SwizzleComponentConfig} from '@docusaurus/types';
+import type {SwizzleAction, SwizzleComponentConfig} from '@kumodocs/types';
 
 const ExitTitle = logger.yellow('[Exit]');
 

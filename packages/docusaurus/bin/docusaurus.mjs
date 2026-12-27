@@ -9,8 +9,8 @@
 // @ts-check
 
 import {inspect} from 'node:util';
-import {logger} from '@docusaurus/logger';
-import {DOCUSAURUS_VERSION} from '@docusaurus/utils';
+import {logger} from '@kumodocs/logger';
+import {DOCUSAURUS_VERSION} from '@kumodocs/utils';
 import {runCLI} from '../lib/index.js';
 import beforeCli from './beforeCli.mjs';
 

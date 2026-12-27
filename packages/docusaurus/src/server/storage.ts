@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {normalizeUrl, simpleHash} from '@docusaurus/utils';
-import {addTrailingSlash} from '@docusaurus/utils-common';
-import type {DocusaurusConfig, SiteStorage} from '@docusaurus/types';
+import {normalizeUrl, simpleHash} from '@kumodocs/utils';
+import {addTrailingSlash} from '@kumodocs/utils-common';
+import type {DocusaurusConfig, SiteStorage} from '@kumodocs/types';
 
 type PartialConfig = Pick<DocusaurusConfig, 'url' | 'baseUrl' | 'storage'>;
 

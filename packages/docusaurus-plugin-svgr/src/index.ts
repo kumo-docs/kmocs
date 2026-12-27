@@ -6,7 +6,7 @@
  */
 
 import {enhanceConfig} from './svgrLoader';
-import type {LoadContext, Plugin} from '@docusaurus/types';
+import type {LoadContext, Plugin} from '@kumodocs/types';
 import type {PluginOptions, Options} from './options';
 
 export default function pluginSVGR(

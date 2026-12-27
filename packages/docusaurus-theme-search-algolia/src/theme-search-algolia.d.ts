@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-declare module '@docusaurus/theme-search-algolia' {
+declare module '@kumodocs/theme-search-algolia' {
   import type {DeepPartial, Overwrite} from 'utility-types';
 
   import type {DocSearchAIProps, DocSearchAskAi} from '@docsearch/react';

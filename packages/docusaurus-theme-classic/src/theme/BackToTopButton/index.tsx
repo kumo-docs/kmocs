@@ -7,9 +7,9 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import {translate} from '@docusaurus/Translate';
-import {ThemeClassNames} from '@docusaurus/theme-common';
-import {useBackToTopButton} from '@docusaurus/theme-common/internal';
+import {translate} from '@kumodocs/Translate';
+import {ThemeClassNames} from '@kumodocs/theme-common';
+import {useBackToTopButton} from '@kumodocs/theme-common/internal';
 
 import styles from './styles.module.css';
 

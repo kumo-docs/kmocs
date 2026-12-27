@@ -7,7 +7,7 @@
 
 import type {ReactNode} from 'react';
 
-import Head from '@docusaurus/Head';
+import Head from '@kumodocs/Head';
 import type {Props} from '@theme/SearchMetadata';
 
 // Note: we bias toward using Algolia metadata on purpose

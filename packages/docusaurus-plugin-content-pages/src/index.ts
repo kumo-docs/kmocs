@@ -12,19 +12,19 @@ import {
   addTrailingPathSeparator,
   getContentPathList,
   resolveMarkdownLinkPathname,
-} from '@docusaurus/utils';
-import {createAbsoluteFilePathMatcher} from '@docusaurus/glob';
-import {createMDXLoaderRule} from '@docusaurus/mdx-loader';
-import {pathExists} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import {createAbsoluteFilePathMatcher} from '@kumodocs/glob';
+import {createMDXLoaderRule} from '@kumodocs/mdx-loader';
+import {pathExists} from '@kumodocs/fs';
 import {createAllRoutes} from './routes';
 import {createPagesContentPaths, loadPagesContent} from './content';
 import {createContentHelpers} from './contentHelpers';
-import type {LoadContext, Plugin} from '@docusaurus/types';
+import type {LoadContext, Plugin} from '@kumodocs/types';
 import type {
   PluginOptions,
   LoadedContent,
   PageFrontMatter,
-} from '@docusaurus/plugin-content-pages';
+} from '@kumodocs/plugin-content-pages';
 import type {RuleSetRule} from 'webpack';
 
 export default function pluginContentPages(

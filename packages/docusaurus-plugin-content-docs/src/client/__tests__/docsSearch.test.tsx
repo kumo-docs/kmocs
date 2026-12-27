@@ -8,11 +8,11 @@
 import {describe, expect, it} from 'vitest';
 import {renderHook} from '@testing-library/react';
 import {StaticRouter} from 'react-router-dom';
-import {Context} from '@docusaurus/core/src/client/docusaurusContext';
+import {Context} from '@kumodocs/core/src/client/docusaurusContext';
 import {useDocsContextualSearchTags} from '../docsSearch';
 import {DocsPreferredVersionContextProvider} from '../docsPreferredVersion';
 import type {GlobalPluginData, GlobalVersion} from '../index';
-import type {DocusaurusContext} from '@docusaurus/types';
+import type {DocusaurusContext} from '@kumodocs/types';
 
 function testVersion(name: string, data?: Partial<GlobalVersion>) {
   return {name, path: `/docs/${name}`, isLast: false, ...data} as GlobalVersion;

@@ -14,16 +14,16 @@ import {
   AdmonitionsSchema,
   RouteBasePathSchema,
   URISchema,
-} from '@docusaurus/utils-validation';
-import {DEFAULT_PLUGIN_ID} from '@docusaurus/utils';
-import {GlobExcludeDefault} from '@docusaurus/glob';
+} from '@kumodocs/utils-validation';
+import {DEFAULT_PLUGIN_ID} from '@kumodocs/utils';
+import {GlobExcludeDefault} from '@kumodocs/glob';
 import type {
   PluginOptions,
   Options,
   FeedType,
   FeedXSLTOptions,
-} from '@docusaurus/plugin-content-blog';
-import type {OptionValidationContext} from '@docusaurus/types';
+} from '@kumodocs/plugin-content-blog';
+import type {OptionValidationContext} from '@kumodocs/types';
 
 export const DEFAULT_OPTIONS: PluginOptions = {
   id: DEFAULT_PLUGIN_ID,

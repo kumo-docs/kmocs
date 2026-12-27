@@ -14,9 +14,9 @@ import {
   JoiFrontMatter as Joi, // Custom instance for front matter
   URISchema,
   validateFrontMatter,
-} from '@docusaurus/utils-validation';
+} from '@kumodocs/utils-validation';
 import {AuthorSocialsSchema} from './authorsSocials';
-import type {BlogPostFrontMatter} from '@docusaurus/plugin-content-blog';
+import type {BlogPostFrontMatter} from '@kumodocs/plugin-content-blog';
 
 const BlogPostFrontMatterAuthorSchema = Joi.object({
   key: Joi.string(),

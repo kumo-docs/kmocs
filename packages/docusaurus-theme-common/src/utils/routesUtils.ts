@@ -7,7 +7,7 @@
 
 import {useMemo} from 'react';
 import generatedRoutes from '@generated/routes';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
 import type {RouteConfig} from 'react-router-config';
 
 /**

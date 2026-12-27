@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {Config} from '@docusaurus/types';
+import type {Config} from '@kumodocs/types';
 
 export default {
   title: 'TS title',

@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import renderRoutes from '@docusaurus/renderRoutes';
+import renderRoutes from '@kumodocs/renderRoutes';
 import Layout from '@theme/Layout';
 
 import type {Props} from '@theme/DocsRoot';

@@ -6,7 +6,7 @@
  */
 
 import {visit} from 'unist-util-visit';
-import {simpleHash} from '@docusaurus/utils';
+import {simpleHash} from '@kumodocs/utils';
 import type {Transformer} from 'unified';
 import type {FootnoteReference, FootnoteDefinition} from 'mdast';
 

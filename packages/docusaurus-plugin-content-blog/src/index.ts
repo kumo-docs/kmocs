@@ -6,7 +6,7 @@
  */
 
 import path from 'node:path';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import combinePromises from 'combine-promises';
 
 import {
@@ -20,13 +20,10 @@ import {
   getDataFilePath,
   resolveMarkdownLinkPathname,
   getLocaleConfig,
-} from '@docusaurus/utils';
-import {createAbsoluteFilePathMatcher} from '@docusaurus/glob';
-import {
-  getTagsFilePathsToWatch,
-  getTagsFile,
-} from '@docusaurus/utils-validation';
-import {createMDXLoaderItem} from '@docusaurus/mdx-loader';
+} from '@kumodocs/utils';
+import {createAbsoluteFilePathMatcher} from '@kumodocs/glob';
+import {getTagsFilePathsToWatch, getTagsFile} from '@kumodocs/utils-validation';
+import {createMDXLoaderItem} from '@kumodocs/mdx-loader';
 import {
   getBlogTags,
   shouldBeListed,
@@ -42,13 +39,13 @@ import {createAllRoutes} from './routes';
 import {checkAuthorsMapPermalinkCollisions, getAuthorsMap} from './authorsMap';
 import {createContentHelpers} from './contentHelpers';
 import type {BlogContentPaths, BlogMarkdownLoaderOptions} from './types';
-import type {LoadContext, Plugin} from '@docusaurus/types';
+import type {LoadContext, Plugin} from '@kumodocs/types';
 import type {
   PluginOptions,
   Assets,
   BlogTags,
   BlogContent,
-} from '@docusaurus/plugin-content-blog';
+} from '@kumodocs/plugin-content-blog';
 import type {RuleSetRule, RuleSetUseItem} from 'webpack';
 
 const PluginName = 'docusaurus-plugin-content-blog';

@@ -5,10 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {useBaseUrlUtils, type BaseUrlUtils} from '@docusaurus/useBaseUrl';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {useBlogMetadata} from '@docusaurus/plugin-content-blog/client';
-import {applyTrailingSlash} from '@docusaurus/utils-common';
+import {useBaseUrlUtils, type BaseUrlUtils} from '@kumodocs/useBaseUrl';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import {useBlogMetadata} from '@kumodocs/plugin-content-blog/client';
+import {applyTrailingSlash} from '@kumodocs/utils-common';
 import type {Props as BlogListPageStructuredDataProps} from '@theme/BlogListPage/StructuredData';
 import {useBlogPost} from './contexts';
 
@@ -19,11 +19,8 @@ import type {
   Person,
   ImageObject,
 } from 'schema-dts';
-import type {
-  Author,
-  PropBlogPostContent,
-} from '@docusaurus/plugin-content-blog';
-import type {DocusaurusConfig} from '@docusaurus/types';
+import type {Author, PropBlogPostContent} from '@kumodocs/plugin-content-blog';
+import type {DocusaurusConfig} from '@kumodocs/types';
 
 const convertDate = (dateMs: number) => new Date(dateMs).toISOString();
 

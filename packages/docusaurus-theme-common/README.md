@@ -1,3 +1,3 @@
-# `@docusaurus/theme-common`
+# `@kumodocs/theme-common`
 
 Common code for Docusaurus themes.

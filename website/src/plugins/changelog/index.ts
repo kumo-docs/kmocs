@@ -7,12 +7,12 @@
 
 import path from 'node:path';
 import fs from 'node:fs/promises';
-import pluginContentBlog from '@docusaurus/plugin-content-blog';
-import {aliasedSitePath, docuHash, normalizeUrl} from '@docusaurus/utils';
-import {safeGlob} from '@docusaurus/glob';
+import pluginContentBlog from '@kumodocs/plugin-content-blog';
+import {aliasedSitePath, docuHash, normalizeUrl} from '@kumodocs/utils';
+import {safeGlob} from '@kumodocs/glob';
 import {createBlogFiles, toChangelogEntries} from './utils';
 
-export {validateOptions} from '@docusaurus/plugin-content-blog';
+export {validateOptions} from '@kumodocs/plugin-content-blog';
 
 const MonorepoRoot = path.resolve(path.join(__dirname, '../../../..'));
 

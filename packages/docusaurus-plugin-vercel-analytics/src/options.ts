@@ -4,10 +4,10 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import {DEFAULT_PLUGIN_ID} from '@docusaurus/utils';
-import logger from '@docusaurus/logger';
-import {Joi} from '@docusaurus/utils-validation';
-import type {OptionValidationContext} from '@docusaurus/types';
+import {DEFAULT_PLUGIN_ID} from '@kumodocs/utils';
+import logger from '@kumodocs/logger';
+import {Joi} from '@kumodocs/utils-validation';
+import type {OptionValidationContext} from '@kumodocs/types';
 
 export type PluginOptions = {
   id: string;

@@ -7,7 +7,7 @@
 
 import React from 'react';
 import {Context} from '../routeContext';
-import type {PluginRouteContext} from '@docusaurus/types';
+import type {PluginRouteContext} from '@kumodocs/types';
 
 export default function useRouteContext(): PluginRouteContext {
   const context = React.useContext(Context);

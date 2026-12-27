@@ -6,7 +6,7 @@
  */
 
 import _ from 'lodash';
-import {toMessageRelativeFilePath} from '@docusaurus/utils';
+import {toMessageRelativeFilePath} from '@kumodocs/utils';
 import type {
   Sidebars,
   Sidebar,
@@ -23,7 +23,7 @@ import type {
 import type {
   DocMetadataBase,
   PropNavigationLink,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 
 export function isCategoriesShorthand(
   item: SidebarItemConfig,

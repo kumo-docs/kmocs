@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import useGlobalData from '@docusaurus/useGlobalData';
+import useGlobalData from '@kumodocs/useGlobalData';
 import DebugLayout from '@theme/DebugLayout';
 import DebugJsonView from '@theme/DebugJsonView';
 

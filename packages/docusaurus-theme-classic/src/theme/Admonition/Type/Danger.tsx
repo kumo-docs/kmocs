@@ -7,7 +7,7 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import Translate from '@docusaurus/Translate';
+import Translate from '@kumodocs/Translate';
 import type {Props} from '@theme/Admonition/Type/Danger';
 import AdmonitionLayout from '@theme/Admonition/Layout';
 import IconDanger from '@theme/Admonition/Icon/Danger';

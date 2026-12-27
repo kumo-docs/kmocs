@@ -11,18 +11,18 @@ import {
   getCSSExtractPlugin,
   getMinimizers,
   getTargets,
-} from '@docusaurus/bundler';
+} from '@kumodocs/bundler';
 import {
   ASSET_INLINE_MAX_SIZE,
   getAssetRuleUtils,
   hashString,
-} from '@docusaurus/utils';
-import {realpath} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import {realpath} from '@kumodocs/fs';
 import {loadDocusaurusAliases, loadThemeAliases} from './aliases';
 import {BundlerCPUProfilerPlugin} from './plugins/BundlerCPUProfilerPlugin';
 import type {Configuration, RuleSetRule} from 'webpack';
 import type {Configuration as RspackConfiguration} from '@rspack/core';
-import type {ConfigureWebpackUtils, Props} from '@docusaurus/types';
+import type {ConfigureWebpackUtils, Props} from '@kumodocs/types';
 
 const CSS_REGEX = /\.css$/i;
 const CSS_MODULE_REGEX = /\.module\.css$/i;
@@ -222,7 +222,7 @@ export async function createBaseConfig({
         ...themeAliases,
       },
       // This allows you to set a fallback for where Webpack should look for
-      // modules. We want `@docusaurus/core` own dependencies/`node_modules` to
+      // modules. We want `@kumodocs/core` own dependencies/`node_modules` to
       // "win" if there is conflict. Example: if there is core-js@3 in user's
       // own node_modules, but core depends on core-js@2, we should use
       // core-js@2.

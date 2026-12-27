@@ -6,7 +6,7 @@ slug: /docs-multi-instance
 
 # Docs Multi-instance
 
-The `@docusaurus/plugin-content-docs` plugin can support [multi-instance](../../using-plugins.mdx#multi-instance-plugins-and-plugin-ids).
+The `@kumodocs/plugin-content-docs` plugin can support [multi-instance](../../using-plugins.mdx#multi-instance-plugins-and-plugin-ids).
 
 :::note
 
@@ -57,7 +57,7 @@ In this case, you should use the same plugin twice in your site configuration.
 
 :::warning
 
-`@docusaurus/preset-classic` already includes a docs plugin instance for you!
+`@kumodocs/preset-classic` already includes a docs plugin instance for you!
 
 :::
 
@@ -67,7 +67,7 @@ When using the preset:
 export default {
   presets: [
     [
-      '@docusaurus/preset-classic',
+      '@kumodocs/preset-classic',
       {
         docs: {
           // highlight-start
@@ -83,7 +83,7 @@ export default {
   ],
   plugins: [
     [
-      '@docusaurus/plugin-content-docs',
+      '@kumodocs/plugin-content-docs',
       {
         // highlight-start
         id: 'community',
@@ -104,7 +104,7 @@ When not using the preset:
 export default {
   plugins: [
     [
-      '@docusaurus/plugin-content-docs',
+      '@kumodocs/plugin-content-docs',
       {
         // highlight-start
         // id: 'product', // omitted => default instance
@@ -116,7 +116,7 @@ export default {
       },
     ],
     [
-      '@docusaurus/plugin-content-docs',
+      '@kumodocs/plugin-content-docs',
       {
         // highlight-start
         id: 'community',

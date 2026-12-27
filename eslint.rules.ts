@@ -17,13 +17,13 @@ const LodashImportPatterns = ['lodash', 'lodash.**', 'lodash/**'];
 
 // Prevent importing content plugins, usually for coupling reasons
 const ContentPluginsImportPatterns = [
-  '@docusaurus/plugin-content-blog',
-  '@docusaurus/plugin-content-blog/**',
+  '@kumodocs/plugin-content-blog',
+  '@kumodocs/plugin-content-blog/**',
   // TODO fix theme-common => docs dependency issue
-  // '@docusaurus/plugin-content-docs',
-  // '@docusaurus/plugin-content-docs/**',
-  '@docusaurus/plugin-content-pages',
-  '@docusaurus/plugin-content-pages/**',
+  // '@kumodocs/plugin-content-docs',
+  // '@kumodocs/plugin-content-docs/**',
+  '@kumodocs/plugin-content-pages',
+  '@kumodocs/plugin-content-pages/**',
 ];
 
 export default defineConfig(
@@ -185,7 +185,7 @@ export default defineConfig(
           // Ignore certain webpack aliases because they can't be resolved
           ignore: [
             '^@theme',
-            '^@docusaurus',
+            '^@kumodocs',
             '^@generated',
             '^@site',
             '^@testing-utils',
@@ -344,9 +344,9 @@ export default defineConfig(
           varsIgnorePattern: '^_',
         },
       ],
-      '@docusaurus/no-html-links': ERROR,
-      '@docusaurus/prefer-docusaurus-heading': ERROR,
-      '@docusaurus/no-untranslated-text': [
+      '@kumodocs/no-html-links': ERROR,
+      '@kumodocs/prefer-docusaurus-heading': ERROR,
+      '@kumodocs/no-untranslated-text': [
         WARNING,
         {
           ignoredStrings: [
@@ -368,7 +368,7 @@ export default defineConfig(
     },
   },
 
-  // All our file system operations should go through @docusaurus/fs
+  // All our file system operations should go through @kumodocs/fs
   // Declared before other no-restricted-imports configs, which override it
   {
     files: ['packages/*/src/**/*.{js,ts,tsx}', 'packages/*/bin/**/*.{js,mjs}'],
@@ -391,7 +391,7 @@ export default defineConfig(
           ].map((name) => ({
             name,
             message:
-              'Use @docusaurus/fs instead, so that all our file system operations go through it.',
+              'Use @kumodocs/fs instead, so that all our file system operations go through it.',
           })),
         },
       ],
@@ -467,7 +467,7 @@ export default defineConfig(
       'global-require': OFF,
       '@typescript-eslint/no-require-imports': WARNING,
       '@typescript-eslint/no-var-requires': OFF,
-      '@docusaurus/no-untranslated-text': OFF,
+      '@kumodocs/no-untranslated-text': OFF,
     },
   },
   {
@@ -498,7 +498,7 @@ export default defineConfig(
       'website/_dogfooding/**',
     ],
     rules: {
-      '@docusaurus/no-untranslated-text': OFF,
+      '@kumodocs/no-untranslated-text': OFF,
     },
   },
   {
@@ -538,7 +538,7 @@ export default defineConfig(
       'packages/docusaurus/src/**',
     ],
     rules: {
-      '@docusaurus/prefer-docusaurus-heading': OFF,
+      '@kumodocs/prefer-docusaurus-heading': OFF,
     },
   },
 );

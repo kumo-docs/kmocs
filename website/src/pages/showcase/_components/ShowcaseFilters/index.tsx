@@ -7,7 +7,7 @@
 
 import type {ReactNode, CSSProperties} from 'react';
 import clsx from 'clsx';
-import Translate from '@docusaurus/Translate';
+import Translate from '@kumodocs/Translate';
 import FavoriteIcon from '@site/src/pages/showcase/_components/FavoriteIcon';
 import {Tags, TagList, type TagType} from '@site/src/data/users';
 import Heading from '@theme/Heading';

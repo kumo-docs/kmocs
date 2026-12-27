@@ -6,8 +6,8 @@
  */
 
 import path from 'node:path';
-import {logger} from '@docusaurus/logger';
-import {fs} from '@docusaurus/fs';
+import {logger} from '@kumodocs/logger';
+import {fs} from '@kumodocs/fs';
 import {type PackageManager} from './constants.js';
 
 /**

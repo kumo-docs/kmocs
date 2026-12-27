@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/plugin-ideal-image",
-  "version": "4.0.0",
+  "name": "@kumodocs/plugin-ideal-image",
+  "version": "0.5.0",
   "description": "Docusaurus Plugin to generate an almost ideal image (responsive, lazy-loading, and low quality placeholder).",
   "main": "lib/index.js",
   "types": "src/plugin-ideal-image.d.ts",
@@ -20,19 +20,19 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/core": "workspace:*",
-    "@docusaurus/lqip-loader": "workspace:*",
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/lqip-loader": "workspace:*",
     "@docusaurus/responsive-loader": "catalog:",
-    "@docusaurus/theme-translations": "workspace:*",
-    "@docusaurus/types": "workspace:*",
-    "@docusaurus/utils": "workspace:*",
-    "@docusaurus/utils-validation": "workspace:*",
+    "@kumodocs/theme-translations": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
     "sharp": "catalog:",
     "tslib": "catalog:",
     "webpack": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "workspace:*"
+    "@kumodocs/module-type-aliases": "workspace:*"
   },
   "peerDependencies": {
     "react": "catalog:",

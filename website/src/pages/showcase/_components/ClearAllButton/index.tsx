@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import {useClearQueryString} from '@docusaurus/theme-common';
+import {useClearQueryString} from '@kumodocs/theme-common';
 
 export default function ClearAllButton(): ReactNode {
   const clearQueryString = useClearQueryString();

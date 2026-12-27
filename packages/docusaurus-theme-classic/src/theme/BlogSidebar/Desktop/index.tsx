@@ -7,11 +7,11 @@
 
 import {memo} from 'react';
 import clsx from 'clsx';
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 import {
   useVisibleBlogSidebarItems,
   BlogSidebarItemList,
-} from '@docusaurus/plugin-content-blog/client';
+} from '@kumodocs/plugin-content-blog/client';
 import BlogSidebarContent from '@theme/BlogSidebar/Content';
 import type {Props as BlogSidebarContentProps} from '@theme/BlogSidebar/Content';
 import type {Props} from '@theme/BlogSidebar/Desktop';

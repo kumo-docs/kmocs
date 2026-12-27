@@ -7,8 +7,8 @@
 
 import {describe, expect, it} from 'vitest';
 import {applyRouteTrailingSlash, sortRoutes} from '../routeConfig';
-import type {RouteConfig} from '@docusaurus/types';
-import type {ApplyTrailingSlashParams} from '@docusaurus/utils-common';
+import type {RouteConfig} from '@kumodocs/types';
+import type {ApplyTrailingSlashParams} from '@kumodocs/utils-common';
 
 function route(path: string, subRoutes?: string[]): RouteConfig {
   const result: RouteConfig = {path, component: 'any'};

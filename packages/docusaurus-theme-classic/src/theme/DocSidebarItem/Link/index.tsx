@@ -7,10 +7,10 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import {ThemeClassNames} from '@docusaurus/theme-common';
-import {isActiveSidebarItem} from '@docusaurus/plugin-content-docs/client';
-import Link from '@docusaurus/Link';
-import isInternalUrl from '@docusaurus/isInternalUrl';
+import {ThemeClassNames} from '@kumodocs/theme-common';
+import {isActiveSidebarItem} from '@kumodocs/plugin-content-docs/client';
+import Link from '@kumodocs/Link';
+import isInternalUrl from '@kumodocs/isInternalUrl';
 import IconExternalLink from '@theme/Icon/ExternalLink';
 import type {Props} from '@theme/DocSidebarItem/Link';
 

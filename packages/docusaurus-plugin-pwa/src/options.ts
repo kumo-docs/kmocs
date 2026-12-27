@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {Joi} from '@docusaurus/utils-validation';
-import type {OptionValidationContext} from '@docusaurus/types';
-import type {PluginOptions} from '@docusaurus/plugin-pwa';
+import {Joi} from '@kumodocs/utils-validation';
+import type {OptionValidationContext} from '@kumodocs/types';
+import type {PluginOptions} from '@kumodocs/plugin-pwa';
 
 const DEFAULT_OPTIONS = {
   debug: false,

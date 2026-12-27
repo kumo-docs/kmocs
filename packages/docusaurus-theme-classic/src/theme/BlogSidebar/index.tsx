@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import {useWindowSize} from '@docusaurus/theme-common';
+import {useWindowSize} from '@kumodocs/theme-common';
 import BlogSidebarDesktop from '@theme/BlogSidebar/Desktop';
 import BlogSidebarMobile from '@theme/BlogSidebar/Mobile';
 import type {Props} from '@theme/BlogSidebar';

@@ -5,12 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {useLocation} from '@docusaurus/router';
+import {useLocation} from '@kumodocs/router';
 import Content from '@theme-original/DocSidebar/Desktop/Content';
 
 function SidebarAd() {
   return (
-    // eslint-disable-next-line @docusaurus/no-untranslated-text
+    // eslint-disable-next-line @kumodocs/no-untranslated-text
     <div style={{border: 'solid thin red', padding: 10, textAlign: 'center'}}>
       Sidebar Ad
     </div>

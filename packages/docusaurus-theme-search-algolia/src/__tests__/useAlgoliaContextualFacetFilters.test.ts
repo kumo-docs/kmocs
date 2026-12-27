@@ -9,13 +9,13 @@ import {describe, expect, it, vi} from 'vitest';
 import {renderHook} from '@testing-library/react';
 import {useAlgoliaContextualFacetFilters} from '../client/useAlgoliaContextualFacetFilters';
 
-vi.mock('@docusaurus/useDocusaurusContext', () => ({
+vi.mock('@kumodocs/useDocusaurusContext', () => ({
   default: () => ({i18n: {currentLocale: 'en'}}),
 }));
 
 const docsTags = ['docs-default-current'];
 
-vi.mock('@docusaurus/plugin-content-docs/client', () => ({
+vi.mock('@kumodocs/plugin-content-docs/client', () => ({
   useDocsContextualSearchTags: () => docsTags,
 }));
 

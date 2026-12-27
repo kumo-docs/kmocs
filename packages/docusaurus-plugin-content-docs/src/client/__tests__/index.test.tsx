@@ -10,7 +10,7 @@ import {memo, type ReactNode} from 'react';
 import {act, render, renderHook} from '@testing-library/react';
 import {MemoryRouter, useHistory} from 'react-router-dom';
 import {fromPartial} from '@total-typescript/shoehorn';
-import {Context} from '@docusaurus/core/src/client/docusaurusContext';
+import {Context} from '@kumodocs/core/src/client/docusaurusContext';
 import {
   useActiveDocContext,
   useActivePlugin,
@@ -20,7 +20,7 @@ import {
   DocsPreferredVersionContextProvider,
 } from '../index';
 import type {GlobalPluginData} from '../index';
-import type {DocusaurusContext} from '@docusaurus/types';
+import type {DocusaurusContext} from '@kumodocs/types';
 
 const docsData: GlobalPluginData = fromPartial({
   path: '/docs',

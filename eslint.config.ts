@@ -17,7 +17,7 @@ import importPlugin from 'eslint-plugin-import';
 import vitest from '@vitest/eslint-plugin';
 // @ts-expect-error: no types provided
 import jsxA11y from 'eslint-plugin-jsx-a11y';
-import docusaurus from '@docusaurus/eslint-plugin';
+import docusaurus from '@kumodocs/eslint-plugin';
 import regexp from 'eslint-plugin-regexp';
 import prettier from 'eslint-config-prettier/flat';
 

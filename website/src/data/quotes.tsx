@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import Translate, {translate} from '@docusaurus/Translate';
+import Translate, {translate} from '@kumodocs/Translate';
 
 const QUOTES = [
   {

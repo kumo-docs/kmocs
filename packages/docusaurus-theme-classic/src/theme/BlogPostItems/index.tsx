@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import {BlogPostProvider} from '@docusaurus/plugin-content-blog/client';
+import {BlogPostProvider} from '@kumodocs/plugin-content-blog/client';
 import BlogPostItem from '@theme/BlogPostItem';
 import type {Props} from '@theme/BlogPostItems';
 

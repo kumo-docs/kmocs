@@ -7,9 +7,9 @@
 // @vitest-environment jsdom
 import {describe, expect, it, vi} from 'vitest';
 import {renderHook} from '@testing-library/react';
-import {Context} from '@docusaurus/core/src/client/docusaurusContext';
+import {Context} from '@kumodocs/core/src/client/docusaurusContext';
 import {usePluralForm} from '../usePluralForm';
-import type {DocusaurusContext} from '@docusaurus/types';
+import type {DocusaurusContext} from '@kumodocs/types';
 
 describe('usePluralForm', () => {
   const createUsePluralFormMock = (context: DocusaurusContext) => () =>

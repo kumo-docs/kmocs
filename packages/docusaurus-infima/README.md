@@ -1,6 +1,6 @@
-# `@docusaurus/infima`
+# `@kumodocs/infima`
 
-The Infima CSS framework, an internal package of `@docusaurus/theme-classic`.
+The Infima CSS framework, an internal package of `@kumodocs/theme-classic`.
 
 Don't depend on it directly: it has no stability guarantee, except for the `--ifm-*` CSS variables and the documented class names. The Infima documentation moves to [docusaurus.io/infima](https://docusaurus.io/infima).
 

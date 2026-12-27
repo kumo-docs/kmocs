@@ -9,16 +9,16 @@ import {describe, expect, it, vi} from 'vitest';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {tmpdir} from 'node:os';
-import {DEFAULT_PLUGIN_ID} from '@docusaurus/utils';
-import {outputFile} from '@docusaurus/fs';
+import {DEFAULT_PLUGIN_ID} from '@kumodocs/utils';
+import {outputFile} from '@kumodocs/fs';
 import cliDocs from '../cli';
 import {
   getVersionDocsDirPath,
   getVersionsFilePath,
   getVersionSidebarsPath,
 } from '../versions/files';
-import type {PluginOptions} from '@docusaurus/plugin-content-docs';
-import type {LoadContext} from '@docusaurus/types';
+import type {PluginOptions} from '@kumodocs/plugin-content-docs';
+import type {LoadContext} from '@kumodocs/types';
 
 const {cliDocsVersionCommand} = cliDocs;
 

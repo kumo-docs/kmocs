@@ -6,9 +6,9 @@
  */
 
 import path from 'node:path';
-import logger from '@docusaurus/logger';
-import {DEFAULT_PLUGIN_ID, getLocaleConfig} from '@docusaurus/utils';
-import {fs, pathExists, outputFile} from '@docusaurus/fs';
+import logger from '@kumodocs/logger';
+import {DEFAULT_PLUGIN_ID, getLocaleConfig} from '@kumodocs/utils';
+import {fs, pathExists, outputFile} from '@kumodocs/fs';
 import {
   getVersionsFilePath,
   getVersionDocsDirPath,
@@ -20,8 +20,8 @@ import {
 import {validateVersionName} from './versions/validation';
 import {loadSidebarsFile} from './sidebars';
 import {CURRENT_VERSION_NAME} from './constants';
-import type {PluginOptions} from '@docusaurus/plugin-content-docs';
-import type {LoadContext} from '@docusaurus/types';
+import type {PluginOptions} from '@kumodocs/plugin-content-docs';
+import type {LoadContext} from '@kumodocs/types';
 
 async function createVersionedSidebarFile({
   siteDir,
@@ -131,7 +131,7 @@ async function cliDocsVersionCommand(
 
       // Copy version JSON translation file for this locale
       // i18n/<l>/docusaurus-plugin-content-docs/current.json => version-v1.json
-      // See https://docusaurus.io/docs/next/api/plugins/@docusaurus/plugin-content-docs#translation-files-location
+      // See https://docusaurus.io/docs/next/api/plugins/@kumodocs/plugin-content-docs#translation-files-location
       if (locale !== i18n.defaultLocale) {
         const dir = getPluginDirPathLocalized({
           localizationDir,

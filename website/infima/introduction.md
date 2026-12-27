@@ -6,7 +6,7 @@ sidebar_position: 0
 
 # Introduction
 
-Infima is the styling layer of `@docusaurus/theme-classic`: a CSS framework for content-driven websites, with styles for common UI components (grid, buttons, navbar, menu…) and dark mode support.
+Infima is the styling layer of `@kumodocs/theme-classic`: a CSS framework for content-driven websites, with styles for common UI components (grid, buttons, navbar, menu…) and dark mode support.
 
 Infima is themed with CSS variables. Sites customize it by overriding the `--ifm-*` CSS variables, and third-party components can read them to match the site style.
 

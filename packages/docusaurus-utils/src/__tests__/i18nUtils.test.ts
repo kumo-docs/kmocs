@@ -12,7 +12,7 @@ import {
   getPluginI18nPath,
   getLocaleConfig,
 } from '../i18nUtils';
-import type {I18n, I18nLocaleConfig} from '@docusaurus/types';
+import type {I18n, I18nLocaleConfig} from '@kumodocs/types';
 
 describe('mergeTranslations', () => {
   it('works', () => {

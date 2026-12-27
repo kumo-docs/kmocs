@@ -10,7 +10,7 @@ import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import SearchBar from '../theme/SearchBar';
 
-vi.mock('@docusaurus/useDocusaurusContext', () => ({
+vi.mock('@kumodocs/useDocusaurusContext', () => ({
   default: () => ({
     siteConfig: {future: {}, themeConfig: {algolia: {indices: []}}},
     siteMetadata: {},
@@ -18,11 +18,11 @@ vi.mock('@docusaurus/useDocusaurusContext', () => ({
   }),
 }));
 
-vi.mock('@docusaurus/plugin-content-docs/client', () => ({
+vi.mock('@kumodocs/plugin-content-docs/client', () => ({
   useDocsContextualSearchTags: () => [],
 }));
 
-vi.mock('@docusaurus/Head', () => ({default: () => null}));
+vi.mock('@kumodocs/Head', () => ({default: () => null}));
 
 vi.mock('@docsearch/react/modal', () => ({
   DocSearchModal: () => <div role="dialog" />,

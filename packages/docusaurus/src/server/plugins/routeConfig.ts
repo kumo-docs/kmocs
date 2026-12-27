@@ -8,8 +8,8 @@
 import {
   applyTrailingSlash,
   type ApplyTrailingSlashParams,
-} from '@docusaurus/utils-common';
-import type {RouteConfig} from '@docusaurus/types';
+} from '@kumodocs/utils-common';
+import type {RouteConfig} from '@kumodocs/types';
 
 /** Recursively applies trailing slash config to all nested routes. */
 export function applyRouteTrailingSlash<Route extends RouteConfig>(

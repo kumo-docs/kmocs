@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {NumberPrefixParser} from '@docusaurus/plugin-content-docs';
+import type {NumberPrefixParser} from '@kumodocs/plugin-content-docs';
 
 // Best-effort to avoid parsing some patterns as number prefix
 // ignore common date-like patterns: https://github.com/kumo-docs/kumodocs/issues/4640

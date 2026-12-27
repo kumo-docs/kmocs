@@ -6,12 +6,12 @@
  */
 
 import path from 'node:path';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {
   DEFAULT_BUILD_DIR_NAME,
   GENERATED_FILES_DIR_NAME,
-} from '@docusaurus/utils';
-import {pathExists, realpath} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import {pathExists, realpath} from '@kumodocs/fs';
 import clearPath from '../utils/clearPath';
 
 async function removePath(entry: {path: string; description: string}) {

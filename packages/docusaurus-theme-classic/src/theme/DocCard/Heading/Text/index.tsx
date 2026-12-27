@@ -7,7 +7,7 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import {ThemeClassNames} from '@docusaurus/theme-common';
+import {ThemeClassNames} from '@kumodocs/theme-common';
 import type {Props} from '@theme/DocCard/Heading/Text';
 
 import styles from './styles.module.css';

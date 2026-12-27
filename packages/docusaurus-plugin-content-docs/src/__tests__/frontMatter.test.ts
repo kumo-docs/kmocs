@@ -7,7 +7,7 @@
 
 import {describe, expect, it, test} from 'vitest';
 import {validateDocFrontMatter} from '../frontMatter';
-import type {DocFrontMatter} from '@docusaurus/plugin-content-docs';
+import type {DocFrontMatter} from '@kumodocs/plugin-content-docs';
 
 function testField(params: {
   prefix: string;
@@ -178,7 +178,7 @@ describe('validateDocFrontMatter slug', () => {
       {slug: '/slug/'},
       {slug: './slug'},
       {slug: '../../slug'},
-      {slug: '/api/plugins/@docusaurus'},
+      {slug: '/api/plugins/@kumodocs'},
       {slug: '@site/api/asset'},
       {slug: 'slug1 slug2'},
     ],

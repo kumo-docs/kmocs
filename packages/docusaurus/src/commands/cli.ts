@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {logger} from '@docusaurus/logger';
+import {logger} from '@kumodocs/logger';
 import {Command, Option} from 'commander';
-import {DOCUSAURUS_VERSION} from '@docusaurus/utils';
+import {DOCUSAURUS_VERSION} from '@kumodocs/utils';
 
 import {build} from './build/build';
 import {clear} from './clear/clear';

@@ -6,13 +6,13 @@
  */
 
 import path from 'node:path';
-import {createMDXLoaderItem} from '@docusaurus/mdx-loader';
+import {createMDXLoaderItem} from '@kumodocs/mdx-loader';
 import type {RuleSetRule} from 'webpack';
 import type {
   HtmlTagObject,
   LoadContext,
   InitializedPlugin,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 /**
  * Make a synthetic plugin to:

@@ -7,9 +7,9 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import {compile, registerBundlerTracing} from '@docusaurus/bundler';
-import logger, {PerfLogger} from '@docusaurus/logger';
-import {fs} from '@docusaurus/fs';
+import {compile, registerBundlerTracing} from '@kumodocs/bundler';
+import logger, {PerfLogger} from '@kumodocs/logger';
+import {fs} from '@kumodocs/fs';
 import {loadSite} from '../../server/site';
 import {handleBrokenLinks} from '../../server/brokenLinks';
 import {createBuildClientConfig} from '../../webpack/client';
@@ -27,7 +27,7 @@ import type {
   ConfigureWebpackUtils,
   LoadedPlugin,
   Props,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 export type BuildLocaleParams = {
   siteDir: string;

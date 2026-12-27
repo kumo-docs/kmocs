@@ -159,7 +159,7 @@ Post about the new release on:
 - LinkedIn - [example](https://www.linkedin.com/posts/sebastienlorber_docusaurus-310-is-out-a-milestone-release-share-7447314350014517248-u2LR?utm_source=share&utm_medium=member_desktop&rcm=ACoAAASnHqkBaWvOyS4Hb4oFczVnrE8AA7RA6pU)
 - Discord #announcements channel - [example](https://discord.com/channels/398180168688074762/867060988717301780/1491091672250191963)
 
-It's not always easy to get access to an official [@docusaurus](https://x.com/docusaurus) account, but marketing is important, so at least publish something under your own name/account.
+It's not always easy to get access to an official [@kumodocs](https://x.com/docusaurus) account, but marketing is important, so at least publish something under your own name/account.
 
 ---
 
@@ -171,7 +171,7 @@ The [Publish workflow](https://github.com/kumo-docs/kumodocs/actions/workflows/p
 
 ```json
 {
-  "name": "@docusaurus/new-package",
+  "name": "@kumodocs/new-package",
   "version": "0.0.0",
   "description": "Short description (placeholder, real versions are published from CI)",
   "license": "MIT",
@@ -191,9 +191,9 @@ The [Publish workflow](https://github.com/kumo-docs/kumodocs/actions/workflows/p
 3. Configure the trusted publisher:
 
 ```bash
-npm trust github @docusaurus/new-package --repo meta/docusaurus --file publish.yml --allow-publish --allow-stage-publish --yes
+npm trust github @kumodocs/new-package --repo meta/docusaurus --file publish.yml --allow-publish --allow-stage-publish --yes
 ```
 
-4. Check that `npm trust list @docusaurus/new-package` prints the same configuration as an existing package, like `npm trust list @docusaurus/fs`.
+4. Check that `npm trust list @kumodocs/new-package` prints the same configuration as an existing package, like `npm trust list @kumodocs/fs`.
 
 `npm trust` requires npm 11.15 or later. If `npm` is wrapped by Socket Firewall (`sfw npm`), the wrapper can't parse the `/-/package/<name>/trust` URLs and returns a false 403: run `command npm trust …` to bypass it.

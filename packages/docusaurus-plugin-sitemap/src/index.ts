@@ -6,11 +6,11 @@
  */
 
 import path from 'node:path';
-import logger from '@docusaurus/logger';
-import {outputFile} from '@docusaurus/fs';
+import logger from '@kumodocs/logger';
+import {outputFile} from '@kumodocs/fs';
 import createSitemap from './createSitemap';
 import type {PluginOptions, Options} from './options';
-import type {LoadContext, Plugin} from '@docusaurus/types';
+import type {LoadContext, Plugin} from '@kumodocs/types';
 
 const PluginName = 'docusaurus-plugin-sitemap';
 

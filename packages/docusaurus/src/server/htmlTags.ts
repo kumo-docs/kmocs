@@ -14,7 +14,7 @@ import type {
   HtmlTags,
   LoadedPlugin,
   RouterType,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 // TODO this should be done at config validation time, not here
 function assertIsHtmlTagObject(val: unknown): asserts val is HtmlTagObject {

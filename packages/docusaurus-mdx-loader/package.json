@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/mdx-loader",
-  "version": "4.0.0",
+  "name": "@kumodocs/mdx-loader",
+  "version": "0.5.0",
   "description": "Docusaurus Loader for MDX",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -18,10 +18,10 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/fs": "workspace:*",
-    "@docusaurus/logger": "workspace:*",
-    "@docusaurus/utils": "workspace:*",
-    "@docusaurus/utils-validation": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
     "@mdx-js/mdx": "catalog:",
     "@slorber/remark-comment": "catalog:",
     "astring": "catalog:",
@@ -44,7 +44,7 @@
     "webpack": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/types": "workspace:*",
+    "@kumodocs/types": "workspace:*",
     "@types/escape-html": "catalog:dev",
     "@types/estree": "catalog:dev",
     "@types/hast": "catalog:dev",

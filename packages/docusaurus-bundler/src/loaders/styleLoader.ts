@@ -6,7 +6,7 @@
  */
 
 import {getCSSExtractPlugin} from '../currentBundler';
-import type {ConfigureWebpackUtils, CurrentBundler} from '@docusaurus/types';
+import type {ConfigureWebpackUtils, CurrentBundler} from '@kumodocs/types';
 
 export async function createStyleLoadersFactory({
   currentBundler,

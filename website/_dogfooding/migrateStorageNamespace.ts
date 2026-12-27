@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import ExecutionEnvironment from '@kumodocs/ExecutionEnvironment';
 import SiteStorage from '@generated/site-storage';
 
 // The purpose is to test a migration script for storage namespacing

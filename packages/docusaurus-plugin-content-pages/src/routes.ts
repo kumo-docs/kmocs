@@ -5,18 +5,18 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {aliasedSitePathToRelativePath, docuHash} from '@docusaurus/utils';
+import {aliasedSitePathToRelativePath, docuHash} from '@kumodocs/utils';
 import type {
   PluginContentLoadedActions,
   RouteConfig,
   RouteMetadata,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 import type {
   PluginOptions,
   Metadata,
   LoadedContent,
   MDXPageMetadata,
-} from '@docusaurus/plugin-content-pages';
+} from '@kumodocs/plugin-content-pages';
 
 type CreateAllRoutesParam = {
   content: LoadedContent;

@@ -6,12 +6,12 @@
  */
 
 // Should we translate theme-fallback?
-/* eslint-disable @docusaurus/no-untranslated-text */
+/* eslint-disable @kumodocs/no-untranslated-text */
 
 import type {ReactNode} from 'react';
-import Head from '@docusaurus/Head';
-import ErrorBoundary from '@docusaurus/ErrorBoundary';
-import {getErrorCausalChain} from '@docusaurus/utils-common';
+import Head from '@kumodocs/Head';
+import ErrorBoundary from '@kumodocs/ErrorBoundary';
+import {getErrorCausalChain} from '@kumodocs/utils-common';
 import Layout from '@theme/Layout';
 import type {Props} from '@theme/Error';
 import {RouteContextProvider} from '../../routeContext';

@@ -7,10 +7,10 @@
 
 import path from 'node:path';
 import os from 'node:os';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {x} from 'tinyexec';
-import {hasSSHProtocol, buildSshUrl, buildHttpsUrl} from '@docusaurus/utils';
-import {fs, realpath} from '@docusaurus/fs';
+import {hasSSHProtocol, buildSshUrl, buildHttpsUrl} from '@kumodocs/utils';
+import {fs, realpath} from '@kumodocs/fs';
 import {loadContext, type LoadContextParams} from '../../server/site';
 import {build} from '../build/build';
 

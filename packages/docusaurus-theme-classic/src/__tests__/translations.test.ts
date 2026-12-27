@@ -6,9 +6,9 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {updateTranslationFileMessages} from '@docusaurus/utils';
+import {updateTranslationFileMessages} from '@kumodocs/utils';
 import {getTranslationFiles, translateThemeConfig} from '../translations';
-import type {ThemeConfig} from '@docusaurus/theme-common';
+import type {ThemeConfig} from '@kumodocs/theme-common';
 
 const ThemeConfigSample = {
   colorMode: {},

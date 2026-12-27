@@ -12,7 +12,7 @@ import {
   genChunkName,
   generateRoutePropFilename,
 } from '../codegenRoutes';
-import type {RouteConfig} from '@docusaurus/types';
+import type {RouteConfig} from '@kumodocs/types';
 
 function route(routeConfig: Partial<RouteConfig>): RouteConfig {
   return fromPartial(routeConfig);

@@ -15,8 +15,8 @@ import {
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {writeHeadingIds} from '../writeHeadingIds';
-import type {WriteHeadingIDOptions} from '@docusaurus/utils';
-import type {MarkdownConfig} from '@docusaurus/types';
+import type {WriteHeadingIDOptions} from '@kumodocs/utils';
+import type {MarkdownConfig} from '@kumodocs/types';
 
 const Content = `# Title
 
