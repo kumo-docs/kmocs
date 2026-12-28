@@ -38,6 +38,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 
+      - name: Build logger
+        run: pnpm --filter @kumodocs/logger build
+
       - name: Build website and workspace dependencies
         run: pnpm --filter "...website" build
         env:
