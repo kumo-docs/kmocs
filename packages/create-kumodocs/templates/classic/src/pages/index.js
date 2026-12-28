@@ -1,27 +1,126 @@
-import clsx from 'clsx';
+import {useState} from 'react';
 import Link from '@kumodocs/Link';
+import useBaseUrl from '@kumodocs/useBaseUrl';
 import useKumodocsContext from '@kumodocs/useKumodocsContext';
+import {useDocsData} from '@kumodocs/plugin-content-docs/client';
 import Layout from '@theme/Layout';
-import HomepageFeatures from '@site/src/components/HomepageFeatures';
-
 import Heading from '@theme/Heading';
+import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import styles from './index.module.css';
+
+function SidebarItems({items}) {
+  if (!items?.length) {
+    return null;
+  }
+
+  return (
+    <ul className={styles.docList}>
+      {items
+        .filter((item) => !item.unlisted)
+        .map((item, index) => (
+          <li key={item.docId || item.href || item.label || index}>
+            {item.type === 'category' ? (
+              <>
+                <span className={styles.categoryLabel}>{item.label}</span>
+                <SidebarItems items={item.items} />
+              </>
+            ) : item.type === 'link' ? (
+              <Link to={item.href}>{item.label}</Link>
+            ) : (
+              <span>{item.value}</span>
+            )}
+          </li>
+        ))}
+    </ul>
+  );
+}
+
+function DocumentationIndex() {
+  const data = useDocsData('default');
+  const version = data.versions?.[0];
+  const sidebars = version?.sidebars || {};
+
+  return (
+    <section className={styles.docsSection}>
+      <div className="container">
+        <div className={styles.sectionHeading}>
+          <div>
+            <span className={styles.eyebrow}>DOCUMENTATION</span>
+            <Heading as="h2">Documentation</Heading>
+          </div>
+          <span className={styles.muted}>{version?.label}</span>
+        </div>
+        <div className={styles.sidebarGrid}>
+          {Object.entries(sidebars).map(([name, sidebar]) => (
+            <section className={styles.sidebarCard} key={name}>
+              <Heading as="h3">{name}</Heading>
+              <SidebarItems items={sidebar.items} />
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function HomepageHeader() {
   const {siteConfig} = useKumodocsContext();
+  const agentGuide = useBaseUrl('/AGENTS.md');
+  const [copyState, setCopyState] = useState('');
+
+  async function copyAgentGuide() {
+    try {
+      const response = await fetch(agentGuide);
+      if (!response.ok) {
+        throw new Error(`Failed to load Agent guide: ${response.status}`);
+      }
+      const content = await response.text();
+      await navigator.clipboard.writeText(content);
+      setCopyState('Copied!');
+    } catch {
+      setCopyState('Copy failed');
+    }
+  }
+
   return (
-    <header className={clsx('hero hero--primary', styles.heroBanner)}>
+    <header className={styles.hero}>
       <div className="container">
-        <Heading as="h1" className="hero__title">
-          {siteConfig.title}
-        </Heading>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
-        <div className={styles.buttons}>
-          <Link
-            className="button button--secondary button--lg"
-            to="/docs/intro">
-            Kumodocs Tutorial - 5min ⏱️
-          </Link>
+        <div className={styles.heroContent}>
+          <span className={styles.eyebrow}>DEVELOPER DOCUMENTATION</span>
+          <Heading as="h1">{siteConfig.title}</Heading>
+          <p className={styles.tagline}>{siteConfig.tagline}</p>
+          <div className={styles.actions}>
+            <Link
+              className="button button--primary button--lg"
+              to="/docs/intro">
+              Get Started <span aria-hidden="true">→</span>
+            </Link>
+            <button
+              type="button"
+              className={styles.agentLink}
+              onClick={() =>
+                window.open(agentGuide, '_blank', 'noopener,noreferrer')
+              }>
+              View Agent Guide <span aria-hidden="true">↗</span>
+            </button>
+            <button
+              type="button"
+              className={styles.agentLink}
+              onClick={copyAgentGuide}>
+              {copyState || 'Copy Agent Guide'}
+            </button>
+          </div>
+        </div>
+        <div className={styles.commandPanel}>
+          <div className={styles.terminalHeader}>
+            <span />
+            <span />
+            <span />
+            <small>TERMINAL</small>
+          </div>
+          <pre>
+            <code>npx create-kumodocs@latest</code>
+          </pre>
         </div>
       </div>
     </header>
@@ -30,13 +129,13 @@ function HomepageHeader() {
 
 export default function Home() {
   const {siteConfig} = useKumodocsContext();
+
   return (
-    <Layout
-      title={`Hello from ${siteConfig.title}`}
-      description="Description will go into a meta tag in <head />">
-      <HomepageHeader />
-      <main>
+    <Layout title={siteConfig.title} description={siteConfig.tagline}>
+      <main className={styles.homepage}>
+        <HomepageHeader />
         <HomepageFeatures />
+        <DocumentationIndex />
       </main>
     </Layout>
   );

@@ -1,6 +1,6 @@
 {
   "name": "kumodocs-classic-template",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "private": true,
   "scripts": {
     "kumodocs": "kumodocs",
@@ -20,7 +20,8 @@
     "clsx": "^2.1.1",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "@kumodocs/plugin-content-docs": "workspace:*"
   },
   "devDependencies": {
     "@kumodocs/module-type-aliases": "workspace:*",

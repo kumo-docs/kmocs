@@ -1,7 +1,7 @@
 {
   "name": "@kumodocs/core",
   "description": "Easy to Maintain Open Source Documentation Websites",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "license": "MIT",
   "publishConfig": {
     "access": "public"

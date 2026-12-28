@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/stylelint-copyright",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "Stylelint plugin to check CSS files for a copyright header.",
   "main": "lib/index.js",
   "type": "module",

@@ -1,64 +1,37 @@
-import clsx from 'clsx';
 import Heading from '@theme/Heading';
-import MountainSvg from '@site/static/img/undraw_kumodocs_mountain.svg';
-import TreeSvg from '@site/static/img/undraw_kumodocs_tree.svg';
-import ReactSvg from '@site/static/img/undraw_kumodocs_react.svg';
 import styles from './styles.module.css';
 
-const FeatureList = [
+const features = [
   {
-    title: 'Easy to Use',
-    Svg: MountainSvg,
-    description: (
-      <>
-        Kumodocs was designed from the ground up to be easily installed and used
-        to get your website up and running quickly.
-      </>
-    ),
+    title: '内容驱动',
+    description:
+      '以 Markdown 和 MDX 管理文档内容，目录结构由 Sidebar 配置统一驱动。',
+    code: 'docs/**/*.md',
   },
   {
-    title: 'Focus on What Matters',
-    Svg: TreeSvg,
-    description: (
-      <>
-        Kumodocs lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
-      </>
-    ),
+    title: '可扩展主题',
+    description:
+      '基于 React 组件体系定制页面、布局和交互，同时保留文档站点能力。',
+    code: 'src/theme/**',
   },
   {
-    title: 'Powered by React',
-    Svg: ReactSvg,
-    description: (
-      <>
-        Extend or customize your website layout by reusing React. Kumodocs can
-        be extended while reusing the same header and footer.
-      </>
-    ),
+    title: '自动化构建',
+    description: '通过静态构建生成可部署站点，适合版本化文档与持续集成。',
+    code: 'kumodocs build',
   },
 ];
-
-function Feature({Svg, title, description}) {
-  return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <Heading as="h3">{title}</Heading>
-        <p>{description}</p>
-      </div>
-    </div>
-  );
-}
 
 export default function HomepageFeatures() {
   return (
     <section className={styles.features}>
       <div className="container">
-        <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
+        <div className={styles.featureGrid}>
+          {features.map((feature) => (
+            <article className={styles.feature} key={feature.title}>
+              <span className={styles.featureCode}>{feature.code}</span>
+              <Heading as="h2">{feature.title}</Heading>
+              <p>{feature.description}</p>
+            </article>
           ))}
         </div>
       </div>

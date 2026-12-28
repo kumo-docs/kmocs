@@ -21,6 +21,7 @@ import {
   getDocVersionSuggestions,
 } from './docsClientUtils';
 import type {UseDataOptions} from '@kumodocs/types';
+import type {PropSidebar} from '@kumodocs/plugin-content-docs';
 
 export {
   useDocById,
@@ -105,7 +106,7 @@ export type GlobalSidebar = {
     label: string;
     path: string;
   };
-  // ... we may add other things here later
+  items?: PropSidebar;
 };
 export type GlobalPluginData = {
   path: string;

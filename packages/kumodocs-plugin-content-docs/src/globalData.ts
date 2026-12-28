@@ -7,6 +7,7 @@
 
 import _ from 'lodash';
 import {getMainDocId} from './docs';
+import {toSidebarsProp} from './props';
 import type {FullVersion} from './types';
 import type {
   CategoryGeneratedIndexMetadata,
@@ -52,6 +53,7 @@ function toGlobalSidebars(
       return {};
     }
     return {
+      items: toSidebarsProp(version)[sidebarId],
       link: {
         path:
           firstLink.type === 'generated-index'

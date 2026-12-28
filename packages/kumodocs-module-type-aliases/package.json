@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/module-type-aliases",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "Kumodocs module type aliases.",
   "types": "./src/index.d.ts",
   "publishConfig": {

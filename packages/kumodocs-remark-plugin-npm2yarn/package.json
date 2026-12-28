@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/remark-plugin-npm2yarn",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "Remark plugin for converting npm commands to Yarn commands as tabs.",
   "main": "lib/index.js",
   "publishConfig": {
