@@ -6,11 +6,11 @@
  */
 
 import path from 'node:path';
-import {normalizeUrl, posixPath} from '@docusaurus/utils';
+import {normalizeUrl, posixPath} from '@kumodocs/utils';
 
 /**
- * @param {import('@docusaurus/types').LoadContext} context
- * @returns {import('@docusaurus/types').Plugin}
+ * @param {import('@kumodocs/types').LoadContext} context
+ * @returns {import('@kumodocs/types').Plugin}
  */
 export default function FeatureRequestsPlugin(context) {
   return {

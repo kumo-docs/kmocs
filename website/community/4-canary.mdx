@@ -34,7 +34,7 @@ A canary release passes all automated tests and is used in production by the Doc
 
 :::warning
 
-The canary version shown below **may not be up-to-date**. Please go to the [npm page](https://www.npmjs.com/package/@docusaurus/core?activeTab=versions) to find the actual version name.
+The canary version shown below **may not be up-to-date**. Please go to the [npm page](https://www.npmjs.com/package/@kumodocs/core?activeTab=versions) to find the actual version name.
 
 :::
 
@@ -57,7 +57,7 @@ The canary version shown below is directly fetched from npm and **is up-to-date*
 
 Every day, if `main` has new code-related commits, the continuous integration publishes a canary release under the `@canary` npm dist tag.
 
-You can see on [npm](https://www.npmjs.com/package/@docusaurus/core?activeTab=versions) the current dist tags:
+You can see on [npm](https://www.npmjs.com/package/@kumodocs/core?activeTab=versions) the current dist tags:
 
 - `latest`: stable releases (Current: <StableVersion />)
 - `canary`: canary releases (<CanaryVersion />)
@@ -76,9 +76,9 @@ Canary versions follow the naming convention `<version>-canary-<commitNumber>-<c
 
 ## Using a canary release {/* #using-a-canary-release */}
 
-Take the latest version published under the [canary npm dist tag](https://www.npmjs.com/package/@docusaurus/core?activeTab=versions) (<CanaryVersion />).
+Take the latest version published under the [canary npm dist tag](https://www.npmjs.com/package/@kumodocs/core?activeTab=versions) (<CanaryVersion />).
 
-Use it for all the `@docusaurus/*` dependencies in your `package.json`:
+Use it for all the `@kumodocs/*` dependencies in your `package.json`:
 
 ```mdx-code-block
 <PackageJSONDiff />
@@ -91,15 +91,15 @@ npm install
 npm start
 ```
 
-You can also upgrade the `@docusaurus/*` packages with command line:
+You can also upgrade the `@kumodocs/*` packages with command line:
 
 ```bash npm2yarn
-npm install --save-exact @docusaurus/core@canary @docusaurus/preset-classic@canary
+npm install --save-exact @kumodocs/core@canary @kumodocs/preset-classic@canary
 ```
 
 :::warning
 
-Make sure to include all the `@docusaurus/*` packages.
+Make sure to include all the `@kumodocs/*` packages.
 
 For canary releases, prefer using an exact version instead of a semver range (avoid the `^` prefix).
 
@@ -119,13 +119,13 @@ To ensure the most recent canary release can install successfully, try the follo
 # npm
 # if it doesn't work, try "npm_config_min_release_age=0"
 # see https://github.com/kumo-docs/kumodocs/pull/12437
-npm_config_min_release_age_exclude='create-docusaurus,@docusaurus/*'
+npm_config_min_release_age_exclude='create-kumodocs,@kumodocs/*'
 
 # pnpm
-PNPM_CONFIG_MINIMUM_RELEASE_AGE_EXCLUDE='["create-docusaurus","@docusaurus/*"]'
+PNPM_CONFIG_MINIMUM_RELEASE_AGE_EXCLUDE='["create-kumodocs","@kumodocs/*"]'
 
 # Yarn Berry
-yarn config set --json npmPreapprovedPackages '["create-docusaurus","@docusaurus/*"]'
+yarn config set --json npmPreapprovedPackages '["create-kumodocs","@kumodocs/*"]'
 ```
 
 :::
@@ -136,12 +136,12 @@ Here's a full example script to initialize a new Docusaurus site with our most r
 
 ```bash
 PNPM_CONFIG_DLX_CACHE_MAX_AGE=0 \
-PNPM_CONFIG_MINIMUM_RELEASE_AGE_EXCLUDE='["create-docusaurus","@docusaurus/*"]' \
-pnpm dlx create-docusaurus@canary my-canary-website classic --typescript
+PNPM_CONFIG_MINIMUM_RELEASE_AGE_EXCLUDE='["create-kumodocs","@kumodocs/*"]' \
+pnpm dlx create-kumodocs@canary my-canary-website classic --typescript
 
 cd my-canary-website
 
-pnpm config set --location=project --json minimumReleaseAgeExclude '["create-docusaurus","@docusaurus/*"]'
+pnpm config set --location=project --json minimumReleaseAgeExclude '["create-kumodocs","@kumodocs/*"]'
 pnpm install
 
 pnpm build

@@ -6,7 +6,7 @@
  */
 
 import type {MDXOptions, SimpleProcessors} from './processor';
-import type {MarkdownConfig} from '@docusaurus/types';
+import type {MarkdownConfig} from '@kumodocs/types';
 import type {ResolveMarkdownLink} from './remark/resolveMarkdownLinks';
 import type {Options as RemarkMdxOptions} from 'remark-mdx';
 

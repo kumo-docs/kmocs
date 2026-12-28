@@ -7,14 +7,14 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {DEFAULT_PLUGIN_ID} from './constants';
 import type {
   TranslationFileContent,
   TranslationFile,
   I18n,
   I18nLocaleConfig,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 /**
  * Takes a list of translation file contents, and shallow-merges them into one.

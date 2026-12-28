@@ -12,8 +12,8 @@ examples/
 packages/lqip-loader/lib/
 packages/docusaurus/lib/
 packages/docusaurus-*/lib/*
-packages/create-docusaurus/lib/*
+packages/create-kumodocs/lib/*
 packages/docusaurus-infima/dist/
-packages/create-docusaurus/templates/
+packages/create-kumodocs/templates/
 website/static/katex/katex.min.css
 website/_dogfooding/_asset-tests/badSyntax.css

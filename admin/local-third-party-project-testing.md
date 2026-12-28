@@ -13,13 +13,13 @@ Let's say you have an existing project with this snippet inside package.json:
 ```json
 {
   "dependencies": {
-    "@docusaurus/core": "^2.0.0-beta.8",
-    "@docusaurus/preset-classic": "^2.0.0-beta.8"
+    "@kumodocs/core": "^2.0.0-beta.8",
+    "@kumodocs/preset-classic": "^2.0.0-beta.8"
   }
 }
 ```
 
-Now, you have made changes to @docusaurus/core (this lives in packages/docusaurus) and would like to test the changes. In the local docusaurus repo, run `pnpm install`. This will also build the local docusaurus packages and install them within the repo itself:
+Now, you have made changes to @kumodocs/core (this lives in packages/docusaurus) and would like to test the changes. In the local docusaurus repo, run `pnpm install`. This will also build the local docusaurus packages and install them within the repo itself:
 
 ```sh
 cd /path/to/local/docusaurus
@@ -32,7 +32,7 @@ In the existing project, add the local package:
 ```sh
 cd /path/to/existing/project
 # this can be an absolute or relative path
-yarn add @docusaurus/core@../../local/docusaurus/packages/docusaurus
+yarn add @kumodocs/core@../../local/docusaurus/packages/docusaurus
 ```
 
 Check package.json again and you will find this:
@@ -40,8 +40,8 @@ Check package.json again and you will find this:
 ```json
 {
   "dependencies": {
-    "@docusaurus/core": "../../local/docusaurus/packages/docusaurus",
-    "@docusaurus/preset-classic": "^2.0.0-beta.8"
+    "@kumodocs/core": "../../local/docusaurus/packages/docusaurus",
+    "@kumodocs/preset-classic": "^2.0.0-beta.8"
   }
 }
 ```
@@ -55,10 +55,10 @@ Note that:
 - If you supplied the wrong directory name, `yarn add` may not complain, but `yarn build` and `yarn start` will fail. To avoid this, check `package.json` inside the package directory to make sure you have the correct path.
 - These commands don't work:
   ```
-  yarn add @docusaurus/core@../../local/docusaurus/node_modules/@docusaurus/core
+  yarn add @kumodocs/core@../../local/docusaurus/node_modules/@kumodocs/core
   yarn add file:../../local/docusaurus/packages/docusaurus
   yarn add link:../../local/docusaurus/packages/docusaurus
-  yarn add ../../local/docusaurus/node_modules/@docusaurus/core
+  yarn add ../../local/docusaurus/node_modules/@kumodocs/core
   yarn add ../../local/docusaurus/packages/docusaurus
   ```
 - You cannot use `npm install` instead of `yarn add` for this purpose.
@@ -71,7 +71,7 @@ Verdaccio is a good local npm server that you can use to test your packages.
 We have a script `test:build:website` that starts a docker with verdaccio, publishes the packages, and initializes a new website in the parent directory. Alternatively, to install a package in the existing project, after you have started the verdaccio service, run
 
 ```bash
-pnpm_config_registry="http://localhost:4873" pnpm install @docusaurus/core@"2.0.0-beta.8.NEW" # The version should be the latest
+pnpm_config_registry="http://localhost:4873" pnpm install @kumodocs/core@"2.0.0-beta.8.NEW" # The version should be the latest
 ```
 
 You can refer to [the implementation](./scripts/test-release.sh) for more details.

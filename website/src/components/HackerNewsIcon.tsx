@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import Link from '@docusaurus/Link';
+import Link from '@kumodocs/Link';
 
 export default function HackerNewsIcon({
   size = 54,

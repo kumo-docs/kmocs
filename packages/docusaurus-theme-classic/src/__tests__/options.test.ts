@@ -11,12 +11,12 @@ import * as _ from 'lodash';
 import {
   normalizeThemeConfig,
   normalizePluginOptions,
-} from '@docusaurus/utils-validation';
+} from '@kumodocs/utils-validation';
 import {themes} from 'prism-react-renderer';
 import {ThemeConfigSchema, DEFAULT_CONFIG, validateOptions} from '../options';
-import type {Options, PluginOptions} from '@docusaurus/theme-classic';
-import type {ThemeConfig} from '@docusaurus/theme-common';
-import type {Validate} from '@docusaurus/types';
+import type {Options, PluginOptions} from '@kumodocs/theme-classic';
+import type {ThemeConfig} from '@kumodocs/theme-common';
+import type {Validate} from '@kumodocs/types';
 
 function testValidateThemeConfig(partialThemeConfig: {[key: string]: unknown}) {
   return normalizeThemeConfig(ThemeConfigSchema, {

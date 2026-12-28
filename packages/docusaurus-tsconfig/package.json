@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/tsconfig",
-  "version": "4.0.0",
+  "name": "@kumodocs/tsconfig",
+  "version": "0.6.2",
   "description": "Base TypeScript configuration for Docusaurus websites",
   "main": "tsconfig.json",
   "publishConfig": {

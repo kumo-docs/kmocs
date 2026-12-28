@@ -5,9 +5,9 @@ description: "Docusaurus' routing system follows single-page application convent
 # Routing
 
 ```mdx-code-block
-import Link from '@docusaurus/Link';
-import {useLatestVersion, useActiveDocContext} from '@docusaurus/plugin-content-docs/client';
-import {useLocation} from '@docusaurus/router';
+import Link from '@kumodocs/Link';
+import {useLatestVersion, useActiveDocContext} from '@kumodocs/plugin-content-docs/client';
+import {useLocation} from '@kumodocs/router';
 import BrowserWindow from '@site/src/components/BrowserWindow';
 ```
 
@@ -225,13 +225,13 @@ The `addRoute` lifecycle action is used to generate routes. It registers a piece
 
 All routes are aggregated in `.docusaurus/routes.js`, which you can view with the debug plugin's [routes panel](/__docusaurus/debug/routes).
 
-On the client side, we offer `@docusaurus/router` to access the page's route. `@docusaurus/router` is a re-export of the [`react-router-dom`](https://www.npmjs.com/package/react-router-dom/v/5.3.0) package. For example, you can use `useLocation` to get the current page's [location](https://developer.mozilla.org/en-US/docs/Web/API/Location), and `useHistory` to access the [history object](https://developer.mozilla.org/en-US/docs/Web/API/History). (They are not the same as the browser API, although similar in functionality. Refer to the React Router documentation for specific APIs.)
+On the client side, we offer `@kumodocs/router` to access the page's route. `@kumodocs/router` is a re-export of the [`react-router-dom`](https://www.npmjs.com/package/react-router-dom/v/5.3.0) package. For example, you can use `useLocation` to get the current page's [location](https://developer.mozilla.org/en-US/docs/Web/API/Location), and `useHistory` to access the [history object](https://developer.mozilla.org/en-US/docs/Web/API/History). (They are not the same as the browser API, although similar in functionality. Refer to the React Router documentation for specific APIs.)
 
 This API is **SSR safe**, as opposed to the browser-only `window.location`.
 
 ```jsx title="myComponent.js"
 import React from 'react';
-import {useLocation} from '@docusaurus/router';
+import {useLocation} from '@kumodocs/router';
 
 export function PageRoute() {
   // React router provides the current component's route, even in SSR

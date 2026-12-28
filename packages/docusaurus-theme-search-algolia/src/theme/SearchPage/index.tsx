@@ -13,23 +13,23 @@ import clsx from 'clsx';
 import algoliaSearchHelper from 'algoliasearch-helper';
 import {liteClient} from 'algoliasearch/lite';
 
-import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
-import Head from '@docusaurus/Head';
-import Link from '@docusaurus/Link';
-import {useAllDocsData} from '@docusaurus/plugin-content-docs/client';
+import ExecutionEnvironment from '@kumodocs/ExecutionEnvironment';
+import Head from '@kumodocs/Head';
+import Link from '@kumodocs/Link';
+import {useAllDocsData} from '@kumodocs/plugin-content-docs/client';
 import {
   HtmlClassNameProvider,
   PageMetadata,
   useEvent,
   usePluralForm,
-} from '@docusaurus/theme-common';
-import Translate, {translate} from '@docusaurus/Translate';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+} from '@kumodocs/theme-common';
+import Translate, {translate} from '@kumodocs/Translate';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
 import {
   useAlgoliaThemeConfig,
   useSearchResultUrlProcessor,
   useSearchQueryString,
-} from '@docusaurus/theme-search-algolia/client';
+} from '@kumodocs/theme-search-algolia/client';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import type {DocSearchIndex} from '@docsearch/react';
@@ -145,7 +145,7 @@ function AlgoliaLogo(): ReactNode {
       viewBox="0 0 2196.2 500"
       style={{maxWidth: '150px'}}>
       <defs>
-        {/* eslint-disable-next-line @docusaurus/no-untranslated-text */}
+        {/* eslint-disable-next-line @kumodocs/no-untranslated-text */}
         <style>{`.cls-1,.cls-2{fill:#003dff}.cls-2{fill-rule:evenodd}`}</style>
       </defs>
       <path

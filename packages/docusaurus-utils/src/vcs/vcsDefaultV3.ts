@@ -7,7 +7,7 @@
 
 import {VcsHardcoded} from './vcsHardcoded';
 import {VcsGitAdHoc} from './vcsGitAdHoc';
-import type {VcsConfig} from '@docusaurus/types';
+import type {VcsConfig} from '@kumodocs/types';
 
 function getDynamicStrategy(): VcsConfig {
   return process.env.NODE_ENV === 'development' ||

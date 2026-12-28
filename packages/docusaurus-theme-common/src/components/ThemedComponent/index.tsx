@@ -7,7 +7,7 @@
 
 import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
-import useIsBrowser from '@docusaurus/useIsBrowser';
+import useIsBrowser from '@kumodocs/useIsBrowser';
 import {useColorMode} from '../../contexts/colorMode';
 
 import styles from './styles.module.css';

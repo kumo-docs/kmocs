@@ -14,14 +14,14 @@ import {
   getCurrentBundler,
   createJsLoaderFactory,
   createStyleLoadersFactory,
-} from '@docusaurus/bundler';
+} from '@kumodocs/bundler';
 import type {Configuration, RuleSetRule} from 'webpack';
 import type {
   Plugin,
   PostCssOptions,
   ConfigureWebpackUtils,
   LoadedPlugin,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 /**
  * Creates convenient utils to inject into the configureWebpack() lifecycle

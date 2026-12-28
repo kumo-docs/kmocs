@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/glob",
-  "version": "4.0.0",
+  "name": "@kumodocs/glob",
+  "version": "0.6.2",
   "description": "File globbing, glob matching and file watching utilities for Docusaurus packages.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -18,7 +18,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/fs": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
     "chokidar": "catalog:",
     "picomatch": "catalog:",
     "tinyglobby": "catalog:",

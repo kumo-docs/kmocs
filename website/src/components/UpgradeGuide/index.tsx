@@ -10,10 +10,10 @@ import {
   useLatestVersion,
   useActiveDocContext,
   useVersions,
-} from '@docusaurus/plugin-content-docs/client';
-import Link from '@docusaurus/Link';
-import useIsBrowser from '@docusaurus/useIsBrowser';
-import Translate from '@docusaurus/Translate';
+} from '@kumodocs/plugin-content-docs/client';
+import Link from '@kumodocs/Link';
+import useIsBrowser from '@kumodocs/useIsBrowser';
+import Translate from '@kumodocs/Translate';
 import Admonition from '@theme/Admonition';
 import CodeBlock from '@theme/CodeBlock';
 
@@ -30,8 +30,8 @@ function PackageJson() {
   return (
     <CodeBlock language="json" title="package.json">{`{
   "dependencies": {
-    "@docusaurus/core": "${versionName}",
-    "@docusaurus/preset-classic": "${versionName}",
+    "@kumodocs/core": "${versionName}",
+    "@kumodocs/preset-classic": "${versionName}",
     // ...
   }
 }`}</CodeBlock>
@@ -84,7 +84,7 @@ function VersionNotice() {
                 <Link href="/community/canary">
                   <Translate
                     id="upgradeGuide.unreleasedVersion.notice.canaryDocLink.label"
-                    // eslint-disable-next-line @docusaurus/no-untranslated-text
+                    // eslint-disable-next-line @kumodocs/no-untranslated-text
                     values={{canaryTag: <code>@canary</code>}}>
                     {'{canaryTag} release'}
                   </Translate>

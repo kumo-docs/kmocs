@@ -16,7 +16,7 @@ Use it to wrap components that might throw, and display a fallback when that hap
 
 ```jsx
 import React from 'react';
-import ErrorBoundary from '@docusaurus/ErrorBoundary';
+import ErrorBoundary from '@kumodocs/ErrorBoundary';
 
 const SafeComponent = () => (
   <ErrorBoundary
@@ -72,7 +72,7 @@ Usage Example:
 ```jsx
 import React from 'react';
 // highlight-next-line
-import Head from '@docusaurus/Head';
+import Head from '@kumodocs/Head';
 
 const MySEO = () => (
   // highlight-start
@@ -127,7 +127,7 @@ External links also work, and automatically have these props: `target="_blank" r
 ```jsx
 import React from 'react';
 // highlight-next-line
-import Link from '@docusaurus/Link';
+import Link from '@kumodocs/Link';
 
 const Page = () => (
   <div>
@@ -166,7 +166,7 @@ Example usage:
 ```jsx
 import React from 'react';
 // highlight-next-line
-import {Redirect} from '@docusaurus/router';
+import {Redirect} from '@kumodocs/router';
 
 const Home = () => {
   // highlight-next-line
@@ -176,7 +176,7 @@ const Home = () => {
 
 :::note
 
-`@docusaurus/router` implements [React Router](https://reacttraining.com/react-router/web/guides/quick-start) and supports its features.
+`@kumodocs/router` implements [React Router](https://reacttraining.com/react-router/web/guides/quick-start) and supports its features.
 
 :::
 
@@ -199,7 +199,7 @@ Use it for integrating with code that can't run in Node.js, because the `window`
 
 ```jsx
 // highlight-start
-import BrowserOnly from '@docusaurus/BrowserOnly';
+import BrowserOnly from '@kumodocs/BrowserOnly';
 // highlight-end
 
 const MyComponent = () => {
@@ -217,7 +217,7 @@ const MyComponent = () => {
 
 ```jsx
 // highlight-start
-import BrowserOnly from '@docusaurus/BrowserOnly';
+import BrowserOnly from '@kumodocs/BrowserOnly';
 // highlight-end
 
 const MyComponent = (props) => {
@@ -247,8 +247,8 @@ The placeholders will be replaced with the provided dynamic values and JSX eleme
 
 ```jsx
 import React from 'react';
-import Link from '@docusaurus/Link';
-import Interpolate from '@docusaurus/Interpolate';
+import Link from '@kumodocs/Link';
+import Interpolate from '@kumodocs/Interpolate';
 
 export default function VisitMyWebsiteMessage() {
   return (
@@ -297,7 +297,7 @@ import React from 'react';
 import Layout from '@theme/Layout';
 
 // highlight-start
-import Translate from '@docusaurus/Translate';
+import Translate from '@kumodocs/Translate';
 // highlight-end
 
 export default function Home() {
@@ -384,7 +384,7 @@ Usage example:
 
 ```jsx
 import React from 'react';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
 
 const MyComponent = () => {
   // highlight-next-line
@@ -434,7 +434,7 @@ Usage example:
 
 ```jsx
 import React from 'react';
-import useIsBrowser from '@docusaurus/useIsBrowser';
+import useIsBrowser from '@kumodocs/useIsBrowser';
 
 const MyComponent = () => {
   const isBrowser = useIsBrowser();
@@ -470,7 +470,7 @@ type BaseUrlOptions = {
 
 ```jsx
 import React from 'react';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import useBaseUrl from '@kumodocs/useBaseUrl';
 
 const SomeImage = () => {
   // highlight-start
@@ -500,7 +500,7 @@ Sometimes `useBaseUrl` is not good enough. This hook return additional utils rel
 
 ```jsx
 import React from 'react';
-import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import {useBaseUrlUtils} from '@kumodocs/useBaseUrl';
 
 const Component = () => {
   const urls = ['/a', '/b'];
@@ -539,7 +539,7 @@ Usage example:
 ```jsx
 import React from 'react';
 // highlight-next-line
-import useGlobalData from '@docusaurus/useGlobalData';
+import useGlobalData from '@kumodocs/useGlobalData';
 
 const MyComponent = () => {
   // highlight-start
@@ -577,7 +577,7 @@ Usage example:
 ```jsx
 import React from 'react';
 // highlight-next-line
-import {usePluginData} from '@docusaurus/useGlobalData';
+import {usePluginData} from '@kumodocs/useGlobalData';
 
 const MyComponent = () => {
   // highlight-start
@@ -603,7 +603,7 @@ Usage example:
 ```jsx
 import React from 'react';
 // highlight-next-line
-import {useAllPluginInstancesData} from '@docusaurus/useGlobalData';
+import {useAllPluginInstancesData} from '@kumodocs/useGlobalData';
 
 const MyComponent = () => {
   // highlight-start
@@ -634,7 +634,7 @@ Use `useBrokenLinks()` if you implement your own `<Heading>` or `<Link>` compone
 Usage example:
 
 ```js title="MyHeading.js"
-import useBrokenLinks from '@docusaurus/useBrokenLinks';
+import useBrokenLinks from '@kumodocs/useBrokenLinks';
 
 export default function MyHeading(props) {
   useBrokenLinks().collectAnchor(props.id);
@@ -643,7 +643,7 @@ export default function MyHeading(props) {
 ```
 
 ```js title="MyLink.js"
-import useBrokenLinks from '@docusaurus/useBrokenLinks';
+import useBrokenLinks from '@kumodocs/useBrokenLinks';
 
 export default function MyLink(props) {
   useBrokenLinks().collectLink(props.href);
@@ -674,7 +674,7 @@ function interpolate(
 
 ```js
 // highlight-next-line
-import {interpolate} from '@docusaurus/Interpolate';
+import {interpolate} from '@kumodocs/Interpolate';
 
 const message = interpolate('Welcome {firstName}', {firstName: 'Sébastien'});
 ```
@@ -709,7 +709,7 @@ import React from 'react';
 import Layout from '@theme/Layout';
 
 // highlight-next-line
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 
 export default function Home() {
   return (
@@ -752,7 +752,7 @@ For React rendering logic, use [`useIsBrowser()`](#useIsBrowser) or [`<BrowserOn
 Example:
 
 ```js
-import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import ExecutionEnvironment from '@kumodocs/ExecutionEnvironment';
 
 if (ExecutionEnvironment.canUseDOM) {
   require('lib-that-only-works-client-side');
@@ -771,7 +771,7 @@ if (ExecutionEnvironment.canUseDOM) {
 A module exposing useful constants to client-side theme code.
 
 ```js
-import {DEFAULT_PLUGIN_ID} from '@docusaurus/constants';
+import {DEFAULT_PLUGIN_ID} from '@kumodocs/constants';
 ```
 
 | Named export        | Value     |

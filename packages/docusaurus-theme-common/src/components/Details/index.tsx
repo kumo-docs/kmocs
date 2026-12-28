@@ -13,8 +13,8 @@ import React, {
   type ReactNode,
 } from 'react';
 import clsx from 'clsx';
-import useBrokenLinks from '@docusaurus/useBrokenLinks';
-import useIsBrowser from '@docusaurus/useIsBrowser';
+import useBrokenLinks from '@kumodocs/useBrokenLinks';
+import useIsBrowser from '@kumodocs/useIsBrowser';
 import {useCollapsible, Collapsible} from '../Collapsible';
 import styles from './styles.module.css';
 

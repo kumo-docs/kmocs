@@ -8,10 +8,10 @@
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
 import LiteYouTubeEmbed from 'react-lite-youtube-embed';
-import Link from '@docusaurus/Link';
-import Translate, {translate} from '@docusaurus/Translate';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import useBaseUrl, {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import Link from '@kumodocs/Link';
+import Translate, {translate} from '@kumodocs/Translate';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import useBaseUrl, {useBaseUrlUtils} from '@kumodocs/useBaseUrl';
 
 import Image from '@theme/IdealImage';
 import Layout from '@theme/Layout';

@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {ClientModule} from '@docusaurus/types';
+import type {ClientModule} from '@kumodocs/types';
 
 const clientModule: ClientModule = {
   onRouteDidUpdate({location, previousLocation}) {

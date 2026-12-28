@@ -8,7 +8,7 @@
 import {describe, expect, it} from 'vitest';
 import {renderHook} from '@testing-library/react';
 import {useFilteredAndTreeifiedTOC} from '../tocUtils';
-import type {TOCItem} from '@docusaurus/mdx-loader';
+import type {TOCItem} from '@kumodocs/mdx-loader';
 
 const mockTOC: TOCItem[] = [
   {

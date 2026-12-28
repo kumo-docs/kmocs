@@ -13,7 +13,7 @@ import {
   readComponentNames,
 } from '../components';
 import {Components} from './testUtils';
-import type {SwizzleConfig} from '@docusaurus/types';
+import type {SwizzleConfig} from '@kumodocs/types';
 
 const FixtureThemePath = path.join(__dirname, '__fixtures__/theme');
 

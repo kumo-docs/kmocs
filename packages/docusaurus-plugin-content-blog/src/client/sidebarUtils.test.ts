@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {groupBlogSidebarItemsByYear} from './sidebarUtils';
-import type {BlogSidebarItem} from '@docusaurus/plugin-content-blog';
+import type {BlogSidebarItem} from '@kumodocs/plugin-content-blog';
 
 describe('groupBlogSidebarItemsByYear', () => {
   const post1: BlogSidebarItem = {

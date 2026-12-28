@@ -19,17 +19,17 @@ import {
   usePrevious,
   Collapsible,
   useCollapsible,
-} from '@docusaurus/theme-common';
-import {isSamePath} from '@docusaurus/theme-common/internal';
+} from '@kumodocs/theme-common';
+import {isSamePath} from '@kumodocs/theme-common/internal';
 import {
   isActiveSidebarItem,
   findFirstSidebarItemLink,
   useDocSidebarItemsExpandedState,
   useVisibleSidebarItems,
-} from '@docusaurus/plugin-content-docs/client';
-import Link from '@docusaurus/Link';
-import {translate} from '@docusaurus/Translate';
-import useIsBrowser from '@docusaurus/useIsBrowser';
+} from '@kumodocs/plugin-content-docs/client';
+import Link from '@kumodocs/Link';
+import {translate} from '@kumodocs/Translate';
+import useIsBrowser from '@kumodocs/useIsBrowser';
 import DocSidebarItems from '@theme/DocSidebarItems';
 import DocSidebarItemLink from '@theme/DocSidebarItem/Link';
 import type {Props} from '@theme/DocSidebarItem/Category';
@@ -37,7 +37,7 @@ import type {Props} from '@theme/DocSidebarItem/Category';
 import type {
   PropSidebarItemCategory,
   PropSidebarItemLink,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 import styles from './styles.module.css';
 
 // If we navigate to a category and it becomes active, it should automatically

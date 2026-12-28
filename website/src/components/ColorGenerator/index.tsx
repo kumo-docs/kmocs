@@ -9,9 +9,9 @@ import type React from 'react';
 import {type ReactNode, useEffect, useState} from 'react';
 import clsx from 'clsx';
 import Color from 'color';
-import Link from '@docusaurus/Link';
-import Translate from '@docusaurus/Translate';
-import {useColorMode} from '@docusaurus/theme-common';
+import Link from '@kumodocs/Link';
+import Translate from '@kumodocs/Translate';
+import {useColorMode} from '@kumodocs/theme-common';
 import CodeBlock from '@theme/CodeBlock';
 import Admonition from '@theme/Admonition';
 import {
@@ -281,7 +281,7 @@ export default function ColorGenerator(): ReactNode {
       <p>
         <Translate
           id="colorGenerator.text"
-          // eslint-disable-next-line @docusaurus/no-untranslated-text
+          // eslint-disable-next-line @kumodocs/no-untranslated-text
           values={{cssPath: <code>src/css/custom.css</code>}}>
           {'Replace the variables in {cssPath} with these new variables.'}
         </Translate>

@@ -7,8 +7,8 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import Link from '@docusaurus/Link';
-import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import Link from '@kumodocs/Link';
+import {useBaseUrlUtils} from '@kumodocs/useBaseUrl';
 import ThemedImage from '@theme/ThemedImage';
 import type {Props} from '@theme/Footer/Logo';
 

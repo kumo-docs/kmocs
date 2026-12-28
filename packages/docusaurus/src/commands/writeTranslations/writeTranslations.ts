@@ -6,8 +6,8 @@
  */
 
 import path from 'node:path';
-import {globTranslatableSourceFiles} from '@docusaurus/glob';
-import {realpath} from '@docusaurus/fs';
+import {globTranslatableSourceFiles} from '@kumodocs/glob';
+import {realpath} from '@kumodocs/fs';
 import {loadContext, type LoadContextParams} from '../../server/site';
 import {initPlugins} from '../../server/plugins/init';
 import {
@@ -18,7 +18,7 @@ import {
   applyDefaultCodeTranslations,
 } from '../../server/translations/translations';
 import {extractSiteSourceCodeTranslations} from '../../server/translations/translationsExtractor';
-import type {InitializedPlugin} from '@docusaurus/types';
+import type {InitializedPlugin} from '@kumodocs/types';
 
 export type WriteTranslationsCLIOptions = Pick<
   LoadContextParams,
@@ -28,16 +28,16 @@ export type WriteTranslationsCLIOptions = Pick<
 
 function resolveThemeCommonLibDir(): string | undefined {
   try {
-    return path.dirname(require.resolve('@docusaurus/theme-common'));
+    return path.dirname(require.resolve('@kumodocs/theme-common'));
   } catch {
     return undefined;
   }
 }
 
 /**
- * This is a hack, so that @docusaurus/theme-common translations are extracted!
+ * This is a hack, so that @kumodocs/theme-common translations are extracted!
  * A theme doesn't have a way to express that one of its dependency (like
- * @docusaurus/theme-common) also has translations to extract.
+ * @kumodocs/theme-common) also has translations to extract.
  * Instead of introducing a new lifecycle (like `getThemeTranslationPaths()`?)
  * We just make an exception and assume that user is using an official theme
  */

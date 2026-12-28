@@ -16,10 +16,10 @@ import {
   parseURLOrPath,
   canParseURLOrPath,
   parseLocalURLPath,
-} from '@docusaurus/utils';
+} from '@kumodocs/utils';
 import {imageSizeFromFile} from 'image-size/fromFile';
-import logger from '@docusaurus/logger';
-import {pathExists} from '@docusaurus/fs';
+import logger from '@kumodocs/logger';
+import {pathExists} from '@kumodocs/fs';
 import {
   assetRequireAttributeValue,
   formatNodePositionExtraMessage,
@@ -32,7 +32,7 @@ import type {Parent} from 'unist';
 import type {
   MarkdownConfig,
   OnBrokenMarkdownImagesFunction,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 export type PluginOptions = {
   staticDirs: string[];

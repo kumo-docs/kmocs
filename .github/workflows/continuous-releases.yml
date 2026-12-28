@@ -44,8 +44,8 @@ jobs:
 
       - name: Initialize fresh templates
         run: |
-          node ./packages/create-docusaurus/bin/index.js template/docusaurus-classic-js classic --javascript -p npm
-          node ./packages/create-docusaurus/bin/index.js template/docusaurus-classic-ts classic --typescript -p npm
+          node ./packages/create-kumodocs/bin/index.js template/docusaurus-classic-js classic --javascript -p npm
+          node ./packages/create-kumodocs/bin/index.js template/docusaurus-classic-ts classic --typescript -p npm
 
       - name: Release
         # --pnpm: use pnpm pack, which replaces the catalog: protocol with versions

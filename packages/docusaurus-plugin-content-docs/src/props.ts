@@ -27,7 +27,7 @@ import type {
   DocMetadata,
   DocMetadataBase,
   LoadedVersion,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 
 export function toSidebarDocItemLinkProp({
   item,

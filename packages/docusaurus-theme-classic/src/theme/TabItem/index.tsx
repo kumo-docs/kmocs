@@ -7,7 +7,7 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import {useTabs} from '@docusaurus/theme-common/internal';
+import {useTabs} from '@kumodocs/theme-common/internal';
 import type {Props} from '@theme/TabItem';
 
 import styles from './styles.module.css';

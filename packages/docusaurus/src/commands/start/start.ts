@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import logger, {PerfLogger} from '@docusaurus/logger';
+import logger, {PerfLogger} from '@kumodocs/logger';
 import openBrowser from '../utils/openBrowser/openBrowser';
 import {setupSiteFileWatchers} from './watcher';
 import {createWebpackDevServer} from './webpack';

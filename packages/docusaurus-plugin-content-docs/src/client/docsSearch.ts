@@ -9,7 +9,7 @@ import {useMemo} from 'react';
 import {
   useAllDocsData,
   useActivePluginAndVersion,
-} from '@docusaurus/plugin-content-docs/client';
+} from '@kumodocs/plugin-content-docs/client';
 import {useDocsPreferredVersionByPluginId} from './docsPreferredVersion';
 
 /** The search tag to append as each doc's metadata. */

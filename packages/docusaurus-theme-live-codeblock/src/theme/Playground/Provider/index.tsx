@@ -7,8 +7,8 @@
 
 import {type ReactNode, useCallback, useMemo, useState} from 'react';
 import {LiveProvider} from 'react-live';
-import {PlaygroundProvider as PlaygroundProviderComponent} from '@docusaurus/theme-live-codeblock/client';
-import {usePrismTheme} from '@docusaurus/theme-common';
+import {PlaygroundProvider as PlaygroundProviderComponent} from '@kumodocs/theme-live-codeblock/client';
+import {usePrismTheme} from '@kumodocs/theme-common';
 import type {Props} from '@theme/Playground/Provider';
 
 // this should rather be a stable function

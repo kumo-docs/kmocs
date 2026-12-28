@@ -7,9 +7,9 @@
 
 import http from 'node:http';
 import path from 'node:path';
-import logger from '@docusaurus/logger';
-import {DEFAULT_BUILD_DIR_NAME} from '@docusaurus/utils';
-import {realpath} from '@docusaurus/fs';
+import logger from '@kumodocs/logger';
+import {DEFAULT_BUILD_DIR_NAME} from '@kumodocs/utils';
+import {realpath} from '@kumodocs/fs';
 import openBrowser from '../utils/openBrowser/openBrowser';
 import {loadSiteConfig} from '../../server/config';
 import {build} from '../build/build';

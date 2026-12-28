@@ -6,9 +6,9 @@
  */
 
 import {useMemo} from 'react';
-import {DEFAULT_SEARCH_TAG} from '@docusaurus/theme-common/internal';
-import {useDocsContextualSearchTags} from '@docusaurus/plugin-content-docs/client';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {DEFAULT_SEARCH_TAG} from '@kumodocs/theme-common/internal';
+import {useDocsContextualSearchTags} from '@kumodocs/plugin-content-docs/client';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
 import {useAlgoliaThemeConfig} from './useAlgoliaThemeConfig';
 import type {FacetFilters} from 'algoliasearch/lite';
 

@@ -5,14 +5,14 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {LoadContext, Preset} from '@docusaurus/types';
+import {LoadContext, Preset} from '@kumodocs/types';
 
 export default function preset(
   context: LoadContext,
   opts: {theme: {}; test: {}},
 ) {
   return {
-    themes: [['@docusaurus/theme-classic', opts.theme], null],
-    plugins: [['@docusaurus/plugin-test', opts.theme], false],
+    themes: [['@kumodocs/theme-classic', opts.theme], null],
+    plugins: [['@kumodocs/plugin-test', opts.theme], false],
   } satisfies Preset;
 }

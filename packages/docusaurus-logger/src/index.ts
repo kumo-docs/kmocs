@@ -10,7 +10,7 @@ import OriginalLogger from './logger';
 export default OriginalLogger;
 
 // Extra named export to avoid problems in ESM modules
-// Notably: core .mjs CLI + create-docusaurus
+// Notably: core .mjs CLI + create-kumodocs
 // See https://github.com/kumo-docs/kumodocs/pull/6661
 // See https://github.com/kumo-docs/kumodocs/pull/7295
 export const logger = OriginalLogger;

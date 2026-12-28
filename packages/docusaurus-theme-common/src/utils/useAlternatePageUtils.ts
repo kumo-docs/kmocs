@@ -5,10 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {useLocation} from '@docusaurus/router';
-import {applyTrailingSlash} from '@docusaurus/utils-common';
-import type {I18nLocaleConfig} from '@docusaurus/types';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import {useLocation} from '@kumodocs/router';
+import {applyTrailingSlash} from '@kumodocs/utils-common';
+import type {I18nLocaleConfig} from '@kumodocs/types';
 
 /**
  * Permits to obtain the url of the current page in another locale, useful to

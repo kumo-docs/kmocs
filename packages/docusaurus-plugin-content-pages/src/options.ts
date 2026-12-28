@@ -13,11 +13,11 @@ import {
   AdmonitionsSchema,
   RouteBasePathSchema,
   URISchema,
-} from '@docusaurus/utils-validation';
-import {DEFAULT_PLUGIN_ID} from '@docusaurus/utils';
-import {GlobExcludeDefault} from '@docusaurus/glob';
-import type {OptionValidationContext} from '@docusaurus/types';
-import type {PluginOptions, Options} from '@docusaurus/plugin-content-pages';
+} from '@kumodocs/utils-validation';
+import {DEFAULT_PLUGIN_ID} from '@kumodocs/utils';
+import {GlobExcludeDefault} from '@kumodocs/glob';
+import type {OptionValidationContext} from '@kumodocs/types';
+import type {PluginOptions, Options} from '@kumodocs/plugin-content-pages';
 
 export const DEFAULT_OPTIONS: PluginOptions = {
   id: DEFAULT_PLUGIN_ID,

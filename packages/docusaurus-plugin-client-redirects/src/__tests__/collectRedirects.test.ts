@@ -6,11 +6,11 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {removeTrailingSlash} from '@docusaurus/utils-common';
-import {normalizePluginOptions} from '@docusaurus/utils-validation';
+import {removeTrailingSlash} from '@kumodocs/utils-common';
+import {normalizePluginOptions} from '@kumodocs/utils-validation';
 import collectRedirects from '../collectRedirects';
 import {validateOptions} from '../options';
-import type {DocusaurusConfig} from '@docusaurus/types';
+import type {DocusaurusConfig} from '@kumodocs/types';
 import type {Options} from '../options';
 import type {PluginContext} from '../types';
 
@@ -567,7 +567,7 @@ describe('collectRedirects', () => {
         undefined,
       ),
     ).toThrowErrorMatchingInlineSnapshot(`
-      [Error: @docusaurus/plugin-client-redirects: multiple redirects are created with the same "from" pathname: "/random-path"
+      [Error: @kumodocs/plugin-client-redirects: multiple redirects are created with the same "from" pathname: "/random-path"
       It is not possible to redirect the same pathname to multiple destinations:
       - {"from":"/random-path","to":"/path-one"}
       - {"from":"/random-path","to":"/path-two"}]
@@ -587,7 +587,7 @@ describe('collectRedirects', () => {
         undefined,
       ),
     ).toThrowErrorMatchingInlineSnapshot(`
-      [Error: @docusaurus/plugin-client-redirects: some redirects would override existing paths, and will be ignored:
+      [Error: @kumodocs/plugin-client-redirects: some redirects would override existing paths, and will be ignored:
       - {"from":"/path-two","to":"/path-one"}]
     `);
   });

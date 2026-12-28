@@ -8,7 +8,7 @@
 import type {
   DocMetadataBase,
   LoadedContent,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 
 function indexDocsBySource(
   content: LoadedContent,

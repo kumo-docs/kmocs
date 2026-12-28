@@ -9,8 +9,8 @@ import type {ReactNode} from 'react';
 import '@generated/client-modules';
 
 import routes from '@generated/routes';
-import {useLocation} from '@docusaurus/router';
-import renderRoutes from '@docusaurus/renderRoutes';
+import {useLocation} from '@kumodocs/router';
+import renderRoutes from '@kumodocs/renderRoutes';
 import Root from '@theme/Root';
 import ThemeProvider from '@theme/ThemeProvider';
 import SiteMetadata from '@theme/SiteMetadata';
@@ -22,7 +22,7 @@ import SiteMetadataDefaults from './SiteMetadataDefaults';
 
 // TODO, quick fix for CSS insertion order
 // eslint-disable-next-line import/order
-import ErrorBoundary from '@docusaurus/ErrorBoundary';
+import ErrorBoundary from '@kumodocs/ErrorBoundary';
 import HasHydratedDataAttribute from './hasHydratedDataAttribute';
 
 const routesElement = renderRoutes(routes);

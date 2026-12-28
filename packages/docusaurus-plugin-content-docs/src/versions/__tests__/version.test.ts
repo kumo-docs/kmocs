@@ -7,14 +7,14 @@
 
 import {describe, expect, it, vi} from 'vitest';
 import * as path from 'node:path';
-import {DEFAULT_PLUGIN_ID} from '@docusaurus/utils';
+import {DEFAULT_PLUGIN_ID} from '@kumodocs/utils';
 import {readVersionsMetadata} from '../version';
 import {DEFAULT_OPTIONS} from '../../options';
-import type {I18n, I18nLocaleConfig, LoadContext} from '@docusaurus/types';
+import type {I18n, I18nLocaleConfig, LoadContext} from '@kumodocs/types';
 import type {
   PluginOptions,
   VersionMetadata,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 
 function getI18n(
   locale: string,

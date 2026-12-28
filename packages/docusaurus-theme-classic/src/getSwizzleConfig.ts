@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {SwizzleConfig} from '@docusaurus/types';
+import type {SwizzleConfig} from '@kumodocs/types';
 
 /* eslint sort-keys: "error" */
 

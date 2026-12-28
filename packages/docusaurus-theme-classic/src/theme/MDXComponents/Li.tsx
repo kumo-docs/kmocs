@@ -7,8 +7,8 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import useBrokenLinks from '@docusaurus/useBrokenLinks';
-import {useAnchorTargetClassName} from '@docusaurus/theme-common';
+import useBrokenLinks from '@kumodocs/useBrokenLinks';
+import {useAnchorTargetClassName} from '@kumodocs/theme-common';
 import type {Props} from '@theme/MDXComponents/Li';
 
 export default function MDXLi(props: Props): ReactNode | undefined {

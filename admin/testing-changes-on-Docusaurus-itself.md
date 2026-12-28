@@ -28,7 +28,7 @@ Use the following code in VS Code to enable breakpoints. Please ensure you have 
       "type": "node",
       "request": "launch",
       "cwd": "${workspaceFolder}/website",
-      "program": "${workspaceFolder}/website/node_modules/@docusaurus/core/bin/docusaurus.js",
+      "program": "${workspaceFolder}/website/node_modules/@kumodocs/core/bin/docusaurus.js",
       "args": ["start"]
     }
   ]

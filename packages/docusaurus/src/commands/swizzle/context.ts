@@ -9,7 +9,7 @@ import {loadContext} from '../../server/site';
 import {initPluginsConfigs} from '../../server/plugins/init';
 import {loadPluginConfigs} from '../../server/plugins/configs';
 import type {SwizzleCLIOptions, SwizzleContext, SwizzlePlugin} from './common';
-import type {LoadContext} from '@docusaurus/types';
+import type {LoadContext} from '@kumodocs/types';
 
 async function getSwizzlePlugins(
   context: LoadContext,

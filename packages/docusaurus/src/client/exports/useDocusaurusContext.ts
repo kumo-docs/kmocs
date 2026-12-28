@@ -7,7 +7,7 @@
 
 import {useContext} from 'react';
 import {Context} from '../docusaurusContext';
-import type {DocusaurusContext} from '@docusaurus/types';
+import type {DocusaurusContext} from '@kumodocs/types';
 
 export default function useDocusaurusContext(): DocusaurusContext {
   return useContext(Context);

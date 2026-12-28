@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 import ReactIdealImage, {
   type IconKey,
   type State,

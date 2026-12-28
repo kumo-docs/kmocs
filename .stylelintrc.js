@@ -7,7 +7,7 @@
 
 module.exports = {
   extends: ['stylelint-config-standard'],
-  plugins: ['stylelint-copyright'],
+  plugins: ['@kumodocs/stylelint-copyright'],
   rules: {
     'docusaurus/copyright-header': [
       true,

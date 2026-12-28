@@ -64,7 +64,7 @@ describe('<Translate>', () => {
   it('rejects when children is not a string', () => {
     expect(() =>
       render(
-        // eslint-disable-next-line @docusaurus/string-literal-i18n-messages
+        // eslint-disable-next-line @kumodocs/string-literal-i18n-messages
         <Translate id="foo">
           {/* @ts-expect-error: test invalid children */}
           <span>aaa</span>

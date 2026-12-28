@@ -6,9 +6,9 @@
  */
 
 /**
- * @typedef {import('@docusaurus/plugin-content-docs').SidebarsConfig} SidebarsConfig
- * @typedef {import('@docusaurus/plugin-content-docs/lib/sidebars/types').SidebarItemConfig} SidebarItemConfig
- * @typedef {import('@docusaurus/plugin-content-docs/lib/sidebars/types').SidebarItemCategoryConfig} SidebarItemCategoryConfig
+ * @typedef {import('@kumodocs/plugin-content-docs').SidebarsConfig} SidebarsConfig
+ * @typedef {import('@kumodocs/plugin-content-docs/lib/sidebars/types').SidebarItemConfig} SidebarItemConfig
+ * @typedef {import('@kumodocs/plugin-content-docs/lib/sidebars/types').SidebarItemCategoryConfig} SidebarItemCategoryConfig
  */
 
 /** @type {SidebarsConfig} */

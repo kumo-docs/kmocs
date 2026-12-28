@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 import {sortBy} from '@site/src/utils/jsUtils';
 import type {Props as IdealImageProps} from '@theme/IdealImage';
 

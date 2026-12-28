@@ -9,7 +9,7 @@
 
 import path from 'node:path';
 import {createRequire} from 'node:module';
-import {logger} from '@docusaurus/logger';
+import {logger} from '@kumodocs/logger';
 import semver from 'semver';
 import {notifyUpdate} from '../lib/commands/utils/updateNotifier.js';
 

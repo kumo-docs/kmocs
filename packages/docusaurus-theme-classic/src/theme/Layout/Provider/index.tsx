@@ -6,15 +6,15 @@
  */
 
 import type {ReactNode} from 'react';
-import {composeProviders} from '@docusaurus/theme-common';
+import {composeProviders} from '@kumodocs/theme-common';
 import {
   ColorModeProvider,
   AnnouncementBarProvider,
   ScrollControllerProvider,
   NavbarProvider,
   PluginHtmlClassNameProvider,
-} from '@docusaurus/theme-common/internal';
-import {DocsPreferredVersionContextProvider} from '@docusaurus/plugin-content-docs/client';
+} from '@kumodocs/theme-common/internal';
+import {DocsPreferredVersionContextProvider} from '@kumodocs/plugin-content-docs/client';
 import type {Props} from '@theme/Layout/Provider';
 
 const Provider = composeProviders([

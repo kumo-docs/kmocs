@@ -9,11 +9,11 @@ import {once} from 'node:events';
 import http from 'node:http';
 import path from 'node:path';
 import {buffer} from 'node:stream/consumers';
-import {pathExists} from '@docusaurus/fs';
+import {pathExists} from '@kumodocs/fs';
 import {listenToServer} from '../listenToServer';
 import {createServeRequestHandler} from '../requestHandler';
 import type {AddressInfo} from 'node:net';
-import type {DocusaurusConfig} from '@docusaurus/types';
+import type {DocusaurusConfig} from '@kumodocs/types';
 
 export type ServeOptions = Pick<DocusaurusConfig, 'baseUrl' | 'trailingSlash'>;
 

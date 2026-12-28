@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {SiteStorage} from '@docusaurus/types';
-import type {ThemeConfig} from '@docusaurus/theme-common';
+import type {SiteStorage} from '@kumodocs/types';
+import type {ThemeConfig} from '@kumodocs/theme-common';
 
 // Support for ?docusaurus-theme=dark
 const ThemeQueryStringKey = 'docusaurus-theme';

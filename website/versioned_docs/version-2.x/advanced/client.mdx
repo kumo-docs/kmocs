@@ -23,7 +23,7 @@ This is called a _layered architecture_: a higher-priority layer providing the c
 ```
 website
 ├── node_modules
-│   └── @docusaurus/theme-classic
+│   └── @kumodocs/theme-classic
 │       └── theme
 │           └── Navbar.js
 └── src
@@ -50,11 +50,11 @@ export default function CodeBlock(props) {
 }
 ```
 
-Check the code of `@docusaurus/theme-live-codeblock` for details.
+Check the code of `@kumodocs/theme-live-codeblock` for details.
 
 :::warning
 
-Unless you want to publish a re-usable "theme enhancer" (like `@docusaurus/theme-live-codeblock`), you likely don't need `@theme-init`.
+Unless you want to publish a re-usable "theme enhancer" (like `@kumodocs/theme-live-codeblock`), you likely don't need `@theme-init`.
 
 :::
 
@@ -86,7 +86,7 @@ Client modules are part of your site's bundle, just like theme components. Howev
 
 These modules are imported globally before React even renders the initial UI.
 
-```js title="@docusaurus/core/App.tsx"
+```js title="@kumodocs/core/App.tsx"
 // How it works under the hood
 import '@generated/client-modules';
 ```
@@ -96,7 +96,7 @@ Plugins and sites can both declare client modules, through [`getClientModules`](
 Client modules are called during server-side rendering as well, so remember to check the [execution environment](./ssg.mdx#escape-hatches) before accessing client-side globals.
 
 ```js title="mySiteGlobalJs.js"
-import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import ExecutionEnvironment from '@kumodocs/ExecutionEnvironment';
 
 if (ExecutionEnvironment.canUseDOM) {
   // As soon as the site loads in the browser, register a global event listener
@@ -164,7 +164,7 @@ export function onRouteUpdate({location, previousLocation}) {
 Or, if you are using TypeScript and you want to leverage contextual typing:
 
 ```ts title="myClientModule.ts"
-import type {ClientModule} from '@docusaurus/types';
+import type {ClientModule} from '@kumodocs/types';
 
 const module: ClientModule = {
   onRouteUpdate({location, previousLocation}) {

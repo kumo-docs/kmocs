@@ -8,7 +8,7 @@
 import {describe, expect, it} from 'vitest';
 import _ from 'lodash';
 import {listTagsByLetters} from '../tagsUtils';
-import type {TagsListItem} from '@docusaurus/utils';
+import type {TagsListItem} from '@kumodocs/utils';
 
 describe('listTagsByLetters', () => {
   type Result = ReturnType<typeof listTagsByLetters>;

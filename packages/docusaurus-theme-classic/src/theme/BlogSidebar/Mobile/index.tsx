@@ -9,8 +9,8 @@ import {memo, type ReactNode} from 'react';
 import {
   useVisibleBlogSidebarItems,
   BlogSidebarItemList,
-} from '@docusaurus/plugin-content-blog/client';
-import {NavbarSecondaryMenuFiller} from '@docusaurus/theme-common';
+} from '@kumodocs/plugin-content-blog/client';
+import {NavbarSecondaryMenuFiller} from '@kumodocs/theme-common';
 import BlogSidebarContent from '@theme/BlogSidebar/Content';
 import type {Props} from '@theme/BlogSidebar/Mobile';
 import type {Props as BlogSidebarContentProps} from '@theme/BlogSidebar/Content';

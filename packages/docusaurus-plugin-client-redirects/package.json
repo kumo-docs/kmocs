@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/plugin-client-redirects",
-  "version": "4.0.0",
+  "name": "@kumodocs/plugin-client-redirects",
+  "version": "0.6.2",
   "description": "Client redirects plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -18,18 +18,18 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/core": "workspace:*",
-    "@docusaurus/fs": "workspace:*",
-    "@docusaurus/logger": "workspace:*",
-    "@docusaurus/utils": "workspace:*",
-    "@docusaurus/utils-common": "workspace:*",
-    "@docusaurus/utils-validation": "workspace:*",
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-common": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
     "eta": "catalog:",
     "lodash": "catalog:",
     "tslib": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/types": "workspace:*"
+    "@kumodocs/types": "workspace:*"
   },
   "peerDependencies": {
     "react": "catalog:",

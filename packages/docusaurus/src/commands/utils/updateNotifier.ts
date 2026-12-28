@@ -9,9 +9,9 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {x} from 'tinyexec';
 import semver from 'semver';
-import {logger} from '@docusaurus/logger';
-import {pathExists, readJSON} from '@docusaurus/fs';
-import {DOCUSAURUS_VERSION} from '@docusaurus/utils';
+import {logger} from '@kumodocs/logger';
+import {pathExists, readJSON} from '@kumodocs/fs';
+import {DOCUSAURUS_VERSION} from '@kumodocs/utils';
 
 type SitePackageJson = {
   dependencies?: Record<string, string>;
@@ -29,7 +29,7 @@ const CacheFilePath = path.resolve(
 );
 
 /**
- * Notify user if `@docusaurus` packages are outdated
+ * Notify user if `@kumodocs` packages are outdated
  */
 export async function notifyUpdate(sitePkg: SitePackageJson): Promise<void> {
   if (isUpdateNotifierDisabled()) {
@@ -102,7 +102,7 @@ async function getUpgradeCommand(sitePkg: SitePackageJson): Promise<string> {
     ...sitePkg.dependencies,
     ...sitePkg.devDependencies,
   })
-    .filter((p) => p.startsWith('@docusaurus'))
+    .filter((p) => p.startsWith('@kumodocs'))
     .map((p) => p.concat('@latest'))
     .join(' ');
 

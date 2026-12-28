@@ -8,7 +8,7 @@
 import {type ComponentProps, type ReactNode, useRef} from 'react';
 import clsx from 'clsx';
 
-import Link from '@docusaurus/Link';
+import Link from '@kumodocs/Link';
 import Image from '@theme/IdealImage';
 import styles from './ShowcaseCarousel.module.css';
 

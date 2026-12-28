@@ -7,8 +7,8 @@
 
 import type {ComponentProps, ReactNode} from 'react';
 import clsx from 'clsx';
-import {useCodeBlockContext} from '@docusaurus/theme-common/internal';
-import {usePrismTheme} from '@docusaurus/theme-common';
+import {useCodeBlockContext} from '@kumodocs/theme-common/internal';
+import {usePrismTheme} from '@kumodocs/theme-common';
 import {Highlight} from 'prism-react-renderer';
 import type {Props} from '@theme/CodeBlock/Content';
 import Line from '@theme/CodeBlock/Line';

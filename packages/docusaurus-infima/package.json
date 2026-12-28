@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/infima",
-  "version": "4.0.0",
+  "name": "@kumodocs/infima",
+  "version": "0.6.2",
   "description": "Infima CSS framework, used by the Docusaurus classic theme.",
   "sideEffects": [
     "*.css"

@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import {ThemedComponent} from '@docusaurus/theme-common';
+import {ThemedComponent} from '@kumodocs/theme-common';
 import type {Props} from '@theme/ThemedImage';
 
 export default function ThemedImage(props: Props): ReactNode {

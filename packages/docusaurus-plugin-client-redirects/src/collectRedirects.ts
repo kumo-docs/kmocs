@@ -6,12 +6,12 @@
  */
 
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {
   applyTrailingSlash,
   addTrailingSlash,
   removeTrailingSlash,
-} from '@docusaurus/utils-common';
+} from '@kumodocs/utils-common';
 import {
   createFromExtensionsRedirects,
   createToExtensionsRedirects,
@@ -174,7 +174,7 @@ function filterUnwantedRedirects(
       if (groupedFromRedirects.length > 1) {
         logger.report(
           pluginContext.siteConfig.onDuplicateRoutes,
-        )`name=${'@docusaurus/plugin-client-redirects'}: multiple redirects are created with the same "from" pathname: path=${from}
+        )`name=${'@kumodocs/plugin-client-redirects'}: multiple redirects are created with the same "from" pathname: path=${from}
 It is not possible to redirect the same pathname to multiple destinations:${groupedFromRedirects.map(
           (r) => JSON.stringify(r),
         )}`;
@@ -190,7 +190,7 @@ It is not possible to redirect the same pathname to multiple destinations:${grou
   if (redirectsOverridingExistingPath.length > 0) {
     logger.report(
       pluginContext.siteConfig.onDuplicateRoutes,
-    )`name=${'@docusaurus/plugin-client-redirects'}: some redirects would override existing paths, and will be ignored:${redirectsOverridingExistingPath.map(
+    )`name=${'@kumodocs/plugin-client-redirects'}: some redirects would override existing paths, and will be ignored:${redirectsOverridingExistingPath.map(
       (r) => JSON.stringify(r),
     )}`;
   }

@@ -17,7 +17,7 @@ import importPlugin from 'eslint-plugin-import';
 import vitest from '@vitest/eslint-plugin';
 // @ts-expect-error: no types provided
 import jsxA11y from 'eslint-plugin-jsx-a11y';
-import docusaurus from '@docusaurus/eslint-plugin';
+import docusaurus from '@kumodocs/eslint-plugin';
 import regexp from 'eslint-plugin-regexp';
 import prettier from 'eslint-config-prettier/flat';
 
@@ -73,7 +73,7 @@ const ignores = globalIgnores([
   'packages/docusaurus-*/lib/*',
   'packages/eslint-plugin/lib/',
   'packages/stylelint-copyright/lib/',
-  'packages/create-docusaurus/lib/*',
+  'packages/create-kumodocs/lib/*',
   'website/i18n',
   'website/_dogfooding/_swizzle_theme_tests',
   'website/_dogfooding/_asset-tests/badSyntax.js',

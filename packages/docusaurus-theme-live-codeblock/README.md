@@ -1,11 +1,11 @@
-# `@docusaurus/theme-live-codeblock`
+# `@kumodocs/theme-live-codeblock`
 
 You can create live code editors with a code block `live` meta string.
 
 Install
 
 ```bash
-npm i @docusaurus/theme-live-codeblock # or yarn add @docusaurus/theme-live-codeblock
+npm i @kumodocs/theme-live-codeblock # or yarn add @kumodocs/theme-live-codeblock
 ```
 
 Modify your `docusaurus.config.js`
@@ -13,8 +13,8 @@ Modify your `docusaurus.config.js`
 ```diff
 module.exports = {
   ...
-+ themes: ['@docusaurus/theme-live-codeblock'],
-  presets: ['@docusaurus/preset-classic']
++ themes: ['@kumodocs/theme-live-codeblock'],
+  presets: ['@kumodocs/preset-classic']
   ...
 }
 ```

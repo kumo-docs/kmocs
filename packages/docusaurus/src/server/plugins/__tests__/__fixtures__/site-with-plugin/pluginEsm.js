@@ -1,4 +1,4 @@
-import {Joi} from '@docusaurus/utils-validation';
+import {Joi} from '@kumodocs/utils-validation';
 
 export default function (_context, _options) {
   return {

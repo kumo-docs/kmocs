@@ -8,7 +8,7 @@
 import path from 'node:path';
 import {PostCssPluginWrapInLayer} from './postCssPlugin';
 import {generateLayersDeclaration} from './layers';
-import type {LoadContext, Plugin} from '@docusaurus/types';
+import type {LoadContext, Plugin} from '@kumodocs/types';
 import type {PluginOptions, Options} from './options';
 
 const PluginName = 'docusaurus-plugin-css-cascade-layers';

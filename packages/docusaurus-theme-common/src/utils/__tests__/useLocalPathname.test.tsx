@@ -8,9 +8,9 @@
 import {describe, expect, it} from 'vitest';
 import {renderHook} from '@testing-library/react';
 import {StaticRouter} from 'react-router-dom';
-import {Context} from '@docusaurus/core/src/client/docusaurusContext';
+import {Context} from '@kumodocs/core/src/client/docusaurusContext';
 import {useLocalPathname} from '../useLocalPathname';
-import type {DocusaurusContext} from '@docusaurus/types';
+import type {DocusaurusContext} from '@kumodocs/types';
 
 describe('useLocalPathname', () => {
   const createUseLocalPathnameMock =

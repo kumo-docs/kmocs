@@ -5,12 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {Joi} from '@docusaurus/utils-validation';
+import {Joi} from '@kumodocs/utils-validation';
 import type {
   LoadContext,
   Plugin,
   OptionValidationContext,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 import type {PluginOptions, Options} from './options';
 
 export default function pluginGoogleTagManager(

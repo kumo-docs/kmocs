@@ -10,16 +10,16 @@ import {
   useDocById,
   findFirstSidebarItemLink,
   useDocCardDescriptionCategoryItemsPlural,
-} from '@docusaurus/plugin-content-docs/client';
-import {extractLeadingEmoji} from '@docusaurus/theme-common/internal';
-import isInternalUrl from '@docusaurus/isInternalUrl';
+} from '@kumodocs/plugin-content-docs/client';
+import {extractLeadingEmoji} from '@kumodocs/theme-common/internal';
+import isInternalUrl from '@kumodocs/isInternalUrl';
 import Layout from '@theme/DocCard/Layout';
 
 import type {Props} from '@theme/DocCard';
 import type {
   PropSidebarItemCategory,
   PropSidebarItemLink,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 
 function getFallbackEmojiIcon(
   item: PropSidebarItemLink | PropSidebarItemCategory,

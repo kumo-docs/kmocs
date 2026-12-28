@@ -5,7 +5,7 @@ description: Test pages to verify markdown file path links work in the pages plu
 
 # Linking Test
 
-This folder contains test pages to verify markdown file path links work correctly in the `@docusaurus/plugin-content-pages`.
+This folder contains test pages to verify markdown file path links work correctly in the `@kumodocs/plugin-content-pages`.
 
 ## Relative file path links
 

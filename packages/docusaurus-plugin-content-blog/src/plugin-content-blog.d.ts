@@ -4,22 +4,22 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-/// <reference types="@docusaurus/module-type-aliases" />
+/// <reference types="@kumodocs/module-type-aliases" />
 
-declare module '@docusaurus/plugin-content-blog' {
-  import type {LoadedMDXContent, MDXOptions} from '@docusaurus/mdx-loader';
+declare module '@kumodocs/plugin-content-blog' {
+  import type {LoadedMDXContent, MDXOptions} from '@kumodocs/mdx-loader';
   import type {
     TagMetadata,
     LastUpdateData,
     FrontMatterLastUpdate,
     TagsPluginOptions,
-  } from '@docusaurus/utils';
+  } from '@kumodocs/utils';
   import type {
     DocusaurusConfig,
     Plugin,
     LoadContext,
     OptionValidationContext,
-  } from '@docusaurus/types';
+  } from '@kumodocs/types';
   import type {Item as FeedItem} from 'feed';
   import type {Overwrite} from 'utility-types';
 
@@ -644,7 +644,7 @@ declare module '@theme/BlogPostPage' {
     BlogSidebar,
     PropBlogPostContent,
     BlogMetadata,
-  } from '@docusaurus/plugin-content-blog';
+  } from '@kumodocs/plugin-content-blog';
 
   export type FrontMatter = BlogPostFrontMatter;
 
@@ -680,7 +680,7 @@ declare module '@theme/BlogListPage' {
   import type {
     BlogSidebar,
     BlogPaginatedMetadata,
-  } from '@docusaurus/plugin-content-blog';
+  } from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     /** Blog sidebar. */
@@ -703,7 +703,7 @@ declare module '@theme/BlogListPage/StructuredData' {
   import type {
     BlogSidebar,
     BlogPaginatedMetadata,
-  } from '@docusaurus/plugin-content-blog';
+  } from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     /** Blog sidebar. */
@@ -722,8 +722,8 @@ declare module '@theme/BlogListPage/StructuredData' {
 
 declare module '@theme/BlogTagsListPage' {
   import type {ReactNode} from 'react';
-  import type {BlogSidebar} from '@docusaurus/plugin-content-blog';
-  import type {TagsListItem} from '@docusaurus/utils';
+  import type {BlogSidebar} from '@kumodocs/plugin-content-blog';
+  import type {TagsListItem} from '@kumodocs/utils';
 
   export interface Props {
     /** Blog sidebar. */
@@ -740,7 +740,7 @@ declare module '@theme/Blog/Pages/BlogAuthorsListPage' {
   import type {
     AuthorItemProp,
     BlogSidebar,
-  } from '@docusaurus/plugin-content-blog';
+  } from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     /** Blog sidebar. */
@@ -759,7 +759,7 @@ declare module '@theme/Blog/Pages/BlogAuthorsPostsPage' {
     AuthorItemProp,
     BlogSidebar,
     BlogPaginatedMetadata,
-  } from '@docusaurus/plugin-content-blog';
+  } from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     /** Blog sidebar. */
@@ -784,8 +784,8 @@ declare module '@theme/BlogTagsPostsPage' {
   import type {
     BlogSidebar,
     BlogPaginatedMetadata,
-  } from '@docusaurus/plugin-content-blog';
-  import type {TagModule} from '@docusaurus/utils';
+  } from '@kumodocs/plugin-content-blog';
+  import type {TagModule} from '@kumodocs/utils';
 
   export interface Props {
     /** Blog sidebar. */

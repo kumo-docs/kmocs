@@ -6,7 +6,7 @@
  */
 
 import {describe, expect, it, vi} from 'vitest';
-import {createSlugger} from '@docusaurus/utils';
+import {createSlugger} from '@kumodocs/utils';
 import {processSidebars} from '../processor';
 import {DefaultSidebarItemsGenerator} from '../generator';
 import {DefaultNumberPrefixParser} from '../../numberPrefix';
@@ -20,7 +20,7 @@ import type {
   CategoryMetadataFile,
   ProcessedSidebars,
 } from '../types';
-import type {VersionMetadata} from '@docusaurus/plugin-content-docs';
+import type {VersionMetadata} from '@kumodocs/plugin-content-docs';
 
 describe('processSidebars', () => {
   function createStaticSidebarItemGenerator(

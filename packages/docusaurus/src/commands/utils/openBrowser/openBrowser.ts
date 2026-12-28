@@ -15,7 +15,7 @@
 import {exec} from 'node:child_process';
 import {promisify} from 'node:util';
 import open, {openApp, apps, App, AppName} from 'open';
-import {PerfLogger} from '@docusaurus/logger';
+import {PerfLogger} from '@kumodocs/logger';
 
 const execPromise = promisify(exec);
 

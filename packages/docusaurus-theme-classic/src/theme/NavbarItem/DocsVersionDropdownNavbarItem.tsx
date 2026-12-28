@@ -11,9 +11,9 @@ import {
   useActiveDocContext,
   useDocsVersionCandidates,
   useDocsPreferredVersion,
-} from '@docusaurus/plugin-content-docs/client';
-import {translate} from '@docusaurus/Translate';
-import {useHistorySelector} from '@docusaurus/theme-common';
+} from '@kumodocs/plugin-content-docs/client';
+import {translate} from '@kumodocs/Translate';
+import {useHistorySelector} from '@kumodocs/theme-common';
 import DefaultNavbarItem from '@theme/NavbarItem/DefaultNavbarItem';
 import DropdownNavbarItem from '@theme/NavbarItem/DropdownNavbarItem';
 import type {
@@ -26,7 +26,7 @@ import type {
   GlobalVersion,
   GlobalDoc,
   ActiveDocContext,
-} from '@docusaurus/plugin-content-docs/client';
+} from '@kumodocs/plugin-content-docs/client';
 
 type VersionItem = {
   version: GlobalVersion;

@@ -7,17 +7,17 @@
 
 import type {ReactNode} from 'react';
 import {LiveError, LivePreview} from 'react-live';
-import BrowserOnly from '@docusaurus/BrowserOnly';
-import {ErrorBoundaryErrorMessageFallback} from '@docusaurus/theme-common';
-import ErrorBoundary from '@docusaurus/ErrorBoundary';
-import Translate from '@docusaurus/Translate';
+import BrowserOnly from '@kumodocs/BrowserOnly';
+import {ErrorBoundaryErrorMessageFallback} from '@kumodocs/theme-common';
+import ErrorBoundary from '@kumodocs/ErrorBoundary';
+import Translate from '@kumodocs/Translate';
 import PlaygroundHeader from '@theme/Playground/Header';
 
 import styles from './styles.module.css';
 
 function Loader() {
   // Is it worth improving/translating?
-  // eslint-disable-next-line @docusaurus/no-untranslated-text
+  // eslint-disable-next-line @kumodocs/no-untranslated-text
   return <div>Loading...</div>;
 }
 

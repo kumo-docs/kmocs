@@ -6,9 +6,9 @@
  */
 
 import type {ReactNode} from 'react';
-import Translate from '@docusaurus/Translate';
-import {ThemeClassNames} from '@docusaurus/theme-common';
-import Link from '@docusaurus/Link';
+import Translate from '@kumodocs/Translate';
+import {ThemeClassNames} from '@kumodocs/theme-common';
+import Link from '@kumodocs/Link';
 import IconEdit from '@theme/Icon/Edit';
 import type {Props} from '@theme/EditThisPage';
 

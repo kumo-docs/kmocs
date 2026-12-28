@@ -11,12 +11,12 @@ import type {FullVersion} from './types';
 import type {
   CategoryGeneratedIndexMetadata,
   DocMetadata,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 import type {
   GlobalVersion,
   GlobalSidebar,
   GlobalDoc,
-} from '@docusaurus/plugin-content-docs/client';
+} from '@kumodocs/plugin-content-docs/client';
 import type {Sidebars} from './sidebars/types';
 
 function toGlobalDataDoc(doc: DocMetadata): GlobalDoc {

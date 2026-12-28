@@ -8,7 +8,7 @@
 import {rspack} from './rspack';
 import type webpack from 'webpack';
 import type MiniCssExtractPlugin from 'mini-css-extract-plugin';
-import type {CurrentBundler, DocusaurusConfig} from '@docusaurus/types';
+import type {CurrentBundler, DocusaurusConfig} from '@kumodocs/types';
 
 // Webpack-only packages are imported lazily, only when Webpack is used
 // Rspack sites (the default) shouldn't pay their load cost

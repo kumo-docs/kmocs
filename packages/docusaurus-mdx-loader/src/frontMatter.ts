@@ -8,7 +8,7 @@
 import {
   JoiFrontMatter as Joi,
   validateFrontMatter,
-} from '@docusaurus/utils-validation';
+} from '@kumodocs/utils-validation';
 
 import type {FormatInput} from './index';
 

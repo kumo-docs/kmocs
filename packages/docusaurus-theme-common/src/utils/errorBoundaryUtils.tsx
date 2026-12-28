@@ -6,8 +6,8 @@
  */
 
 import React, {type ComponentProps, type ReactNode} from 'react';
-import Translate from '@docusaurus/Translate';
-import {getErrorCausalChain} from '@docusaurus/utils-common';
+import Translate from '@kumodocs/Translate';
+import {getErrorCausalChain} from '@kumodocs/utils-common';
 import type {Props as ErrorProps} from '@theme/Error';
 import styles from './errorBoundaryUtils.module.css';
 

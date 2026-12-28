@@ -6,7 +6,7 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {updateTranslationFileMessages} from '@docusaurus/utils';
+import {updateTranslationFileMessages} from '@kumodocs/utils';
 import {fromPartial} from '@total-typescript/shoehorn';
 import {getTranslationFiles, translateContent} from '../translations';
 import {DEFAULT_OPTIONS} from '../options';
@@ -14,7 +14,7 @@ import type {
   PluginOptions,
   BlogPost,
   BlogContent,
-} from '@docusaurus/plugin-content-blog';
+} from '@kumodocs/plugin-content-blog';
 
 const sampleBlogOptions: PluginOptions = {
   ...DEFAULT_OPTIONS,

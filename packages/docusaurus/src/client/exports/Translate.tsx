@@ -6,10 +6,10 @@
  */
 
 import type {ReactNode} from 'react';
-import {interpolate, type InterpolateValues} from '@docusaurus/Interpolate';
+import {interpolate, type InterpolateValues} from '@kumodocs/Interpolate';
 // Can't read it from context, due to exposing imperative API
 import codeTranslations from '@generated/codeTranslations';
-import type {TranslateParam, TranslateProps} from '@docusaurus/Translate';
+import type {TranslateParam, TranslateProps} from '@kumodocs/Translate';
 
 function getLocalizedMessage({
   id,

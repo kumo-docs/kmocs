@@ -6,14 +6,14 @@
  */
 
 import path from 'node:path';
-import logger, {PerfLogger} from '@docusaurus/logger';
+import logger, {PerfLogger} from '@kumodocs/logger';
 import {
   getGitAllRepoRoots,
   getGitRepositoryFilesInfo,
   isGitInsideWorktree,
 } from './gitUtils';
 import type {GitFileInfo, GitFileInfoMap} from './gitUtils';
-import type {VcsConfig} from '@docusaurus/types';
+import type {VcsConfig} from '@kumodocs/types';
 
 // The Map keys should be absolute file paths, not relative Git paths
 function resolveFileInfoMapPaths(

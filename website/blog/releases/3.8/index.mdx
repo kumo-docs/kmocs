@@ -41,7 +41,7 @@ const config = {
 
 :::tip
 
-Don't forget to install the `@docusaurus/faster` dependency first!
+Don't forget to install the `@kumodocs/faster` dependency first!
 
 :::
 
@@ -166,7 +166,7 @@ This way, you are sure to always keep your site prepared for Docusaurus v4. Be a
 
 In Docusaurus v4, we plan to leverage [CSS Cascade Layers](https://css-tricks.com/css-cascade-layers/). This modern CSS feature is widely supported and permits to group CSS rules in layers of specificity. It is particularly useful to give you more control over the CSS cascade. It makes the CSS rules less dependent on their insertion order. Your un-layered rules will now always override the layered CSS we provide.
 
-In [#11142](https://github.com/facebook/docusaurus/pull/11142), we implemented a new experimental [`@docusaurus/plugin-css-cascade-layers`](/docs/api/plugins/@docusaurus/plugin-css-cascade-layers) that you can turn on through the `v4.useCssCascadeLayers` flag if you use the classic preset:
+In [#11142](https://github.com/facebook/docusaurus/pull/11142), we implemented a new experimental [`@kumodocs/plugin-css-cascade-layers`](/docs/api/plugins/@kumodocs/plugin-css-cascade-layers) that you can turn on through the `v4.useCssCascadeLayers` flag if you use the classic preset:
 
 ```js
 export default {
@@ -275,7 +275,7 @@ Docusaurus 3.8 is ready for [Node.js 24](https://github.com/facebook/docusaurus/
 
 We also removed useless npm packages and internalizing unmaintained ones:
 
-- In [#11010](https://github.com/facebook/docusaurus/pull/11010) and [#11014](https://github.com/facebook/docusaurus/pull/11014), we internalized the unmaintained `react-ideal-image` and `react-waypoint` package used in `@docusaurus/plugin-ideal-image`, and made them compatible with React 19.
+- In [#11010](https://github.com/facebook/docusaurus/pull/11010) and [#11014](https://github.com/facebook/docusaurus/pull/11014), we internalized the unmaintained `react-ideal-image` and `react-waypoint` package used in `@kumodocs/plugin-ideal-image`, and made them compatible with React 19.
 - In [#10956](https://github.com/facebook/docusaurus/pull/10956), we removed our dependency to the unmaintained `react-dev-utils` package (from Create-React-App).
 - In [#10358](https://github.com/facebook/docusaurus/pull/10358), we replaced the unmaintained `shelljs` package by `execa`
 - In [#11138](https://github.com/facebook/docusaurus/pull/11138), we removed the `reading-time` package in favor of the built-in `Intl.Segmenter` standard API to compute blog post reading times.
@@ -286,7 +286,7 @@ We also removed useless npm packages and internalizing unmaintained ones:
 Other notable changes include:
 
 - In [#10852](https://github.com/facebook/docusaurus/pull/10852), the theme `docsVersionDropdown` navbar item now accepts a `versions` attribute.
-- In [#10953](https://github.com/facebook/docusaurus/pull/10953), the `@docusaurus/remark-plugin-npm2yarn` plugin now supports Bun tabs conversions by default.
+- In [#10953](https://github.com/facebook/docusaurus/pull/10953), the `@kumodocs/remark-plugin-npm2yarn` plugin now supports Bun tabs conversions by default.
 - In [#10945](https://github.com/facebook/docusaurus/pull/10945), more stable CSS classes are now applied to the main theme layout elements, to let you create more reliable CSS selectors.
 - In [#10846](https://github.com/facebook/docusaurus/pull/10846), the Markdown code block `showLineNumbers` metastring can now accept a number to initialize the line counter initial value.
 - In [#11090](https://github.com/facebook/docusaurus/pull/11090), we made it easier to provide a custom page title formatter.

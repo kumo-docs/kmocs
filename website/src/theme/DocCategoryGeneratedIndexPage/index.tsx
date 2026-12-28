@@ -6,9 +6,9 @@
  */
 
 import type {ReactNode} from 'react';
-import {useLayoutDoc} from '@docusaurus/plugin-content-docs/client';
-import Link from '@docusaurus/Link';
-import Translate from '@docusaurus/Translate';
+import {useLayoutDoc} from '@kumodocs/plugin-content-docs/client';
+import Link from '@kumodocs/Link';
+import Translate from '@kumodocs/Translate';
 import DocCategoryGeneratedIndexPage from '@theme-original/DocCategoryGeneratedIndexPage';
 import type {Props} from '@theme/DocCategoryGeneratedIndexPage';
 

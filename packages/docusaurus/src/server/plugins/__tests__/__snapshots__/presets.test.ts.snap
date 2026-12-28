@@ -4,11 +4,11 @@ exports[`loadPresets > array form 1`] = `
 {
   "plugins": [
     [
-      "@docusaurus/plugin-content-docs",
+      "@kumodocs/plugin-content-docs",
       undefined,
     ],
     [
-      "@docusaurus/plugin-content-blog",
+      "@kumodocs/plugin-content-blog",
       undefined,
     ],
   ],
@@ -20,23 +20,23 @@ exports[`loadPresets > array form composite 1`] = `
 {
   "plugins": [
     [
-      "@docusaurus/plugin-content-docs",
+      "@kumodocs/plugin-content-docs",
       {
         "path": "../",
       },
     ],
     [
-      "@docusaurus/plugin-content-blog",
+      "@kumodocs/plugin-content-blog",
       undefined,
     ],
   ],
   "themes": [
     [
-      "@docusaurus/theme-live-codeblock",
+      "@kumodocs/theme-live-codeblock",
       undefined,
     ],
     [
-      "@docusaurus/theme-algolia",
+      "@kumodocs/theme-algolia",
       {
         "trackingID": "foo",
       },
@@ -49,13 +49,13 @@ exports[`loadPresets > array form with options 1`] = `
 {
   "plugins": [
     [
-      "@docusaurus/plugin-content-docs",
+      "@kumodocs/plugin-content-docs",
       {
         "path": "../",
       },
     ],
     [
-      "@docusaurus/plugin-content-blog",
+      "@kumodocs/plugin-content-blog",
       undefined,
     ],
   ],
@@ -67,11 +67,11 @@ exports[`loadPresets > cjs form 1`] = `
 {
   "plugins": [
     [
-      "@docusaurus/plugin-content-docs",
+      "@kumodocs/plugin-content-docs",
       undefined,
     ],
     [
-      "@docusaurus/plugin-content-blog",
+      "@kumodocs/plugin-content-blog",
       undefined,
     ],
   ],
@@ -83,11 +83,11 @@ exports[`loadPresets > esm form 1`] = `
 {
   "plugins": [
     [
-      "@docusaurus/plugin-content-docs",
+      "@kumodocs/plugin-content-docs",
       undefined,
     ],
     [
-      "@docusaurus/plugin-content-blog",
+      "@kumodocs/plugin-content-blog",
       undefined,
     ],
   ],
@@ -99,23 +99,23 @@ exports[`loadPresets > mixed form 1`] = `
 {
   "plugins": [
     [
-      "@docusaurus/plugin-content-docs",
+      "@kumodocs/plugin-content-docs",
       {
         "path": "../",
       },
     ],
     [
-      "@docusaurus/plugin-content-blog",
+      "@kumodocs/plugin-content-blog",
       undefined,
     ],
   ],
   "themes": [
     [
-      "@docusaurus/theme-live-codeblock",
+      "@kumodocs/theme-live-codeblock",
       undefined,
     ],
     [
-      "@docusaurus/theme-algolia",
+      "@kumodocs/theme-algolia",
       undefined,
     ],
   ],
@@ -126,32 +126,32 @@ exports[`loadPresets > mixed form with themes 1`] = `
 {
   "plugins": [
     [
-      "@docusaurus/plugin-content-docs",
+      "@kumodocs/plugin-content-docs",
       {
         "path": "../",
       },
     ],
     [
-      "@docusaurus/plugin-content-blog",
+      "@kumodocs/plugin-content-blog",
       undefined,
     ],
     [
-      "@docusaurus/plugin-test",
+      "@kumodocs/plugin-test",
       undefined,
     ],
     false,
   ],
   "themes": [
     [
-      "@docusaurus/theme-live-codeblock",
+      "@kumodocs/theme-live-codeblock",
       undefined,
     ],
     [
-      "@docusaurus/theme-algolia",
+      "@kumodocs/theme-algolia",
       undefined,
     ],
     [
-      "@docusaurus/theme-classic",
+      "@kumodocs/theme-classic",
       undefined,
     ],
     null,
@@ -163,21 +163,21 @@ exports[`loadPresets > string form composite 1`] = `
 {
   "plugins": [
     [
-      "@docusaurus/plugin-content-docs",
+      "@kumodocs/plugin-content-docs",
       undefined,
     ],
     [
-      "@docusaurus/plugin-content-blog",
+      "@kumodocs/plugin-content-blog",
       undefined,
     ],
   ],
   "themes": [
     [
-      "@docusaurus/theme-live-codeblock",
+      "@kumodocs/theme-live-codeblock",
       undefined,
     ],
     [
-      "@docusaurus/theme-algolia",
+      "@kumodocs/theme-algolia",
       undefined,
     ],
   ],
@@ -188,14 +188,14 @@ exports[`loadPresets > ts form 1`] = `
 {
   "plugins": [
     [
-      "@docusaurus/plugin-test",
+      "@kumodocs/plugin-test",
       undefined,
     ],
     false,
   ],
   "themes": [
     [
-      "@docusaurus/theme-classic",
+      "@kumodocs/theme-classic",
       undefined,
     ],
     null,

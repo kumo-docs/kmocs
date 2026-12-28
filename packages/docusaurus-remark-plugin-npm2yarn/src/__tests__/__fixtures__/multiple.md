@@ -17,5 +17,5 @@ echo "no npm2yarn here"
 ## Subtitle
 
 ```bash npm2yarn
-yarn add @docusaurus/core
+yarn add @kumodocs/core
 ```

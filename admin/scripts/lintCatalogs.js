@@ -14,7 +14,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {load as loadYaml} from 'js-yaml';
-import {logger} from '@docusaurus/logger';
+import {logger} from '@kumodocs/logger';
 
 const RootDir = path.resolve(import.meta.dirname, '../..');
 
@@ -83,7 +83,7 @@ async function loadMonorepo() {
       'admin/scripts/package.json',
     ]),
     templates: await loadPackages(
-      await listPackageJsonPaths('packages/create-docusaurus/templates'),
+      await listPackageJsonPaths('packages/create-kumodocs/templates'),
     ),
     dependencyGroups: getDependabotNpmGroups(dependabot),
   };

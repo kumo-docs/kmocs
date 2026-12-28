@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/bundler",
-  "version": "4.0.0",
+  "name": "@kumodocs/bundler",
+  "version": "0.6.2",
   "description": "Docusaurus util package to abstract the current bundler.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -19,9 +19,9 @@
   "license": "MIT",
   "dependencies": {
     "@babel/core": "catalog:",
-    "@docusaurus/babel": "workspace:*",
-    "@docusaurus/logger": "workspace:*",
-    "@docusaurus/types": "workspace:*",
+    "@kumodocs/babel": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/types": "workspace:*",
     "@rspack/core": "catalog:",
     "@rspack/dev-server": "catalog:",
     "@swc/html": "catalog:",

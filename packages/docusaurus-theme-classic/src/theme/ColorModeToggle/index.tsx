@@ -7,13 +7,13 @@
 
 import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
-import useIsBrowser from '@docusaurus/useIsBrowser';
-import {translate} from '@docusaurus/Translate';
+import useIsBrowser from '@kumodocs/useIsBrowser';
+import {translate} from '@kumodocs/Translate';
 import IconLightMode from '@theme/Icon/LightMode';
 import IconDarkMode from '@theme/Icon/DarkMode';
 import IconSystemColorMode from '@theme/Icon/SystemColorMode';
 import type {Props} from '@theme/ColorModeToggle';
-import type {ColorMode} from '@docusaurus/theme-common';
+import type {ColorMode} from '@kumodocs/theme-common';
 
 import styles from './styles.module.css';
 

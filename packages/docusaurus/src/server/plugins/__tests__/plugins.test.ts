@@ -10,7 +10,7 @@ import path from 'node:path';
 import {fromPartial} from '@total-typescript/shoehorn';
 import {loadPlugins, reloadPlugin} from '../plugins';
 import {DEFAULT_FUTURE_CONFIG} from '../../configValidation';
-import type {LoadContext, Plugin, PluginConfig} from '@docusaurus/types';
+import type {LoadContext, Plugin, PluginConfig} from '@kumodocs/types';
 
 type TestOptions = {translate?: boolean};
 

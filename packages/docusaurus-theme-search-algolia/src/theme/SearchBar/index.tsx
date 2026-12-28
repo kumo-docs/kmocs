@@ -9,19 +9,19 @@ import {useCallback, useMemo, useRef, useState, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {DocSearchButton} from '@docsearch/react/button';
 import {useDocSearchKeyboardEvents} from '@docsearch/react/useDocSearchKeyboardEvents';
-import Head from '@docusaurus/Head';
-import Link from '@docusaurus/Link';
-import {useHistory} from '@docusaurus/router';
-import {isRegexpStringMatch} from '@docusaurus/theme-common';
+import Head from '@kumodocs/Head';
+import Link from '@kumodocs/Link';
+import {useHistory} from '@kumodocs/router';
+import {isRegexpStringMatch} from '@kumodocs/theme-common';
 import {
   useSearchResultUrlProcessor,
   useAlgoliaAskAi,
   useSearchLinkCreator,
   useNormalizeIndices,
   useDocSearchTranslations,
-} from '@docusaurus/theme-search-algolia/client';
-import Translate from '@docusaurus/Translate';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+} from '@kumodocs/theme-search-algolia/client';
+import Translate from '@kumodocs/Translate';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
 import type {
   InternalDocSearchHit,
   DocSearchModal as DocSearchModalType,
@@ -31,7 +31,7 @@ import type {
   DocSearchTransformClient,
   DocSearchHit,
 } from '@docsearch/react';
-import type {DocSearchProps} from '@docusaurus/theme-search-algolia/client';
+import type {DocSearchProps} from '@kumodocs/theme-search-algolia/client';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
 

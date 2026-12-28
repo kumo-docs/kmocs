@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {flattenRoutes} from '../routeUtils';
-import type {RouteConfig} from '@docusaurus/types';
+import type {RouteConfig} from '@kumodocs/types';
 
 describe('flattenRoutes', () => {
   it('returns flattened routes without parents', () => {

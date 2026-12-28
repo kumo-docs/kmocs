@@ -5,12 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {Joi} from '@docusaurus/utils-validation';
+import {Joi} from '@kumodocs/utils-validation';
 
 import type {
   AuthorSocials,
   SocialPlatformKey,
-} from '@docusaurus/plugin-content-blog';
+} from '@kumodocs/plugin-content-blog';
 
 export const AuthorSocialsSchema = Joi.object<AuthorSocials>({
   twitter: Joi.string(),

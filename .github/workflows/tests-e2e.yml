@@ -54,7 +54,7 @@ jobs:
         # Not using test-release.sh => no verdaccio docker image on Windows
         # We have to generate the test website in workspace so that it uses
         # current packages as dependencies instead of deps from npm
-        run: node ./packages/create-docusaurus/bin/index.js test-website-in-workspace classic --typescript
+        run: node ./packages/create-kumodocs/bin/index.js test-website-in-workspace classic --typescript
       - name: Install test-website-in-workspace project
         run: pnpm install --no-frozen-lockfile --ignore-scripts || pnpm install --no-frozen-lockfile --ignore-scripts || pnpm install --no-frozen-lockfile --ignore-scripts
         working-directory: test-website-in-workspace
@@ -158,7 +158,7 @@ jobs:
           yarn config set npmRegistryServer http://localhost:4873
           yarn config set unsafeHttpWhitelist --json '["localhost"]'
           yarn config set enableGlobalCache true
-          yarn config set npmPreapprovedPackages --json '["@docusaurus/*"]'
+          yarn config set npmPreapprovedPackages --json '["@kumodocs/*"]'
 
           # Make PnP as strict as possible
           # https://yarnpkg.com/features/pnp#fallback-mode

@@ -6,8 +6,8 @@
  */
 
 import React, {useMemo, type ReactNode, useContext} from 'react';
-import {ReactContextError} from '@docusaurus/theme-common';
-import type {PropDocContent} from '@docusaurus/plugin-content-docs';
+import {ReactContextError} from '@kumodocs/theme-common';
+import type {PropDocContent} from '@kumodocs/plugin-content-docs';
 
 /**
  * The React context value returned by the `useDoc()` hook.

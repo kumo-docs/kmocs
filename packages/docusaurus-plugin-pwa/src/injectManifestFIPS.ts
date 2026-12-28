@@ -11,10 +11,10 @@ import {injectManifest} from 'workbox-build';
 // Internal Workbox APIs, to apply the user options the same way Workbox does
 import {transformManifest} from 'workbox-build/build/lib/transform-manifest';
 import {validateInjectManifestOptions} from 'workbox-build/build/lib/validate-options';
-import {fs} from '@docusaurus/fs';
-import {glob} from '@docusaurus/glob';
-import logger from '@docusaurus/logger';
-import {hashString, posixPath} from '@docusaurus/utils';
+import {fs} from '@kumodocs/fs';
+import {glob} from '@kumodocs/glob';
+import logger from '@kumodocs/logger';
+import {hashString, posixPath} from '@kumodocs/utils';
 import type {FileDetails, InjectManifestOptions} from 'workbox-build';
 
 /** FIPS mode rejects MD5 */

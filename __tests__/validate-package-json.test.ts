@@ -6,8 +6,8 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {glob} from '@docusaurus/glob';
-import {readJSON} from '@docusaurus/fs';
+import {glob} from '@kumodocs/glob';
+import {readJSON} from '@kumodocs/fs';
 
 type PackageJsonFile = {
   file: string;

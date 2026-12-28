@@ -6,16 +6,16 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {GlobExcludeDefault} from '@docusaurus/glob';
-import {normalizePluginOptions} from '@docusaurus/utils-validation';
+import {GlobExcludeDefault} from '@kumodocs/glob';
+import {normalizePluginOptions} from '@kumodocs/utils-validation';
 import {validateOptions, DEFAULT_OPTIONS} from '../options';
 import {DefaultSidebarItemsGenerator} from '../sidebars/generator';
 import {
   DefaultNumberPrefixParser,
   DisabledNumberPrefixParser,
 } from '../numberPrefix';
-import type {Options, PluginOptions} from '@docusaurus/plugin-content-docs';
-import type {Validate} from '@docusaurus/types';
+import type {Options, PluginOptions} from '@kumodocs/plugin-content-docs';
+import type {Validate} from '@kumodocs/types';
 
 // The type of remark/rehype plugins can be function/object
 const markdownPluginsFunctionStub = () => {};

@@ -16,7 +16,7 @@ import {
   getTagsFilePathsToWatch,
   normalizeTagsFile,
 } from '../tagsFile';
-import type {TagsFile, TagsFileInput} from '@docusaurus/utils';
+import type {TagsFile, TagsFileInput} from '@kumodocs/utils';
 
 describe('ensureUniquePermalinks', () => {
   it('throw when one duplicate permalink found', () => {

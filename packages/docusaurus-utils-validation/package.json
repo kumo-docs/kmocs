@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/utils-validation",
-  "version": "4.0.0",
+  "name": "@kumodocs/utils-validation",
+  "version": "0.6.2",
   "description": "Node validation utility functions for Docusaurus packages.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -18,10 +18,10 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/fs": "workspace:*",
-    "@docusaurus/logger": "workspace:*",
-    "@docusaurus/utils": "workspace:*",
-    "@docusaurus/utils-common": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-common": "workspace:*",
     "joi": "catalog:",
     "js-yaml": "catalog:",
     "lodash": "catalog:",

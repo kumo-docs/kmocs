@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/theme-search-algolia",
-  "version": "4.0.0",
+  "name": "@kumodocs/theme-search-algolia",
+  "version": "0.6.2",
   "description": "Algolia search component for Docusaurus.",
   "main": "lib/index.js",
   "sideEffects": [
@@ -35,14 +35,14 @@
   "dependencies": {
     "@algolia/autocomplete-core": "catalog:",
     "@docsearch/react": "catalog:",
-    "@docusaurus/core": "workspace:*",
-    "@docusaurus/fs": "workspace:*",
-    "@docusaurus/plugin-content-docs": "workspace:*",
-    "@docusaurus/theme-classic": "workspace:*",
-    "@docusaurus/theme-common": "workspace:*",
-    "@docusaurus/theme-translations": "workspace:*",
-    "@docusaurus/utils": "workspace:*",
-    "@docusaurus/utils-validation": "workspace:*",
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/plugin-content-docs": "workspace:*",
+    "@kumodocs/theme-classic": "workspace:*",
+    "@kumodocs/theme-common": "workspace:*",
+    "@kumodocs/theme-translations": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
     "algoliasearch": "catalog:",
     "algoliasearch-helper": "catalog:",
     "clsx": "catalog:",
@@ -52,8 +52,8 @@
     "utility-types": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "workspace:*",
-    "@docusaurus/types": "workspace:*",
+    "@kumodocs/module-type-aliases": "workspace:*",
+    "@kumodocs/types": "workspace:*",
     "@types/react-dom": "catalog:"
   },
   "peerDependencies": {

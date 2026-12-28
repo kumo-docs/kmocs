@@ -9,10 +9,10 @@ import path from 'node:path';
 import RecmaMDXDisplayName from 'recma-mdx-displayname';
 import htmlPlayground from '../src/remark/htmlPlayground';
 import {isArgosBuild} from './argosBuild';
-import type {PluginConfig, Plugin} from '@docusaurus/types';
-import type {Options as DocsOptions} from '@docusaurus/plugin-content-docs';
-import type {Options as BlogOptions} from '@docusaurus/plugin-content-blog';
-import type {Options as PageOptions} from '@docusaurus/plugin-content-pages';
+import type {PluginConfig, Plugin} from '@kumodocs/types';
+import type {Options as DocsOptions} from '@kumodocs/plugin-content-docs';
+import type {Options as BlogOptions} from '@kumodocs/plugin-content-blog';
+import type {Options as PageOptions} from '@kumodocs/plugin-content-pages';
 
 // By default, we don't want to run "git log" commands on i18n sites
 // This makes localized sites build much slower on Netlify
@@ -99,8 +99,8 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
   ],
 
   [
-    '@docusaurus/plugin-content-blog', // Longhand
-    /** @type {import('@docusaurus/plugin-content-blog').Options} */
+    '@kumodocs/plugin-content-blog', // Longhand
+    /** @type {import('@kumodocs/plugin-content-blog').Options} */
     {
       id: 'blog-tests',
       path: '_dogfooding/_blog tests',
@@ -133,7 +133,7 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
   ],
 
   [
-    require.resolve('@docusaurus/plugin-content-pages'), // Full path
+    require.resolve('@kumodocs/plugin-content-pages'), // Full path
     {
       id: 'pages-tests',
       path: '_dogfooding/_pages tests',

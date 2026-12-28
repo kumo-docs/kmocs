@@ -12,13 +12,13 @@ describe('getNamePatterns', () => {
   it('resolves plain names', () => {
     expect(getNamePatterns('awesome', 'plugin')).toEqual([
       'awesome',
-      '@docusaurus/plugin-awesome',
+      '@kumodocs/plugin-awesome',
       'docusaurus-plugin-awesome',
     ]);
 
     expect(getNamePatterns('awesome', 'theme')).toEqual([
       'awesome',
-      '@docusaurus/theme-awesome',
+      '@kumodocs/theme-awesome',
       'docusaurus-theme-awesome',
     ]);
   });
@@ -61,7 +61,7 @@ describe('getNamePatterns', () => {
 describe('resolveModuleName', () => {
   it('resolves longhand', () => {
     expect(
-      resolveModuleName('@docusaurus/plugin-content-docs', require, 'plugin'),
+      resolveModuleName('@kumodocs/plugin-content-docs', require, 'plugin'),
     ).toBeDefined();
   });
 
@@ -71,11 +71,11 @@ describe('resolveModuleName', () => {
 
   it('throws good error message for longhand', () => {
     expect(() =>
-      resolveModuleName('@docusaurus/plugin-content-doc', require, 'plugin'),
+      resolveModuleName('@kumodocs/plugin-content-doc', require, 'plugin'),
     ).toThrowErrorMatchingInlineSnapshot(`
-      [Error: Docusaurus was unable to resolve the "@docusaurus/plugin-content-doc" plugin. Make sure one of the following packages are installed:
-      - @docusaurus/plugin-content-doc
-      - @docusaurus/docusaurus-plugin-plugin-content-doc]
+      [Error: Docusaurus was unable to resolve the "@kumodocs/plugin-content-doc" plugin. Make sure one of the following packages are installed:
+      - @kumodocs/plugin-content-doc
+      - @kumodocs/docusaurus-plugin-plugin-content-doc]
     `);
   });
 
@@ -84,7 +84,7 @@ describe('resolveModuleName', () => {
       .toThrowErrorMatchingInlineSnapshot(`
         [Error: Docusaurus was unable to resolve the "content-doc" plugin. Make sure one of the following packages are installed:
         - content-doc
-        - @docusaurus/plugin-content-doc
+        - @kumodocs/plugin-content-doc
         - docusaurus-plugin-content-doc]
       `);
   });

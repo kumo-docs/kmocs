@@ -13,8 +13,8 @@ import React, {
   useRef,
   useEffect,
 } from 'react';
-import useBrokenLinks from '@docusaurus/useBrokenLinks';
-import {useHistory} from '@docusaurus/router';
+import useBrokenLinks from '@kumodocs/useBrokenLinks';
+import {useHistory} from '@kumodocs/router';
 import styles from './styles.module.css';
 
 interface Props {

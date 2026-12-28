@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {BlogContent, BlogPost} from '@docusaurus/plugin-content-blog';
+import type {BlogContent, BlogPost} from '@kumodocs/plugin-content-blog';
 
 function indexBlogPostsBySource(content: BlogContent): Map<string, BlogPost> {
   return new Map(

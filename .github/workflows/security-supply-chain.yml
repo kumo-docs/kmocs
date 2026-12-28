@@ -88,7 +88,7 @@ jobs:
       - name: Generate published template
         run: sfw pnpm create docusaurus@${{matrix.npm_dist_tag}} ../test-website classic --typescript --skip-install
         env:
-          # We want to use the freshest "create-docusaurus" initializer
+          # We want to use the freshest "create-kumodocs" initializer
           PNPM_CONFIG_MINIMUM_RELEASE_AGE: 0
 
       # Ensure no unexpected lifecycle (preintall/postinstall scripts)

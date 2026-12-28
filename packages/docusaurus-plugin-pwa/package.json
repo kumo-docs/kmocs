@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/plugin-pwa",
-  "version": "4.0.0",
+  "name": "@kumodocs/plugin-pwa",
+  "version": "0.6.2",
   "description": "Docusaurus Plugin to add PWA support.",
   "main": "lib/index.js",
   "types": "src/plugin-pwa.d.ts",
@@ -20,16 +20,16 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/bundler": "workspace:*",
-    "@docusaurus/core": "workspace:*",
-    "@docusaurus/fs": "workspace:*",
-    "@docusaurus/glob": "workspace:*",
-    "@docusaurus/logger": "workspace:*",
-    "@docusaurus/theme-common": "workspace:*",
-    "@docusaurus/theme-translations": "workspace:*",
-    "@docusaurus/types": "workspace:*",
-    "@docusaurus/utils": "workspace:*",
-    "@docusaurus/utils-validation": "workspace:*",
+    "@kumodocs/bundler": "workspace:*",
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/glob": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/theme-common": "workspace:*",
+    "@kumodocs/theme-translations": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
     "tslib": "catalog:",
     "webpack": "catalog:",
     "workbox-build": "catalog:",
@@ -37,7 +37,7 @@
     "workbox-window": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "workspace:*",
+    "@kumodocs/module-type-aliases": "workspace:*",
     "@types/react-dom": "catalog:"
   },
   "peerDependencies": {

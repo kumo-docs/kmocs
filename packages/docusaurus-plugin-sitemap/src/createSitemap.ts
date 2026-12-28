@@ -5,13 +5,13 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {flattenRoutes} from '@docusaurus/utils';
-import {createMatcher} from '@docusaurus/glob';
+import {flattenRoutes} from '@kumodocs/utils';
+import {createMatcher} from '@kumodocs/glob';
 import {sitemapItemsToXmlString} from './xml';
 import {createSitemapItem} from './createSitemapItem';
 import {isNoIndexMetaRoute} from './head';
 import type {CreateSitemapItemsFn, CreateSitemapItemsParams} from './types';
-import type {RouteConfig, RouteBuildMetadata} from '@docusaurus/types';
+import type {RouteConfig, RouteBuildMetadata} from '@kumodocs/types';
 import type {PluginOptions} from './options';
 
 // Not all routes should appear in the sitemap, and we should filter:

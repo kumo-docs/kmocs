@@ -6,7 +6,7 @@
  */
 
 import {createRequire} from 'node:module';
-import {loadFreshModule} from '@docusaurus/utils';
+import {loadFreshModule} from '@kumodocs/utils';
 import {loadPresets} from './presets';
 import {resolveModuleName} from './moduleShorthand';
 import type {
@@ -14,7 +14,7 @@ import type {
   PluginConfig,
   PluginModule,
   PluginOptions,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 type ImportedPluginModule = PluginModule & {default?: PluginModule};
 

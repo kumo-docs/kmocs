@@ -6,7 +6,7 @@
  */
 
 import path from 'node:path';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import sharp from 'sharp';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports

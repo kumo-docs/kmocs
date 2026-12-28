@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {validateThemeConfig, DEFAULT_CONFIG} from '../validateThemeConfig';
-import type {Joi} from '@docusaurus/utils-validation';
+import type {Joi} from '@kumodocs/utils-validation';
 
 function testValidateThemeConfig(themeConfig: {[key: string]: unknown}) {
   function validate(

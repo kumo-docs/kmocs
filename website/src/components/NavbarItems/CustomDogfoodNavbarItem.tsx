@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import {useLocation} from '@docusaurus/router';
+import {useLocation} from '@kumodocs/router';
 
 // used to dogfood custom navbar elements are possible
 // see https://github.com/kumo-docs/kumodocs/issues/7227

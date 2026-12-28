@@ -6,12 +6,12 @@
  */
 
 import type {ReactNode} from 'react';
-import {HtmlClassNameProvider, PageMetadata} from '@docusaurus/theme-common';
+import {HtmlClassNameProvider, PageMetadata} from '@kumodocs/theme-common';
 import {
   getDocsVersionSearchTag,
   useDocsVersion,
-} from '@docusaurus/plugin-content-docs/client';
-import renderRoutes from '@docusaurus/renderRoutes';
+} from '@kumodocs/plugin-content-docs/client';
+import renderRoutes from '@kumodocs/renderRoutes';
 import SearchMetadata from '@theme/SearchMetadata';
 
 import type {Props} from '@theme/DocVersionRoot';

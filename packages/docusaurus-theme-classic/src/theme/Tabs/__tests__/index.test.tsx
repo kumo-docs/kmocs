@@ -9,7 +9,7 @@ import {describe, expect, it} from 'vitest';
 import type {PropsWithChildren, ReactNode} from 'react';
 import {render} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
-import {ScrollControllerProvider} from '@docusaurus/theme-common/internal';
+import {ScrollControllerProvider} from '@kumodocs/theme-common/internal';
 import {StaticRouter} from 'react-router-dom';
 import Tabs from '../index';
 import TabItem from '../../TabItem';

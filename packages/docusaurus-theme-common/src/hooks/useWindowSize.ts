@@ -7,7 +7,7 @@
 
 import {useSyncExternalStore} from 'react';
 
-import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import ExecutionEnvironment from '@kumodocs/ExecutionEnvironment';
 
 const windowSizes = {
   desktop: 'desktop',

@@ -6,8 +6,8 @@
  */
 
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
-import type {Author, PluginOptions} from '@docusaurus/plugin-content-blog';
+import logger from '@kumodocs/logger';
+import type {Author, PluginOptions} from '@kumodocs/plugin-content-blog';
 
 export function reportAuthorsProblems(params: {
   authors: Author[];

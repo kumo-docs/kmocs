@@ -21,7 +21,7 @@ coverage
 test-website
 test-website-in-workspace
 
-packages/create-docusaurus/lib/
+packages/create-kumodocs/lib/
 packages/lqip-loader/lib/
 packages/docusaurus/lib/
 packages/docusaurus-*/lib/*
@@ -53,3 +53,5 @@ admin/docsearch/evals/answers.json
 !.claude/settings.json
 .codex
 
+
+1.txt

@@ -55,15 +55,15 @@ It is highly recommended to use a config similar to the [**Docusaurus 2 website 
 
 ### Connecting Algolia {/* #connecting-algolia */}
 
-Docusaurus' own `@docusaurus/preset-classic` supports Algolia DocSearch integration. If you use the classic preset, no additional installation is needed.
+Docusaurus' own `@kumodocs/preset-classic` supports Algolia DocSearch integration. If you use the classic preset, no additional installation is needed.
 
 <details>
-<summary>Installation steps when not using <code>@docusaurus/preset-classic</code></summary>
+<summary>Installation steps when not using <code>@kumodocs/preset-classic</code></summary>
 
 1. Install the package:
 
 ```bash npm2yarn
-npm install --save @docusaurus/theme-search-algolia
+npm install --save @kumodocs/theme-search-algolia
 ```
 
 2. Register the theme in `docusaurus.config.js`:
@@ -72,7 +72,7 @@ npm install --save @docusaurus/theme-search-algolia
 module.exports = {
   title: 'My site',
   // ...
-  themes: ['@docusaurus/theme-search-algolia'],
+  themes: ['@kumodocs/theme-search-algolia'],
   themeConfig: {
     // ...
   },
@@ -267,10 +267,10 @@ module.exports = {
 
 ### Editing the Algolia search component {/* #editing-the-algolia-search-component */}
 
-If you prefer to edit the Algolia search React component, [swizzle](swizzling.mdx) the `SearchBar` component in `@docusaurus/theme-search-algolia`:
+If you prefer to edit the Algolia search React component, [swizzle](swizzling.mdx) the `SearchBar` component in `@kumodocs/theme-search-algolia`:
 
 ```bash npm2yarn
-npm run swizzle @docusaurus/theme-search-algolia SearchBar
+npm run swizzle @kumodocs/theme-search-algolia SearchBar
 ```
 
 ### Support {/* #algolia-support */}
@@ -305,10 +305,10 @@ You'll find a list of community-supported [local search plugins listed here](htt
 
 ## 👥 Using your own search {/* #using-your-own-search */}
 
-To use your own search, swizzle the `SearchBar` component in `@docusaurus/theme-classic`
+To use your own search, swizzle the `SearchBar` component in `@kumodocs/theme-classic`
 
 ```bash npm2yarn
-npm run swizzle @docusaurus/theme-classic SearchBar
+npm run swizzle @kumodocs/theme-classic SearchBar
 ```
 
 This will create an `src/themes/SearchBar` file in your project folder. Restart your dev server and edit the component, you will see that Docusaurus uses your own `SearchBar` component now.

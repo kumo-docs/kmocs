@@ -7,7 +7,7 @@
 
 import {type ReactNode, useEffect, useState} from 'react';
 import clsx from 'clsx';
-import {useColorMode} from '@docusaurus/theme-common';
+import {useColorMode} from '@kumodocs/theme-common';
 import Layout from '@theme/Layout';
 
 import cannyScript from './cannyScript';

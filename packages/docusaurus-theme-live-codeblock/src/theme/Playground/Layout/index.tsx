@@ -6,12 +6,12 @@
  */
 
 import type {ReactNode} from 'react';
-import {useThemeConfig} from '@docusaurus/theme-common';
+import {useThemeConfig} from '@kumodocs/theme-common';
 import PlaygroundPreview from '@theme/Playground/Preview';
 import PlaygroundEditor from '@theme/Playground/Editor';
 import type {Props} from '@theme/Playground/Layout';
 
-import type {ThemeConfig} from '@docusaurus/theme-live-codeblock';
+import type {ThemeConfig} from '@kumodocs/theme-live-codeblock';
 
 function useLiveCodeBlockThemeConfig() {
   const themeConfig = useThemeConfig() as unknown as ThemeConfig;

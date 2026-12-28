@@ -12,7 +12,7 @@ import {remark} from 'remark';
 import mdx from 'remark-mdx';
 import {u} from 'unist-builder';
 import {visit} from 'unist-util-visit';
-import {escapeMarkdownHeadingIds} from '@docusaurus/utils';
+import {escapeMarkdownHeadingIds} from '@kumodocs/utils';
 import plugin from '../index';
 import type {PluginOptions} from '../index';
 import type {Plugin} from 'unified';

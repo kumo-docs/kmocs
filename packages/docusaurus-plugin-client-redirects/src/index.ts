@@ -5,14 +5,14 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {addLeadingSlash, removePrefix} from '@docusaurus/utils-common';
-import logger from '@docusaurus/logger';
+import {addLeadingSlash, removePrefix} from '@kumodocs/utils-common';
+import logger from '@kumodocs/logger';
 import collectRedirects from './collectRedirects';
 import writeRedirectFiles, {
   toRedirectFiles,
   type RedirectFile,
 } from './writeRedirectFiles';
-import type {LoadContext, Plugin} from '@docusaurus/types';
+import type {LoadContext, Plugin} from '@kumodocs/types';
 import type {PluginContext, RedirectItem} from './types';
 import type {PluginOptions, Options} from './options';
 

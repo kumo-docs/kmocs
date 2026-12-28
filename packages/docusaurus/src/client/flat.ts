@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {ChunkNames} from '@docusaurus/types';
+import type {ChunkNames} from '@kumodocs/types';
 
 type Chunk = ChunkNames[string];
 type Tree = Exclude<Chunk, string>;

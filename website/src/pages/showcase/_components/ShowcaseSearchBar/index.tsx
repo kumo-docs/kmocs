@@ -6,7 +6,7 @@
  */
 
 import {type ReactNode} from 'react';
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 import {useSearchName} from '@site/src/pages/showcase/_utils';
 import styles from './styles.module.css';
 

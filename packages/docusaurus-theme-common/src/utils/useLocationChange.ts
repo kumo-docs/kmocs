@@ -6,7 +6,7 @@
  */
 
 import {useEffect} from 'react';
-import {useLocation} from '@docusaurus/router';
+import {useLocation} from '@kumodocs/router';
 import {useEvent, usePrevious} from './reactUtils';
 import type {Location} from 'history';
 

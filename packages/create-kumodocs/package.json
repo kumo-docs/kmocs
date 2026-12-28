@@ -1,0 +1,39 @@
+{
+  "name": "create-kumodocs",
+  "version": "0.6.2",
+  "description": "Create Docusaurus apps easily.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/create-kumodocs"
+  },
+  "bugs": {
+    "url": "https://github.com/kumo-docs/kumodocs/issues"
+  },
+  "scripts": {
+    "create-kumodocs": "create-kumodocs",
+    "build": "tsc --build",
+    "watch": "tsc --build --watch"
+  },
+  "bin": "bin/index.js",
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "commander": "catalog:",
+    "cross-spawn": "catalog:",
+    "prompts": "catalog:",
+    "semver": "catalog:",
+    "tslib": "catalog:"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "catalog:dev"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

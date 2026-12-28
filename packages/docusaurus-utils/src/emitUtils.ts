@@ -6,7 +6,7 @@
  */
 
 import path from 'node:path';
-import {fs, pathExists, outputFile} from '@docusaurus/fs';
+import {fs, pathExists, outputFile} from '@kumodocs/fs';
 import {findAsyncSequential} from './jsUtils';
 import {hashString} from './hashUtils';
 

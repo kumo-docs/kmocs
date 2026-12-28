@@ -16,7 +16,7 @@ import {VscGitEager} from './vcsGitEager';
 import {VcsDisabled} from './vcsDisabled';
 import {VcsDefault} from './vcsDefault';
 import {VcsDefaultV3} from './vcsDefaultV3';
-import type {VcsConfig, VcsPreset} from '@docusaurus/types';
+import type {VcsConfig, VcsPreset} from '@kumodocs/types';
 
 const VcsPresets: Record<VcsPreset, VcsConfig> = {
   'git-ad-hoc': VcsGitAdHoc,

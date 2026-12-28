@@ -131,7 +131,7 @@ npm run swizzle [theme name] [component name] -- --eject
 An example:
 
 ```bash npm2yarn
-npm run swizzle @docusaurus/theme-classic Footer -- --eject
+npm run swizzle @kumodocs/theme-classic Footer -- --eject
 ```
 
 This will copy the current `<Footer />` component's implementation to your site's `src/theme` directory. Docusaurus will now use this `<Footer>` component copy instead of the original one. You are now free to completely re-implement the `<Footer>` component.
@@ -176,7 +176,7 @@ npm run swizzle [theme name] [component name] -- --wrap
 An example:
 
 ```bash npm2yarn
-npm run swizzle @docusaurus/theme-classic Footer -- --wrap
+npm run swizzle @kumodocs/theme-classic Footer -- --wrap
 ```
 
 This will create a wrapper in your site's `src/theme` directory. Docusaurus will now use the `<FooterWrapper>` component instead of the original one. You can now add customizations around the original component.
@@ -270,14 +270,14 @@ If you have a **strong use-case for swizzling an unsafe component**, please [**r
 
 ## Which component should I swizzle? {/* #which-component-should-i-swizzle */}
 
-It is not always clear which component you should swizzle exactly to achieve the desired result. `@docusaurus/theme-classic`, which provides most of the theme components, has about [100 components](https://github.com/facebook/docusaurus/tree/main/packages/docusaurus-theme-classic/src/theme)!
+It is not always clear which component you should swizzle exactly to achieve the desired result. `@kumodocs/theme-classic`, which provides most of the theme components, has about [100 components](https://github.com/facebook/docusaurus/tree/main/packages/docusaurus-theme-classic/src/theme)!
 
 :::tip
 
-To print an overview of all the `@docusaurus/theme-classic` components:
+To print an overview of all the `@kumodocs/theme-classic` components:
 
 ```bash npm2yarn
-npm run swizzle @docusaurus/theme-classic -- --list
+npm run swizzle @kumodocs/theme-classic -- --list
 ```
 
 :::
@@ -285,7 +285,7 @@ npm run swizzle @docusaurus/theme-classic -- --list
 You can follow these steps to locate the appropriate component to swizzle:
 
 1. **Component description.** Some components provide a short description, which is a good way to find the right one.
-2. **Component name.** Official theme components are semantically named, so you should be able to infer its function from the name. The swizzle CLI allows you to enter part of a component name to narrow down the available choices. For example, if you run `yarn swizzle @docusaurus/theme-classic`, and enter `Doc`, only the docs-related components will be listed.
+2. **Component name.** Official theme components are semantically named, so you should be able to infer its function from the name. The swizzle CLI allows you to enter part of a component name to narrow down the available choices. For example, if you run `yarn swizzle @kumodocs/theme-classic`, and enter `Doc`, only the docs-related components will be listed.
 3. **Start with a higher-level component.** Components form a tree with some components importing others. Every route will be associated with one top-level component that the route will render (most of them listed in [Routing in content plugins](./advanced/routing.mdx#routing-in-content-plugins)). For example, all blog post pages have `@theme/BlogPostPage` as the topmost component. You can start with swizzling this component, and then go down the component tree to locate the component that renders just what you are targeting. Don't forget to unswizzle the rest by deleting the files after you've found the correct one, so you don't maintain too many components.
 4. **Read the [theme source code](https://github.com/facebook/docusaurus/tree/main/packages/docusaurus-theme-classic/src/theme)** and use search wisely.
 

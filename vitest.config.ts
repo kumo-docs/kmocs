@@ -44,9 +44,9 @@ const ignorePatterns = [
 type AliasOptions = NonNullable<ViteUserConfig['resolve']>['alias'];
 
 const resolveAliases: AliasOptions = [
-  // Resolve `@docusaurus/<exportName>` to `docusaurus-core` source files
+  // Resolve `@kumodocs/<exportName>` to `docusaurus-core` source files
   {
-    find: /^@docusaurus\/(BrowserOnly|ComponentCreator|constants|ExecutionEnvironment|Head|Interpolate|isInternalUrl|Link|Noop|renderRoutes|router|Translate|use.*)$/,
+    find: /^@kumodocs\/(BrowserOnly|ComponentCreator|constants|ExecutionEnvironment|Head|Interpolate|isInternalUrl|Link|Noop|renderRoutes|router|Translate|use.*)$/,
     replacement: `${rootDir}packages/docusaurus/src/client/exports/$1`,
   },
 
@@ -63,7 +63,7 @@ const resolveAliases: AliasOptions = [
   // This won't always be true, but good enough for now
   {
     find: /^@theme\/(.*)$/,
-    replacement: '@docusaurus/theme-classic/src/theme/$1',
+    replacement: '@kumodocs/theme-classic/src/theme/$1',
   },
 
   // Resolve `@site/*` aliases against our own website
@@ -73,32 +73,32 @@ const resolveAliases: AliasOptions = [
   // Resolving content plugins client exports to src instead of lib
   // This way, tests work without having to rebuild those packages
   {
-    find: /^@docusaurus\/plugin-content-(docs|blog|pages)\/client$/,
+    find: /^@kumodocs\/plugin-content-(docs|blog|pages)\/client$/,
     replacement: `${rootDir}packages/docusaurus-plugin-content-$1/src/client/index.ts`,
   },
   // Resolve content plugins (bare package) to src instead of lib.
   {
-    find: /^@docusaurus\/plugin-content-(docs|blog|pages)$/,
+    find: /^@kumodocs\/plugin-content-(docs|blog|pages)$/,
     replacement: `${rootDir}packages/docusaurus-plugin-content-$1/src/index.ts`,
   },
-  // Resolve @docusaurus/utils to src instead of lib.
+  // Resolve @kumodocs/utils to src instead of lib.
   {
-    find: /^@docusaurus\/utils$/,
+    find: /^@kumodocs\/utils$/,
     replacement: `${rootDir}packages/docusaurus-utils/src/index.ts`,
   },
-  // Resolve @docusaurus/glob to src instead of lib.
+  // Resolve @kumodocs/glob to src instead of lib.
   {
-    find: /^@docusaurus\/glob$/,
+    find: /^@kumodocs\/glob$/,
     replacement: `${rootDir}packages/docusaurus-glob/src/index.ts`,
   },
-  // Resolve @docusaurus/fs to src instead of lib.
+  // Resolve @kumodocs/fs to src instead of lib.
   {
-    find: /^@docusaurus\/fs$/,
+    find: /^@kumodocs\/fs$/,
     replacement: `${rootDir}packages/docusaurus-fs/src/index.ts`,
   },
-  // Resolve @docusaurus/utils-validation to src instead of lib.
+  // Resolve @kumodocs/utils-validation to src instead of lib.
   {
-    find: /^@docusaurus\/utils-validation$/,
+    find: /^@kumodocs\/utils-validation$/,
     replacement: `${rootDir}packages/docusaurus-utils-validation/src/index.ts`,
   },
 ];

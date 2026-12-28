@@ -13,9 +13,9 @@ import {
   type NodePath,
   type TransformOptions,
 } from '@babel/core';
-import {logger} from '@docusaurus/logger';
-import {fs} from '@docusaurus/fs';
-import type {TranslationFileContent} from '@docusaurus/types';
+import {logger} from '@kumodocs/logger';
+import {fs} from '@kumodocs/fs';
+import type {TranslationFileContent} from '@kumodocs/types';
 
 export type SourceCodeFileTranslations = {
   sourceCodeFilePath: string;
@@ -91,7 +91,7 @@ Full code: ${generate(node).code}`;
     ImportDeclaration(path) {
       if (
         path.node.importKind === 'type' ||
-        path.get('source').node.value !== '@docusaurus/Translate'
+        path.get('source').node.value !== '@kumodocs/Translate'
       ) {
         return;
       }

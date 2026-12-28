@@ -7,8 +7,8 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import Link from '@docusaurus/Link';
-import {useAnchorTargetClassName} from '@docusaurus/theme-common';
+import Link from '@kumodocs/Link';
+import {useAnchorTargetClassName} from '@kumodocs/theme-common';
 import type {Props} from '@theme/MDXComponents/A';
 
 export default function MDXA(props: Props): ReactNode {

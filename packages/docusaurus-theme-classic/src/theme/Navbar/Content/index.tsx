@@ -11,11 +11,11 @@ import {
   useThemeConfig,
   ErrorCauseBoundary,
   ThemeClassNames,
-} from '@docusaurus/theme-common';
+} from '@kumodocs/theme-common';
 import {
   splitNavbarItems,
   useNavbarMobileSidebar,
-} from '@docusaurus/theme-common/internal';
+} from '@kumodocs/theme-common/internal';
 import NavbarItem, {type Props as NavbarItemConfig} from '@theme/NavbarItem';
 import NavbarColorModeToggle from '@theme/Navbar/ColorModeToggle';
 import SearchBar from '@theme/SearchBar';

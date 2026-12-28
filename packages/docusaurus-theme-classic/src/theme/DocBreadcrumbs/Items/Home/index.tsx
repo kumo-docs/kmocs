@@ -6,9 +6,9 @@
  */
 
 import type {ReactNode} from 'react';
-import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
-import {translate} from '@docusaurus/Translate';
+import Link from '@kumodocs/Link';
+import useBaseUrl from '@kumodocs/useBaseUrl';
+import {translate} from '@kumodocs/Translate';
 import IconHome from '@theme/Icon/Home';
 
 import styles from './styles.module.css';

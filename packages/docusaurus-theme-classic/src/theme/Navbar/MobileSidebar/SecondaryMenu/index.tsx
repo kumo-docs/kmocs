@@ -6,9 +6,9 @@
  */
 
 import type {ComponentProps, ReactNode} from 'react';
-import {useThemeConfig} from '@docusaurus/theme-common';
-import {useNavbarSecondaryMenu} from '@docusaurus/theme-common/internal';
-import Translate from '@docusaurus/Translate';
+import {useThemeConfig} from '@kumodocs/theme-common';
+import {useNavbarSecondaryMenu} from '@kumodocs/theme-common/internal';
+import Translate from '@kumodocs/Translate';
 
 function SecondaryMenuBackButton(props: ComponentProps<'button'>) {
   return (

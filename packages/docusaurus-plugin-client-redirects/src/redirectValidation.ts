@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {Joi, PathnameSchema} from '@docusaurus/utils-validation';
+import {Joi, PathnameSchema} from '@kumodocs/utils-validation';
 import type {RedirectItem} from './types';
 
 const RedirectSchema = Joi.object<RedirectItem>({

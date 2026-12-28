@@ -7,13 +7,13 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import Link from '@docusaurus/Link';
+import Link from '@kumodocs/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
 
-/* eslint-disable @docusaurus/prefer-docusaurus-heading */
+/* eslint-disable @kumodocs/prefer-docusaurus-heading */
 
 function ExampleContainer({
   isolated,

@@ -6,7 +6,7 @@
  */
 
 import React, {useMemo, type ReactNode} from 'react';
-import type {PluginRouteContext, RouteContext} from '@docusaurus/types';
+import type {PluginRouteContext, RouteContext} from '@kumodocs/types';
 
 export const Context = React.createContext<PluginRouteContext | null>(null);
 

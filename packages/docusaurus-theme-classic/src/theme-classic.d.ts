@@ -7,10 +7,10 @@
 
 /* eslint-disable @typescript-eslint/triple-slash-reference */
 
-/// <reference types="@docusaurus/module-type-aliases" />
-/// <reference types="@docusaurus/plugin-content-docs" />
-/// <reference types="@docusaurus/plugin-content-blog" />
-/// <reference types="@docusaurus/plugin-content-pages" />
+/// <reference types="@kumodocs/module-type-aliases" />
+/// <reference types="@kumodocs/plugin-content-docs" />
+/// <reference types="@kumodocs/plugin-content-blog" />
+/// <reference types="@kumodocs/plugin-content-pages" />
 
 // This file, like all the other ambient declaration files for plugins, is
 // needed for TS to understand our `@theme` alias. The export signatures are
@@ -20,8 +20,8 @@
 // our theme shadowing—we probably need the user to specify multiple theme paths
 // in their tsconfig.
 
-declare module '@docusaurus/theme-classic' {
-  import type {LoadContext, Plugin, PluginModule} from '@docusaurus/types';
+declare module '@kumodocs/theme-classic' {
+  import type {LoadContext, Plugin, PluginModule} from '@kumodocs/types';
 
   export type PluginOptions = {
     customCss: string[];
@@ -189,7 +189,7 @@ declare module '@theme/BackToTopButton' {
 
 declare module '@theme/Blog/Components/Author' {
   import type {ReactNode} from 'react';
-  import type {Author} from '@docusaurus/plugin-content-blog';
+  import type {Author} from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     readonly as?: 'h1' | 'h2';
@@ -203,7 +203,7 @@ declare module '@theme/Blog/Components/Author' {
 
 declare module '@theme/Blog/Components/Author/Socials' {
   import type {ReactNode} from 'react';
-  import type {Author} from '@docusaurus/plugin-content-blog';
+  import type {Author} from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     readonly author: Author;
@@ -215,7 +215,7 @@ declare module '@theme/Blog/Components/Author/Socials' {
 
 declare module '@theme/BlogListPaginator' {
   import type {ReactNode} from 'react';
-  import type {BlogPaginatedMetadata} from '@docusaurus/plugin-content-blog';
+  import type {BlogPaginatedMetadata} from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     readonly metadata: BlogPaginatedMetadata;
@@ -225,7 +225,7 @@ declare module '@theme/BlogListPaginator' {
 
 declare module '@theme/BlogSidebar/Content' {
   import type {ReactNode, ComponentType} from 'react';
-  import type {BlogSidebarItem} from '@docusaurus/plugin-content-blog';
+  import type {BlogSidebarItem} from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     readonly items: BlogSidebarItem[];
@@ -238,7 +238,7 @@ declare module '@theme/BlogSidebar/Content' {
 
 declare module '@theme/BlogSidebar/Desktop' {
   import type {ReactNode} from 'react';
-  import type {BlogSidebar} from '@docusaurus/plugin-content-blog';
+  import type {BlogSidebar} from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     readonly sidebar: BlogSidebar;
@@ -249,7 +249,7 @@ declare module '@theme/BlogSidebar/Desktop' {
 
 declare module '@theme/BlogSidebar/Mobile' {
   import type {ReactNode} from 'react';
-  import type {BlogSidebar} from '@docusaurus/plugin-content-blog';
+  import type {BlogSidebar} from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     readonly sidebar: BlogSidebar;
@@ -260,7 +260,7 @@ declare module '@theme/BlogSidebar/Mobile' {
 
 declare module '@theme/BlogSidebar' {
   import type {ReactNode} from 'react';
-  import type {BlogSidebar} from '@docusaurus/plugin-content-blog';
+  import type {BlogSidebar} from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     readonly sidebar?: BlogSidebar;
@@ -282,7 +282,7 @@ declare module '@theme/BlogPostItem' {
 
 declare module '@theme/BlogPostItems' {
   import type {ComponentType, ReactNode} from 'react';
-  import type {PropBlogPostContent} from '@docusaurus/plugin-content-blog';
+  import type {PropBlogPostContent} from '@kumodocs/plugin-content-blog';
 
   export interface Props {
     items: readonly {content: PropBlogPostContent}[];
@@ -358,7 +358,7 @@ declare module '@theme/BlogPostItem/Footer' {
 
 declare module '@theme/BlogPostItem/Footer/ReadMoreLink' {
   import type {ReactNode} from 'react';
-  import type {Props as LinkProps} from '@docusaurus/Link';
+  import type {Props as LinkProps} from '@kumodocs/Link';
 
   export type Props = LinkProps & {
     blogPostTitle: string;
@@ -385,7 +385,7 @@ declare module '@theme/BlogPostPaginator' {
 declare module '@theme/BlogLayout' {
   import type {ReactNode} from 'react';
   import type {Props as LayoutProps} from '@theme/Layout';
-  import type {BlogSidebar} from '@docusaurus/plugin-content-blog';
+  import type {BlogSidebar} from '@kumodocs/plugin-content-blog';
 
   export interface Props extends LayoutProps {
     readonly sidebar?: BlogSidebar;
@@ -562,7 +562,7 @@ declare module '@theme/CodeBlock/Line/Token' {
 
 declare module '@theme/DocCard' {
   import type {ReactNode} from 'react';
-  import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly item: PropSidebarItem;
@@ -573,7 +573,7 @@ declare module '@theme/DocCard' {
 
 declare module '@theme/DocCard/Heading' {
   import type {ReactNode} from 'react';
-  import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly item: PropSidebarItem;
@@ -586,7 +586,7 @@ declare module '@theme/DocCard/Heading' {
 
 declare module '@theme/DocCard/Heading/Icon' {
   import type {ReactNode} from 'react';
-  import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly item: PropSidebarItem;
@@ -598,7 +598,7 @@ declare module '@theme/DocCard/Heading/Icon' {
 
 declare module '@theme/DocCard/Heading/Text' {
   import type {ReactNode} from 'react';
-  import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly item: PropSidebarItem;
@@ -610,7 +610,7 @@ declare module '@theme/DocCard/Heading/Text' {
 
 declare module '@theme/DocCard/Description' {
   import type {ReactNode} from 'react';
-  import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly item: PropSidebarItem;
@@ -622,7 +622,7 @@ declare module '@theme/DocCard/Description' {
 
 declare module '@theme/DocCard/Layout' {
   import type {ReactNode} from 'react';
-  import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly item: PropSidebarItem;
@@ -638,7 +638,7 @@ declare module '@theme/DocCard/Layout' {
 
 declare module '@theme/DocCardList' {
   import type {ReactNode} from 'react';
-  import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly items?: PropSidebarItem[];
@@ -710,7 +710,7 @@ declare module '@theme/DocRoot/Layout' {
 
 declare module '@theme/DocRoot/Layout/Sidebar' {
   import type {Dispatch, SetStateAction, ReactNode} from 'react';
-  import type {PropSidebar} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebar} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly sidebar: PropSidebar;
@@ -746,7 +746,7 @@ declare module '@theme/DocRoot/Layout/Main' {
 
 declare module '@theme/DocPaginator' {
   import type {ReactNode} from 'react';
-  import type {PropNavigation} from '@docusaurus/plugin-content-docs';
+  import type {PropNavigation} from '@kumodocs/plugin-content-docs';
 
   // May be simpler to provide a {navigation: PropNavigation} prop?
   export interface Props extends PropNavigation {
@@ -758,7 +758,7 @@ declare module '@theme/DocPaginator' {
 
 declare module '@theme/DocSidebar' {
   import type {ReactNode} from 'react';
-  import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly path: string;
@@ -790,7 +790,7 @@ declare module '@theme/DocSidebar/Desktop' {
 
 declare module '@theme/DocSidebar/Desktop/Content' {
   import type {ReactNode} from 'react';
-  import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly className?: string;
@@ -813,7 +813,7 @@ declare module '@theme/DocSidebar/Desktop/CollapseButton' {
 
 declare module '@theme/DocSidebarItem' {
   import type {ReactNode} from 'react';
-  import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly activePath: string;
@@ -831,7 +831,7 @@ declare module '@theme/DocSidebarItem/Link' {
   import type {ReactNode} from 'react';
   import type {Props as DocSidebarItemProps} from '@theme/DocSidebarItem';
 
-  import type {PropSidebarItemLink} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItemLink} from '@kumodocs/plugin-content-docs';
 
   export interface Props extends DocSidebarItemProps {
     readonly item: PropSidebarItemLink;
@@ -843,7 +843,7 @@ declare module '@theme/DocSidebarItem/Link' {
 declare module '@theme/DocSidebarItem/Html' {
   import type {ReactNode} from 'react';
   import type {Props as DocSidebarItemProps} from '@theme/DocSidebarItem';
-  import type {PropSidebarItemHtml} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItemHtml} from '@kumodocs/plugin-content-docs';
 
   export interface Props extends DocSidebarItemProps {
     readonly item: PropSidebarItemHtml;
@@ -855,7 +855,7 @@ declare module '@theme/DocSidebarItem/Html' {
 declare module '@theme/DocSidebarItem/Category' {
   import type {ReactNode} from 'react';
   import type {Props as DocSidebarItemProps} from '@theme/DocSidebarItem';
-  import type {PropSidebarItemCategory} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItemCategory} from '@kumodocs/plugin-content-docs';
 
   export interface Props extends DocSidebarItemProps {
     readonly item: PropSidebarItemCategory;
@@ -867,7 +867,7 @@ declare module '@theme/DocSidebarItem/Category' {
 declare module '@theme/DocSidebarItems' {
   import type {ReactNode} from 'react';
   import type {Props as DocSidebarItemProps} from '@theme/DocSidebarItem';
-  import type {PropSidebarItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props extends Omit<DocSidebarItemProps, 'item' | 'index'> {
     readonly items: readonly PropSidebarItem[];
@@ -939,7 +939,7 @@ declare module '@theme/Footer' {
 declare module '@theme/Footer/Logo' {
   import type {ReactNode} from 'react';
 
-  import type {FooterLogo} from '@docusaurus/theme-common';
+  import type {FooterLogo} from '@kumodocs/theme-common';
 
   export interface Props {
     readonly logo: FooterLogo;
@@ -961,7 +961,7 @@ declare module '@theme/Footer/Copyright' {
 declare module '@theme/Footer/LinkItem' {
   import type {ReactNode} from 'react';
 
-  import type {FooterLinkItem} from '@docusaurus/theme-common';
+  import type {FooterLinkItem} from '@kumodocs/theme-common';
 
   export interface Props {
     readonly item: FooterLinkItem;
@@ -985,7 +985,7 @@ declare module '@theme/Footer/Layout' {
 
 declare module '@theme/Footer/Links' {
   import type {ReactNode} from 'react';
-  import type {Footer} from '@docusaurus/theme-common';
+  import type {Footer} from '@kumodocs/theme-common';
 
   export interface Props {
     readonly links: Footer['links'];
@@ -996,7 +996,7 @@ declare module '@theme/Footer/Links' {
 
 declare module '@theme/Footer/Links/MultiColumn' {
   import type {ReactNode} from 'react';
-  import type {MultiColumnFooter} from '@docusaurus/theme-common';
+  import type {MultiColumnFooter} from '@kumodocs/theme-common';
 
   export interface Props {
     readonly columns: MultiColumnFooter['links'];
@@ -1007,7 +1007,7 @@ declare module '@theme/Footer/Links/MultiColumn' {
 
 declare module '@theme/Footer/Links/Simple' {
   import type {ReactNode} from 'react';
-  import type {SimpleFooter} from '@docusaurus/theme-common';
+  import type {SimpleFooter} from '@kumodocs/theme-common';
 
   export interface Props {
     readonly links: SimpleFooter['links'];
@@ -1171,7 +1171,7 @@ declare module '@theme/MDXComponents' {
   import type MDXImg from '@theme/MDXComponents/Img';
   import type Admonition from '@theme/Admonition';
   import type Mermaid from '@theme/Mermaid';
-  import type Head from '@docusaurus/Head';
+  import type Head from '@kumodocs/Head';
 
   import type {MDXProvider} from '@mdx-js/react';
 
@@ -1341,7 +1341,7 @@ declare module '@theme/NavbarItem/DefaultNavbarItem/Desktop' {
 
 declare module '@theme/NavbarItem/NavbarNavLink' {
   import type {ReactNode} from 'react';
-  import type {Props as LinkProps} from '@docusaurus/Link';
+  import type {Props as LinkProps} from '@kumodocs/Link';
 
   export interface Props extends LinkProps {
     readonly activeBasePath?: string;
@@ -1562,7 +1562,7 @@ declare module '@theme/NavbarItem' {
 
 declare module '@theme/PaginatorNavLink' {
   import type {ReactNode} from 'react';
-  import type {PropNavigationLink} from '@docusaurus/plugin-content-docs';
+  import type {PropNavigationLink} from '@kumodocs/plugin-content-docs';
 
   export interface Props extends Omit<PropNavigationLink, 'title'> {
     readonly title: ReactNode;
@@ -1592,7 +1592,7 @@ declare module '@theme/Mermaid' {
 declare module '@theme/TabItem' {
   import type {ReactNode} from 'react';
 
-  import type {TabItemProps} from '@docusaurus/theme-common/internal';
+  import type {TabItemProps} from '@kumodocs/theme-common/internal';
 
   export interface Props extends TabItemProps {}
 
@@ -1601,7 +1601,7 @@ declare module '@theme/TabItem' {
 
 declare module '@theme/Tabs' {
   import type {ReactNode} from 'react';
-  import type {TabsProps} from '@docusaurus/theme-common/internal';
+  import type {TabsProps} from '@kumodocs/theme-common/internal';
 
   export interface Props extends TabsProps {}
 
@@ -1633,7 +1633,7 @@ declare module '@theme/ThemeProvider/TitleFormatter' {
 }
 
 declare module '@theme/Details' {
-  import {Details, type DetailsProps} from '@docusaurus/theme-common/Details';
+  import {Details, type DetailsProps} from '@kumodocs/theme-common/Details';
 
   export interface Props extends DetailsProps {}
   export default Details;
@@ -1641,7 +1641,7 @@ declare module '@theme/Details' {
 
 declare module '@theme/TOCItems' {
   import type {ReactNode} from 'react';
-  import type {TOCItem} from '@docusaurus/mdx-loader';
+  import type {TOCItem} from '@kumodocs/mdx-loader';
 
   export interface Props {
     readonly toc: readonly TOCItem[];
@@ -1657,7 +1657,7 @@ declare module '@theme/TOCItems' {
 
 declare module '@theme/TOCItems/Tree' {
   import type {ReactNode} from 'react';
-  import type {TOCTreeNode} from '@docusaurus/theme-common/internal';
+  import type {TOCTreeNode} from '@kumodocs/theme-common/internal';
 
   export interface Props {
     readonly toc: readonly TOCTreeNode[];
@@ -1671,7 +1671,7 @@ declare module '@theme/TOCItems/Tree' {
 
 declare module '@theme/TOC' {
   import type {ReactNode} from 'react';
-  import type {TOCItem} from '@docusaurus/mdx-loader';
+  import type {TOCItem} from '@kumodocs/mdx-loader';
 
   // `minHeadingLevel` only comes from doc/post front matter, and won't have a
   // default set by Joi. See TOC, TOCInline, TOCCollapsible for examples.
@@ -1687,7 +1687,7 @@ declare module '@theme/TOC' {
 
 declare module '@theme/TOCInline' {
   import type {ReactNode} from 'react';
-  import type {TOCItem} from '@docusaurus/mdx-loader';
+  import type {TOCItem} from '@kumodocs/mdx-loader';
 
   export interface Props {
     readonly toc: readonly TOCItem[];
@@ -1700,7 +1700,7 @@ declare module '@theme/TOCInline' {
 
 declare module '@theme/TOCCollapsible' {
   import type {ReactNode} from 'react';
-  import type {TOCItem} from '@docusaurus/mdx-loader';
+  import type {TOCItem} from '@kumodocs/mdx-loader';
 
   export interface Props {
     readonly className?: string;
@@ -1724,7 +1724,7 @@ declare module '@theme/TOCCollapsible/CollapseButton' {
 
 declare module '@theme/ColorModeToggle' {
   import type {ReactNode} from 'react';
-  import type {ColorMode} from '@docusaurus/theme-common';
+  import type {ColorMode} from '@kumodocs/theme-common';
 
   export interface Props {
     readonly className?: string;
@@ -1962,7 +1962,7 @@ declare module '@theme/Icon/Socials/Mastodon' {
 
 declare module '@theme/TagsListByLetter' {
   import type {ReactNode} from 'react';
-  import type {TagsListItem} from '@docusaurus/utils';
+  import type {TagsListItem} from '@kumodocs/utils';
 
   export interface Props {
     readonly tags: readonly TagsListItem[];
@@ -1972,7 +1972,7 @@ declare module '@theme/TagsListByLetter' {
 
 declare module '@theme/TagsListInline' {
   import type {ReactNode} from 'react';
-  import type {Tag} from '@docusaurus/utils';
+  import type {Tag} from '@kumodocs/utils';
 
   export interface Props {
     readonly tags: readonly Tag[];
@@ -1982,7 +1982,7 @@ declare module '@theme/TagsListInline' {
 
 declare module '@theme/Tag' {
   import type {ReactNode} from 'react';
-  import type {TagsListItem} from '@docusaurus/utils';
+  import type {TagsListItem} from '@kumodocs/utils';
   import type {Optional} from 'utility-types';
 
   export interface Props extends Optional<TagsListItem, 'count'> {}
@@ -2040,7 +2040,7 @@ declare module '@theme/DocBreadcrumbs/Items/Home' {
 
 declare module '@theme/DocBreadcrumbs/StructuredData' {
   import type {ReactNode} from 'react';
-  import type {PropSidebarBreadcrumbsItem} from '@docusaurus/plugin-content-docs';
+  import type {PropSidebarBreadcrumbsItem} from '@kumodocs/plugin-content-docs';
 
   export interface Props {
     readonly breadcrumbs: PropSidebarBreadcrumbsItem[];

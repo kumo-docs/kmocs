@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-/** @type {import('@docusaurus/types').Config} */
+/** @type {import('@kumodocs/types').Config} */
 export default {
   title: 'Docusaurus blog only!',
   tagline: 'Build optimized websites quickly, focus on your content',

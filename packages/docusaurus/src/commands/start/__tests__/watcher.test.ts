@@ -7,9 +7,9 @@
 
 import {describe, expect, it} from 'vitest';
 import path from 'node:path';
-import {posixPath} from '@docusaurus/utils';
+import {posixPath} from '@kumodocs/utils';
 import {getPluginPathsToWatch} from '../watcher';
-import type {LoadedPlugin} from '@docusaurus/types';
+import type {LoadedPlugin} from '@kumodocs/types';
 
 describe('getPluginPathsToWatch', () => {
   const siteDir = path.resolve('/site');
@@ -71,7 +71,7 @@ describe('getPluginPathsToWatch', () => {
   });
 
   it('makes absolute dir paths relative to siteDir', () => {
-    // Ecosystem: docusaurus-plugin-openapi, @docusaurus-plugin-ai/core,
+    // Ecosystem: docusaurus-plugin-openapi, @kumodocs-plugin-ai/core,
     // @cbnventures/docusaurus-preset-nova, @apify/docusaurus-plugin-typedoc-api
     expect(
       getPaths([

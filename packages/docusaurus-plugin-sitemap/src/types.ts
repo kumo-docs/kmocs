@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {DocusaurusConfig, RouteConfig} from '@docusaurus/types';
+import type {DocusaurusConfig, RouteConfig} from '@kumodocs/types';
 
 export const LastModOptionList = ['date', 'datetime'] as const;
 

@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import type {PluginConfig} from '@docusaurus/types';
+import type {PluginConfig} from '@kumodocs/types';
 
 export const isArgosBuild = process.env.DOCUSAURUS_ARGOS_BUILD === 'true';
 

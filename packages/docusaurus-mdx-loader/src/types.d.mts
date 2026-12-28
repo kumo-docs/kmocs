@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {WebpackCompilerName} from '@docusaurus/utils';
+import type {WebpackCompilerName} from '@kumodocs/utils';
 
 declare module 'vfile' {
   /*

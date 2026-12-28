@@ -6,7 +6,7 @@
  */
 
 // Awkward to have translation code in this package, but it is consumed by both
-// @docusaurus/core and @docusaurus/theme-translations: this avoids duplication
+// @kumodocs/core and @kumodocs/theme-translations: this avoids duplication
 
 import path from 'node:path';
 import {safeGlob} from './globUtils';

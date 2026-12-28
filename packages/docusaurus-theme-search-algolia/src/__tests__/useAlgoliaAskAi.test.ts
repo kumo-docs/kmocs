@@ -14,7 +14,7 @@ import {
 import {useAlgoliaContextualFacetFiltersIfEnabled} from '../client/useAlgoliaContextualFacetFilters';
 import type {DocSearchProps} from '../client/types';
 import type {FacetFilters} from 'algoliasearch/lite';
-import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
+import type {AskAiConfig} from '@kumodocs/theme-search-algolia';
 
 vi.mock('../client/useAlgoliaContextualFacetFilters', () => ({
   useAlgoliaContextualFacetFiltersIfEnabled: vi.fn(),

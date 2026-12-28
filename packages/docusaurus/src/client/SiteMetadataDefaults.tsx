@@ -6,9 +6,9 @@
  */
 
 import type {ReactNode} from 'react';
-import Head from '@docusaurus/Head';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import Head from '@kumodocs/Head';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import useBaseUrl from '@kumodocs/useBaseUrl';
 
 export default function SiteMetadataDefaults(): ReactNode {
   const {

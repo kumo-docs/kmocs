@@ -11,13 +11,10 @@ import {
   getDataFilePath,
   normalizeUrl,
   readOutputHTMLFile,
-} from '@docusaurus/utils';
-import {
-  blogPostContainerID,
-  applyTrailingSlash,
-} from '@docusaurus/utils-common';
-import logger from '@docusaurus/logger';
-import {fs, pathExists, outputFile} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import {blogPostContainerID, applyTrailingSlash} from '@kumodocs/utils-common';
+import logger from '@kumodocs/logger';
+import {fs, pathExists, outputFile} from '@kumodocs/fs';
 import {
   findElementById,
   parseHtml,
@@ -28,7 +25,7 @@ import {
   type HtmlElement,
 } from './htmlUtils';
 import type {BlogContentPaths} from './types';
-import type {DocusaurusConfig, HtmlTags, LoadContext} from '@docusaurus/types';
+import type {DocusaurusConfig, HtmlTags, LoadContext} from '@kumodocs/types';
 import type {
   FeedType,
   PluginOptions,
@@ -37,7 +34,7 @@ import type {
   BlogFeedItem,
   FeedOptions,
   FeedXSLTOptions,
-} from '@docusaurus/plugin-content-blog';
+} from '@kumodocs/plugin-content-blog';
 
 async function generateBlogFeed({
   blogPosts,

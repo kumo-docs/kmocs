@@ -6,11 +6,11 @@
  */
 
 import type {ReactNode} from 'react';
-import Translate from '@docusaurus/Translate';
+import Translate from '@kumodocs/Translate';
 import {
   ErrorBoundaryError,
   ErrorBoundaryTryAgainButton,
-} from '@docusaurus/theme-common';
+} from '@kumodocs/theme-common';
 import type {Props} from '@theme/Error';
 import Heading from '@theme/Heading';
 

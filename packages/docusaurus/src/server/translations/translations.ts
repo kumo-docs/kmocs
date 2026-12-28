@@ -7,21 +7,21 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {
   getPluginI18nPath,
   toMessageRelativeFilePath,
   CODE_TRANSLATIONS_FILE_NAME,
-} from '@docusaurus/utils';
-import {Joi} from '@docusaurus/utils-validation';
-import {pathExists, outputFile, readJSON} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import {Joi} from '@kumodocs/utils-validation';
+import {pathExists, outputFile, readJSON} from '@kumodocs/fs';
 import type {
   TranslationFileContent,
   TranslationFile,
   CodeTranslations,
   InitializedPlugin,
   LoadedPlugin,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 export type WriteTranslationsOptions = {
   override?: boolean;

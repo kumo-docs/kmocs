@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import {useThemeConfig} from '@docusaurus/theme-common';
-import {useNavbarMobileSidebar} from '@docusaurus/theme-common/internal';
+import {useThemeConfig} from '@kumodocs/theme-common';
+import {useNavbarMobileSidebar} from '@kumodocs/theme-common/internal';
 import NavbarItem, {type Props as NavbarItemConfig} from '@theme/NavbarItem';
 
 function useNavbarItems() {

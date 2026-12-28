@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {loadHtmlTags} from '../htmlTags';
-import type {LoadedPlugin} from '@docusaurus/types';
+import type {LoadedPlugin} from '@kumodocs/types';
 
 function testHtmlTags(plugins: LoadedPlugin[]) {
   return loadHtmlTags({plugins, router: 'browser'});

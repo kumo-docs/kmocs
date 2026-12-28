@@ -5,11 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {
-  generate,
-  escapePath,
-  DEFAULT_CONFIG_FILE_NAME,
-} from '@docusaurus/utils';
+import {generate, escapePath, DEFAULT_CONFIG_FILE_NAME} from '@kumodocs/utils';
 import {generateRouteFiles} from './codegenRoutes';
 import type {
   CodeTranslations,
@@ -19,7 +15,7 @@ import type {
   PluginRouteConfig,
   SiteMetadata,
   SiteStorage,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 function genWarning({generatedFilesDir}: {generatedFilesDir: string}) {
   return generate(

@@ -790,27 +790,30 @@ importers:
       '@crowdin/cli':
         specifier: catalog:dev
         version: 5.0.2
-      '@docusaurus/eslint-plugin':
-        specifier: workspace:*
-        version: link:packages/eslint-plugin
-      '@docusaurus/fs':
-        specifier: workspace:*
-        version: link:packages/docusaurus-fs
-      '@docusaurus/monorepo-scripts':
-        specifier: workspace:*
-        version: link:admin/scripts
-      '@docusaurus/plugin-content-blog':
-        specifier: workspace:*
-        version: link:packages/docusaurus-plugin-content-blog
-      '@docusaurus/plugin-content-docs':
-        specifier: workspace:*
-        version: link:packages/docusaurus-plugin-content-docs
-      '@docusaurus/plugin-content-pages':
-        specifier: workspace:*
-        version: link:packages/docusaurus-plugin-content-pages
       '@eslint/js':
         specifier: catalog:dev
         version: 10.0.1(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))
+      '@kumodocs/eslint-plugin':
+        specifier: workspace:*
+        version: link:packages/eslint-plugin
+      '@kumodocs/fs':
+        specifier: workspace:*
+        version: link:packages/docusaurus-fs
+      '@kumodocs/monorepo-scripts':
+        specifier: workspace:*
+        version: link:admin/scripts
+      '@kumodocs/plugin-content-blog':
+        specifier: workspace:*
+        version: link:packages/docusaurus-plugin-content-blog
+      '@kumodocs/plugin-content-docs':
+        specifier: workspace:*
+        version: link:packages/docusaurus-plugin-content-docs
+      '@kumodocs/plugin-content-pages':
+        specifier: workspace:*
+        version: link:packages/docusaurus-plugin-content-pages
+      '@kumodocs/stylelint-copyright':
+        specifier: workspace:*
+        version: link:packages/stylelint-copyright
       '@testing-library/dom':
         specifier: catalog:dev
         version: 10.4.2
@@ -937,9 +940,6 @@ importers:
       stylelint-config-standard:
         specifier: catalog:dev
         version: 40.0.0(stylelint@17.15.0(@typescript/typescript6@6.0.2)(supports-color@7.2.0))
-      stylelint-copyright:
-        specifier: workspace:*
-        version: link:packages/stylelint-copyright
       syncpack:
         specifier: catalog:dev
         version: 15.3.3
@@ -960,10 +960,10 @@ importers:
 
   admin/scripts:
     dependencies:
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../../packages/docusaurus-fs
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../../packages/docusaurus-logger
       commander:
@@ -1021,12 +1021,12 @@ importers:
         specifier: 'catalog:'
         version: 3.7.0
 
-  packages/create-docusaurus:
+  packages/create-kumodocs:
     dependencies:
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
       commander:
@@ -1049,12 +1049,12 @@ importers:
         specifier: catalog:dev
         version: 6.0.6
 
-  packages/create-docusaurus/templates/classic:
+  packages/create-kumodocs/templates/classic:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../../../docusaurus
-      '@docusaurus/preset-classic':
+      '@kumodocs/preset-classic':
         specifier: workspace:*
         version: link:../../../docusaurus-preset-classic
       '@mdx-js/react':
@@ -1073,19 +1073,19 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../../../docusaurus-module-type-aliases
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../../../docusaurus-types
 
-  packages/create-docusaurus/templates/classic-typescript:
+  packages/create-kumodocs/templates/classic-typescript:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../../../docusaurus
-      '@docusaurus/preset-classic':
+      '@kumodocs/preset-classic':
         specifier: workspace:*
         version: link:../../../docusaurus-preset-classic
       '@mdx-js/react':
@@ -1104,13 +1104,13 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../../../docusaurus-module-type-aliases
-      '@docusaurus/tsconfig':
+      '@kumodocs/tsconfig':
         specifier: workspace:*
         version: link:../../../docusaurus-tsconfig
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../../../docusaurus-types
       '@types/node':
@@ -1125,31 +1125,31 @@ importers:
 
   packages/docusaurus:
     dependencies:
-      '@docusaurus/babel':
+      '@kumodocs/babel':
         specifier: workspace:*
         version: link:../docusaurus-babel
-      '@docusaurus/bundler':
+      '@kumodocs/bundler':
         specifier: workspace:*
         version: link:../docusaurus-bundler
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/glob':
+      '@kumodocs/glob':
         specifier: workspace:*
         version: link:../docusaurus-glob
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/mdx-loader':
+      '@kumodocs/mdx-loader':
         specifier: workspace:*
         version: link:../docusaurus-mdx-loader
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-common':
+      '@kumodocs/utils-common':
         specifier: workspace:*
         version: link:../docusaurus-utils-common
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       '@mdx-js/react':
@@ -1240,10 +1240,10 @@ importers:
         specifier: 'catalog:'
         version: 6.0.1
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
       '@total-typescript/shoehorn':
@@ -1306,16 +1306,16 @@ importers:
       '@babel/traverse':
         specifier: 'catalog:'
         version: 7.29.17(supports-color@10.2.2)
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
       tslib:
@@ -1337,13 +1337,13 @@ importers:
       '@babel/core':
         specifier: 'catalog:'
         version: 7.29.17(supports-color@10.2.2)
-      '@docusaurus/babel':
+      '@kumodocs/babel':
         specifier: workspace:*
         version: link:../docusaurus-babel
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
       '@rspack/core':
@@ -1395,7 +1395,7 @@ importers:
 
   packages/docusaurus-fs:
     dependencies:
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
       p-queue:
@@ -1407,7 +1407,7 @@ importers:
 
   packages/docusaurus-glob:
     dependencies:
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
       chokidar:
@@ -1431,7 +1431,7 @@ importers:
 
   packages/docusaurus-logger:
     dependencies:
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
       tslib:
@@ -1440,16 +1440,16 @@ importers:
 
   packages/docusaurus-mdx-loader:
     dependencies:
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       '@mdx-js/mdx':
@@ -1519,7 +1519,7 @@ importers:
         specifier: 'catalog:'
         version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     devDependencies:
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
       '@types/escape-html':
@@ -1567,7 +1567,7 @@ importers:
 
   packages/docusaurus-module-type-aliases:
     dependencies:
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
       '@types/history':
@@ -1600,22 +1600,22 @@ importers:
 
   packages/docusaurus-plugin-client-redirects:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-common':
+      '@kumodocs/utils-common':
         specifier: workspace:*
         version: link:../docusaurus-utils-common
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       eta:
@@ -1634,43 +1634,43 @@ importers:
         specifier: 'catalog:'
         version: 2.8.1
     devDependencies:
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
 
   packages/docusaurus-plugin-content-blog:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/glob':
+      '@kumodocs/glob':
         specifier: workspace:*
         version: link:../docusaurus-glob
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/mdx-loader':
+      '@kumodocs/mdx-loader':
         specifier: workspace:*
         version: link:../docusaurus-mdx-loader
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/theme-common':
+      '@kumodocs/theme-common':
         specifier: workspace:*
         version: link:../docusaurus-theme-common
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-common':
+      '@kumodocs/utils-common':
         specifier: workspace:*
         version: link:../docusaurus-utils-common
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       combine-promises:
@@ -1734,37 +1734,37 @@ importers:
 
   packages/docusaurus-plugin-content-docs:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/glob':
+      '@kumodocs/glob':
         specifier: workspace:*
         version: link:../docusaurus-glob
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/mdx-loader':
+      '@kumodocs/mdx-loader':
         specifier: workspace:*
         version: link:../docusaurus-mdx-loader
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/theme-common':
+      '@kumodocs/theme-common':
         specifier: workspace:*
         version: link:../docusaurus-theme-common
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-common':
+      '@kumodocs/utils-common':
         specifier: workspace:*
         version: link:../docusaurus-utils-common
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       '@types/react-router-config':
@@ -1819,25 +1819,25 @@ importers:
 
   packages/docusaurus-plugin-content-pages:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/glob':
+      '@kumodocs/glob':
         specifier: workspace:*
         version: link:../docusaurus-glob
-      '@docusaurus/mdx-loader':
+      '@kumodocs/mdx-loader':
         specifier: workspace:*
         version: link:../docusaurus-mdx-loader
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       react:
@@ -1855,23 +1855,23 @@ importers:
 
   packages/docusaurus-plugin-css-cascade-layers:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
       postcss:
@@ -1880,16 +1880,16 @@ importers:
 
   packages/docusaurus-plugin-debug:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
       react:
@@ -1907,13 +1907,13 @@ importers:
 
   packages/docusaurus-plugin-google-gtag:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       react:
@@ -1926,19 +1926,19 @@ importers:
         specifier: 'catalog:'
         version: 2.8.1
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
 
   packages/docusaurus-plugin-google-tag-manager:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       react:
@@ -1951,31 +1951,31 @@ importers:
         specifier: 'catalog:'
         version: 2.8.1
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
 
   packages/docusaurus-plugin-ideal-image:
     dependencies:
-      '@docusaurus/core':
-        specifier: workspace:*
-        version: link:../docusaurus
-      '@docusaurus/lqip-loader':
-        specifier: workspace:*
-        version: link:../lqip-loader
       '@docusaurus/responsive-loader':
         specifier: 'catalog:'
         version: 1.7.1(sharp@0.35.5(@types/node@26.6.1))
-      '@docusaurus/theme-translations':
+      '@kumodocs/core':
+        specifier: workspace:*
+        version: link:../docusaurus
+      '@kumodocs/lqip-loader':
+        specifier: workspace:*
+        version: link:../lqip-loader
+      '@kumodocs/theme-translations':
         specifier: workspace:*
         version: link:../docusaurus-theme-translations
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       react:
@@ -1994,40 +1994,40 @@ importers:
         specifier: 'catalog:'
         version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
 
   packages/docusaurus-plugin-pwa:
     dependencies:
-      '@docusaurus/bundler':
+      '@kumodocs/bundler':
         specifier: workspace:*
         version: link:../docusaurus-bundler
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/glob':
+      '@kumodocs/glob':
         specifier: workspace:*
         version: link:../docusaurus-glob
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/theme-common':
+      '@kumodocs/theme-common':
         specifier: workspace:*
         version: link:../docusaurus-theme-common
-      '@docusaurus/theme-translations':
+      '@kumodocs/theme-translations':
         specifier: workspace:*
         version: link:../docusaurus-theme-translations
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       react:
@@ -2052,7 +2052,7 @@ importers:
         specifier: 'catalog:'
         version: 7.4.1
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
       '@types/react-dom':
@@ -2061,13 +2061,13 @@ importers:
 
   packages/docusaurus-plugin-rsdoctor:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       '@rsdoctor/core':
@@ -2086,34 +2086,34 @@ importers:
         specifier: 'catalog:'
         version: 2.8.1
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
 
   packages/docusaurus-plugin-sitemap:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/glob':
+      '@kumodocs/glob':
         specifier: workspace:*
         version: link:../docusaurus-glob
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-common':
+      '@kumodocs/utils-common':
         specifier: workspace:*
         version: link:../docusaurus-utils-common
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       lodash:
@@ -2138,16 +2138,16 @@ importers:
 
   packages/docusaurus-plugin-svgr:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       '@svgr/webpack':
@@ -2166,7 +2166,7 @@ importers:
         specifier: 'catalog:'
         version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
       '@svgr/core':
@@ -2181,22 +2181,22 @@ importers:
 
   packages/docusaurus-plugin-vercel-analytics:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       '@vercel/analytics':
@@ -2214,46 +2214,46 @@ importers:
 
   packages/docusaurus-preset-classic:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/plugin-content-blog':
+      '@kumodocs/plugin-content-blog':
         specifier: workspace:*
         version: link:../docusaurus-plugin-content-blog
-      '@docusaurus/plugin-content-docs':
+      '@kumodocs/plugin-content-docs':
         specifier: workspace:*
         version: link:../docusaurus-plugin-content-docs
-      '@docusaurus/plugin-content-pages':
+      '@kumodocs/plugin-content-pages':
         specifier: workspace:*
         version: link:../docusaurus-plugin-content-pages
-      '@docusaurus/plugin-css-cascade-layers':
+      '@kumodocs/plugin-css-cascade-layers':
         specifier: workspace:*
         version: link:../docusaurus-plugin-css-cascade-layers
-      '@docusaurus/plugin-debug':
+      '@kumodocs/plugin-debug':
         specifier: workspace:*
         version: link:../docusaurus-plugin-debug
-      '@docusaurus/plugin-google-gtag':
+      '@kumodocs/plugin-google-gtag':
         specifier: workspace:*
         version: link:../docusaurus-plugin-google-gtag
-      '@docusaurus/plugin-google-tag-manager':
+      '@kumodocs/plugin-google-tag-manager':
         specifier: workspace:*
         version: link:../docusaurus-plugin-google-tag-manager
-      '@docusaurus/plugin-sitemap':
+      '@kumodocs/plugin-sitemap':
         specifier: workspace:*
         version: link:../docusaurus-plugin-sitemap
-      '@docusaurus/plugin-svgr':
+      '@kumodocs/plugin-svgr':
         specifier: workspace:*
         version: link:../docusaurus-plugin-svgr
-      '@docusaurus/theme-classic':
+      '@kumodocs/theme-classic':
         specifier: workspace:*
         version: link:../docusaurus-theme-classic
-      '@docusaurus/theme-common':
+      '@kumodocs/theme-common':
         specifier: workspace:*
         version: link:../docusaurus-theme-common
-      '@docusaurus/theme-search-algolia':
+      '@kumodocs/theme-search-algolia':
         specifier: workspace:*
         version: link:../docusaurus-theme-search-algolia
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
       react:
@@ -2302,43 +2302,43 @@ importers:
 
   packages/docusaurus-theme-classic:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/infima':
+      '@kumodocs/infima':
         specifier: workspace:*
         version: link:../docusaurus-infima
-      '@docusaurus/mdx-loader':
+      '@kumodocs/mdx-loader':
         specifier: workspace:*
         version: link:../docusaurus-mdx-loader
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/plugin-content-blog':
+      '@kumodocs/plugin-content-blog':
         specifier: workspace:*
         version: link:../docusaurus-plugin-content-blog
-      '@docusaurus/plugin-content-docs':
+      '@kumodocs/plugin-content-docs':
         specifier: workspace:*
         version: link:../docusaurus-plugin-content-docs
-      '@docusaurus/plugin-content-pages':
+      '@kumodocs/plugin-content-pages':
         specifier: workspace:*
         version: link:../docusaurus-plugin-content-pages
-      '@docusaurus/theme-common':
+      '@kumodocs/theme-common':
         specifier: workspace:*
         version: link:../docusaurus-theme-common
-      '@docusaurus/theme-translations':
+      '@kumodocs/theme-translations':
         specifier: workspace:*
         version: link:../docusaurus-theme-translations
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-common':
+      '@kumodocs/utils-common':
         specifier: workspace:*
         version: link:../docusaurus-utils-common
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       '@mdx-js/react':
@@ -2399,16 +2399,16 @@ importers:
 
   packages/docusaurus-theme-common:
     dependencies:
-      '@docusaurus/mdx-loader':
+      '@kumodocs/mdx-loader':
         specifier: workspace:*
         version: link:../docusaurus-mdx-loader
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-common':
+      '@kumodocs/utils-common':
         specifier: workspace:*
         version: link:../docusaurus-utils-common
       '@types/history':
@@ -2442,10 +2442,10 @@ importers:
         specifier: 'catalog:'
         version: 3.11.0
     devDependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
       '@total-typescript/shoehorn':
@@ -2463,19 +2463,19 @@ importers:
 
   packages/docusaurus-theme-live-codeblock:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/theme-classic':
+      '@kumodocs/theme-classic':
         specifier: workspace:*
         version: link:../docusaurus-theme-classic
-      '@docusaurus/theme-common':
+      '@kumodocs/theme-common':
         specifier: workspace:*
         version: link:../docusaurus-theme-common
-      '@docusaurus/theme-translations':
+      '@kumodocs/theme-translations':
         specifier: workspace:*
         version: link:../docusaurus-theme-translations
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       clsx:
@@ -2494,28 +2494,28 @@ importers:
         specifier: 'catalog:'
         version: 2.8.1
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
 
   packages/docusaurus-theme-mermaid:
     dependencies:
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/theme-common':
+      '@kumodocs/theme-common':
         specifier: workspace:*
         version: link:../docusaurus-theme-common
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       mermaid:
@@ -2542,28 +2542,28 @@ importers:
       '@docsearch/react':
         specifier: 'catalog:'
         version: 5.3.0(@algolia/client-search@5.57.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/plugin-content-docs':
+      '@kumodocs/plugin-content-docs':
         specifier: workspace:*
         version: link:../docusaurus-plugin-content-docs
-      '@docusaurus/theme-classic':
+      '@kumodocs/theme-classic':
         specifier: workspace:*
         version: link:../docusaurus-theme-classic
-      '@docusaurus/theme-common':
+      '@kumodocs/theme-common':
         specifier: workspace:*
         version: link:../docusaurus-theme-common
-      '@docusaurus/theme-translations':
+      '@kumodocs/theme-translations':
         specifier: workspace:*
         version: link:../docusaurus-theme-translations
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
       algoliasearch:
@@ -2594,10 +2594,10 @@ importers:
         specifier: 'catalog:'
         version: 3.11.0
     devDependencies:
-      '@docusaurus/module-type-aliases':
+      '@kumodocs/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
       '@types/react-dom':
@@ -2606,23 +2606,23 @@ importers:
 
   packages/docusaurus-theme-translations:
     dependencies:
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
     devDependencies:
-      '@docusaurus/babel':
+      '@kumodocs/babel':
         specifier: workspace:*
         version: link:../docusaurus-babel
-      '@docusaurus/glob':
+      '@kumodocs/glob':
         specifier: workspace:*
         version: link:../docusaurus-glob
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
       lodash:
@@ -2679,13 +2679,13 @@ importers:
       '@11ty/gray-matter':
         specifier: 'catalog:'
         version: 3.0.0
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
       github-slugger:
@@ -2725,7 +2725,7 @@ importers:
 
   packages/docusaurus-utils-common:
     dependencies:
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../docusaurus-types
       tslib:
@@ -2734,16 +2734,16 @@ importers:
 
   packages/docusaurus-utils-validation:
     dependencies:
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../docusaurus-fs
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      '@docusaurus/utils-common':
+      '@kumodocs/utils-common':
         specifier: workspace:*
         version: link:../docusaurus-utils-common
       joi:
@@ -2780,7 +2780,7 @@ importers:
 
   packages/lqip-loader:
     dependencies:
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../docusaurus-logger
       sharp:
@@ -2808,70 +2808,70 @@ importers:
       '@crowdin/crowdin-api-client':
         specifier: 'catalog:'
         version: 1.60.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      '@docusaurus/core':
+      '@kumodocs/core':
         specifier: workspace:*
         version: link:../packages/docusaurus
-      '@docusaurus/fs':
+      '@kumodocs/fs':
         specifier: workspace:*
         version: link:../packages/docusaurus-fs
-      '@docusaurus/glob':
+      '@kumodocs/glob':
         specifier: workspace:*
         version: link:../packages/docusaurus-glob
-      '@docusaurus/logger':
+      '@kumodocs/logger':
         specifier: workspace:*
         version: link:../packages/docusaurus-logger
-      '@docusaurus/plugin-client-redirects':
+      '@kumodocs/plugin-client-redirects':
         specifier: workspace:*
         version: link:../packages/docusaurus-plugin-client-redirects
-      '@docusaurus/plugin-content-blog':
+      '@kumodocs/plugin-content-blog':
         specifier: workspace:*
         version: link:../packages/docusaurus-plugin-content-blog
-      '@docusaurus/plugin-content-docs':
+      '@kumodocs/plugin-content-docs':
         specifier: workspace:*
         version: link:../packages/docusaurus-plugin-content-docs
-      '@docusaurus/plugin-content-pages':
+      '@kumodocs/plugin-content-pages':
         specifier: workspace:*
         version: link:../packages/docusaurus-plugin-content-pages
-      '@docusaurus/plugin-google-gtag':
+      '@kumodocs/plugin-google-gtag':
         specifier: workspace:*
         version: link:../packages/docusaurus-plugin-google-gtag
-      '@docusaurus/plugin-ideal-image':
+      '@kumodocs/plugin-ideal-image':
         specifier: workspace:*
         version: link:../packages/docusaurus-plugin-ideal-image
-      '@docusaurus/plugin-pwa':
+      '@kumodocs/plugin-pwa':
         specifier: workspace:*
         version: link:../packages/docusaurus-plugin-pwa
-      '@docusaurus/plugin-rsdoctor':
+      '@kumodocs/plugin-rsdoctor':
         specifier: workspace:*
         version: link:../packages/docusaurus-plugin-rsdoctor
-      '@docusaurus/preset-classic':
+      '@kumodocs/preset-classic':
         specifier: workspace:*
         version: link:../packages/docusaurus-preset-classic
-      '@docusaurus/remark-plugin-npm2yarn':
+      '@kumodocs/remark-plugin-npm2yarn':
         specifier: workspace:*
         version: link:../packages/docusaurus-remark-plugin-npm2yarn
-      '@docusaurus/theme-classic':
+      '@kumodocs/theme-classic':
         specifier: workspace:*
         version: link:../packages/docusaurus-theme-classic
-      '@docusaurus/theme-common':
+      '@kumodocs/theme-common':
         specifier: workspace:*
         version: link:../packages/docusaurus-theme-common
-      '@docusaurus/theme-live-codeblock':
+      '@kumodocs/theme-live-codeblock':
         specifier: workspace:*
         version: link:../packages/docusaurus-theme-live-codeblock
-      '@docusaurus/theme-mermaid':
+      '@kumodocs/theme-mermaid':
         specifier: workspace:*
         version: link:../packages/docusaurus-theme-mermaid
-      '@docusaurus/types':
+      '@kumodocs/types':
         specifier: workspace:*
         version: link:../packages/docusaurus-types
-      '@docusaurus/utils':
+      '@kumodocs/utils':
         specifier: workspace:*
         version: link:../packages/docusaurus-utils
-      '@docusaurus/utils-common':
+      '@kumodocs/utils-common':
         specifier: workspace:*
         version: link:../packages/docusaurus-utils-common
-      '@docusaurus/utils-validation':
+      '@kumodocs/utils-validation':
         specifier: workspace:*
         version: link:../packages/docusaurus-utils-validation
       clsx:
@@ -2923,7 +2923,7 @@ importers:
         specifier: 'catalog:'
         version: 7.4.1
     devDependencies:
-      '@docusaurus/tsconfig':
+      '@kumodocs/tsconfig':
         specifier: workspace:*
         version: link:../packages/docusaurus-tsconfig
       '@mdx-js/react':

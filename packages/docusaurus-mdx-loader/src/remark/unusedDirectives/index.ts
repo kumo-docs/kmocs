@@ -7,8 +7,8 @@
 import path from 'node:path';
 import process from 'node:process';
 import {visit} from 'unist-util-visit';
-import logger from '@docusaurus/logger';
-import {toMessageRelativeFilePath, posixPath} from '@docusaurus/utils';
+import logger from '@kumodocs/logger';
+import {toMessageRelativeFilePath, posixPath} from '@kumodocs/utils';
 import {formatNodePositionExtraMessage, transformNode} from '../utils';
 import type {Root} from 'mdast';
 import type {Parent} from 'unist';
@@ -17,7 +17,7 @@ import type {Directives, TextDirective} from 'mdast-util-directive';
 import type {
   MarkdownConfig,
   OnUnusedMarkdownDirectivesFunction,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 type DirectiveType = Directives['type'];
 

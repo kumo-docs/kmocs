@@ -10,7 +10,7 @@ import {mergeFacetFilters} from '@docsearch/react/utils';
 import {useAlgoliaContextualFacetFiltersIfEnabled} from './useAlgoliaContextualFacetFilters';
 import type {DocSearchProps} from './types';
 import type {FacetFilters} from 'algoliasearch/lite';
-import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
+import type {AskAiConfig} from '@kumodocs/theme-search-algolia';
 import type {DocSearchModalProps} from '@docsearch/react';
 
 type UseAskAiResult = {

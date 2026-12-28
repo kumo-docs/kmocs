@@ -9,11 +9,11 @@ import {describe, expect, it} from 'vitest';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import _ from 'lodash';
-import {readJSON} from '@docusaurus/fs';
+import {readJSON} from '@kumodocs/fs';
 import {extractThemeCodeMessages} from '../../src/utils';
 
 describe('theme translations', () => {
-  it('has base messages files contain EXACTLY all the translations extracted from the theme. Please run "pnpm --filter @docusaurus/theme-translations run update" to keep base messages files up-to-date', async () => {
+  it('has base messages files contain EXACTLY all the translations extracted from the theme. Please run "pnpm --filter @kumodocs/theme-translations run update" to keep base messages files up-to-date', async () => {
     const baseMessagesDirPath = path.join(__dirname, '../base');
     const baseMessages = await fs
       .readdir(baseMessagesDirPath)

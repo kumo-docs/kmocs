@@ -7,10 +7,10 @@
 
 import {describe, expect, it} from 'vitest';
 import {fromPartial} from '@total-typescript/shoehorn';
-import {TEST_VCS} from '@docusaurus/utils';
+import {TEST_VCS} from '@kumodocs/utils';
 import createSitemap from '../createSitemap';
 import type {PluginOptions} from '../options';
-import type {DocusaurusConfig, RouteConfig} from '@docusaurus/types';
+import type {DocusaurusConfig, RouteConfig} from '@kumodocs/types';
 
 const siteConfig: DocusaurusConfig = fromPartial({
   url: 'https://example.com',

@@ -20,7 +20,7 @@ Never install a candidate without asking for approval first, in particular a rec
 ## Lockfile
 
 - Run `pnpm dedupe` after any lockfile change. CI fails if `pnpm-lock.yaml` is not deduplicated (`pnpm lint:deps`).
-- Site template dependencies live in `packages/create-docusaurus/templates/`. Never edit `examples/`, it is CLI-generated.
+- Site template dependencies live in `packages/create-kumodocs/templates/`. Never edit `examples/`, it is CLI-generated.
 
 ## Catalogs
 

@@ -6,10 +6,10 @@
  */
 
 import type {ReactNode} from 'react';
-import {useLocation} from '@docusaurus/router';
-import Head from '@docusaurus/Head';
-import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {useLocation} from '@kumodocs/router';
+import Head from '@kumodocs/Head';
+import ExecutionEnvironment from '@kumodocs/ExecutionEnvironment';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
 
 // Double-security: critical CSS will hide the banner if CSS can load!
 import './styles.module.css';

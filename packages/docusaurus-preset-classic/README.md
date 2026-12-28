@@ -1,4 +1,4 @@
-# `@docusaurus/preset-classic`
+# `@kumodocs/preset-classic`
 
 Classic preset for Docusaurus.
 

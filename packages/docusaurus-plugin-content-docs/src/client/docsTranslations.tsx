@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {translate} from '@docusaurus/Translate';
-import {usePluralForm} from '@docusaurus/theme-common';
+import {translate} from '@kumodocs/Translate';
+import {usePluralForm} from '@kumodocs/theme-common';
 
 export function useDocCardDescriptionCategoryItemsPlural(): (
   count: number,

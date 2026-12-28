@@ -10,7 +10,7 @@
 import fsCallback from 'node:fs';
 import path from 'node:path';
 import {promisify} from 'node:util';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {fs} from './fs';
 
 /**

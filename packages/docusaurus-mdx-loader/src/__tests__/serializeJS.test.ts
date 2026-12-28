@@ -9,7 +9,7 @@
 
 import {describe, expect, it} from 'vitest';
 import vm from 'node:vm';
-import {DEFAULT_PARSE_FRONT_MATTER} from '@docusaurus/utils';
+import {DEFAULT_PARSE_FRONT_MATTER} from '@kumodocs/utils';
 import {serializeJS} from '../serializeJS';
 
 // Evaluates the generated code, the same way the bundler would

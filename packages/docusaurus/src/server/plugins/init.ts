@@ -7,11 +7,11 @@
 
 import {createRequire} from 'node:module';
 import path from 'node:path';
-import {DEFAULT_PLUGIN_ID} from '@docusaurus/utils';
+import {DEFAULT_PLUGIN_ID} from '@kumodocs/utils';
 import {
   normalizePluginOptions,
   normalizeThemeConfig,
-} from '@docusaurus/utils-validation';
+} from '@kumodocs/utils-validation';
 import {loadPluginVersion} from '../siteMetadata';
 import {ensureUniquePluginInstanceIds} from './pluginIds';
 import {loadPluginConfigs, type NormalizedPluginConfig} from './configs';
@@ -21,7 +21,7 @@ import type {
   PluginModule,
   PluginOptions,
   InitializedPlugin,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 function getOptionValidationFunction(
   normalizedPluginConfig: NormalizedPluginConfig,

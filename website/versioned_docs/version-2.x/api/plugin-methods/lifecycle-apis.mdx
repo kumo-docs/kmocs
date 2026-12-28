@@ -123,7 +123,7 @@ For example, this plugin below creates a `/friends` page which displays `Your fr
 
 ```jsx title="website/src/components/Friends.js"
 import React from 'react';
-import {usePluginData} from '@docusaurus/useGlobalData';
+import {usePluginData} from '@kumodocs/useGlobalData';
 
 export default function FriendsComponent() {
   const {friends} = usePluginData('docusaurus-friends-plugin');

@@ -10,10 +10,10 @@ import {
   DEFAULT_BUILD_DIR_NAME,
   GENERATED_FILES_DIR_NAME,
   getLocaleConfig,
-} from '@docusaurus/utils';
-import {PerfLogger} from '@docusaurus/logger';
+} from '@kumodocs/utils';
+import {PerfLogger} from '@kumodocs/logger';
 import combinePromises from 'combine-promises';
-import {getCurrentBundler} from '@docusaurus/bundler';
+import {getCurrentBundler} from '@kumodocs/bundler';
 import {loadSiteConfig} from './config';
 import {getAllClientModules} from './clientModules';
 import {loadPlugins, reloadPlugin} from './plugins/plugins';
@@ -35,7 +35,7 @@ import type {
   LoadContext,
   Props,
   PluginIdentifier,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 export type LoadContextParams = {
   /** Usually the CWD; can be overridden with command argument. */

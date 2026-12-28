@@ -6,10 +6,10 @@
  */
 
 import type {ReactNode} from 'react';
-import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {useThemeConfig, type NavbarLogo} from '@docusaurus/theme-common';
+import Link from '@kumodocs/Link';
+import useBaseUrl from '@kumodocs/useBaseUrl';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import {useThemeConfig, type NavbarLogo} from '@kumodocs/theme-common';
 import ThemedImage from '@theme/ThemedImage';
 import type {Props} from '@theme/Logo';
 

@@ -34,7 +34,7 @@ shift $((OPTIND-1))
 
 if [ -n "$EXTRA_OPTS" ]
 then
-  echo create-docusaurus extra options = ${EXTRA_OPTS}
+  echo create-kumodocs extra options = ${EXTRA_OPTS}
 fi
 
 # Run Docker container with private npm registry Verdaccio
@@ -45,7 +45,7 @@ docker run -d --rm --name "$CONTAINER_NAME" -p 4873:4873 -v "$PWD/admin/verdacci
 pnpm build:packages
 
 # Version the monorepo
-# Private init templates are versioned too, create-docusaurus ships them
+# Private init templates are versioned too, create-kumodocs ships them
 pnpm bumpVersion "$NEW_VERSION"
 
 # Publish the monorepo, private packages are skipped
@@ -62,8 +62,8 @@ echo Generating test-website in `pwd`
 
 # Build skeleton website with new version
 pnpm_config_registry="$CUSTOM_REGISTRY_URL" \
-  pnpm_config_minimum_release_age_exclude='["create-docusaurus","@docusaurus/*","stylelint-copyright"]' \
-  pnpm --loglevel debug dlx create-docusaurus@"$NEW_VERSION" test-website classic --javascript $EXTRA_OPTS
+  pnpm_config_minimum_release_age_exclude='["create-kumodocs","@kumodocs/*","@kumodocs/stylelint-copyright"]' \
+  pnpm --loglevel debug dlx create-kumodocs@"$NEW_VERSION" test-website classic --javascript $EXTRA_OPTS
 
 
 # Stop Docker container

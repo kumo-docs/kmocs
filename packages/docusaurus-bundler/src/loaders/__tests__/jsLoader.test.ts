@@ -57,7 +57,7 @@ describe('createJsLoaderFactory', () => {
   it('createJsLoaderFactory uses the Docusaurus Babel preset with Webpack', async () => {
     const createJsLoader = await testJsLoaderFactory({webpack: {}});
     expect(createJsLoader({isServer: true}).options).toEqual({
-      presets: [require.resolve('@docusaurus/babel/preset')],
+      presets: [require.resolve('@kumodocs/babel/preset')],
       babelrc: false,
       configFile: false,
       caller: {name: 'server'},

@@ -69,6 +69,6 @@
     "**/__mocks__/**/*",
     "**/__fixtures__/**/*",
     "examples/**",
-    "packages/create-docusaurus/templates/**"
+    "packages/create-kumodocs/templates/**"
   ]
 }

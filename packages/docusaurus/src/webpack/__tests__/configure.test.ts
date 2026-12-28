@@ -16,7 +16,7 @@ import {
 } from '../configure';
 import {createTestConfigureWebpackUtils} from './testUtils';
 import type {Configuration} from 'webpack';
-import type {LoadedPlugin, Plugin} from '@docusaurus/types';
+import type {LoadedPlugin, Plugin} from '@kumodocs/types';
 
 const isServer = false;
 

@@ -8,8 +8,8 @@
 import {describe, expect, it} from 'vitest';
 import {renderHook} from '@testing-library/react';
 import {StaticRouter} from 'react-router-dom';
-import {Context} from '@docusaurus/core/src/client/docusaurusContext';
-import {RouteContextProvider} from '@docusaurus/core/src/client/routeContext';
+import {Context} from '@kumodocs/core/src/client/docusaurusContext';
+import {RouteContextProvider} from '@kumodocs/core/src/client/routeContext';
 import {
   findFirstSidebarItemLink,
   isActiveSidebarItem,
@@ -27,8 +27,8 @@ import type {
   PropSidebarItemCategory,
   PropSidebarItemLink,
   PropVersionMetadata,
-} from '@docusaurus/plugin-content-docs';
-import type {DocusaurusContext} from '@docusaurus/types';
+} from '@kumodocs/plugin-content-docs';
+import type {DocusaurusContext} from '@kumodocs/types';
 
 // Make tests more readable with some useful category item defaults
 function testCategory(

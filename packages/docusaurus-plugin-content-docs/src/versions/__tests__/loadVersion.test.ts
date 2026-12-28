@@ -8,13 +8,13 @@
 import {describe, expect, it} from 'vitest';
 import * as path from 'node:path';
 import {fromPartial} from '@total-typescript/shoehorn';
-import {DEFAULT_PARSE_FRONT_MATTER} from '@docusaurus/utils/src';
-import {TEST_VCS} from '@docusaurus/utils';
+import {DEFAULT_PARSE_FRONT_MATTER} from '@kumodocs/utils/src';
+import {TEST_VCS} from '@kumodocs/utils';
 import {readVersionsMetadata} from '../version';
 import {DEFAULT_OPTIONS} from '../../options';
 import {loadVersion} from '../loadVersion';
-import type {I18n, LoadContext} from '@docusaurus/types';
-import type {PluginOptions} from '@docusaurus/plugin-content-docs';
+import type {I18n, LoadContext} from '@kumodocs/types';
+import type {PluginOptions} from '@kumodocs/plugin-content-docs';
 
 const DefaultI18N: I18n = {
   path: 'i18n',

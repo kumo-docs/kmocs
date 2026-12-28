@@ -14,7 +14,7 @@ import stringify from 'rehype-stringify';
 import {read} from 'to-vfile';
 import plugin, {type PluginOptions} from '../index';
 import admonition from '../../admonitions';
-import type {WebpackCompilerName} from '@docusaurus/utils';
+import type {WebpackCompilerName} from '@kumodocs/utils';
 
 const getProcessor = (options?: Partial<PluginOptions>) => {
   return remark()

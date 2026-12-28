@@ -5,12 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {
   createAssetRequest,
   escapePath,
   type WebpackCompilerName,
-} from '@docusaurus/utils';
+} from '@kumodocs/utils';
 import {getProcessor, type SimpleProcessorResult} from './processor';
 import {validateMDXFrontMatter} from './frontMatter';
 import preprocessor from './preprocessor';

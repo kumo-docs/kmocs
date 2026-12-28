@@ -6,8 +6,8 @@
  */
 
 import path from 'node:path';
-import {pathExists, readJSON} from '@docusaurus/fs';
-import type {CodeTranslations} from '@docusaurus/types';
+import {pathExists, readJSON} from '@kumodocs/fs';
+import type {CodeTranslations} from '@kumodocs/types';
 
 function getDefaultLocalesDirPath(): string {
   return path.join(__dirname, '../locales');

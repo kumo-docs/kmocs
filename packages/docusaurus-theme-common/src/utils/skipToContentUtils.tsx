@@ -7,8 +7,8 @@
 
 import type React from 'react';
 import {useCallback, useRef, type ComponentProps, type ReactNode} from 'react';
-import {useHistory} from '@docusaurus/router';
-import {translate} from '@docusaurus/Translate';
+import {useHistory} from '@kumodocs/router';
+import {translate} from '@kumodocs/Translate';
 import {useLocationChange} from './useLocationChange';
 
 /**
@@ -94,7 +94,7 @@ export function SkipToContentLink(props: SkipToContentLinkProps): ReactNode {
       ref={containerRef}
       role="region"
       aria-label={DefaultSkipToContentLabel}>
-      {/* eslint-disable-next-line @docusaurus/no-html-links */}
+      {/* eslint-disable-next-line @kumodocs/no-html-links */}
       <a
         {...props}
         // Note this is a fallback href in case JS is disabled

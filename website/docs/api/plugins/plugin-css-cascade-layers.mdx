@@ -1,6 +1,6 @@
 ---
 sidebar_position: 9
-slug: /api/plugins/@docusaurus/plugin-css-cascade-layers
+slug: /api/plugins/@kumodocs/plugin-css-cascade-layers
 ---
 
 # 📦 plugin-css-cascade-layers
@@ -29,12 +29,12 @@ To use this plugin properly, it's recommended to have a solid understanding of [
 ## Installation {/* #installation */}
 
 ```bash npm2yarn
-npm install --save @docusaurus/plugin-css-cascade-layers
+npm install --save @kumodocs/plugin-css-cascade-layers
 ```
 
 :::tip
 
-If you use the preset `@docusaurus/preset-classic`, you don't need to install it as a dependency: this plugin is enabled by default. Use the `cssCascadeLayers` preset option to configure it, or `cssCascadeLayers: false` to disable it.
+If you use the preset `@kumodocs/preset-classic`, you don't need to install it as a dependency: this plugin is enabled by default. Use the `cssCascadeLayers` preset option to configure it, or `cssCascadeLayers: false` to disable it.
 
 :::
 
@@ -91,14 +91,14 @@ Most Docusaurus users configure this plugin through the preset options.
 
 ```js config-tabs
 // Preset Options: cssCascadeLayers
-// Plugin Options: @docusaurus/plugin-css-cascade-layers
+// Plugin Options: @kumodocs/plugin-css-cascade-layers
 
 const config = {
   layers: {
     'docusaurus.infima': (filePath) =>
-      filePath.includes('/node_modules/@docusaurus/infima/dist'),
+      filePath.includes('/node_modules/@kumodocs/infima/dist'),
     'docusaurus.theme-classic': (filePath) =>
-      filePath.includes('/node_modules/@docusaurus/theme-classic/lib'),
+      filePath.includes('/node_modules/@kumodocs/theme-classic/lib'),
   },
 };
 ```

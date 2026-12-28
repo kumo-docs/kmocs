@@ -4,8 +4,8 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import {Joi} from '@docusaurus/utils-validation';
-import type {OptionValidationContext} from '@docusaurus/types';
+import {Joi} from '@kumodocs/utils-validation';
+import type {OptionValidationContext} from '@kumodocs/types';
 
 export type PluginOptions = {
   rsdoctorOptions: Record<string, unknown>;

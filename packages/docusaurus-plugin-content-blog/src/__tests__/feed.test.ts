@@ -8,21 +8,18 @@
 import {describe, expect, it, vi} from 'vitest';
 import path from 'node:path';
 import fs from 'node:fs/promises';
-import {DEFAULT_PARSE_FRONT_MATTER, TEST_VCS} from '@docusaurus/utils';
+import {DEFAULT_PARSE_FRONT_MATTER, TEST_VCS} from '@kumodocs/utils';
 import {fromPartial} from '@total-typescript/shoehorn';
-import {
-  normalizePluginOptions,
-  getTagsFile,
-} from '@docusaurus/utils-validation';
+import {normalizePluginOptions, getTagsFile} from '@kumodocs/utils-validation';
 import {tree} from 'tree-node-cli';
-import {blogPostContainerID} from '@docusaurus/utils-common';
+import {blogPostContainerID} from '@kumodocs/utils-common';
 import {DEFAULT_OPTIONS, validateOptions} from '../options';
 import {generateBlogPosts} from '../blogUtils';
 import {createBlogFeedFiles, getFeedItemContent} from '../feed';
 import {getAuthorsMap} from '../authorsMap';
-import type {LoadContext, I18n, Validate} from '@docusaurus/types';
+import type {LoadContext, I18n, Validate} from '@kumodocs/types';
 import type {BlogContentPaths} from '../types';
-import type {Options, PluginOptions} from '@docusaurus/plugin-content-blog';
+import type {Options, PluginOptions} from '@kumodocs/plugin-content-blog';
 
 const DefaultI18N: I18n = {
   currentLocale: 'en',

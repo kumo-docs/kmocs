@@ -6,9 +6,9 @@
  */
 
 import path from 'node:path';
-import {getCopyPlugin} from '@docusaurus/bundler';
-import {fs, pathExists} from '@docusaurus/fs';
-import type {Props} from '@docusaurus/types';
+import {getCopyPlugin} from '@kumodocs/bundler';
+import {fs, pathExists} from '@kumodocs/fs';
+import type {Props} from '@kumodocs/types';
 import type {WebpackPluginInstance} from 'webpack';
 
 export async function createStaticDirectoriesCopyPlugin({

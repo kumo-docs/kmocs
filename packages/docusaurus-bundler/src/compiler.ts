@@ -6,10 +6,10 @@
  */
 
 import {type Configuration} from 'webpack';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import formatWebpackMessages from './legacy/formatWebpackMessages';
 import type webpack from 'webpack';
-import type {CurrentBundler} from '@docusaurus/types';
+import type {CurrentBundler} from '@kumodocs/types';
 
 export function formatStatsErrorMessage(
   statsJson: ReturnType<webpack.Stats['toJson']> | undefined,

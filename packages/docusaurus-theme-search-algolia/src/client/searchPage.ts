@@ -6,8 +6,8 @@
  */
 
 import {useCallback} from 'react';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {useQueryString} from '@docusaurus/theme-common';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import {useQueryString} from '@kumodocs/theme-common';
 import {useAlgoliaThemeConfig} from './useAlgoliaThemeConfig';
 
 const SEARCH_PARAM_QUERY = 'q';

@@ -12,8 +12,8 @@ import type {
   CategoryIndexMatcher,
   DocMetadataBase,
   VersionMetadata,
-} from '@docusaurus/plugin-content-docs';
-import type {Slugger} from '@docusaurus/utils';
+} from '@kumodocs/plugin-content-docs';
+import type {Slugger} from '@kumodocs/utils';
 
 // Makes all properties visible when hovering over the type
 type Expand<T extends {[x: string]: unknown}> = {[P in keyof T]: T[P]};

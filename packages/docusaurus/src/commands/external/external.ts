@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {realpath} from '@docusaurus/fs';
+import {realpath} from '@kumodocs/fs';
 import {loadContext} from '../../server/site';
 import {initPlugins} from '../../server/plugins/init';
 import type {Command} from 'commander';

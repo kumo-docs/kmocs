@@ -10,8 +10,8 @@ import os from 'node:os';
 import _ from 'lodash';
 import {x, type Output} from 'tinyexec';
 import PQueue from 'p-queue';
-import logger from '@docusaurus/logger';
-import {fs, pathExists} from '@docusaurus/fs';
+import logger from '@kumodocs/logger';
+import {fs, pathExists} from '@kumodocs/fs';
 
 // Quite high/conservative concurrency value (it was previously "Infinity")
 // See https://github.com/kumo-docs/kumodocs/pull/10915

@@ -13,7 +13,7 @@ import {compile} from '../compiler';
 import {getCurrentBundler} from '../currentBundler';
 import {getMinimizers} from '../minification';
 import type {Configuration} from 'webpack';
-import type {CurrentBundler} from '@docusaurus/types';
+import type {CurrentBundler} from '@kumodocs/types';
 
 // Files imported with {type: 'text'}: they must remain the raw file content
 const TextImportFiles = {

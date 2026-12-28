@@ -9,7 +9,7 @@ import {
   escapeMarkdownHeadingIds,
   unwrapMdxCodeBlocks,
   admonitionTitleToDirectiveLabel,
-} from '@docusaurus/utils';
+} from '@kumodocs/utils';
 import {normalizeAdmonitionOptions} from './remark/admonitions';
 import type {Options} from './options';
 

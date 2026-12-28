@@ -6,16 +6,16 @@
  */
 
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {matchRoutes as reactRouterMatchRoutes} from 'react-router-config';
 import {
   parseURLPath,
   serializeURLPath,
   flattenRoutes,
   type URLPath,
-} from '@docusaurus/utils';
-import {addTrailingSlash, removeTrailingSlash} from '@docusaurus/utils-common';
-import type {RouteConfig, ReportingSeverity} from '@docusaurus/types';
+} from '@kumodocs/utils';
+import {addTrailingSlash, removeTrailingSlash} from '@kumodocs/utils-common';
+import type {RouteConfig, ReportingSeverity} from '@kumodocs/types';
 
 function matchRoutes(routeConfig: RouteConfig[], pathname: string) {
   // @ts-expect-error: React router types RouteConfig with an actual React

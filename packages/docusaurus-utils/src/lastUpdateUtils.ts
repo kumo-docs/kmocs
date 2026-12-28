@@ -8,7 +8,7 @@
 import _ from 'lodash';
 import {getVcsPreset} from './vcs/vcs';
 
-import type {PluginOptions, VcsConfig} from '@docusaurus/types';
+import type {PluginOptions, VcsConfig} from '@kumodocs/types';
 
 export type LastUpdateData = {
   /**

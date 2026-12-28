@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {matchPath} from '@docusaurus/router';
+import {matchPath} from '@kumodocs/router';
 
 import type {
   GlobalPluginData,
@@ -14,8 +14,8 @@ import type {
   ActivePlugin,
   ActiveDocContext,
   DocVersionSuggestions,
-} from '@docusaurus/plugin-content-docs/client';
-import type {UseDataOptions} from '@docusaurus/types';
+} from '@kumodocs/plugin-content-docs/client';
+import type {UseDataOptions} from '@kumodocs/types';
 
 // This code is not part of the api surface, not in ./theme on purpose
 

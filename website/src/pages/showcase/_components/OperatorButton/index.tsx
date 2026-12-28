@@ -31,10 +31,10 @@ export default function OperatorButton() {
         }}
       />
       <label htmlFor={id} className={clsx(styles.checkboxLabel, 'shadow--md')}>
-        {/* eslint-disable @docusaurus/no-untranslated-text */}
+        {/* eslint-disable @kumodocs/no-untranslated-text */}
         <span className={styles.checkboxLabelOr}>OR</span>
         <span className={styles.checkboxLabelAnd}>AND</span>
-        {/* eslint-enable @docusaurus/no-untranslated-text */}
+        {/* eslint-enable @kumodocs/no-untranslated-text */}
       </label>
     </>
   );

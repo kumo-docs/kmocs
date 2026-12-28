@@ -19,7 +19,7 @@ const RootDir = path.resolve(import.meta.dirname, '../..');
 const TreesDir = path.join(RootDir, 'admin/template-dependency-trees');
 
 // The TypeScript template has more devDependencies than the JavaScript one
-const TemplatePath = 'packages/create-docusaurus/templates/classic-typescript';
+const TemplatePath = 'packages/create-kumodocs/templates/classic-typescript';
 const TemplateDir = path.join(RootDir, TemplatePath);
 
 // Without a type, pnpm also lists the devDependencies of our workspace

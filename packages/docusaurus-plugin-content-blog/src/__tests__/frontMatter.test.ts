@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {validateBlogPostFrontMatter} from '../frontMatter';
-import type {BlogPostFrontMatter} from '@docusaurus/plugin-content-blog';
+import type {BlogPostFrontMatter} from '@kumodocs/plugin-content-blog';
 
 // TODO this abstraction reduce verbosity but it makes it harder to debug
 // It would be preferable to just expose helper methods
@@ -226,7 +226,7 @@ describe('validateBlogPostFrontMatter slug', () => {
       {slug: './blog'},
       {slug: '../blog'},
       {slug: '../../blog'},
-      {slug: '/api/plugins/@docusaurus/plugin-debug'},
+      {slug: '/api/plugins/@kumodocs/plugin-debug'},
       {slug: '@site/api/asset/image.png'},
     ],
     invalidFrontMatters: [[{slug: ''}, 'not allowed to be empty']],
@@ -244,7 +244,7 @@ describe('validateBlogPostFrontMatter image', () => {
       {image: './blog'},
       {image: '../blog'},
       {image: '../../blog'},
-      {image: '/api/plugins/@docusaurus/plugin-debug'},
+      {image: '/api/plugins/@kumodocs/plugin-debug'},
       {image: '@site/api/asset/image.png'},
     ],
     invalidFrontMatters: [

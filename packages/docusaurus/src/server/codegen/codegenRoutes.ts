@@ -8,7 +8,7 @@
 import query from 'node:querystring';
 import path from 'node:path';
 import _ from 'lodash';
-import {docuHash, simpleHash, escapePath, generate} from '@docusaurus/utils';
+import {docuHash, simpleHash, escapePath, generate} from '@kumodocs/utils';
 import type {
   Module,
   RouteConfig,
@@ -17,7 +17,7 @@ import type {
   RouteChunkNames,
   PluginRouteConfig,
   PluginIdentifier,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 type RoutesCode = {
   /** Serialized routes config that can be directly emitted into temp file. */
@@ -294,7 +294,7 @@ export function generateRoutesCode(routeConfigs: RouteConfig[]): RoutesCode {
     .join(',\n');
 
   res.routesConfig = `import React from 'react';
-import ComponentCreator from '@docusaurus/ComponentCreator';
+import ComponentCreator from '@kumodocs/ComponentCreator';
 
 export default [
 ${indent(routeConfigSerialized)},

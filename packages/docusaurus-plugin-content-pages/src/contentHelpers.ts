@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {LoadedContent, Metadata} from '@docusaurus/plugin-content-pages';
+import type {LoadedContent, Metadata} from '@kumodocs/plugin-content-pages';
 
 function indexPagesBySource(content: LoadedContent): Map<string, Metadata> {
   return new Map(content.map((page) => [page.source, page]));

@@ -7,7 +7,7 @@
 
 import {stripVTControlCharacters} from 'node:util';
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 
 type Row = string[];
 

@@ -1,7 +1,7 @@
-# `@docusaurus/plugin-content-blog`
+# `@kumodocs/plugin-content-blog`
 
 Blog plugin for Docusaurus.
 
 ## Usage
 
-See [plugin-content-blog documentation](https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-content-blog).
+See [plugin-content-blog documentation](https://docusaurus.io/docs/api/plugins/@kumodocs/plugin-content-blog).

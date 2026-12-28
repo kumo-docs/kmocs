@@ -18,10 +18,10 @@ import {
   useDocsData,
   type GlobalPluginData,
   type GlobalVersion,
-} from '@docusaurus/plugin-content-docs/client';
-import {DEFAULT_PLUGIN_ID} from '@docusaurus/constants';
-import {useThemeConfig, type ThemeConfig} from '@docusaurus/theme-common';
-import {ReactContextError, createStorageSlot} from '@docusaurus/theme-common';
+} from '@kumodocs/plugin-content-docs/client';
+import {DEFAULT_PLUGIN_ID} from '@kumodocs/constants';
+import {useThemeConfig, type ThemeConfig} from '@kumodocs/theme-common';
+import {ReactContextError, createStorageSlot} from '@kumodocs/theme-common';
 
 type DocsVersionPersistence = ThemeConfig['docs']['versionPersistence'];
 

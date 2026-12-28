@@ -273,7 +273,7 @@ exports[`swizzle wrap > ComponentInFolder TS > ComponentInFolder/index.tsx 1`] =
 "import type {ReactNode} from 'react';
 import ComponentInFolder from '@theme-original/ComponentInFolder';
 import type ComponentInFolderType from '@theme/ComponentInFolder';
-import type {WrapperProps} from '@docusaurus/types';
+import type {WrapperProps} from '@kumodocs/types';
 
 type Props = WrapperProps<typeof ComponentInFolderType>;
 
@@ -317,7 +317,7 @@ exports[`swizzle wrap > ComponentInFolder/ComponentInSubFolder TS > ComponentInF
 "import type {ReactNode} from 'react';
 import ComponentInSubFolder from '@theme-original/ComponentInFolder/ComponentInSubFolder';
 import type ComponentInSubFolderType from '@theme/ComponentInFolder/ComponentInSubFolder';
-import type {WrapperProps} from '@docusaurus/types';
+import type {WrapperProps} from '@kumodocs/types';
 
 type Props = WrapperProps<typeof ComponentInSubFolderType>;
 
@@ -361,7 +361,7 @@ exports[`swizzle wrap > ComponentInFolder/Sibling TS > ComponentInFolder/Sibling
 "import type {ReactNode} from 'react';
 import Sibling from '@theme-original/ComponentInFolder/Sibling';
 import type SiblingType from '@theme/ComponentInFolder/Sibling';
-import type {WrapperProps} from '@docusaurus/types';
+import type {WrapperProps} from '@kumodocs/types';
 
 type Props = WrapperProps<typeof SiblingType>;
 
@@ -403,7 +403,7 @@ exports[`swizzle wrap > FirstLevelComponent TS > FirstLevelComponent.tsx 1`] = `
 "import type {ReactNode} from 'react';
 import FirstLevelComponent from '@theme-original/FirstLevelComponent';
 import type FirstLevelComponentType from '@theme/FirstLevelComponent';
-import type {WrapperProps} from '@docusaurus/types';
+import type {WrapperProps} from '@kumodocs/types';
 
 type Props = WrapperProps<typeof FirstLevelComponentType>;
 

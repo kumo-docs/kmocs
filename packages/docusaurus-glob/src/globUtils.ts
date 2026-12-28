@@ -9,7 +9,7 @@
 
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {fs} from '@docusaurus/fs';
+import {fs} from '@kumodocs/fs';
 import Picomatch from 'picomatch';
 import * as Tinyglobby from 'tinyglobby';
 
@@ -150,7 +150,7 @@ export function createAbsoluteFilePathMatcher(
     matcher(getRelativeFilePath(absoluteFilePath));
 }
 
-// Duplicated from @docusaurus/utils to keep this package dependency-free
+// Duplicated from @kumodocs/utils to keep this package dependency-free
 // See https://github.com/sindresorhus/slash/blob/main/index.js
 function posixPath(str: string): string {
   const isExtendedLengthPath = str.startsWith('\\\\?\\');

@@ -6,7 +6,7 @@
  */
 
 import path from 'node:path';
-import {fs} from '@docusaurus/fs';
+import {fs} from '@kumodocs/fs';
 import type {SSGParams} from './ssgParams';
 
 function pathnameToFilename({

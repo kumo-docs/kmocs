@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-/* eslint-disable @docusaurus/no-untranslated-text */
+/* eslint-disable @kumodocs/no-untranslated-text */
 
 import type {Props as Tweet} from '../components/Tweet';
 
@@ -69,7 +69,7 @@ const TWEETS: TweetItem[] = [
         less time building documentation and more time building 🛳
         <br />
         <br />
-        Thanks <b>@docusaurus</b> team 🦖
+        Thanks <b>@kumodocs</b> team 🦖
       </>
     ),
     showOnHomepage: true,
@@ -97,7 +97,7 @@ const TWEETS: TweetItem[] = [
     date: 'Nov 17, 2020',
     content: (
       <>
-        .<b>@docusaurus</b> ❤️
+        .<b>@kumodocs</b> ❤️
       </>
     ),
     showOnHomepage: false,
@@ -110,8 +110,8 @@ const TWEETS: TweetItem[] = [
     date: 'Mar 24, 2021',
     content: (
       <>
-        Been doing a lot of work with <b>@docusaurus</b> lately and I have to
-        say it is really fun to work with. A lot of really cool features. I love
+        Been doing a lot of work with <b>@kumodocs</b> lately and I have to say
+        it is really fun to work with. A lot of really cool features. I love
         that you can easily reuse content by creating a markdown file and
         importing it as a component. 🔥
       </>
@@ -126,7 +126,7 @@ const TWEETS: TweetItem[] = [
     date: 'Oct 11, 2021',
     content: (
       <>
-        The #IOTA wiki is now part of the <b>@docusaurus</b> showcase. We even
+        The #IOTA wiki is now part of the <b>@kumodocs</b> showcase. We even
         have the honor of being a favorite. We are really happy that we found
         this project. It helped us a lot to improve the documentation. And we
         still have a lot of plans with things like tutorials, versioning and
@@ -144,8 +144,8 @@ const TWEETS: TweetItem[] = [
     content: (
       <>
         https://testing-library.com just got a nice update! We&apos;re now on
-        the latest version of <b>@docusaurus</b> thanks to @matanbobi,
-        @TensorNo, and @nickemccurdy 💙
+        the latest version of <b>@kumodocs</b> thanks to @matanbobi, @TensorNo,
+        and @nickemccurdy 💙
         <br />
         <br />
         My favorite new feature: dark mode!! 🌑/☀️
@@ -171,7 +171,7 @@ const TWEETS: TweetItem[] = [
     content: (
       <>
         Happy to share Temporal&apos;s first open source sponsorship — of{' '}
-        <b>@docusaurus</b>!
+        <b>@kumodocs</b>!
         <br />
         <br />
         @temporalio uses it for https://docs.temporal.io, and it has been a huge
@@ -189,7 +189,7 @@ const TWEETS: TweetItem[] = [
     date: 'Jan 5, 2022',
     content: (
       <>
-        I hear <b>@docusaurus</b> is a good tool for that!
+        I hear <b>@kumodocs</b> is a good tool for that!
       </>
     ),
     showOnHomepage: false,
@@ -216,7 +216,7 @@ const TWEETS: TweetItem[] = [
     date: 'Dec 10, 2021',
     content: (
       <>
-        I ❤️ <b>@docusaurus</b> - it makes it so easy to spin up docs, blogs and
+        I ❤️ <b>@kumodocs</b> - it makes it so easy to spin up docs, blogs and
         simple websites. I&apos;ve used it to:
         <br />
         <br /> ✅ Replatform my blog with GitHub pages <br />✅ Build a website
@@ -253,7 +253,7 @@ const TWEETS: TweetItem[] = [
     content: (
       <>
         🥳🎊🥳🎊🥳🎊🥳🎊 The @reactnative website just migrated to{' '}
-        <b>@docusaurus</b>
+        <b>@kumodocs</b>
         v2
         <br />
         Some obvious changes: <br />🌔 Dark mode <br />
@@ -277,7 +277,7 @@ const TWEETS: TweetItem[] = [
         dark mode! 😎
         <br />
         <br />
-        Thanks to the <b>@docusaurus</b> team for their help! ❤️
+        Thanks to the <b>@kumodocs</b> team for their help! ❤️
         <br />
         <br />
         https://create-react-app.dev
@@ -296,7 +296,7 @@ const TWEETS: TweetItem[] = [
         New #mobx docs are online! More modern, fixing many UI issues.
         <br />
         <br />👏 @cloverich did the awesome job of migrating from ancient
-        gitbook -&gt; <b>@docusaurus</b>! 👏 <br />
+        gitbook -&gt; <b>@kumodocs</b>! 👏 <br />
         <br />
         No real content updates yet, but contributing and publishing has become
         way easier
@@ -312,8 +312,8 @@ const TWEETS: TweetItem[] = [
     date: 'Jul 28, 2021',
     content: (
       <>
-        The new website has landed 🚀 powered by <b>@docusaurus</b> v2 and made
-        by @_semoal kudos to him 👏 #verdaccio #nodejs awesome contribution ❤️‍🔥
+        The new website has landed 🚀 powered by <b>@kumodocs</b> v2 and made by
+        @_semoal kudos to him 👏 #verdaccio #nodejs awesome contribution ❤️‍🔥
         (video made with react remotion @JNYBGR ) all Open Source and hosted on
         @Netlify https://verdaccio.org
       </>
@@ -329,7 +329,7 @@ const TWEETS: TweetItem[] = [
     date: 'Jul 19, 2020',
     content: (
       <>
-        I made a <b>@docusaurus</b> website for answers to the H5BP Front End
+        I made a <b>@kumodocs</b> website for answers to the H5BP Front End
         Interview Questions! Hopefully it makes the browsing experience easier -
         https://frontendinterviewhandbook.com
       </>
@@ -345,7 +345,7 @@ const TWEETS: TweetItem[] = [
     date: 'Mar 19, 2021',
     content: (
       <>
-        Just upgraded our website to <b>@docusaurus</b> latest with
+        Just upgraded our website to <b>@kumodocs</b> latest with
         internationalization support 🥳
         <br />
         <br />
@@ -366,8 +366,8 @@ const TWEETS: TweetItem[] = [
     date: 'Jan 10, 2022',
     content: (
       <>
-        Today I tried <b>@docusaurus</b> in a project, I really like the ease
-        and speed of developing with it \o/
+        Today I tried <b>@kumodocs</b> in a project, I really like the ease and
+        speed of developing with it \o/
       </>
     ),
     showOnHomepage: false,

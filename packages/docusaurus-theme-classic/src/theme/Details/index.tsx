@@ -7,7 +7,7 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import {Details as DetailsGeneric} from '@docusaurus/theme-common/Details';
+import {Details as DetailsGeneric} from '@kumodocs/theme-common/Details';
 import type {Props} from '@theme/Details';
 
 import styles from './styles.module.css';

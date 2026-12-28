@@ -7,7 +7,7 @@
 
 import path from 'node:path';
 import {createRequire} from 'node:module';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {rspack} from './rspack';
 import {
   getClientQueries,
@@ -20,7 +20,7 @@ import type {
   SwcJsMinimizerRspackPluginOptions,
 } from '@rspack/core';
 import type {WebpackPluginInstance} from 'webpack';
-import type {CurrentBundler} from '@docusaurus/types';
+import type {CurrentBundler} from '@kumodocs/types';
 
 export type MinimizersConfig = {
   currentBundler: CurrentBundler;

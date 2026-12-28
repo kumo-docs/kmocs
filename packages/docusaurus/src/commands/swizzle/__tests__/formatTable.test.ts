@@ -7,7 +7,7 @@
 
 import {afterAll, beforeAll, describe, expect, it, vi} from 'vitest';
 import {stripVTControlCharacters} from 'node:util';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {formatTable} from '../formatTable';
 
 describe('formatTable', () => {

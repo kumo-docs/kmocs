@@ -6,7 +6,7 @@
  */
 
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import type {SSGError, SSGResult, SSGSuccess} from './ssgRenderer';
 import type {SiteCollectedData} from '../common';
 

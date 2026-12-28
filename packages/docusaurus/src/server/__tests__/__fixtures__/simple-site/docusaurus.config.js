@@ -15,12 +15,12 @@ module.exports = {
   favicon: 'img/docusaurus.ico',
   plugins: [
     [
-      '@docusaurus/plugin-content-docs',
+      '@kumodocs/plugin-content-docs',
       {
         path: '../docs',
       },
     ],
-    '@docusaurus/plugin-content-pages',
+    '@kumodocs/plugin-content-pages',
   ],
   clientModules: [
     'foo.js'

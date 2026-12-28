@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {PluginOptions} from '@docusaurus/plugin-pwa';
+import type {PluginOptions} from '@kumodocs/plugin-pwa';
 
 /** The files to precache: the regular static assets, plus the user ones. */
 export function getGlobPatterns(

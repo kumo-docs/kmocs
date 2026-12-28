@@ -9,7 +9,7 @@
 
 import fs from 'node:fs/promises';
 import {x} from 'tinyexec';
-import {readJSON} from '@docusaurus/fs';
+import {readJSON} from '@kumodocs/fs';
 
 /**
  * Generate one example per init template
@@ -49,7 +49,7 @@ async function generateTemplateExample(template) {
     );
 
     const templatePackageJson =
-      await /** @type {Promise<import("../../packages/create-docusaurus/templates/classic/package.json") & { scripts: { [name: string]: string }; description: string }>} */ (
+      await /** @type {Promise<import("../../packages/create-kumodocs/templates/classic/package.json") & { scripts: { [name: string]: string }; description: string }>} */ (
         readJSON(`examples/${template}/package.json`)
       );
 
@@ -213,7 +213,7 @@ console.log(`
 `);
 const excludes = ['README.md', 'shared'];
 const templates = (
-  await fs.readdir('./packages/create-docusaurus/templates')
+  await fs.readdir('./packages/create-kumodocs/templates')
 ).filter((name) => !excludes.includes(name));
 console.log(`Will generate examples for templates: ${templates.join(',')}`);
 for (const template of templates) {

@@ -1,7 +1,7 @@
 {
-  "name": "@docusaurus/core",
+  "name": "@kumodocs/core",
   "description": "Easy to Maintain Open Source Documentation Websites",
-  "version": "4.0.0",
+  "version": "0.6.2",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
@@ -33,15 +33,15 @@
     "url": "https://github.com/kumo-docs/kumodocs/issues"
   },
   "dependencies": {
-    "@docusaurus/babel": "workspace:*",
-    "@docusaurus/bundler": "workspace:*",
-    "@docusaurus/fs": "workspace:*",
-    "@docusaurus/glob": "workspace:*",
-    "@docusaurus/logger": "workspace:*",
-    "@docusaurus/mdx-loader": "workspace:*",
-    "@docusaurus/utils": "workspace:*",
-    "@docusaurus/utils-common": "workspace:*",
-    "@docusaurus/utils-validation": "workspace:*",
+    "@kumodocs/babel": "workspace:*",
+    "@kumodocs/bundler": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/glob": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/mdx-loader": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-common": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
     "@rspack/core": "catalog:",
     "@rspack/dev-server": "catalog:",
     "combine-promises": "catalog:",
@@ -70,8 +70,8 @@
     "webpack-merge": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "workspace:*",
-    "@docusaurus/types": "workspace:*",
+    "@kumodocs/module-type-aliases": "workspace:*",
+    "@kumodocs/types": "workspace:*",
     "@total-typescript/shoehorn": "catalog:dev",
     "@types/escape-html": "catalog:dev",
     "@types/history": "catalog:",

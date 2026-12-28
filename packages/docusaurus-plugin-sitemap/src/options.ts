@@ -5,10 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import logger from '@docusaurus/logger';
-import {Joi} from '@docusaurus/utils-validation';
+import logger from '@kumodocs/logger';
+import {Joi} from '@kumodocs/utils-validation';
 import {LastModOptionList} from './types';
-import type {OptionValidationContext} from '@docusaurus/types';
+import type {OptionValidationContext} from '@kumodocs/types';
 import type {
   LastModOption,
   SitemapItem,
@@ -72,7 +72,7 @@ function removedOptionSchema(option: 'changefreq' | 'priority') {
 If you still want to emit this sitemap tag, use the ${logger.code(
         'createSitemapItems',
       )} option instead: ${logger.url(
-        'https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-sitemap#changefreq-priority',
+        'https://docusaurus.io/docs/api/plugins/@kumodocs/plugin-sitemap#changefreq-priority',
       )}`,
     });
 }

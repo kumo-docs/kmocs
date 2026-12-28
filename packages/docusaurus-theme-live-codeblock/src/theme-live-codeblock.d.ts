@@ -5,10 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-/// <reference types="@docusaurus/theme-classic" />
-/// <reference types="@docusaurus/module-type-aliases" />
+/// <reference types="@kumodocs/theme-classic" />
+/// <reference types="@kumodocs/module-type-aliases" />
 
-declare module '@docusaurus/theme-live-codeblock' {
+declare module '@kumodocs/theme-live-codeblock' {
   import type {PlaygroundPosition} from '@theme/Playground';
 
   export type ThemeConfig = {

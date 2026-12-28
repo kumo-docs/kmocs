@@ -8,15 +8,15 @@
 import {describe, expect, it, vi} from 'vitest';
 import * as path from 'node:path';
 import {fromPartial} from '@total-typescript/shoehorn';
-import {loadContext} from '@docusaurus/core/src/server/site';
+import {loadContext} from '@kumodocs/core/src/server/site';
 import {
   createSlugger,
   posixPath,
   DEFAULT_PLUGIN_ID,
   getLocaleConfig,
   TEST_VCS,
-} from '@docusaurus/utils';
-import {getTagsFile} from '@docusaurus/utils-validation';
+} from '@kumodocs/utils';
+import {getTagsFile} from '@kumodocs/utils-validation';
 import {createSidebarsUtils} from '../sidebars/utils';
 import {
   processDocMetadata,
@@ -38,8 +38,8 @@ import type {
   DocMetadataBase,
   VersionMetadata,
   PropNavigationLink,
-} from '@docusaurus/plugin-content-docs';
-import type {LoadContext} from '@docusaurus/types';
+} from '@kumodocs/plugin-content-docs';
+import type {LoadContext} from '@kumodocs/types';
 import type {Optional} from 'utility-types';
 
 const fixtureDir = path.join(__dirname, '__fixtures__');

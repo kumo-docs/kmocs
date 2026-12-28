@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {VcsConfig} from '@docusaurus/types';
+import type {VcsConfig} from '@kumodocs/types';
 
 /**
  * This VCS implementation always returns null values

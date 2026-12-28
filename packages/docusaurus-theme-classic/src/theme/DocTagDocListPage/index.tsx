@@ -7,15 +7,15 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import Link from '@docusaurus/Link';
+import Link from '@kumodocs/Link';
 import {
   PageMetadata,
   HtmlClassNameProvider,
   ThemeClassNames,
   TagsPageLinkLabel,
   usePluralForm,
-} from '@docusaurus/theme-common';
-import {translate} from '@docusaurus/Translate';
+} from '@kumodocs/theme-common';
+import {translate} from '@kumodocs/Translate';
 import SearchMetadata from '@theme/SearchMetadata';
 import type {Props} from '@theme/DocTagDocListPage';
 import Unlisted from '@theme/ContentVisibility/Unlisted';

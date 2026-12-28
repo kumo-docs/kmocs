@@ -6,7 +6,7 @@
  */
 
 import type {ComponentProps, ReactNode} from 'react';
-import {TitleFormatterProvider} from '@docusaurus/theme-common/internal';
+import {TitleFormatterProvider} from '@kumodocs/theme-common/internal';
 import type {Props} from '@theme/ThemeProvider/TitleFormatter';
 
 type FormatterProp = ComponentProps<typeof TitleFormatterProvider>['formatter'];

@@ -6,7 +6,7 @@
  */
 
 import {useCallback, useEffect, useMemo, useSyncExternalStore} from 'react';
-import {useHistory} from '@docusaurus/router';
+import {useHistory} from '@kumodocs/router';
 import {useEvent} from './reactUtils';
 
 import type {History, Location, Action} from 'history';

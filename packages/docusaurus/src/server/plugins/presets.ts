@@ -6,7 +6,7 @@
  */
 
 import {createRequire} from 'node:module';
-import {loadFreshModule} from '@docusaurus/utils';
+import {loadFreshModule} from '@kumodocs/utils';
 import {resolveModuleName} from './moduleShorthand';
 import type {
   LoadContext,
@@ -14,7 +14,7 @@ import type {
   PresetModule,
   Preset,
   DocusaurusConfig,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 type ImportedPresetModule = PresetModule & {default?: PresetModule};
 

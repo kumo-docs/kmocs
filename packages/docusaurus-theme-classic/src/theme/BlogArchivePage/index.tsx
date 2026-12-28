@@ -6,10 +6,10 @@
  */
 
 import type {ReactNode} from 'react';
-import Link from '@docusaurus/Link';
-import {translate} from '@docusaurus/Translate';
-import {PageMetadata} from '@docusaurus/theme-common';
-import {useDateTimeFormat} from '@docusaurus/theme-common/internal';
+import Link from '@kumodocs/Link';
+import {translate} from '@kumodocs/Translate';
+import {PageMetadata} from '@kumodocs/theme-common';
+import {useDateTimeFormat} from '@kumodocs/theme-common/internal';
 import Layout from '@theme/Layout';
 import type {ArchiveBlogPost, Props} from '@theme/BlogArchivePage';
 import Heading from '@theme/Heading';

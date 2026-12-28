@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {ConfigureWebpackResult} from '@docusaurus/types/src/plugin';
-import type {CurrentBundler, LoadContext, Plugin} from '@docusaurus/types';
+import type {ConfigureWebpackResult} from '@kumodocs/types/src/plugin';
+import type {CurrentBundler, LoadContext, Plugin} from '@kumodocs/types';
 import type {PluginOptions, Options} from './options';
 
 type BundlerConfig = ConfigureWebpackResult;

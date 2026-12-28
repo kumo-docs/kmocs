@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {reportDuplicateAuthors, reportInlineAuthors} from '../authorsProblems';
-import type {Author} from '@docusaurus/plugin-content-blog';
+import type {Author} from '@kumodocs/plugin-content-blog';
 
 const blogSourceRelative = 'doc.md';
 

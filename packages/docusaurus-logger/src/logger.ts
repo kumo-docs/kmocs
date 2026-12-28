@@ -6,7 +6,7 @@
  */
 
 import {styleText} from 'node:util';
-import type {ReportingSeverity} from '@docusaurus/types';
+import type {ReportingSeverity} from '@kumodocs/types';
 
 type InterpolatableValue = string | number | (string | number)[];
 

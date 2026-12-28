@@ -15,7 +15,7 @@ import {MemoryRouter, StaticRouter} from 'react-router-dom';
 import Link from '../Link';
 import ExecutionEnvironment from '../ExecutionEnvironment';
 import {Context} from '../../docusaurusContext';
-import type {DocusaurusContext} from '@docusaurus/types';
+import type {DocusaurusContext} from '@kumodocs/types';
 
 window.docusaurus = {
   prefetch: vi.fn(),

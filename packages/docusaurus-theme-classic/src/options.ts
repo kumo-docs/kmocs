@@ -6,17 +6,17 @@
  */
 
 import {themes} from 'prism-react-renderer';
-import {Joi, URISchema} from '@docusaurus/utils-validation';
+import {Joi, URISchema} from '@kumodocs/utils-validation';
 import type {
   PropVersionItem,
   PropVersionItems,
 } from '@theme/NavbarItem/DocsVersionDropdownNavbarItem';
-import type {Options, PluginOptions} from '@docusaurus/theme-classic';
-import type {ThemeConfig} from '@docusaurus/theme-common';
+import type {Options, PluginOptions} from '@kumodocs/theme-classic';
+import type {ThemeConfig} from '@kumodocs/theme-common';
 import type {
   ThemeConfigValidationContext,
   OptionValidationContext,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 const defaultPrismTheme = themes.palenight;
 

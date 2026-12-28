@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import {useBlogPost} from '@docusaurus/plugin-content-blog/client';
+import {useBlogPost} from '@kumodocs/plugin-content-blog/client';
 
 import BlogPostItemHeaderTitle from '@theme/BlogPostItem/Header/Title';
 import BlogPostItemHeaderInfo from '@theme/BlogPostItem/Header/Info';

@@ -15,11 +15,11 @@ import {
   addTrailingPathSeparator,
   resolveMarkdownLinkPathname,
   DEFAULT_PLUGIN_ID,
-} from '@docusaurus/utils';
-import {createAbsoluteFilePathMatcher} from '@docusaurus/glob';
-import {getTagsFilePathsToWatch} from '@docusaurus/utils-validation';
-import {createMDXLoaderRule} from '@docusaurus/mdx-loader';
-import {fs} from '@docusaurus/fs';
+} from '@kumodocs/utils';
+import {createAbsoluteFilePathMatcher} from '@kumodocs/glob';
+import {getTagsFilePathsToWatch} from '@kumodocs/utils-validation';
+import {createMDXLoaderRule} from '@kumodocs/mdx-loader';
+import {fs} from '@kumodocs/fs';
 import {resolveSidebarPathOption} from './sidebars';
 import {CategoryMetadataFilenamePattern} from './sidebars/generator';
 import {type DocEnv} from './docs';
@@ -44,8 +44,8 @@ import type {
   VersionMetadata,
   DocFrontMatter,
   LoadedContent,
-} from '@docusaurus/plugin-content-docs';
-import type {LoadContext, Plugin} from '@docusaurus/types';
+} from '@kumodocs/plugin-content-docs';
+import type {LoadContext, Plugin} from '@kumodocs/types';
 import type {FullVersion} from './types';
 import type {RuleSetRule} from 'webpack';
 

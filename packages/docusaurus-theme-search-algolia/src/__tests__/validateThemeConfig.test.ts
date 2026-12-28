@@ -7,11 +7,11 @@
 
 import {describe, expect, it} from 'vitest';
 import {DEFAULT_CONFIG, validateThemeConfig} from '../validateThemeConfig';
-import type {Joi} from '@docusaurus/utils-validation';
+import type {Joi} from '@kumodocs/utils-validation';
 import type {
   ThemeConfig,
   UserThemeConfig,
-} from '@docusaurus/theme-search-algolia';
+} from '@kumodocs/theme-search-algolia';
 
 type AlgoliaInput = UserThemeConfig['algolia'];
 

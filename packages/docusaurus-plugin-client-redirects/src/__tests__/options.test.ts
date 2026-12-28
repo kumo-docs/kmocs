@@ -6,7 +6,7 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {normalizePluginOptions} from '@docusaurus/utils-validation';
+import {normalizePluginOptions} from '@kumodocs/utils-validation';
 import {validateOptions, DEFAULT_OPTIONS} from '../options';
 import type {Options} from '../options';
 

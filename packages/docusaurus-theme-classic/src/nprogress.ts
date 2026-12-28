@@ -6,7 +6,7 @@
  */
 
 import nprogress from 'nprogress';
-import type {ClientModule} from '@docusaurus/types';
+import type {ClientModule} from '@kumodocs/types';
 
 import './nprogress.css';
 

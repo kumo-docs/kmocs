@@ -7,10 +7,10 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import {translate} from '@docusaurus/Translate';
-import {useAnchorTargetClassName} from '@docusaurus/theme-common';
-import Link from '@docusaurus/Link';
-import useBrokenLinks from '@docusaurus/useBrokenLinks';
+import {translate} from '@kumodocs/Translate';
+import {useAnchorTargetClassName} from '@kumodocs/theme-common';
+import Link from '@kumodocs/Link';
+import useBrokenLinks from '@kumodocs/useBrokenLinks';
 import type {Props} from '@theme/Heading';
 import './styles.module.css';
 

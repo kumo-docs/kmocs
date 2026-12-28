@@ -7,7 +7,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {getAllClientModules} from '../clientModules';
-import type {LoadedPlugin} from '@docusaurus/types';
+import type {LoadedPlugin} from '@kumodocs/types';
 
 const pluginEmpty = {
   name: 'plugin-empty',

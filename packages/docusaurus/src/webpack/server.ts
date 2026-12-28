@@ -7,10 +7,10 @@
 
 import path from 'node:path';
 import merge from 'webpack-merge';
-import {NODE_MAJOR_VERSION, NODE_MINOR_VERSION} from '@docusaurus/utils';
-import {getProgressBarPlugin} from '@docusaurus/bundler';
+import {NODE_MAJOR_VERSION, NODE_MINOR_VERSION} from '@kumodocs/utils';
+import {getProgressBarPlugin} from '@kumodocs/bundler';
 import {createBaseConfig} from './base';
-import type {ConfigureWebpackUtils, Props} from '@docusaurus/types';
+import type {ConfigureWebpackUtils, Props} from '@kumodocs/types';
 import type {Configuration} from 'webpack';
 
 export default async function createServerConfig({

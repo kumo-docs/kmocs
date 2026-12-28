@@ -10,7 +10,7 @@ import clsx from 'clsx';
 import {
   useCurrentSidebarSiblings,
   filterDocCardListItems,
-} from '@docusaurus/plugin-content-docs/client';
+} from '@kumodocs/plugin-content-docs/client';
 import DocCard from '@theme/DocCard';
 import type {Props} from '@theme/DocCardList';
 import styles from './styles.module.css';

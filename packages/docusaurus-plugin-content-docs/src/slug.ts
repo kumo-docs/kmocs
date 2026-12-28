@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {isValidPathname, resolvePathname} from '@docusaurus/utils';
-import {addLeadingSlash, addTrailingSlash} from '@docusaurus/utils-common';
+import {isValidPathname, resolvePathname} from '@kumodocs/utils';
+import {addLeadingSlash, addTrailingSlash} from '@kumodocs/utils-common';
 import {
   DefaultNumberPrefixParser,
   stripPathNumberPrefixes,
@@ -15,7 +15,7 @@ import {isCategoryIndex, toCategoryIndexMatcherParam} from './docs';
 import type {
   NumberPrefixParser,
   DocMetadataBase,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 
 export default function getSlug({
   baseID,

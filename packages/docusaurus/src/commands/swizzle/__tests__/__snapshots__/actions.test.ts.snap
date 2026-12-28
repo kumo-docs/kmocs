@@ -43,7 +43,7 @@ exports[`wrap > TypeScript > wrap ComponentInFolder 2`] = `
 "import type {ReactNode} from 'react';
 import ComponentInFolder from '@theme-original/ComponentInFolder';
 import type ComponentInFolderType from '@theme/ComponentInFolder';
-import type {WrapperProps} from '@docusaurus/types';
+import type {WrapperProps} from '@kumodocs/types';
 
 type Props = WrapperProps<typeof ComponentInFolderType>;
 
@@ -61,7 +61,7 @@ exports[`wrap > TypeScript > wrap ComponentInFolder/ComponentInSubFolder 2`] = `
 "import type {ReactNode} from 'react';
 import ComponentInSubFolder from '@theme-original/ComponentInFolder/ComponentInSubFolder';
 import type ComponentInSubFolderType from '@theme/ComponentInFolder/ComponentInSubFolder';
-import type {WrapperProps} from '@docusaurus/types';
+import type {WrapperProps} from '@kumodocs/types';
 
 type Props = WrapperProps<typeof ComponentInSubFolderType>;
 
@@ -79,7 +79,7 @@ exports[`wrap > TypeScript > wrap FirstLevelComponent 2`] = `
 "import type {ReactNode} from 'react';
 import FirstLevelComponent from '@theme-original/FirstLevelComponent';
 import type FirstLevelComponentType from '@theme/FirstLevelComponent';
-import type {WrapperProps} from '@docusaurus/types';
+import type {WrapperProps} from '@kumodocs/types';
 
 type Props = WrapperProps<typeof FirstLevelComponentType>;
 

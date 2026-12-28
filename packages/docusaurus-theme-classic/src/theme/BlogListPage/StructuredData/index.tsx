@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import Head from '@docusaurus/Head';
-import {useBlogListPageStructuredData} from '@docusaurus/plugin-content-blog/client';
+import Head from '@kumodocs/Head';
+import {useBlogListPageStructuredData} from '@kumodocs/plugin-content-blog/client';
 import type {Props} from '@theme/BlogListPage/StructuredData';
 
 export default function BlogListPageStructuredData(props: Props): ReactNode {

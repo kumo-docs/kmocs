@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import Translate, {translate} from '@docusaurus/Translate';
-import Link from '@docusaurus/Link';
+import Translate, {translate} from '@kumodocs/Translate';
+import Link from '@kumodocs/Link';
 import type {Props} from '@theme/BlogPostItem/Footer/ReadMoreLink';
 
 function ReadMoreLabel() {

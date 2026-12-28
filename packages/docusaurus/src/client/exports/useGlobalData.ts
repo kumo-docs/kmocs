@@ -7,7 +7,7 @@
 
 import useDocusaurusContext from './useDocusaurusContext';
 import {DEFAULT_PLUGIN_ID} from './constants';
-import type {GlobalData, UseDataOptions} from '@docusaurus/types';
+import type {GlobalData, UseDataOptions} from '@kumodocs/types';
 
 export default function useGlobalData(): GlobalData {
   const {globalData} = useDocusaurusContext();

@@ -11,9 +11,9 @@ import {
   HtmlClassNameProvider,
   TagsPageLinkLabel,
   ThemeClassNames,
-} from '@docusaurus/theme-common';
-import {useBlogTagsPostsPageTitle} from '@docusaurus/plugin-content-blog/client';
-import Link from '@docusaurus/Link';
+} from '@kumodocs/theme-common';
+import {useBlogTagsPostsPageTitle} from '@kumodocs/plugin-content-blog/client';
+import Link from '@kumodocs/Link';
 import BlogLayout from '@theme/BlogLayout';
 import BlogListPaginator from '@theme/BlogListPaginator';
 import SearchMetadata from '@theme/SearchMetadata';

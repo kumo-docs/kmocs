@@ -6,14 +6,14 @@
  */
 
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {
   docuHash,
   normalizeUrl,
   aliasedSitePathToRelativePath,
   groupTaggedItems,
   getTagVisibility,
-} from '@docusaurus/utils';
+} from '@kumodocs/utils';
 import {
   toTagDocListProp,
   toTagsListTagsProp,
@@ -23,13 +23,13 @@ import type {
   PluginContentLoadedActions,
   RouteConfig,
   RouteMetadata,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 import type {FullVersion, VersionTag, VersionTags} from './types';
 import type {
   CategoryGeneratedIndexMetadata,
   DocMetadata,
   PluginOptions,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 
 function createDocRouteMetadata(docMeta: DocMetadata): RouteMetadata {
   return {

@@ -5,12 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-/// <reference types="@docusaurus/module-type-aliases" />
+/// <reference types="@kumodocs/module-type-aliases" />
 
-declare module '@docusaurus/theme-mermaid' {
+declare module '@kumodocs/theme-mermaid' {
   import type {DeepPartial} from 'utility-types';
   import type {MermaidConfig} from 'mermaid';
-  import type {Plugin} from '@docusaurus/types';
+  import type {Plugin} from '@kumodocs/types';
 
   export type ThemeConfig = {
     mermaid: {

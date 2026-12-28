@@ -6,16 +6,16 @@
  */
 
 import type {ReactNode} from 'react';
-import Head from '@docusaurus/Head';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import useBaseUrl from '@docusaurus/useBaseUrl';
-import {PageMetadata, useThemeConfig} from '@docusaurus/theme-common';
+import Head from '@kumodocs/Head';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import useBaseUrl from '@kumodocs/useBaseUrl';
+import {PageMetadata, useThemeConfig} from '@kumodocs/theme-common';
 import {
   DEFAULT_SEARCH_TAG,
   useAlternatePageUtils,
-} from '@docusaurus/theme-common/internal';
-import {useLocation} from '@docusaurus/router';
-import {applyTrailingSlash} from '@docusaurus/utils-common';
+} from '@kumodocs/theme-common/internal';
+import {useLocation} from '@kumodocs/router';
+import {applyTrailingSlash} from '@kumodocs/utils-common';
 import SearchMetadata from '@theme/SearchMetadata';
 
 // TODO move to SiteMetadataDefaults or theme-common ?

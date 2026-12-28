@@ -6,7 +6,7 @@
  */
 
 // Should we translate theme-fallback?
-/* eslint-disable @docusaurus/no-untranslated-text */
+/* eslint-disable @kumodocs/no-untranslated-text */
 
 import type {ReactNode} from 'react';
 import type {LoadingComponentProps} from 'react-loadable';

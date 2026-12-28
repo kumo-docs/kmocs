@@ -5,10 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {getBabelOptions, getCustomBabelConfigFilePath} from '@docusaurus/babel';
+import {getBabelOptions, getCustomBabelConfigFilePath} from '@kumodocs/babel';
 import {getSwcLoaderOptions} from '../swc';
 import {getCurrentBundler} from '../currentBundler';
-import type {ConfigureWebpackUtils, DocusaurusConfig} from '@docusaurus/types';
+import type {ConfigureWebpackUtils, DocusaurusConfig} from '@kumodocs/types';
 
 async function createBabelJsLoaderFactory({
   siteDir,

@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import {PageMetadata} from '@docusaurus/theme-common';
-import {useDoc} from '@docusaurus/plugin-content-docs/client';
+import {PageMetadata} from '@kumodocs/theme-common';
+import {useDoc} from '@kumodocs/plugin-content-docs/client';
 
 export default function DocItemMetadata(): ReactNode {
   const {metadata, frontMatter, assets} = useDoc();

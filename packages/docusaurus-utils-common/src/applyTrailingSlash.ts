@@ -6,7 +6,7 @@
  */
 
 import {addPrefix, removeSuffix} from './stringUtils';
-import type {DocusaurusConfig} from '@docusaurus/types';
+import type {DocusaurusConfig} from '@kumodocs/types';
 
 export type ApplyTrailingSlashParams = Pick<
   DocusaurusConfig,

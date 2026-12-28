@@ -7,9 +7,9 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import {aliasedSitePathToRelativePath, createSlugger} from '@docusaurus/utils';
-import {getTagsFile} from '@docusaurus/utils-validation';
-import logger from '@docusaurus/logger';
+import {aliasedSitePathToRelativePath, createSlugger} from '@kumodocs/utils';
+import {getTagsFile} from '@kumodocs/utils-validation';
+import logger from '@kumodocs/logger';
 import {
   createDocsByIdIndex,
   type DocEnv,
@@ -18,15 +18,15 @@ import {
 } from '../docs';
 import {loadSidebars} from '../sidebars';
 import {createSidebarsUtils} from '../sidebars/utils';
-import type {TagsFile} from '@docusaurus/utils';
+import type {TagsFile} from '@kumodocs/utils';
 import type {
   DocMetadataBase,
   LoadedVersion,
   PluginOptions,
   VersionMetadata,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 import type {DocFile} from '../types';
-import type {LoadContext} from '@docusaurus/types';
+import type {LoadContext} from '@kumodocs/types';
 
 type LoadVersionParams = {
   context: LoadContext;

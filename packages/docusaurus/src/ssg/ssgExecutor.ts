@@ -9,7 +9,7 @@ import * as path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import os from 'node:os';
 import _ from 'lodash';
-import logger, {PerfLogger} from '@docusaurus/logger';
+import logger, {PerfLogger} from '@kumodocs/logger';
 import {createSSGParams} from './ssgParams';
 import {renderHashRouterTemplate} from './ssgTemplate';
 import {
@@ -21,7 +21,7 @@ import {generateHashRouterEntrypoint} from './ssgUtils';
 import {createGlobalSSGResult} from './ssgGlobalResult';
 import type {SSGGlobalResult} from './ssgGlobalResult';
 import type {SSGParams} from './ssgParams';
-import type {Props, RouterType} from '@docusaurus/types';
+import type {Props, RouterType} from '@kumodocs/types';
 import type {SiteCollectedData} from '../common';
 import type {ExecuteSSGWorkerThreadTask} from './ssgWorkerThread';
 

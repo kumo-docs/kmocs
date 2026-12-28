@@ -83,7 +83,7 @@ const unrelated =  42;
     await using sourceCodeFile = await tmpSourceCodeFile({
       extension: 'js',
       content: `
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 
 export default function MyComponent() {
   return (
@@ -116,7 +116,7 @@ export default function MyComponent() {
     await using sourceCodeFile = await tmpSourceCodeFile({
       extension: 'js',
       content: `
-import Translate from '@docusaurus/Translate';
+import Translate from '@kumodocs/Translate';
 
 export default function MyComponent() {
   return (
@@ -151,7 +151,7 @@ export default function MyComponent() {
     await using sourceCodeFile = await tmpSourceCodeFile({
       extension: 'js',
       content: `
-import Translate, {translate} from '@docusaurus/Translate';
+import Translate, {translate} from '@kumodocs/Translate';
 
 const prefix = "prefix ";
 
@@ -212,7 +212,7 @@ export default function MyComponent() {
     await using sourceCodeFile = await tmpSourceCodeFile({
       extension: 'tsx',
       content: `
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 
 type ComponentProps<T> = {toto: string}
 
@@ -301,7 +301,7 @@ export default function somethingElse() {
     await using sourceCodeFile = await tmpSourceCodeFile({
       extension: 'js',
       content: `
-import Foo, {translate as bar} from '@docusaurus/Translate';
+import Foo, {translate as bar} from '@kumodocs/Translate';
 
 export function MyComponent() {
   return (
@@ -351,7 +351,7 @@ export default function () {
     await using sourceCodeFile = await tmpSourceCodeFile({
       extension: 'js',
       content: `
-import {'translate' as bar} from '@docusaurus/Translate';
+import {'translate' as bar} from '@kumodocs/Translate';
 
 export default function () {
   return (
@@ -385,7 +385,7 @@ export default function () {
     await using sourceCodeFile = await tmpSourceCodeFile({
       extension: 'js',
       content: `
-import Translate from '@docusaurus/Translate';
+import Translate from '@kumodocs/Translate';
 
 export default function () {
   return (
@@ -416,7 +416,7 @@ Full code: <Translate description="foo" />`,
     await using sourceCodeFile = await tmpSourceCodeFile({
       extension: 'js',
       content: `
-import Translate from '@docusaurus/Translate';
+import Translate from '@kumodocs/Translate';
 
 export default function () {
   return (
@@ -452,7 +452,7 @@ Full code: <Translate id={index}>foo</Translate>`,
     await using sourceCodeFile = await tmpSourceCodeFile({
       extension: 'js',
       content: `
-import Translate from '@docusaurus/Translate';
+import Translate from '@kumodocs/Translate';
 
 export default function () {
   return (
@@ -482,7 +482,7 @@ Full code: <Translate id='foo'><a>hhh</a></Translate>`,
     await using sourceCodeFile = await tmpSourceCodeFile({
       extension: 'js',
       content: `
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 
 translate(foo);
 `,
@@ -510,7 +510,7 @@ Full code: translate(foo)`,
     await using sourceCodeFile = await tmpSourceCodeFile({
       extension: 'js',
       content: `
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 
 translate({message: 'a'}, {a: 1}, 2);
 `,

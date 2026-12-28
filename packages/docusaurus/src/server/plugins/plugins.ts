@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {PerfLogger} from '@docusaurus/logger';
-import {getLocaleConfig} from '@docusaurus/utils';
+import {PerfLogger} from '@kumodocs/logger';
+import {getLocaleConfig} from '@kumodocs/utils';
 import {initPlugins} from './init';
 import {createBootstrapPlugin, createMDXFallbackPlugin} from './synthetic';
 import {localizePluginTranslationFile} from '../translations/translations';
@@ -30,7 +30,7 @@ import type {
   LoadedPlugin,
   InitializedPlugin,
   PluginRouteConfig,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 async function translatePluginContent({
   plugin,

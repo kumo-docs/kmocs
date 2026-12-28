@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {VersionsOptions} from '@docusaurus/plugin-content-docs';
+import type {VersionsOptions} from '@kumodocs/plugin-content-docs';
 
 export function validateVersionName(name: unknown): asserts name is string {
   if (typeof name !== 'string') {

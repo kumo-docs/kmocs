@@ -1,6 +1,6 @@
 {
   "name": "root",
-  "version": "4.0.0",
+  "version": "0.6.2",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -81,16 +81,16 @@
     "test:baseUrl": "pnpm build:website:baseUrl && pnpm serve:website:baseUrl",
     "lock:update": "pnpm install --lockfile-only",
     "eval:ask-ai": "node admin/docsearch/evals/run.ts",
-    "update-translations": "pnpm --filter @docusaurus/theme-translations run update"
+    "update-translations": "pnpm --filter @kumodocs/theme-translations run update"
   },
   "devDependencies": {
     "@crowdin/cli": "catalog:dev",
-    "@docusaurus/eslint-plugin": "workspace:*",
-    "@docusaurus/fs": "workspace:*",
-    "@docusaurus/monorepo-scripts": "workspace:*",
-    "@docusaurus/plugin-content-blog": "workspace:*",
-    "@docusaurus/plugin-content-docs": "workspace:*",
-    "@docusaurus/plugin-content-pages": "workspace:*",
+    "@kumodocs/eslint-plugin": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/monorepo-scripts": "workspace:*",
+    "@kumodocs/plugin-content-blog": "workspace:*",
+    "@kumodocs/plugin-content-docs": "workspace:*",
+    "@kumodocs/plugin-content-pages": "workspace:*",
     "@eslint/js": "catalog:dev",
     "@testing-library/dom": "catalog:dev",
     "@testing-library/jest-dom": "catalog:dev",
@@ -134,7 +134,7 @@
     "rimraf": "catalog:dev",
     "stylelint": "catalog:",
     "stylelint-config-standard": "catalog:dev",
-    "stylelint-copyright": "workspace:*",
+    "@kumodocs/stylelint-copyright": "workspace:*",
     "syncpack": "catalog:dev",
     "typescript": "npm:@typescript/typescript6@~6.0.2",
     "typescript-eslint": "catalog:dev",

@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {DEFAULT_PLUGIN_ID} from '@docusaurus/utils';
-import type {InitializedPlugin} from '@docusaurus/types';
+import {DEFAULT_PLUGIN_ID} from '@kumodocs/utils';
+import type {InitializedPlugin} from '@kumodocs/types';
 
 /**
  * It is forbidden to have 2 plugins of the same name sharing the same ID.

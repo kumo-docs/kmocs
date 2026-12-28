@@ -1120,7 +1120,7 @@ Usage example:
 
 ```jsx
 // highlight-next-line
-import {useColorMode} from '@docusaurus/theme-common';
+import {useColorMode} from '@kumodocs/theme-common';
 
 const MyColorModeButton = () => {
   // highlight-start
@@ -1189,7 +1189,7 @@ The correct `colorMode` and `colorModeChoice` values will only be provided in th
 Typically, the following component will lead to **React hydration mismatches**. The label may switch from `light` to `dark` while React hydrates, leading to a confusing user experience.
 
 ```jsx
-import {useColorMode} from '@docusaurus/theme-common';
+import {useColorMode} from '@kumodocs/theme-common';
 
 const DisplayCurrentColorMode = () => {
   const {colorMode} = useColorMode();

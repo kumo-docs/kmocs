@@ -62,7 +62,7 @@ jobs:
       - name: Check for unpublished canary changes
         id: canary-check
         run: |
-          PUBLISHED_COMMIT_NUMBER=$(npm view @docusaurus/core@canary version | sed -E 's/.*-canary-([0-9]+).*/\1/')
+          PUBLISHED_COMMIT_NUMBER=$(npm view @kumodocs/core@canary version | sed -E 's/.*-canary-([0-9]+).*/\1/')
           LAST_CHANGE_COMMIT=$(git log -1 --format=%H -- \
             .github/workflows/publish.yml \
             package.json \
@@ -122,7 +122,7 @@ jobs:
       - name: Prepare git
         run: |
           git config --global user.name "Docusaurus"
-          git config --global user.email "github@docusaurus.io"
+          git config --global user.email "github@kumodocs.io"
 
       # Inputs are passed through env vars to prevent shell injection
       # See https://docs.zizmor.sh/audits/#template-injection

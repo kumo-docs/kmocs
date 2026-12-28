@@ -6,14 +6,14 @@
  */
 
 import type {ReactNode} from 'react';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import Link from '@docusaurus/Link';
-import Translate from '@docusaurus/Translate';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import Link from '@kumodocs/Link';
+import Translate from '@kumodocs/Translate';
 import {
   useVersions,
   useLatestVersion,
   type GlobalVersion,
-} from '@docusaurus/plugin-content-docs/client';
+} from '@kumodocs/plugin-content-docs/client';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import VersionsArchived from '@site/versionsArchived.json';

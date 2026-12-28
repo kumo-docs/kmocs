@@ -10,7 +10,7 @@ import path from 'node:path';
 import {mkdtempDisposable, realpath} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import dedent from 'dedent';
-import {outputFile} from '@docusaurus/fs';
+import {outputFile} from '@kumodocs/fs';
 import {loadFreshModule} from '../moduleUtils';
 
 async function createTmpDir() {

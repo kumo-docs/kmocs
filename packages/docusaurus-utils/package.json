@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/utils",
-  "version": "4.0.0",
+  "name": "@kumodocs/utils",
+  "version": "0.6.2",
   "description": "Node utility functions for Docusaurus packages.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -19,9 +19,9 @@
   "license": "MIT",
   "dependencies": {
     "@11ty/gray-matter": "catalog:",
-    "@docusaurus/fs": "workspace:*",
-    "@docusaurus/logger": "workspace:*",
-    "@docusaurus/types": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/types": "workspace:*",
     "github-slugger": "catalog:",
     "jiti": "catalog:",
     "js-yaml": "catalog:",

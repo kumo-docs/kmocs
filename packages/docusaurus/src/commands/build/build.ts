@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import logger, {PerfLogger} from '@docusaurus/logger';
-import {mapAsyncSequential} from '@docusaurus/utils';
-import {realpath} from '@docusaurus/fs';
+import logger, {PerfLogger} from '@kumodocs/logger';
+import {mapAsyncSequential} from '@kumodocs/utils';
+import {realpath} from '@kumodocs/fs';
 import {type LoadContextParams} from '../../server/site';
 import {getLocaleList} from '../../server/i18n';
 import {buildLocale, type BuildLocaleParams} from './buildLocale';

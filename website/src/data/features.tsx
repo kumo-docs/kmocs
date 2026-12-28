@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import Translate, {translate} from '@docusaurus/Translate';
+import Translate, {translate} from '@kumodocs/Translate';
 
 export type FeatureItem = {
   title: string;

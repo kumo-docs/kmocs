@@ -6,10 +6,10 @@
  */
 
 // Should we translate theme-fallback?
-/* eslint-disable @docusaurus/no-untranslated-text */
+/* eslint-disable @kumodocs/no-untranslated-text */
 
 import type {ReactNode} from 'react';
-import Head from '@docusaurus/Head';
+import Head from '@kumodocs/Head';
 import Layout from '@theme/Layout';
 
 export default function NotFound(): ReactNode {

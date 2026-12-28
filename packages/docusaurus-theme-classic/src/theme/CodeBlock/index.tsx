@@ -6,7 +6,7 @@
  */
 
 import React, {isValidElement, type ReactNode} from 'react';
-import useIsBrowser from '@docusaurus/useIsBrowser';
+import useIsBrowser from '@kumodocs/useIsBrowser';
 import CodeBlockElement from '@theme/CodeBlock/Element';
 import CodeBlockString from '@theme/CodeBlock/String';
 import type {Props} from '@theme/CodeBlock';

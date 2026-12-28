@@ -6,7 +6,7 @@
  */
 
 import React, {type ReactNode} from 'react';
-import Link from '@docusaurus/Link';
+import Link from '@kumodocs/Link';
 import type {Props} from '@theme/TOCItems/Tree';
 
 // Recursive component rendering the toc tree

@@ -8,12 +8,12 @@
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import path from 'node:path';
 import _ from 'lodash';
-import {posixPath} from '@docusaurus/utils';
-import {getCurrentBundler} from '@docusaurus/bundler';
+import {posixPath} from '@kumodocs/utils';
+import {getCurrentBundler} from '@kumodocs/bundler';
 import {excludeJS, clientDir, createBaseConfig} from '../base';
 import {BundlerNames, createTestConfigureWebpackUtils} from './testUtils';
 import {DEFAULT_FUTURE_CONFIG} from '../../server/configValidation';
-import type {CurrentBundler, Props, SiteMetadata} from '@docusaurus/types';
+import type {CurrentBundler, Props, SiteMetadata} from '@kumodocs/types';
 
 describe('babel transpilation exclude logic', () => {
   it('always transpiles client dir files', () => {
@@ -42,8 +42,8 @@ describe('babel transpilation exclude logic', () => {
   it('transpiles docusaurus npm packages even in node_modules', () => {
     const moduleFiles = [
       '/website/node_modules/docusaurus-theme-search/theme/Navbar/index.js',
-      'node_modules/@docusaurus/theme-classic/theme/Layout.js',
-      '/docusaurus/website/node_modules/@docusaurus/theme-search-algolia/theme/SearchBar.js',
+      'node_modules/@kumodocs/theme-classic/theme/Layout.js',
+      '/docusaurus/website/node_modules/@kumodocs/theme-search-algolia/theme/SearchBar.js',
     ];
     moduleFiles.forEach((file) => {
       expect(excludeJS(file)).toBe(false);
@@ -55,7 +55,7 @@ describe('babel transpilation exclude logic', () => {
       'node_modules/react-toggle.js',
       '/website/node_modules/react-trend/index.js',
       '/docusaurus/website/node_modules/react-super.js',
-      '/docusaurus/website/node_modules/@docusaurus/core/node_modules/core-js/modules/_descriptors.js',
+      '/docusaurus/website/node_modules/@kumodocs/core/node_modules/core-js/modules/_descriptors.js',
       'node_modules/docusaurus-theme-classic/node_modules/react-slick/index.js',
     ];
     moduleFiles.forEach((file) => {

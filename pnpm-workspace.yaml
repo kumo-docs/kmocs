@@ -8,7 +8,7 @@ packages:
   - 'argos'
   - 'website'
   - 'test-website-in-workspace'
-  - 'packages/create-docusaurus/templates/*'
+  - 'packages/create-kumodocs/templates/*'
   - 'admin/scripts'
   - 'admin/test-bad-package'
   - 'admin/new.docusaurus.io'

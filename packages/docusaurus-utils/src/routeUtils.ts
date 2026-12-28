@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {RouteConfig} from '@docusaurus/types';
+import type {RouteConfig} from '@kumodocs/types';
 
 /**
  * Recursively flatten routes and only return the "leaf routes"

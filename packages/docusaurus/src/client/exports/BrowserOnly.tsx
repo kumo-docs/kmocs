@@ -7,7 +7,7 @@
 
 import {Suspense, isValidElement, use, type ReactNode} from 'react';
 import {browser} from 'react-dom';
-import type {Props} from '@docusaurus/BrowserOnly';
+import type {Props} from '@kumodocs/BrowserOnly';
 
 function BrowserOnlyContent({children}: Pick<Props, 'children'>): ReactNode {
   // On the server, this bails out to the closest Suspense boundary fallback

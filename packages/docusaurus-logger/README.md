@@ -1,4 +1,4 @@
-# `@docusaurus/logger`
+# `@kumodocs/logger`
 
 An encapsulated logger for semantically formatting console messages.
 
@@ -40,7 +40,7 @@ In addition, `warn` and `error` will color the **entire** message for better att
 The template literal tag evaluates the template and expressions embedded. `interpolate` returns a new string, while other logging functions prints it. Below is a typical usage:
 
 ```js
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 
 logger.info`Hello name=${name}! You have number=${money} dollars. Here are the ${
   items.length > 1 ? 'items' : 'item'

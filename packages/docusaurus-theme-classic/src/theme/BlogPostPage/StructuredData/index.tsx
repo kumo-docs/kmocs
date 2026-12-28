@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import Head from '@docusaurus/Head';
-import {useBlogPostStructuredData} from '@docusaurus/plugin-content-blog/client';
+import Head from '@kumodocs/Head';
+import {useBlogPostStructuredData} from '@kumodocs/plugin-content-blog/client';
 
 export default function BlogPostStructuredData(): ReactNode {
   const structuredData = useBlogPostStructuredData();

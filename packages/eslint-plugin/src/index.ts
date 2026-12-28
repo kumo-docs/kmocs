@@ -10,21 +10,21 @@ import {name, version} from '../package.json';
 import rules from './rules';
 
 const plugin = {
-  meta: {name, version, namespace: '@docusaurus'},
+  meta: {name, version, namespace: '@kumodocs'},
   rules,
 };
 
 const rulesRecommended = {
-  '@docusaurus/string-literal-i18n-messages': 'error',
-  '@docusaurus/no-html-links': 'warn',
-  '@docusaurus/prefer-docusaurus-heading': 'warn',
+  '@kumodocs/string-literal-i18n-messages': 'error',
+  '@kumodocs/no-html-links': 'warn',
+  '@kumodocs/prefer-docusaurus-heading': 'warn',
 };
 
 const rulesAll = {
-  '@docusaurus/string-literal-i18n-messages': 'error',
-  '@docusaurus/no-untranslated-text': 'warn',
-  '@docusaurus/no-html-links': 'warn',
-  '@docusaurus/prefer-docusaurus-heading': 'warn',
+  '@kumodocs/string-literal-i18n-messages': 'error',
+  '@kumodocs/no-untranslated-text': 'warn',
+  '@kumodocs/no-html-links': 'warn',
+  '@kumodocs/prefer-docusaurus-heading': 'warn',
 };
 
 // Supports both legacy/flat configs:
@@ -33,23 +33,23 @@ const compatPlugin = {
   ...plugin,
   configs: {
     recommended: {
-      plugins: ['@docusaurus'],
+      plugins: ['@kumodocs'],
       rules: rulesRecommended,
     },
     all: {
-      plugins: ['@docusaurus'],
+      plugins: ['@kumodocs'],
       rules: rulesAll,
     },
     flat: {
       recommended: {
         plugins: {
-          '@docusaurus': plugin,
+          '@kumodocs': plugin,
         },
         rules: rulesRecommended,
       },
       all: {
         plugins: {
-          '@docusaurus': plugin,
+          '@kumodocs': plugin,
         },
         rules: rulesAll,
       },

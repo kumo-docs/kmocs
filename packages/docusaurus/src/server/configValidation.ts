@@ -11,14 +11,14 @@ import {
   DEFAULT_STATIC_DIR_NAME,
   getVcsPreset,
   VcsPresetNames,
-} from '@docusaurus/utils';
-import {Joi, printWarning} from '@docusaurus/utils-validation';
+} from '@kumodocs/utils';
+import {Joi, printWarning} from '@kumodocs/utils-validation';
 import {
   addLeadingSlash,
   addTrailingSlash,
   removeTrailingSlash,
-} from '@docusaurus/utils-common';
-import logger from '@docusaurus/logger';
+} from '@kumodocs/utils-common';
+import logger from '@kumodocs/logger';
 import type {
   DocusaurusConfig,
   FutureConfig,
@@ -30,7 +30,7 @@ import type {
   VcsConfig,
   VcsPreset,
   WebpackConfig,
-} from '@docusaurus/types';
+} from '@kumodocs/types';
 
 const DEFAULT_I18N_LOCALE = 'en';
 
@@ -170,7 +170,7 @@ function createPluginSchema(theme: boolean) {
           ? `Example valid theme config:
 {
   themes: [
-    ["@docusaurus/theme-classic",options],
+    ["@kumodocs/theme-classic",options],
     "./myTheme",
     ["./myTheme",{someOption: 42}],
     function myTheme() { },
@@ -180,7 +180,7 @@ function createPluginSchema(theme: boolean) {
           : `Example valid plugin config:
 {
   plugins: [
-    ["@docusaurus/plugin-content-docs",options],
+    ["@kumodocs/plugin-content-docs",options],
     "./myPlugin",
     ["./myPlugin",{someOption: 42}],
     function myPlugin() { },
@@ -373,7 +373,7 @@ const FUTURE_CONFIG_SCHEMA = Joi.object<
   .optional()
   .default(DEFAULT_FUTURE_CONFIG);
 
-// TODO move to @docusaurus/utils-validation
+// TODO move to @kumodocs/utils-validation
 // TODO Docusaurus v5: remove these never types for removed/renamed options
 export const ConfigSchema = Joi.object<
   DocusaurusConfig & {onBrokenMarkdownLinks: never; ssrTemplate: never}
@@ -571,7 +571,7 @@ function postProcessDocusaurusConfig(config: DocusaurusConfig) {
   }
 }
 
-// TODO move to @docusaurus/utils-validation
+// TODO move to @kumodocs/utils-validation
 export function validateConfig(
   config: unknown,
   siteConfigPath: string,

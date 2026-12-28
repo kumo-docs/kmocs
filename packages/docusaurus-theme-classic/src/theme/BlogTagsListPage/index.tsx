@@ -11,7 +11,7 @@ import {
   HtmlClassNameProvider,
   ThemeClassNames,
   translateTagsPageTitle,
-} from '@docusaurus/theme-common';
+} from '@kumodocs/theme-common';
 import BlogLayout from '@theme/BlogLayout';
 import TagsListByLetter from '@theme/TagsListByLetter';
 import type {Props} from '@theme/BlogTagsListPage';

@@ -5,11 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {applyTrailingSlash} from '@docusaurus/utils-common';
-import type {PropSidebarBreadcrumbsItem} from '@docusaurus/plugin-content-docs';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import {applyTrailingSlash} from '@kumodocs/utils-common';
+import type {PropSidebarBreadcrumbsItem} from '@kumodocs/plugin-content-docs';
 import type {WithContext, BreadcrumbList} from 'schema-dts';
-import type {DocusaurusConfig} from '@docusaurus/types';
+import type {DocusaurusConfig} from '@kumodocs/types';
 
 type Params = Pick<DocusaurusConfig, 'url' | 'baseUrl' | 'trailingSlash'>;
 

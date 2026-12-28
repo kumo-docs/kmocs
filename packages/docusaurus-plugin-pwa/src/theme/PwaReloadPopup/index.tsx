@@ -6,7 +6,7 @@
  */
 
 import {type ReactNode, useState} from 'react';
-import Translate, {translate} from '@docusaurus/Translate';
+import Translate, {translate} from '@kumodocs/Translate';
 import type {Props} from '@theme/PwaReloadPopup';
 
 import styles from './styles.module.css';

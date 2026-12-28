@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/plugin-rsdoctor",
-  "version": "4.0.0",
+  "name": "@kumodocs/plugin-rsdoctor",
+  "version": "0.6.2",
   "description": "Rsdoctor plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -18,15 +18,15 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/core": "workspace:*",
-    "@docusaurus/types": "workspace:*",
-    "@docusaurus/utils-validation": "workspace:*",
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
     "@rsdoctor/core": "catalog:",
     "@rsdoctor/webpack-plugin": "catalog:",
     "tslib": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "workspace:*"
+    "@kumodocs/module-type-aliases": "workspace:*"
   },
   "peerDependencies": {
     "react": "catalog:",

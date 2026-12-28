@@ -6,14 +6,14 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import {normalizePluginOptions} from '@docusaurus/utils-validation';
+import {normalizePluginOptions} from '@kumodocs/utils-validation';
 import {
   validateOptions,
   DEFAULT_OPTIONS,
   type Options,
   type PluginOptions,
 } from '../options';
-import type {Validate} from '@docusaurus/types';
+import type {Validate} from '@kumodocs/types';
 
 function testValidate(options: Options) {
   return validateOptions({
@@ -91,7 +91,7 @@ describe('validateOptions', () => {
       expect(() => testValidate(userOptions))
         .toThrowErrorMatchingInlineSnapshot(`
         [ValidationError: The sitemap plugin \`changefreq\` option has been removed in Docusaurus v4. Please remove it from your config.
-        If you still want to emit this sitemap tag, use the \`createSitemapItems\` option instead: https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-sitemap#changefreq-priority]
+        If you still want to emit this sitemap tag, use the \`createSitemapItems\` option instead: https://docusaurus.io/docs/api/plugins/@kumodocs/plugin-sitemap#changefreq-priority]
       `);
     });
 
@@ -100,7 +100,7 @@ describe('validateOptions', () => {
       expect(() => testValidate(userOptions))
         .toThrowErrorMatchingInlineSnapshot(`
         [ValidationError: The sitemap plugin \`changefreq\` option has been removed in Docusaurus v4. Please remove it from your config.
-        If you still want to emit this sitemap tag, use the \`createSitemapItems\` option instead: https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-sitemap#changefreq-priority]
+        If you still want to emit this sitemap tag, use the \`createSitemapItems\` option instead: https://docusaurus.io/docs/api/plugins/@kumodocs/plugin-sitemap#changefreq-priority]
       `);
     });
 
@@ -109,7 +109,7 @@ describe('validateOptions', () => {
       expect(() => testValidate(userOptions))
         .toThrowErrorMatchingInlineSnapshot(`
         [ValidationError: The sitemap plugin \`priority\` option has been removed in Docusaurus v4. Please remove it from your config.
-        If you still want to emit this sitemap tag, use the \`createSitemapItems\` option instead: https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-sitemap#changefreq-priority]
+        If you still want to emit this sitemap tag, use the \`createSitemapItems\` option instead: https://docusaurus.io/docs/api/plugins/@kumodocs/plugin-sitemap#changefreq-priority]
       `);
     });
 
@@ -118,7 +118,7 @@ describe('validateOptions', () => {
       expect(() => testValidate(userOptions))
         .toThrowErrorMatchingInlineSnapshot(`
         [ValidationError: The sitemap plugin \`priority\` option has been removed in Docusaurus v4. Please remove it from your config.
-        If you still want to emit this sitemap tag, use the \`createSitemapItems\` option instead: https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-sitemap#changefreq-priority]
+        If you still want to emit this sitemap tag, use the \`createSitemapItems\` option instead: https://docusaurus.io/docs/api/plugins/@kumodocs/plugin-sitemap#changefreq-priority]
       `);
     });
   });

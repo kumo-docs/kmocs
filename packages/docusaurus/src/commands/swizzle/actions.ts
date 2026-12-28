@@ -7,12 +7,12 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
-import {posixPath, THEME_PATH} from '@docusaurus/utils';
-import {fs, pathExists, outputFile} from '@docusaurus/fs';
-import {glob} from '@docusaurus/glob';
+import logger from '@kumodocs/logger';
+import {posixPath, THEME_PATH} from '@kumodocs/utils';
+import {fs, pathExists, outputFile} from '@kumodocs/fs';
+import {glob} from '@kumodocs/glob';
 import {askSwizzleAction} from './prompts';
-import type {SwizzleAction, SwizzleComponentConfig} from '@docusaurus/types';
+import type {SwizzleAction, SwizzleComponentConfig} from '@kumodocs/types';
 import type {SwizzleCLIOptions} from './common';
 
 export const SwizzleActions: SwizzleAction[] = ['wrap', 'eject'];
@@ -136,7 +136,7 @@ export async function wrap({
     ? `import type {ReactNode} from 'react';
 import ${componentName} from '@theme-${importType}/${themeComponentName}';
 import type ${componentName}Type from '@theme/${themeComponentName}';
-import type {WrapperProps} from '@docusaurus/types';
+import type {WrapperProps} from '@kumodocs/types';
 
 type Props = WrapperProps<typeof ${componentName}Type>;
 

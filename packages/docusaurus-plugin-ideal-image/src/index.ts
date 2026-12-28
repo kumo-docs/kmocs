@@ -5,15 +5,15 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {getAssetRuleUtils, findAssetRule} from '@docusaurus/utils';
-import {Joi} from '@docusaurus/utils-validation';
-import {readDefaultCodeTranslationMessages} from '@docusaurus/theme-translations';
+import {getAssetRuleUtils, findAssetRule} from '@kumodocs/utils';
+import {Joi} from '@kumodocs/utils-validation';
+import {readDefaultCodeTranslationMessages} from '@kumodocs/theme-translations';
 import type {
   LoadContext,
   Plugin,
   OptionValidationContext,
-} from '@docusaurus/types';
-import type {PluginOptions} from '@docusaurus/plugin-ideal-image';
+} from '@kumodocs/types';
+import type {PluginOptions} from '@kumodocs/plugin-ideal-image';
 import type {RuleSetRule} from 'webpack';
 
 export default function pluginIdealImage(
@@ -74,7 +74,7 @@ export default function pluginIdealImage(
           and: [/\.(?:tsx?|jsx?|mdx?)$/i],
         },
         use: [
-          require.resolve('@docusaurus/lqip-loader'),
+          require.resolve('@kumodocs/lqip-loader'),
           {
             loader: require.resolve('@docusaurus/responsive-loader'),
             options: {

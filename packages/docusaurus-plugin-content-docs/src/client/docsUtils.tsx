@@ -6,8 +6,8 @@
  */
 
 import {type ReactNode, useMemo} from 'react';
-import {matchPath, useLocation} from '@docusaurus/router';
-import renderRoutes from '@docusaurus/renderRoutes';
+import {matchPath, useLocation} from '@kumodocs/router';
+import renderRoutes from '@kumodocs/renderRoutes';
 import {
   useActivePlugin,
   useActiveDocContext,
@@ -15,9 +15,9 @@ import {
   type GlobalVersion,
   type GlobalSidebar,
   type GlobalDoc,
-} from '@docusaurus/plugin-content-docs/client';
-import {isSamePath} from '@docusaurus/theme-common/internal';
-import {uniq} from '@docusaurus/theme-common';
+} from '@kumodocs/plugin-content-docs/client';
+import {isSamePath} from '@kumodocs/theme-common/internal';
+import {uniq} from '@kumodocs/theme-common';
 import type {Props as DocRootProps} from '@theme/DocRoot';
 import {useDocsPreferredVersion} from './docsPreferredVersion';
 import {useDocsVersion} from './docsVersion';
@@ -29,7 +29,7 @@ import type {
   PropSidebarItemCategory,
   PropVersionDoc,
   PropSidebarBreadcrumbsItem,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 
 /**
  * A null-safe way to access a doc's data by ID in the active version.

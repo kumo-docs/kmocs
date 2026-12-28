@@ -7,8 +7,8 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
-import Translate from '@docusaurus/Translate';
-import {usePlayground} from '@docusaurus/theme-live-codeblock/client';
+import Translate from '@kumodocs/Translate';
+import {usePlayground} from '@kumodocs/theme-live-codeblock/client';
 import type {Props} from '@theme/Playground/Buttons/ResetButton';
 import styles from './styles.module.css';
 

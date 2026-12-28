@@ -6,7 +6,7 @@
  */
 
 import {getGitLastUpdate, getGitCreation} from './gitUtils';
-import type {VcsConfig} from '@docusaurus/types';
+import type {VcsConfig} from '@kumodocs/types';
 
 /**
  * A VCS strategy to query Git information in an ad-hoc way.

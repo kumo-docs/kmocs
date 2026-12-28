@@ -14,7 +14,7 @@ import {
   sortAliases,
   createAliasesForTheme,
 } from '../index';
-import type {LoadedPlugin} from '@docusaurus/types';
+import type {LoadedPlugin} from '@kumodocs/types';
 
 describe('sortAliases', () => {
   // https://github.com/facebook/docusaurus/issues/6878

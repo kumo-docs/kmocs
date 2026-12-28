@@ -1,6 +1,6 @@
 ---
 sidebar_position: 1
-slug: /api/misc/@docusaurus/eslint-plugin
+slug: /api/misc/@kumodocs/eslint-plugin
 ---
 
 # 📦 eslint-plugin
@@ -10,22 +10,22 @@ slug: /api/misc/@docusaurus/eslint-plugin
 ## Installation {/* #installation */}
 
 ```bash npm2yarn
-npm install --save-dev @docusaurus/eslint-plugin
+npm install --save-dev @kumodocs/eslint-plugin
 ```
 
 ## Usage {/* #usage */}
 
 ### Recommended config {/* #recommended-config */}
 
-Add `plugin:@docusaurus/recommended` to the `extends` section of your `.eslintrc` configuration file:
+Add `plugin:@kumodocs/recommended` to the `extends` section of your `.eslintrc` configuration file:
 
 ```json title=".eslintrc"
 {
-  "extends": ["plugin:@docusaurus/recommended"]
+  "extends": ["plugin:@kumodocs/recommended"]
 }
 ```
 
-This will enable the `@docusaurus` eslint plugin and use the `recommended` config. See [Supported rules](#supported-rules) below for a list of rules that this will enable.
+This will enable the `@kumodocs` eslint plugin and use the `recommended` config. See [Supported rules](#supported-rules) below for a list of rules that this will enable.
 
 ### Manual config {/* #manual-config */}
 
@@ -33,10 +33,10 @@ For more fine-grained control, you can also enable the plugin manually and confi
 
 ```json title=".eslintrc"
 {
-  "plugins": ["@docusaurus"],
+  "plugins": ["@kumodocs"],
   "rules": {
-    "@docusaurus/string-literal-i18n-messages": "error",
-    "@docusaurus/no-untranslated-text": "warn"
+    "@kumodocs/string-literal-i18n-messages": "error",
+    "@kumodocs/no-untranslated-text": "warn"
   }
 }
 ```
@@ -50,8 +50,8 @@ For more fine-grained control, you can also enable the plugin manually and confi
 
 | Name | Description | `` |
 | --- | --- | --- |
-| [`@docusaurus/no-untranslated-text`](./no-untranslated-text.mdx) | Enforce text labels in JSX to be wrapped by translate calls | `` |
-| [`@docusaurus/string-literal-i18n-messages`](./string-literal-i18n-messages.mdx) | Enforce translate APIs to be called on plain text labels | ✅ |
+| [`@kumodocs/no-untranslated-text`](./no-untranslated-text.mdx) | Enforce text labels in JSX to be wrapped by translate calls | `` |
+| [`@kumodocs/string-literal-i18n-messages`](./string-literal-i18n-messages.mdx) | Enforce translate APIs to be called on plain text labels | ✅ |
 
 ✅ = recommended
 
@@ -61,9 +61,9 @@ Here's an example configuration:
 
 ```js title=".eslintrc.js"
 module.exports = {
-  extends: ['plugin:@docusaurus/recommended'],
+  extends: ['plugin:@kumodocs/recommended'],
   rules: {
-    '@docusaurus/no-untranslated-text': [
+    '@kumodocs/no-untranslated-text': [
       'warn',
       {ignoredStrings: ['·', '—', '×']},
     ],

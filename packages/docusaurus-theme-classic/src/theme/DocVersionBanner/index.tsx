@@ -7,24 +7,24 @@
 
 import type {ComponentType, ReactNode} from 'react';
 import clsx from 'clsx';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import Link from '@docusaurus/Link';
-import Translate from '@docusaurus/Translate';
+import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import Link from '@kumodocs/Link';
+import Translate from '@kumodocs/Translate';
 import {
   useActivePlugin,
   useDocVersionSuggestions,
   type GlobalVersion,
-} from '@docusaurus/plugin-content-docs/client';
-import {ThemeClassNames} from '@docusaurus/theme-common';
+} from '@kumodocs/plugin-content-docs/client';
+import {ThemeClassNames} from '@kumodocs/theme-common';
 import {
   useDocsPreferredVersion,
   useDocsVersion,
-} from '@docusaurus/plugin-content-docs/client';
+} from '@kumodocs/plugin-content-docs/client';
 import type {Props} from '@theme/DocVersionBanner';
 import type {
   VersionBanner,
   PropVersionMetadata,
-} from '@docusaurus/plugin-content-docs';
+} from '@kumodocs/plugin-content-docs';
 
 type BannerLabelComponentProps = {
   siteTitle: string;

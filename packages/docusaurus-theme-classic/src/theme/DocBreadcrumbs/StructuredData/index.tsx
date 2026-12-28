@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import Head from '@docusaurus/Head';
-import {useBreadcrumbsStructuredData} from '@docusaurus/plugin-content-docs/client';
+import Head from '@kumodocs/Head';
+import {useBreadcrumbsStructuredData} from '@kumodocs/plugin-content-docs/client';
 import type {Props} from '@theme/DocBreadcrumbs/StructuredData';
 
 export default function DocBreadcrumbsStructuredData(props: Props): ReactNode {

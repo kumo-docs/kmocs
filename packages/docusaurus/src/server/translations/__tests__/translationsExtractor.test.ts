@@ -9,10 +9,10 @@ import {describe, expect, it, vi} from 'vitest';
 import path from 'node:path';
 import {mkdtempDisposable, realpath} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {SRC_DIR_NAME} from '@docusaurus/utils';
-import {outputFile} from '@docusaurus/fs';
+import {SRC_DIR_NAME} from '@kumodocs/utils';
+import {outputFile} from '@kumodocs/fs';
 import {extractSiteSourceCodeTranslations} from '../translationsExtractor';
-import type {InitializedPlugin, LoadedPlugin} from '@docusaurus/types';
+import type {InitializedPlugin, LoadedPlugin} from '@kumodocs/types';
 
 async function createTmpDir() {
   return mkdtempDisposable(
@@ -33,7 +33,7 @@ describe('extractSiteSourceCodeTranslations', () => {
     await outputFile(
       siteComponentFile1,
       `
-import Translate from '@docusaurus/Translate';
+import Translate from '@kumodocs/Translate';
 
 export default function MySiteComponent1() {
   return (
@@ -67,7 +67,7 @@ export default function MySiteComponent1() {
     await outputFile(
       plugin1File1,
       `
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 
 export default function MyComponent() {
   return (
@@ -86,7 +86,7 @@ export default function MyComponent() {
     await outputFile(
       plugin1File2,
       `
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 
 export default function MyComponent() {
   return (
@@ -103,7 +103,7 @@ export default function MyComponent() {
     await outputFile(
       plugin1File3,
       `
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 
 export default function MyComponent() {
   return (
@@ -120,7 +120,7 @@ export default function MyComponent() {
     await outputFile(
       plugin1File4,
       `
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 
 export default function MyComponent() {
   return (
@@ -142,7 +142,7 @@ export default function MyComponent() {
     await outputFile(
       plugin2File,
       `
-import Translate, {translate} from '@docusaurus/Translate';
+import Translate, {translate} from '@kumodocs/Translate';
 
 type Props = {hey: string};
 

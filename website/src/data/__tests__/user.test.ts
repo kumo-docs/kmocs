@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import _ from 'lodash';
 import {imageSizeFromFile} from 'image-size/fromFile';
-import {Joi} from '@docusaurus/utils-validation';
+import {Joi} from '@kumodocs/utils-validation';
 import {TagList, sortedUsers, type User} from '../users';
 
 describe('users data', () => {

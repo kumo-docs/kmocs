@@ -12,10 +12,10 @@
 // functions in the Jest test without using `await import`
 
 import path from 'node:path';
-import {globTranslatableSourceFiles} from '@docusaurus/glob';
-import {extractAllSourceCodeFileTranslations} from '@docusaurus/babel';
-import {readJSON} from '@docusaurus/fs';
-import type {TranslationFileContent} from '@docusaurus/types';
+import {globTranslatableSourceFiles} from '@kumodocs/glob';
+import {extractAllSourceCodeFileTranslations} from '@kumodocs/babel';
+import {readJSON} from '@kumodocs/fs';
+import type {TranslationFileContent} from '@kumodocs/types';
 
 async function getPackageCodePath(packageName: string) {
   const packagePath = path.join(__dirname, '../..', packageName);
@@ -74,7 +74,7 @@ export async function extractThemeCodeMessages(
   const filesExtractedTranslations = await extractAllSourceCodeFileTranslations(
     filePaths,
     {
-      presets: [require.resolve('@docusaurus/babel/preset')],
+      presets: [require.resolve('@kumodocs/babel/preset')],
     },
   );
 

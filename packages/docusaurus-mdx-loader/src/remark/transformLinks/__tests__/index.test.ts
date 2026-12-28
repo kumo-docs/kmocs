@@ -13,7 +13,7 @@ import gfm from 'remark-gfm';
 import {read} from 'to-vfile';
 import plugin, {type PluginOptions} from '..';
 import transformImage from '../../transformImage';
-import type {OnBrokenMarkdownLinksFunction} from '@docusaurus/types';
+import type {OnBrokenMarkdownLinksFunction} from '@kumodocs/types';
 
 const siteDir = path.join(__dirname, `__fixtures__`);
 

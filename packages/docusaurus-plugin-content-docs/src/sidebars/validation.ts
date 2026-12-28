@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {Joi, URISchema} from '@docusaurus/utils-validation';
+import {Joi, URISchema} from '@kumodocs/utils-validation';
 import type {
   SidebarItemConfig,
   SidebarItemBase,

@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {translate} from '@docusaurus/Translate';
+import {translate} from '@kumodocs/Translate';
 
 import type {SearchTranslations} from '@theme/SearchTranslations';
 

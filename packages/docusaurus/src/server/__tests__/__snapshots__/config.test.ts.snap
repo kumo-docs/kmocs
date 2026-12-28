@@ -695,12 +695,12 @@ exports[`loadSiteConfig > website with valid siteConfig 1`] = `
     "organizationName": "endiliey",
     "plugins": [
       [
-        "@docusaurus/plugin-content-docs",
+        "@kumodocs/plugin-content-docs",
         {
           "path": "../docs",
         },
       ],
-      "@docusaurus/plugin-content-pages",
+      "@kumodocs/plugin-content-pages",
     ],
     "presets": [],
     "projectName": "hello",

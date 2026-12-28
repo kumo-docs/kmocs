@@ -8,7 +8,7 @@
 import {describe, expect, it} from 'vitest';
 import {createSiteStorage} from '../storage';
 import {DEFAULT_STORAGE_CONFIG} from '../configValidation';
-import type {StorageConfig, SiteStorage} from '@docusaurus/types';
+import type {StorageConfig, SiteStorage} from '@kumodocs/types';
 
 function test({
   url = 'https://docusaurus.io',

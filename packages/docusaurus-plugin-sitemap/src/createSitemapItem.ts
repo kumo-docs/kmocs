@@ -6,11 +6,11 @@
  */
 
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
-import {applyTrailingSlash} from '@docusaurus/utils-common';
-import {normalizeUrl} from '@docusaurus/utils';
+import logger from '@kumodocs/logger';
+import {applyTrailingSlash} from '@kumodocs/utils-common';
+import {normalizeUrl} from '@kumodocs/utils';
 import type {LastModOption, SitemapItem} from './types';
-import type {DocusaurusConfig, RouteConfig, VcsConfig} from '@docusaurus/types';
+import type {DocusaurusConfig, RouteConfig, VcsConfig} from '@kumodocs/types';
 import type {PluginOptions} from './options';
 
 // Warn only once: the VCS read error is usually the same for all files

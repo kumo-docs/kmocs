@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import * as Yaml from 'js-yaml';
 import {PluginIdSchema} from './validationSchemas';
 import type {ValidationOptions} from 'joi';

@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/theme-translations",
-  "version": "4.0.0",
+  "name": "@kumodocs/theme-translations",
+  "version": "0.6.2",
   "description": "Docusaurus theme translations.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -19,14 +19,14 @@
     "update": "node ./update.mjs"
   },
   "dependencies": {
-    "@docusaurus/fs": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
     "tslib": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/babel": "workspace:*",
-    "@docusaurus/glob": "workspace:*",
-    "@docusaurus/logger": "workspace:*",
-    "@docusaurus/types": "workspace:*",
+    "@kumodocs/babel": "workspace:*",
+    "@kumodocs/glob": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/types": "workspace:*",
     "lodash": "catalog:"
   },
   "engines": {

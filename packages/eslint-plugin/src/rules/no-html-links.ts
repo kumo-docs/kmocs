@@ -46,7 +46,7 @@ export default createRule<Options, MessageIds>({
     ],
     defaultOptions: [{ignoreFullyResolved: false}],
     messages: {
-      link: `Do not use an \`<a>\` element to navigate. Use the \`<Link />\` component from \`@docusaurus/Link\` instead. See: ${docsUrl}`,
+      link: `Do not use an \`<a>\` element to navigate. Use the \`<Link />\` component from \`@kumodocs/Link\` instead. See: ${docsUrl}`,
     },
   },
   defaultOptions: [

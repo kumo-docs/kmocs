@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+import type {SidebarsConfig} from '@kumodocs/plugin-content-docs';
 
 const sidebars: SidebarsConfig = {
   docs: [

@@ -11,7 +11,7 @@ import {
   ThemeClassNames,
   DraftBannerTitle,
   DraftBannerMessage,
-} from '@docusaurus/theme-common';
+} from '@kumodocs/theme-common';
 import Admonition from '@theme/Admonition';
 import type {Props} from '@theme/ContentVisibility/Draft';
 

@@ -9,7 +9,7 @@ import type {ReactNode} from 'react';
 
 import clsx from 'clsx';
 
-import Link from '@docusaurus/Link';
+import Link from '@kumodocs/Link';
 import styles from './styles.module.css';
 
 export interface Props {

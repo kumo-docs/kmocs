@@ -7,7 +7,7 @@
 
 import path from 'node:path';
 import _ from 'lodash';
-import logger from '@docusaurus/logger';
+import logger from '@kumodocs/logger';
 import {
   parseMarkdownFile,
   normalizeUrl,
@@ -23,16 +23,16 @@ import {
   readLastUpdateData,
   normalizeTags,
   aliasedSitePathToRelativePath,
-} from '@docusaurus/utils';
-import {glob} from '@docusaurus/glob';
+} from '@kumodocs/utils';
+import {glob} from '@kumodocs/glob';
 
-import {fs, pathExists} from '@docusaurus/fs';
+import {fs, pathExists} from '@kumodocs/fs';
 import {validateBlogPostFrontMatter} from './frontMatter';
 import {getBlogPostAuthors} from './authors';
 import {reportAuthorsProblems} from './authorsProblems';
 import {calculateReadingTime} from './readingTime';
-import type {TagsFile} from '@docusaurus/utils';
-import type {LoadContext, ParseFrontMatter, VcsConfig} from '@docusaurus/types';
+import type {TagsFile} from '@kumodocs/utils';
+import type {LoadContext, ParseFrontMatter, VcsConfig} from '@kumodocs/types';
 import type {
   AuthorsMap,
   PluginOptions,
@@ -40,7 +40,7 @@ import type {
   BlogPost,
   BlogTags,
   BlogPaginated,
-} from '@docusaurus/plugin-content-blog';
+} from '@kumodocs/plugin-content-blog';
 import type {BlogContentPaths} from './types';
 
 export function truncate(fileString: string, truncateMarker: RegExp): string {

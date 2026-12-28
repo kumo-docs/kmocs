@@ -11,14 +11,14 @@ import {
   PageMetadata,
   HtmlClassNameProvider,
   ThemeClassNames,
-} from '@docusaurus/theme-common';
-import {translateBlogAuthorsListPageTitle} from '@docusaurus/plugin-content-blog/client';
+} from '@kumodocs/theme-common';
+import {translateBlogAuthorsListPageTitle} from '@kumodocs/plugin-content-blog/client';
 import BlogLayout from '@theme/BlogLayout';
 import type {Props} from '@theme/Blog/Pages/BlogAuthorsListPage';
 import SearchMetadata from '@theme/SearchMetadata';
 import Heading from '@theme/Heading';
 import Author from '@theme/Blog/Components/Author';
-import type {AuthorItemProp} from '@docusaurus/plugin-content-blog';
+import type {AuthorItemProp} from '@kumodocs/plugin-content-blog';
 import styles from './styles.module.css';
 
 function AuthorListItem({author}: {author: AuthorItemProp}) {

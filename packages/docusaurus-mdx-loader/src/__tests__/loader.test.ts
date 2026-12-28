@@ -6,11 +6,11 @@
  */
 
 import {describe, expect, it, vi} from 'vitest';
-import {DEFAULT_PARSE_FRONT_MATTER} from '@docusaurus/utils';
+import {DEFAULT_PARSE_FRONT_MATTER} from '@kumodocs/utils';
 import {mdxLoader} from '../loader';
 import type {CrossCompilerCache, Options} from '../options';
 import type {SimpleProcessor} from '../processor';
-import type {WebpackCompilerName} from '@docusaurus/utils';
+import type {WebpackCompilerName} from '@kumodocs/utils';
 import type {LoaderContext} from 'webpack';
 
 describe('mdxLoader', () => {

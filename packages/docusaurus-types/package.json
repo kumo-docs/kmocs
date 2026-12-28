@@ -1,6 +1,6 @@
 {
-  "name": "@docusaurus/types",
-  "version": "4.0.0",
+  "name": "@kumodocs/types",
+  "version": "0.6.2",
   "description": "Common types for Docusaurus packages.",
   "types": "./src/index.d.ts",
   "publishConfig": {

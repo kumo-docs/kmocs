@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import Head from '@docusaurus/Head';
-import Link from '@docusaurus/Link';
+import Head from '@kumodocs/Head';
+import Link from '@kumodocs/Link';
 import styles from './styles.module.css';
 
 function DebugNavLink({to, children}: {to: string; children: ReactNode}) {

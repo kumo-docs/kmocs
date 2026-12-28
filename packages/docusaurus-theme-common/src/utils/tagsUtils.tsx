@@ -6,8 +6,8 @@
  */
 
 import type {ReactNode} from 'react';
-import Translate, {translate} from '@docusaurus/Translate';
-import type {TagsListItem} from '@docusaurus/utils';
+import Translate, {translate} from '@kumodocs/Translate';
+import type {TagsListItem} from '@kumodocs/utils';
 
 export const translateTagsPageTitle = (): string =>
   translate({

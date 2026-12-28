@@ -9,7 +9,7 @@
 
 import {toString} from 'mdast-util-to-string';
 import {visit} from 'unist-util-visit';
-import {parseMarkdownHeadingId, createSlugger} from '@docusaurus/utils';
+import {parseMarkdownHeadingId, createSlugger} from '@kumodocs/utils';
 import type {Plugin, Transformer} from 'unified';
 import type {Heading, Root, Text} from 'mdast';
 

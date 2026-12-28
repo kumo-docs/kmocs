@@ -8,12 +8,12 @@
 import path from 'node:path';
 import _ from 'lodash';
 import {Eta} from 'eta';
-import {normalizeUrl} from '@docusaurus/utils';
-import {fs} from '@docusaurus/fs';
+import {normalizeUrl} from '@kumodocs/utils';
+import {fs} from '@kumodocs/fs';
 import openSearchTemplate from './templates/opensearch';
 
-import type {HtmlTags, LoadContext} from '@docusaurus/types';
-import type {ThemeConfig} from '@docusaurus/theme-search-algolia';
+import type {HtmlTags, LoadContext} from '@kumodocs/types';
+import type {ThemeConfig} from '@kumodocs/theme-search-algolia';
 
 const eta = new Eta();
 

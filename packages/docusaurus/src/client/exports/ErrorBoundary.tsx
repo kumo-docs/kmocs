@@ -6,13 +6,13 @@
  */
 
 import React, {type ReactNode} from 'react';
-import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import ExecutionEnvironment from '@kumodocs/ExecutionEnvironment';
 import ThemeError from '@theme/Error';
 import type {
   FallbackFunction,
   FallbackParams,
   Props,
-} from '@docusaurus/ErrorBoundary';
+} from '@kumodocs/ErrorBoundary';
 
 type State = {
   error: Error | null;

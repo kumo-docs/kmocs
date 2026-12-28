@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {ContentPaths} from '@docusaurus/utils';
+import type {ContentPaths} from '@kumodocs/utils';
 
 export type BlogContentPaths = ContentPaths;
 
