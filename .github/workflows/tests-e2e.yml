@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
     paths:
       - package.json
       - pnpm-lock.yaml
@@ -15,7 +15,7 @@ on:
   pull_request:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
     paths:
       - package.json
       - pnpm-lock.yaml
@@ -317,7 +317,7 @@ jobs:
       - name: TypeCheck website
         working-directory: ../test-website
         run: bun run typecheck
-      # --bun runs the Docusaurus CLI with the Bun runtime instead of Node.js
+      # --bun runs the Kumodocs CLI with the Bun runtime instead of Node.js
       - name: Start test-website project
         run: bun --bun run start --no-open
         working-directory: ../test-website

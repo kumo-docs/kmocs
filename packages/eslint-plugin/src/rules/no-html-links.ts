@@ -8,7 +8,7 @@
 import {createRule} from '../util';
 import type {TSESTree} from '@typescript-eslint/types';
 
-const docsUrl = 'https://docusaurus.io/docs/docusaurus-core#link';
+const docsUrl = 'https://kumodocs.io/docs/kumodocs-core#link';
 
 type Options = [
   {
@@ -28,7 +28,7 @@ export default createRule<Options, MessageIds>({
   meta: {
     type: 'problem',
     docs: {
-      description: 'enforce using Docusaurus Link component instead of <a> tag',
+      description: 'enforce using Kumodocs Link component instead of <a> tag',
       recommended: false,
     },
     schema: [

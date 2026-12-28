@@ -23,7 +23,7 @@ On average, the agent does 2.6 searches per answer, and gets 51 kB of search res
 | ✅         | ✅          | ✅         | ✅         | ✅             | Which Node.js version is required? | `/docs/2.x/installation` | `16.14` |
 | ✅         | ✅          | ✅         | ✅         | ✅             |  |  |  |
 | ✅         | ✅          | ✅         | ✅         | ✅             |  |  |  |
-| ✅         | ✅          | ✅         | ✅         | ✅             | What is new in Docusaurus 3.9? | `/blog/releases/3.9` | `DocSearch v4` |
+| ✅         | ✅          | ✅         | ✅         | ✅             | What is new in Kumodocs 3.9? | `/blog/releases/3.9` | `DocSearch v4` |
 | ✅         | ✅          | ✅         | ✅         | ✅             |  |  |  |
 | ✅         | ✅          | ✅         | ✅         | ✅             |  |  |  |
 | ✅         | ✅          | ✅         | ✅         | ✅             | mermaid | `/docs/markdown-features/diagrams` | `@kumodocs/theme-mermaid` |
@@ -53,7 +53,7 @@ On average, the agent does 2.6 searches per answer, and gets 51 kB of search res
 | ✅         | ✅          | ✅         | ✅         | ✅             | How do I release a new version of my docs? | `/docs/versioning` | `docs:version` |
 | ✅         | ✅          | ❌         | ❌         | ✅             |  |  |  |
 | ✅         | ✅          | ❌         | ❌         | ✅             |  |  |  |
-| ✅         | ✅          | ✅         | ✅         | ✅             | How do I make the build fail on broken links? | `/docs/api/docusaurus-config` | `onBrokenLinks` |
+| ✅         | ✅          | ✅         | ✅         | ✅             | How do I make the build fail on broken links? | `/docs/api/kumodocs-config` | `onBrokenLinks` |
 | ✅         | ✅          | ✅         | ✅         | ✅             |  |  |  |
 | ✅         | ✅          | ✅         | ✅         | ✅             |  |  |  |
 | ✅         | ✅          | ✅         | ✅         | ✅             | How do I use dark mode by default? | `/docs/api/themes/configuration` | `defaultMode` |

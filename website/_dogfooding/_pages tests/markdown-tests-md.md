@@ -1,7 +1,7 @@
 ---
 title: Markdown Page tests title
 description: Markdown Page tests description
-wrapperClassName: docusaurus-markdown-example
+wrapperClassName: kumodocs-markdown-example
 ---
 
 # Markdown .md tests
@@ -202,13 +202,13 @@ Custom heading syntax `{#custom-heading-id}` still works
 
 #### Closed image tag:
 
-<img src="/img/docusaurus.png"/>
+<img src="/img/kumodocs.png"/>
 
 <br/>
 
 #### Unclosed image tag:
 
-<img src="/img/docusaurus.png">
+<img src="/img/kumodocs.png">
 
 <br/>
 

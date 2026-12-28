@@ -15,7 +15,7 @@
   --site-primary-hue-saturation: 167 68%;
   --site-primary-hue-saturation-light: 167 56%; /* do we really need this extra one? */
   --site-color-feedback-background: #f0f8ff;
-  --docusaurus-highlighted-code-line-bg: rgb(0 0 0 / 10%);
+  --kumodocs-highlighted-code-line-bg: rgb(0 0 0 / 10%);
   /* Use a darker color to ensure contrast, ideally we don't need important */
   --ifm-breadcrumb-color-active: var(--ifm-color-primary-darker) !important;
   --ifm-menu-color-active: var(--ifm-color-primary-darker) !important;
@@ -23,7 +23,7 @@
 
 html[data-theme='dark'] {
   --site-color-feedback-background: #2a2929;
-  --docusaurus-highlighted-code-line-bg: rgb(66 66 66 / 35%);
+  --kumodocs-highlighted-code-line-bg: rgb(66 66 66 / 35%);
 }
 
 /*
@@ -95,11 +95,11 @@ html[data-theme='dark'] {
   background-color: var(--ifm-tabs-color-active);
 }
 
-[data-theme='light'] .themedDocusaurus [fill='#FFFF50'] {
+[data-theme='light'] .themedKumodocs [fill='#FFFF50'] {
   fill: greenyellow;
 }
 
-[data-theme='dark'] .themedDocusaurus [fill='#FFFF50'] {
+[data-theme='dark'] .themedKumodocs [fill='#FFFF50'] {
   fill: seagreen;
 }
 
@@ -235,6 +235,6 @@ html[data-navbar='false'] {
   }
 }
 
-html[data-red-border] div#__docusaurus {
+html[data-red-border] div#__kumodocs {
   border: red solid thick;
 }

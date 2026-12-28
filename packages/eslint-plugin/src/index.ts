@@ -17,14 +17,14 @@ const plugin = {
 const rulesRecommended = {
   '@kumodocs/string-literal-i18n-messages': 'error',
   '@kumodocs/no-html-links': 'warn',
-  '@kumodocs/prefer-docusaurus-heading': 'warn',
+  '@kumodocs/prefer-kumodocs-heading': 'warn',
 };
 
 const rulesAll = {
   '@kumodocs/string-literal-i18n-messages': 'error',
   '@kumodocs/no-untranslated-text': 'warn',
   '@kumodocs/no-html-links': 'warn',
-  '@kumodocs/prefer-docusaurus-heading': 'warn',
+  '@kumodocs/prefer-kumodocs-heading': 'warn',
 };
 
 // Supports both legacy/flat configs:

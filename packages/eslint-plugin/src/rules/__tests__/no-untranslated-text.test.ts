@@ -46,8 +46,8 @@ ruleTester.run('no-untranslated-text', rule, {
       options: [{ignoredStrings: ['·', '—', '×']}],
     },
     {
-      code: '<Component>Docusaurus</Component>',
-      options: [{ignoredStrings: ['Docusaurus']}],
+      code: '<Component>Kumodocs</Component>',
+      options: [{ignoredStrings: ['Kumodocs']}],
     },
     {
       code: '<Component>&#8203;</Component>',
@@ -129,7 +129,7 @@ ruleTester.run('no-untranslated-text', rule, {
       options: [{ignoredStrings: ['·', '—', '×']}],
     },
     {
-      code: '<Component>Docusaurus</Component>',
+      code: '<Component>Kumodocs</Component>',
       errors: errorsJSX,
       options: [{ignoredStrings: ['Docu', 'saurus']}],
     },

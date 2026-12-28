@@ -10,10 +10,10 @@ import {fileURLToPath} from 'node:url';
 import fs from 'node:fs/promises';
 
 /*
-This verifies CSS ordering on the Docusaurus site itself,
+This verifies CSS ordering on the Kumodocs site itself,
 
-There are multiple ways to provide some CSS to Docusaurus
-and Docusaurus should guarantee a consistent CSS ordering over time
+There are multiple ways to provide some CSS to Kumodocs
+and Kumodocs should guarantee a consistent CSS ordering over time
 
 See also
 - https://github.com/kumo-docs/kumodocs/issues/3678

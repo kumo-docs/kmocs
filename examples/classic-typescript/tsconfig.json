@@ -1,4 +1,4 @@
-// This file is not used by "docusaurus start/build" commands.
+// This file is not used by "kumodocs start/build" commands.
 // It is here to improve your IDE experience (type-checking, autocompletion...),
 // and can also run the package.json "typecheck" script manually.
 {
@@ -8,5 +8,5 @@
     "ignoreDeprecations": "6.0",
     "strict": true
   },
-  "exclude": [".docusaurus", "build"]
+  "exclude": [".kumodocs", "build"]
 }

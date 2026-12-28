@@ -11,7 +11,7 @@ packages:
   - 'packages/create-kumodocs/templates/*'
   - 'admin/scripts'
   - 'admin/test-bad-package'
-  - 'admin/new.docusaurus.io'
+  - 'admin/new.kumodocs.io'
 
 # pnpm add only accepts catalog versions
 catalogMode: strict

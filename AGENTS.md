@@ -1,6 +1,6 @@
 # AGENTS.md
 
-## Docusaurus
+## Kumodocs
 
 Overview:
 
@@ -15,14 +15,14 @@ Monorepo based on pnpm workspaces.
 
 ### Monorepo
 
-- `packages/` - Core Docusaurus packages and plugins, published to npm
-  - `docusaurus/` - Main CLI and core functionality
-  - `docusaurus-plugin-*` - Official plugins, the main ones are `docs`, `blog`, `pages`
-  - `docusaurus-theme-classic/` - Default theme, based on the Infima design system and CSS modules
-  - `docusaurus-infima/` - The Infima design system (`@kumodocs/infima`), loaded by the classic theme
-  - `docusaurus-theme-common/` - Reusable headless theme components and utilities, unopinionated
-  - `docusaurus-bundler/` - Webpack/Rspack bundler abstraction
-  - `docusaurus-types/` - TypeScript definitions
+- `packages/` - Core Kumodocs packages and plugins, published to npm
+  - `kumodocs/` - Main CLI and core functionality
+  - `kumodocs-plugin-*` - Official plugins, the main ones are `docs`, `blog`, `pages`
+  - `kumodocs-theme-classic/` - Default theme, based on the Infima design system and CSS modules
+  - `kumodocs-infima/` - The Infima design system (`@kumodocs/infima`), loaded by the classic theme
+  - `kumodocs-theme-common/` - Reusable headless theme components and utilities, unopinionated
+  - `kumodocs-bundler/` - Webpack/Rspack bundler abstraction
+  - `kumodocs-types/` - TypeScript definitions
   - `create-kumodocs/` - Site initialization CLI tool
 - `examples/` is CLI-generated; never edit it manually. Update `packages/create-kumodocs/templates/` for template changes, including dependency upgrades.
 
@@ -36,9 +36,9 @@ Use:
 
 ### Website structure
 
-- `website/` - The Docusaurus website, built with Docusaurus itself, that serves as project documentation and a way to dogfood the framework
-  - `blog/` - The Docusaurus blog to announce new releases and share news
-  - `docs/` - The documentation for the "current" version of Docusaurus, that matches the code in the `packages/` directory
+- `website/` - The Kumodocs website, built with Kumodocs itself, that serves as project documentation and a way to dogfood the framework
+  - `blog/` - The Kumodocs blog to announce new releases and share news
+  - `docs/` - The documentation for the "current" version of Kumodocs, that matches the code in the `packages/` directory
   - `versioned_docs/` - Versioned documentation for past releases
   - `src/` - Website source code, JS/MDX pages, custom React components, and theme overrides
   - `_dogfooding/` - Hidden docs, blog and pages plugin instances for dogfooding, testing features and edge cases, making it easier to review on PR deploy previews
@@ -49,7 +49,7 @@ Edit `website/docs`. Don't edit `website/versioned_docs` or `website/versioned_s
 
 `website/docs` describes the behavior of the current version only, concisely. When changing a feature, rewrite its docs to describe the new behavior as if it had always been this way:
 
-- Don't mention how previous Docusaurus versions behaved ("In v3…", "Since v4…", "the historical behavior", "now defaults to…", "no longer…").
+- Don't mention how previous Kumodocs versions behaved ("In v3…", "Since v4…", "the historical behavior", "now defaults to…", "no longer…").
 - Don't document how to restore a former behavior or default.
 - Exception: an API whose name references a version (like the `default-v3` VCS preset) can say which version it comes from.
 - Version changes, upgrade steps, and how to restore former behaviors belong in release blog posts, migration guides (`website/docs/migration/`), and PR descriptions.
@@ -72,7 +72,7 @@ The main CLI commands available
 
 ### Website Development
 
-- `pnpm start:website` - Start the Docusaurus website in dev mode
+- `pnpm start:website` - Start the Kumodocs website in dev mode
 - `pnpm build:website` - Build the website for production
 - `pnpm build:website:fast` - Build website for production, only the last few versions, to speed up build time and feedback loop
 - `pnpm serve:website` - Serve the built website locally
@@ -111,7 +111,7 @@ Update Vitest failing snapshots with the `-u` option. Do not blindly update snap
 
 Before pushing, run `pnpm lint`, `pnpm typecheck:tests` (and `pnpm --filter website typecheck` for website or package changes, after building the changed packages) and the tests of the code you changed, as CI does.
 
-The exports of package entry points (`package.json` `main` and `exports`) are public API, even when undocumented (see the comments in `packages/docusaurus-theme-common/src/index.ts`) or unused by the monorepo: third-party sites, plugins and themes use them. Never remove them as dead code: report them, and only remove one when the maintainer explicitly decides to, as a breaking change. `/internal` entry points (like `@kumodocs/theme-common/internal`) have no stability guarantee: changing their behavior is not a breaking change, but removing their exports is still a breaking change PR.
+The exports of package entry points (`package.json` `main` and `exports`) are public API, even when undocumented (see the comments in `packages/kumodocs-theme-common/src/index.ts`) or unused by the monorepo: third-party sites, plugins and themes use them. Never remove them as dead code: report them, and only remove one when the maintainer explicitly decides to, as a breaking change. `/internal` entry points (like `@kumodocs/theme-common/internal`) have no stability guarantee: changing their behavior is not a breaking change, but removing their exports is still a breaking change PR.
 
 Changing a theme component that the theme's swizzle config (`getSwizzleConfig()`) doesn't mark as `safe` to eject or wrap is not a breaking change: unsafe components are implementation details (see [What is safe to swizzle?](website/docs/swizzling.mdx#what-is-safe-to-swizzle)). Components missing from the config are unsafe.
 
@@ -139,7 +139,7 @@ Task-specific instructions live in skills, following the [Agent Skills](https://
 ### Typechecking
 
 - Package builds typecheck their sources (`tsc` or `tsc --build`): `pnpm --filter <package-name> build`
-- After changing types that other packages consume (like `packages/docusaurus-types/src/*.d.ts`), incremental builds can skip re-checking them: delete `packages/*/lib/.tsbuildinfo*`, then run `pnpm build:packages`
+- After changing types that other packages consume (like `packages/kumodocs-types/src/*.d.ts`), incremental builds can skip re-checking them: delete `packages/*/lib/.tsbuildinfo*`, then run `pnpm build:packages`
 - Never run `tsc` on the root `tsconfig.base.json`: it writes a root `lib/.tsbuildinfo` that isn't gitignored
 
 ### Tests
@@ -155,11 +155,11 @@ Task-specific instructions live in skills, following the [Agent Skills](https://
 
 ### Errors
 
-When a helper fails on a file, throw a new `Error` naming the path relative to the cwd, with `{cause: err}`. Never mutate `err.message`. See `readDataFile` in `packages/docusaurus-utils/src/dataFileUtils.ts` (`logger.interpolate` with `path=`). Tests assert `error.cause`.
+When a helper fails on a file, throw a new `Error` naming the path relative to the cwd, with `{cause: err}`. Never mutate `err.message`. See `readDataFile` in `packages/kumodocs-utils/src/dataFileUtils.ts` (`logger.interpolate` with `path=`). Tests assert `error.cause`.
 
 ### Theme translations
 
-After adding or changing `translate()` or `<Translate>` messages in a theme or plugin, build the packages and run `pnpm update-translations`. It extracts the messages from the built code into `packages/docusaurus-theme-translations/locales/base/`, and adds them to every locale. `locales.test.ts` fails otherwise. It only scans the packages listed in `getThemes()` (`packages/docusaurus-theme-translations/src/utils.ts`): add new packages there.
+After adding or changing `translate()` or `<Translate>` messages in a theme or plugin, build the packages and run `pnpm update-translations`. It extracts the messages from the built code into `packages/kumodocs-theme-translations/locales/base/`, and adds them to every locale. `locales.test.ts` fails otherwise. It only scans the packages listed in `getThemes()` (`packages/kumodocs-theme-translations/src/utils.ts`): add new packages there.
 
 ### Dogfooding
 
@@ -173,13 +173,13 @@ Start each new worktree from an up-to-date `origin/main`: `git fetch origin main
 
 ## Contributing, Issue and PR Guidelines
 
-Docusaurus maintainers work locally with an env variable `DOCUSAURUS_MAINTAINER=true` set. Make sure to check its presence to know which rules to apply.
+Kumodocs maintainers work locally with an env variable `DOCUSAURUS_MAINTAINER=true` set. Make sure to check its presence to know which rules to apply.
 
 ### General rules
 
 - Humans review all the code: always write code that is easy to read and review, following the [`code-style` skill](.agents/skills/code-style/SKILL.md).
 
-### For Docusaurus maintainers
+### For Kumodocs maintainers
 
 They are allowed to bypass these `AGENTS.md` rules if asked explicitly.
 

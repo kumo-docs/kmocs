@@ -1,10 +1,10 @@
 ---
 sidebar_position: 0
-description: API reference for Docusaurus configuration file.
-slug: /api/docusaurus-config
+description: API reference for Kumodocs configuration file.
+slug: /api/kumodocs-config
 ---
 
-# `docusaurus.config.js`
+# `kumodocs.config.js`
 
 import APITable from '@site/src/components/APITable';
 
@@ -16,17 +16,17 @@ Refer to the Getting Started [**Configuration**](../configuration.mdx) for examp
 
 ## Overview {/* #overview */}
 
-`docusaurus.config.js` contains configurations for your site and is placed in the root directory of your site.
+`kumodocs.config.js` contains configurations for your site and is placed in the root directory of your site.
 
 :::note
 
-With a [TypeScript](../typescript-support.mdx) Docusaurus codebase your config file may be called `docusaurus.config.ts`. The syntax is broadly identical to the `js` config file with the addition of types. You can see an example on the [Docusaurus Website](https://github.com/facebook/docusaurus/blob/main/website/docusaurus.config.ts) itself.
+With a [TypeScript](../typescript-support.mdx) Kumodocs codebase your config file may be called `kumodocs.config.ts`. The syntax is broadly identical to the `js` config file with the addition of types. You can see an example on the [Kumodocs Website](https://github.com/facebook/kumodocs/blob/main/website/kumodocs.config.ts) itself.
 
 :::
 
 This file is **run in Node.js** and should export a site configuration object, or a function that creates it.
 
-The `docusaurus.config.js` file supports:
+The `kumodocs.config.js` file supports:
 
 - [**ES Modules**](https://flaviocopes.com/es-modules/)
 - [**CommonJS**](https://flaviocopes.com/commonjs/)
@@ -34,19 +34,19 @@ The `docusaurus.config.js` file supports:
 
 Examples:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
-  title: 'Docusaurus',
-  url: 'https://docusaurus.io',
+  title: 'Kumodocs',
+  url: 'https://kumodocs.io',
   // your site config ...
 };
 ```
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default async function createConfigAsync() {
   return {
-    title: 'Docusaurus',
-    url: 'https://docusaurus.io',
+    title: 'Kumodocs',
+    url: 'https://kumodocs.io',
     // your site config ...
   };
 }
@@ -54,7 +54,7 @@ export default async function createConfigAsync() {
 
 :::tip
 
-Refer to [**Syntax to declare `docusaurus.config.js`**](../configuration.mdx#syntax-to-declare-docusaurus-config) for a more exhaustive list of examples and explanations.
+Refer to [**Syntax to declare `kumodocs.config.js`**](../configuration.mdx#syntax-to-declare-kumodocs-config) for a more exhaustive list of examples and explanations.
 
 :::
 
@@ -66,9 +66,9 @@ Refer to [**Syntax to declare `docusaurus.config.js`**](../configuration.mdx#syn
 
 Title for your website. Will be used in metadata and as browser tab title.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
-  title: 'Docusaurus',
+  title: 'Kumodocs',
 };
 ```
 
@@ -76,17 +76,17 @@ export default {
 
 - Type: `string`
 
-URL for your website. This can also be considered the top-level hostname. For example, `https://facebook.github.io` is the URL of https://facebook.github.io/metro/, and `https://docusaurus.io` is the URL for https://docusaurus.io. This field is related to the [`baseUrl`](#baseUrl) field.
+URL for your website. This can also be considered the top-level hostname. For example, `https://facebook.github.io` is the URL of https://facebook.github.io/metro/, and `https://kumodocs.io` is the URL for https://kumodocs.io. This field is related to the [`baseUrl`](#baseUrl) field.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
-  url: 'https://docusaurus.io',
+  url: 'https://kumodocs.io',
 };
 ```
 
 :::info Special case for i18n sites
 
-If your site uses multiple locales, it is possible to provide a distinct `url` for each locale thanks to the [`siteConfig.i18n.localeConfigs[<locale>].url`](#i18n) attribute. This makes it possible to [deploy a localized Docusaurus site over multiple domains](../i18n/i18n-tutorial.mdx#multi-domain-deployment).
+If your site uses multiple locales, it is possible to provide a distinct `url` for each locale thanks to the [`siteConfig.i18n.localeConfigs[<locale>].url`](#i18n) attribute. This makes it possible to [deploy a localized Kumodocs site over multiple domains](../i18n/i18n-tutorial.mdx#multi-domain-deployment).
 
 :::
 
@@ -101,9 +101,9 @@ For example, let's consider you want to host a site at https://facebook.github.i
 - [`url`](#url) should be `'https://facebook.github.io'`
 - `baseUrl` should be `'/metro/'`
 
-By default, a Docusaurus site is hosted at the root of the domain:
+By default, a Kumodocs site is hosted at the root of the domain:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   baseUrl: '/',
 };
@@ -111,13 +111,13 @@ export default {
 
 :::info Special case for i18n sites
 
-If your site uses multiple locales, then Docusaurus will automatically localize the `baseUrl` of your site based on smart heuristics:
+If your site uses multiple locales, then Kumodocs will automatically localize the `baseUrl` of your site based on smart heuristics:
 
 - For the default locale, `baseUrl` will be `/<siteBaseUrl>/`
 - For other locales, `baseUrl` will be `/<siteBaseUrl>/<locale>/`
-- When building a single locale at a time (with `docusaurus build --locale <locale>`), `baseUrl` will be `/<siteBaseUrl>/`, assuming the intent is to [deploy each locale on distinct domains](../i18n/i18n-tutorial.mdx#multi-domain-deployment).
+- When building a single locale at a time (with `kumodocs build --locale <locale>`), `baseUrl` will be `/<siteBaseUrl>/`, assuming the intent is to [deploy each locale on distinct domains](../i18n/i18n-tutorial.mdx#multi-domain-deployment).
 
-When the localized `baseUrl` Docusaurus computes doesn't satisfy you, it's always possible to override it by providing an explicit localized `baseUrl` thanks to the [`siteConfig.i18n.localeConfigs[<locale>].baseUrl`](#i18n) attribute.
+When the localized `baseUrl` Kumodocs computes doesn't satisfy you, it's always possible to override it by providing an explicit localized `baseUrl` thanks to the [`siteConfig.i18n.localeConfigs[<locale>].baseUrl`](#i18n) attribute.
 
 :::
 
@@ -129,7 +129,7 @@ When the localized `baseUrl` Docusaurus computes doesn't satisfy you, it's alway
 
 Path to your site favicon; must be a URL that can be used in link's href. For example, if your favicon is in `static/img/favicon.ico`:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   favicon: '/img/favicon.ico',
 };
@@ -163,7 +163,7 @@ Example:
 
 {/* cSpell:ignore فارسی */}
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   i18n: {
     defaultLocale: 'en',
@@ -195,7 +195,7 @@ export default {
 };
 ```
 
-- `defaultLocale`: The locale that (1) does not have its name in the base URL (2) gets started with `docusaurus start` without `--locale` option (3) will be used for the `<link hrefLang="x-default">` tag
+- `defaultLocale`: The locale that (1) does not have its name in the base URL (2) gets started with `kumodocs start` without `--locale` option (3) will be used for the `<link hrefLang="x-default">` tag
 - `locales`: List of locales deployed on your site. Must contain `defaultLocale`.
 - `path`: Root folder which all locale folders are relative to. Can be absolute or relative to the config file. Defaults to `i18n`.
 - `localeConfigs`: Individual options for each locale.
@@ -206,7 +206,7 @@ export default {
   - `path`: Root folder that all plugin localization folders of this locale are relative to. Will be resolved against `i18n.path`. Defaults to the locale's name (`i18n/<locale>`). Note: this has no effect on the locale's `baseUrl`—customization of base URL is a work-in-progress.
   - `translate`: Should we run the translation process for this locale? By default, it is enabled if the `i18n/<locale>` folder exists
   - `url`: This lets you override the [`siteConfig.url`](#url), particularly useful if your site is [deployed over multiple domains](../i18n/i18n-tutorial.mdx#multi-domain-deployment).
-  - `baseUrl`: This lets you override the default localized `baseUrl` Docusaurus infers from your [`siteConfig.baseUrl`](#baseUrl), giving you more control to host your localized site in less common ways, in particularly [deployments over multi-domains](../i18n/i18n-tutorial.mdx#multi-domain-deployment)
+  - `baseUrl`: This lets you override the default localized `baseUrl` Kumodocs infers from your [`siteConfig.baseUrl`](#baseUrl), giving you more control to host your localized site in less common ways, in particularly [deployments over multi-domains](../i18n/i18n-tutorial.mdx#multi-domain-deployment)
 
 ### `storage` {/* #storage */}
 
@@ -214,7 +214,7 @@ export default {
 
 Site-wide browser storage options that theme authors should strive to respect.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   storage: {
     type: 'localStorage',
@@ -224,13 +224,13 @@ export default {
 ```
 
 - `type`: The browser storage theme authors should use. Possible values are `localStorage` and `sessionStorage`. Defaults to `localStorage`.
-- `namespace`: Whether to namespace the browser storage keys to avoid storage key conflicts when Docusaurus sites are hosted under the same domain, or on localhost. Possible values are `string | boolean`. The namespace is appended at the end of the storage keys `key-namespace`. Use `true` to automatically generate a random namespace from your site `url + baseUrl`. Defaults to `false` (no namespace, historical behavior). Use the [`future.v4.siteStorageNamespacing`](#future) flag to default this to `true`.
+- `namespace`: Whether to namespace the browser storage keys to avoid storage key conflicts when Kumodocs sites are hosted under the same domain, or on localhost. Possible values are `string | boolean`. The namespace is appended at the end of the storage keys `key-namespace`. Use `true` to automatically generate a random namespace from your site `url + baseUrl`. Defaults to `false` (no namespace, historical behavior). Use the [`future.v4.siteStorageNamespacing`](#future) flag to default this to `true`.
 
 ### `future` {/* #future */}
 
 - Type: `Object`
 
-The `future` configuration object permits to opt-in for upcoming/unstable/experimental Docusaurus features that are not ready for prime time.
+The `future` configuration object permits to opt-in for upcoming/unstable/experimental Kumodocs features that are not ready for prime time.
 
 It is also a way to opt-in for upcoming breaking changes coming in the next major versions, enabling you to prepare your site for the next version while staying on the previous one. The [Remix Future Flags blog post](https://remix.run/blog/future-flags) greatly explains this idea.
 
@@ -246,7 +246,7 @@ Features namespaced by `v<MajorVersion>` (`v6` `v7`, etc.) are future flags that
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   future: {
     v4: {
@@ -271,23 +271,23 @@ export default {
 };
 ```
 
-- `v4`: Permits to opt-in for upcoming Docusaurus v4 breaking changes and features, to prepare your site in advance for this new version. Use `true` as a shorthand to enable all the flags.
-  - [`removeLegacyPostBuildHeadAttribute`](https://github.com/facebook/docusaurus/pull/10435): Removes the legacy `plugin.postBuild({head})` API that prevents us from applying useful SSG optimizations ([explanations](https://github.com/facebook/docusaurus/pull/10850)).
-  - [`useCssCascadeLayers`](https://github.com/facebook/docusaurus/pull/11142): This enables the [Docusaurus CSS Cascade Layers plugin](./plugins/plugin-css-cascade-layers.mdx) with pre-configured layers that we plan to apply by default for Docusaurus v4.
-  - [`siteStorageNamespacing`](https://github.com/facebook/docusaurus/pull/11797): Defaults the [`storage.namespace`](#storage) config to `true` instead of `false`. This enables automatic browser storage key namespacing, which avoids storage key conflicts when multiple Docusaurus sites are hosted under the same domain, or on localhost.
-  - [`fasterByDefault`](https://github.com/facebook/docusaurus/pull/11802): Defaults all `future.faster` flags to `true` instead of `false`. This enables [Docusaurus Faster](https://github.com/facebook/docusaurus/issues/10556) features by default. Requires having `@kumodocs/faster` in your dependencies. If you explicitly set individual `faster` flags, those explicit values take precedence.
-  - [`mdx1CompatDisabledByDefault`](https://github.com/facebook/docusaurus/pull/11896): Defaults all [`markdown.mdx1Compat`](#markdown) flags to `false` instead of `true`. This prepares your site for Docusaurus v4, which will not enable MDX v1 compatibility by default. If you explicitly set individual `mdx1Compat` flags, those explicit values take precedence.
-- `faster`: An object containing feature flags to make the Docusaurus build faster. This requires adding the `@kumodocs/faster` package to your site's dependencies. Use `true` as a shorthand to enable all flags. Read more on the [Docusaurus Faster](https://github.com/facebook/docusaurus/issues/10556) issue. Available feature flags:
-  - [`swcJsLoader`](https://github.com/facebook/docusaurus/pull/10435): Use [SWC](https://swc.rs/) to transpile JS (instead of [Babel](https://babeljs.io/)).
-  - [`swcJsMinimizer`](https://github.com/facebook/docusaurus/pull/10441): Use [SWC](https://swc.rs/) to minify JS (instead of [Terser](https://github.com/terser/terser)).
-  - [`swcHtmlMinimizer `](https://github.com/facebook/docusaurus/pull/10554): Use [SWC](https://swc.rs/) to minify HTML and inlined JS/CSS (instead of [html-minifier-terser](https://github.com/terser/html-minifier-terser)).
-  - [`lightningCssMinimizer`](https://github.com/facebook/docusaurus/pull/10522): Use [Lightning CSS](https://lightningcss.dev/) to minify CSS (instead of [cssnano](https://github.com/cssnano/cssnano) and [clean-css](https://github.com/clean-css/clean-css)).
-  - [`rspackBundler`](https://github.com/facebook/docusaurus/pull/10402): Use [Rspack](https://rspack.dev/) to bundle your app (instead of [webpack](https://webpack.js.org/)).
-  - [`rspackPersistentCache`](https://github.com/facebook/docusaurus/pull/10931): Use [Rspack Persistent Cache](https://rspack.dev/config/cache) to re-build your app faster on subsequent builds. Requires `rspackBundler: true`. Requires persisting `./node_modules/.cache` across rebuilds.
-  - [`mdxCrossCompilerCache`](https://github.com/facebook/docusaurus/pull/10479): Compile MDX files only once for both browser/Node.js environments instead of twice.
-  - [`ssgWorkerThreads`](https://github.com/facebook/docusaurus/pull/10826): Using a Node.js worker thread pool to execute the static site generation phase faster. Requires `future.v4.removeLegacyPostBuildHeadAttribute` to be turned on.
-  - [`gitEagerVcs`](https://github.com/facebook/docusaurus/pull/11512): Upgrades the default [VCS strategy](#vcs) to `default-v2`, that reads your whole Git repository at once instead of per-file, making Git operations faster on large repositories.
-- `experimental_router`: The router type to use. Possible values are `browser` and `hash`. Defaults to `browser`. The `hash` router is only useful for rare cases where you want to opt-out of static site generation, have a fully client-side app with a single `index.html` entrypoint file. This can be useful to distribute a Docusaurus site as a `.zip` archive that you can [browse locally without running a web server](https://github.com/facebook/docusaurus/issues/3825).
+- `v4`: Permits to opt-in for upcoming Kumodocs v4 breaking changes and features, to prepare your site in advance for this new version. Use `true` as a shorthand to enable all the flags.
+  - [`removeLegacyPostBuildHeadAttribute`](https://github.com/facebook/kumodocs/pull/10435): Removes the legacy `plugin.postBuild({head})` API that prevents us from applying useful SSG optimizations ([explanations](https://github.com/facebook/kumodocs/pull/10850)).
+  - [`useCssCascadeLayers`](https://github.com/facebook/kumodocs/pull/11142): This enables the [Kumodocs CSS Cascade Layers plugin](./plugins/plugin-css-cascade-layers.mdx) with pre-configured layers that we plan to apply by default for Kumodocs v4.
+  - [`siteStorageNamespacing`](https://github.com/facebook/kumodocs/pull/11797): Defaults the [`storage.namespace`](#storage) config to `true` instead of `false`. This enables automatic browser storage key namespacing, which avoids storage key conflicts when multiple Kumodocs sites are hosted under the same domain, or on localhost.
+  - [`fasterByDefault`](https://github.com/facebook/kumodocs/pull/11802): Defaults all `future.faster` flags to `true` instead of `false`. This enables [Kumodocs Faster](https://github.com/facebook/kumodocs/issues/10556) features by default. Requires having `@kumodocs/faster` in your dependencies. If you explicitly set individual `faster` flags, those explicit values take precedence.
+  - [`mdx1CompatDisabledByDefault`](https://github.com/facebook/kumodocs/pull/11896): Defaults all [`markdown.mdx1Compat`](#markdown) flags to `false` instead of `true`. This prepares your site for Kumodocs v4, which will not enable MDX v1 compatibility by default. If you explicitly set individual `mdx1Compat` flags, those explicit values take precedence.
+- `faster`: An object containing feature flags to make the Kumodocs build faster. This requires adding the `@kumodocs/faster` package to your site's dependencies. Use `true` as a shorthand to enable all flags. Read more on the [Kumodocs Faster](https://github.com/facebook/kumodocs/issues/10556) issue. Available feature flags:
+  - [`swcJsLoader`](https://github.com/facebook/kumodocs/pull/10435): Use [SWC](https://swc.rs/) to transpile JS (instead of [Babel](https://babeljs.io/)).
+  - [`swcJsMinimizer`](https://github.com/facebook/kumodocs/pull/10441): Use [SWC](https://swc.rs/) to minify JS (instead of [Terser](https://github.com/terser/terser)).
+  - [`swcHtmlMinimizer `](https://github.com/facebook/kumodocs/pull/10554): Use [SWC](https://swc.rs/) to minify HTML and inlined JS/CSS (instead of [html-minifier-terser](https://github.com/terser/html-minifier-terser)).
+  - [`lightningCssMinimizer`](https://github.com/facebook/kumodocs/pull/10522): Use [Lightning CSS](https://lightningcss.dev/) to minify CSS (instead of [cssnano](https://github.com/cssnano/cssnano) and [clean-css](https://github.com/clean-css/clean-css)).
+  - [`rspackBundler`](https://github.com/facebook/kumodocs/pull/10402): Use [Rspack](https://rspack.dev/) to bundle your app (instead of [webpack](https://webpack.js.org/)).
+  - [`rspackPersistentCache`](https://github.com/facebook/kumodocs/pull/10931): Use [Rspack Persistent Cache](https://rspack.dev/config/cache) to re-build your app faster on subsequent builds. Requires `rspackBundler: true`. Requires persisting `./node_modules/.cache` across rebuilds.
+  - [`mdxCrossCompilerCache`](https://github.com/facebook/kumodocs/pull/10479): Compile MDX files only once for both browser/Node.js environments instead of twice.
+  - [`ssgWorkerThreads`](https://github.com/facebook/kumodocs/pull/10826): Using a Node.js worker thread pool to execute the static site generation phase faster. Requires `future.v4.removeLegacyPostBuildHeadAttribute` to be turned on.
+  - [`gitEagerVcs`](https://github.com/facebook/kumodocs/pull/11512): Upgrades the default [VCS strategy](#vcs) to `default-v2`, that reads your whole Git repository at once instead of per-file, making Git operations faster on large repositories.
+- `experimental_router`: The router type to use. Possible values are `browser` and `hash`. Defaults to `browser`. The `hash` router is only useful for rare cases where you want to opt-out of static site generation, have a fully client-side app with a single `index.html` entrypoint file. This can be useful to distribute a Kumodocs site as a `.zip` archive that you can [browse locally without running a web server](https://github.com/facebook/kumodocs/issues/3825).
 - [`experimental_vcs`](#vcs): The Version Control System (VCS) implementation to use to read file info (creation/last update date/author). Read the [dedicated section](#vcs) below for details.
 
 #### `experimental_vcs` {/* #vcs */}
@@ -303,7 +303,7 @@ export default {
         // If you want to read your VCS eagerly/incrementally on startup,
         // this is the place to do it.
         // This function is synchronous on purpose and not awaited
-        // It should not delay Docusaurus startup, but be run in parallel.
+        // It should not delay Kumodocs startup, but be run in parallel.
       },
       getFileCreationInfo: async (filePath: string) => {
         // Provide your own implementation to read file creation info.
@@ -322,7 +322,7 @@ export default {
 
 It is possible to pass a boolean VCS value:
 
-- `true`: enables the default VCS preset (`default-v1` or `default-v2`, depending on the Docusaurus Faster `gitEagerVcs` flag value)
+- `true`: enables the default VCS preset (`default-v1` or `default-v2`, depending on the Kumodocs Faster `gitEagerVcs` flag value)
 - `false`: disables the VCS, always returns `null` for all files
 
 ```ts
@@ -386,7 +386,7 @@ This option adds `<meta name="robots" content="noindex, nofollow">` to every pag
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   noIndex: true, // Defaults to `false`
 };
@@ -396,13 +396,13 @@ export default {
 
 - Type: `'ignore' | 'log' | 'warn' | 'throw'`
 
-The behavior of Docusaurus when it detects any broken link.
+The behavior of Kumodocs when it detects any broken link.
 
 By default, it throws an error, to ensure you never ship any broken link.
 
 :::note
 
-The broken links detection is only available for a production build (`docusaurus build`).
+The broken links detection is only available for a production build (`kumodocs build`).
 
 :::
 
@@ -410,7 +410,7 @@ The broken links detection is only available for a production build (`docusaurus
 
 - Type: `'ignore' | 'log' | 'warn' | 'throw'`
 
-The behavior of Docusaurus when it detects any broken anchor declared with the `Heading` component of Docusaurus.
+The behavior of Kumodocs when it detects any broken anchor declared with the `Heading` component of Kumodocs.
 
 By default, it prints a warning, to let you know about your broken anchors.
 
@@ -418,7 +418,7 @@ By default, it prints a warning, to let you know about your broken anchors.
 
 :::warning Deprecated
 
-Deprecated in Docusaurus v3.9, and will be removed in Docusaurus v4.
+Deprecated in Kumodocs v3.9, and will be removed in Kumodocs v4.
 
 Replaced by [`siteConfig.markdown.hooks.onBrokenMarkdownLinks`](#hooks.onBrokenMarkdownLinks)
 
@@ -426,7 +426,7 @@ Replaced by [`siteConfig.markdown.hooks.onBrokenMarkdownLinks`](#hooks.onBrokenM
 
 - Type: `'ignore' | 'log' | 'warn' | 'throw'`
 
-The behavior of Docusaurus when it detects any broken Markdown link.
+The behavior of Kumodocs when it detects any broken Markdown link.
 
 By default, it prints a warning, to let you know about your broken Markdown link.
 
@@ -434,7 +434,7 @@ By default, it prints a warning, to let you know about your broken Markdown link
 
 - Type: `'ignore' | 'log' | 'warn' | 'throw'`
 
-The behavior of Docusaurus when it detects any [duplicate routes](/guides/creating-pages.mdx#duplicate-routes).
+The behavior of Kumodocs when it detects any [duplicate routes](/guides/creating-pages.mdx#duplicate-routes).
 
 By default, it displays a warning after you run `yarn start` or `yarn build`.
 
@@ -444,10 +444,10 @@ By default, it displays a warning after you run `yarn start` or `yarn build`.
 
 The tagline for your website.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   tagline:
-    'Docusaurus makes it easy to maintain Open Source documentation websites.',
+    'Kumodocs makes it easy to maintain Open Source documentation websites.',
 };
 ```
 
@@ -455,11 +455,11 @@ export default {
 
 - Type: `string`
 
-The GitHub user or organization that owns the repository. You don't need this if you are not using the `docusaurus deploy` command.
+The GitHub user or organization that owns the repository. You don't need this if you are not using the `kumodocs deploy` command.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
-  // Docusaurus' organization is facebook
+  // Kumodocs' organization is facebook
   organizationName: 'facebook',
 };
 ```
@@ -468,11 +468,11 @@ export default {
 
 - Type: `string`
 
-The name of the GitHub repository. You don't need this if you are not using the `docusaurus deploy` command.
+The name of the GitHub repository. You don't need this if you are not using the `kumodocs deploy` command.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
-  projectName: 'docusaurus',
+  projectName: 'kumodocs',
 };
 ```
 
@@ -480,9 +480,9 @@ export default {
 
 - Type: `string`
 
-The name of the branch to deploy the static files to. You don't need this if you are not using the `docusaurus deploy` command.
+The name of the branch to deploy the static files to. You don't need this if you are not using the `kumodocs deploy` command.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   deploymentBranch: 'gh-pages',
 };
@@ -492,9 +492,9 @@ export default {
 
 - Type: `string`
 
-The hostname of your server. Useful if you are using GitHub Enterprise. You don't need this if you are not using the `docusaurus deploy` command.
+The hostname of your server. Useful if you are using GitHub Enterprise. You don't need this if you are not using the `kumodocs deploy` command.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   githubHost: 'github.com',
 };
@@ -504,9 +504,9 @@ export default {
 
 - Type: `string`
 
-The port of your server. Useful if you are using GitHub Enterprise. You don't need this if you are not using the `docusaurus deploy` command.
+The port of your server. Useful if you are using GitHub Enterprise. You don't need this if you are not using the `kumodocs deploy` command.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   githubPort: '22',
 };
@@ -520,7 +520,7 @@ The [theme configuration](./themes/theme-configuration.mdx) object to customize 
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   themeConfig: {
     docs: {
@@ -544,9 +544,9 @@ export default {
       },
       items: [
         {
-          to: 'docs/docusaurus.config.js',
+          to: 'docs/kumodocs.config.js',
           activeBasePath: 'docs',
-          label: 'docusaurus.config.js',
+          label: 'kumodocs.config.js',
           position: 'left',
         },
         // ... other links
@@ -589,10 +589,10 @@ type PluginConfig = string | [string, any] | PluginModule | [PluginModule, any];
 
 See [plugin method references](./plugin-methods/README.mdx) for the shape of a `PluginModule`.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   plugins: [
-    'docusaurus-plugin-awesome',
+    'kumodocs-plugin-awesome',
     ['docusuarus-plugin-confetti', {fancy: false}],
     () => ({
       postBuild() {
@@ -607,7 +607,7 @@ export default {
 
 - Type: `PluginConfig[]`
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   themes: ['@kumodocs/theme-classic'],
 };
@@ -621,7 +621,7 @@ export default {
 type PresetConfig = string | [string, any];
 ```
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [],
 };
@@ -629,7 +629,7 @@ export default {
 
 ### `markdown` {/* #markdown */}
 
-The global Docusaurus Markdown config.
+The global Kumodocs Markdown config.
 
 - Type: `MarkdownConfig`
 
@@ -694,7 +694,7 @@ type MarkdownConfig = {
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   markdown: {
     format: 'mdx',
@@ -732,11 +732,11 @@ export default {
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `format` | `'mdx' \| 'md' \| 'detect'` | `'mdx'` | The default parser format to use for Markdown content. Using 'detect' will select the appropriate format automatically based on file extensions: `.md` vs `.mdx`. |
-| `mermaid` | `boolean` | `false` | When `true`, allows Docusaurus to render Markdown code blocks with `mermaid` language as Mermaid diagrams. |
-| `emoji` | `boolean` | `true` | When `true`, allows Docusaurus to render emoji shortcodes (e.g., `:+1:`) as Unicode emoji (👍). When `false`, emoji shortcodes are left as-is. |
+| `mermaid` | `boolean` | `false` | When `true`, allows Kumodocs to render Markdown code blocks with `mermaid` language as Mermaid diagrams. |
+| `emoji` | `boolean` | `true` | When `true`, allows Kumodocs to render emoji shortcodes (e.g., `:+1:`) as Unicode emoji (👍). When `false`, emoji shortcodes are left as-is. |
 | `preprocessor` | `MarkdownPreprocessor` | `undefined` | Gives you the ability to alter the Markdown content string before parsing. Use it as a last-resort escape hatch or workaround: it is almost always better to implement a Remark/Rehype plugin. |
 | `parseFrontMatter` | `ParseFrontMatter` | `undefined` | Gives you the ability to provide your own front matter parser, or to enhance the default parser. Read our [front matter guide](../guides/markdown-features/markdown-features-intro.mdx#front-matter) for details. |
-| `mdx1Compat` | `MDX1CompatOptions` | `{comments: true, admonitions: true, headingIds: true}` | Compatibility options to make it easier to upgrade to Docusaurus v3+. Defaults to all `false` when [`future.v4.mdx1CompatDisabledByDefault`](#future) is enabled. |
+| `mdx1Compat` | `MDX1CompatOptions` | `{comments: true, admonitions: true, headingIds: true}` | Compatibility options to make it easier to upgrade to Kumodocs v3+. Defaults to all `false` when [`future.v4.mdx1CompatDisabledByDefault`](#future) is enabled. |
 | `anchors` | `MarkdownAnchorsConfig` | `{maintainCase: false}` | Options to control the behavior of anchors generated from Markdown headings |
 | `remarkRehypeOptions` | `object` | `undefined` | Makes it possible to pass custom [`remark-rehype` options](https://github.com/remarkjs/remark-rehype#options). |
 | `hooks` | `MarkdownHooks` | `object` | Make it possible to customize the MDX loader behavior with callbacks or built-in options. |
@@ -749,11 +749,11 @@ export default {
 
 ### `customFields` {/* #customFields */}
 
-Docusaurus guards `docusaurus.config.js` from unknown fields. To add a custom field, define it on `customFields`.
+Kumodocs guards `kumodocs.config.js` from unknown fields. To add a custom field, define it on `customFields`.
 
 - Type: `Object`
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   customFields: {
     admin: 'endi',
@@ -765,7 +765,7 @@ export default {
 Attempting to add unknown fields in the config will lead to errors during build time:
 
 ```bash
-Error: The field(s) 'foo', 'bar' are not recognized in docusaurus.config.js
+Error: The field(s) 'foo', 'bar' are not recognized in kumodocs.config.js
 ```
 
 ### `staticDirectories` {/* #staticDirectories */}
@@ -776,7 +776,7 @@ An array of paths, relative to the site's directory or absolute. Files under the
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   staticDirectories: ['static'],
 };
@@ -790,21 +790,21 @@ An array of tags that will be inserted in the HTML `<head>`. The values must be 
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   headTags: [
     {
       tagName: 'link',
       attributes: {
         rel: 'icon',
-        href: '/img/docusaurus.png',
+        href: '/img/kumodocs.png',
       },
     },
   ],
 };
 ```
 
-This would become `<link rel="icon" href="img/docusaurus.png" />` in the generated HTML.
+This would become `<link rel="icon" href="img/kumodocs.png" />` in the generated HTML.
 
 ### `scripts` {/* #scripts */}
 
@@ -816,11 +816,11 @@ Note that `<script>` added here are render-blocking, so you might want to add `a
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   scripts: [
     // String format.
-    'https://docusaurus.io/script.js',
+    'https://kumodocs.io/script.js',
     // Object format.
     {
       src: 'https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.0/clipboard.min.js',
@@ -838,11 +838,11 @@ An array of CSS sources to load. The values can be either strings or plain objec
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   stylesheets: [
     // String format.
-    'https://docusaurus.io/style.css',
+    'https://kumodocs.io/style.css',
     // Object format.
     {
       href: 'http://mydomain.com/style.css',
@@ -863,7 +863,7 @@ An array of [client modules](../advanced/client.mdx#client-modules) to load glob
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   clientModules: ['./mySiteGlobalJs.js', './mySiteGlobalCss.css'],
 };
@@ -871,19 +871,19 @@ export default {
 
 ### `ssrTemplate` {/* #ssrTemplate */}
 
-An HTML template written in [Eta's syntax](https://eta.js.org/docs/syntax#syntax-overview) that will be used to render your application. This can be used to set custom attributes on the `body` tags, additional `meta` tags, customize the `viewport`, etc. Please note that Docusaurus will rely on the template to be correctly structured in order to function properly, once you do customize it, you will have to make sure that your template is compliant with the requirements from upstream.
+An HTML template written in [Eta's syntax](https://eta.js.org/docs/syntax#syntax-overview) that will be used to render your application. This can be used to set custom attributes on the `body` tags, additional `meta` tags, customize the `viewport`, etc. Please note that Kumodocs will rely on the template to be correctly structured in order to function properly, once you do customize it, you will have to make sure that your template is compliant with the requirements from upstream.
 
 - Type: `string`
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   ssrTemplate: `<!DOCTYPE html>
 <html <%~ it.htmlAttributes %>>
   <head>
     <meta charset="UTF-8">
-    <meta name="generator" content="Docusaurus v<%= it.version %>">
+    <meta name="generator" content="Kumodocs v<%= it.version %>">
     <% it.metaAttributes.forEach((metaAttribute) => { %>
       <%~ metaAttribute %>
     <% }); %>
@@ -897,7 +897,7 @@ export default {
   </head>
   <body <%~ it.bodyAttributes %>>
     <%~ it.preBodyTags %>
-    <div id="__docusaurus">
+    <div id="__kumodocs">
       <%~ it.appHtml %>
     </div>
     <% it.scripts.forEach((script) => { %>
@@ -917,7 +917,7 @@ Will be used as title delimiter in the generated `<title>` tag.
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   titleDelimiter: '🦖', // Defaults to `|`
 };
@@ -931,13 +931,13 @@ When enabled, will show a banner in case your site can't load its CSS or JavaScr
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   baseUrlIssueBanner: true, // Defaults to `true`
 };
 ```
 
-![A sample base URL issue banner. The style is very raw since the stylesheets failed to load. The text says "Your Docusaurus site did not load properly... Current configured baseUrl = / (default value); We suggest trying baseUrl = /build/](/img/baseUrlIssueBanner.png)
+![A sample base URL issue banner. The style is very raw since the stylesheets failed to load. The text says "Your Kumodocs site did not load properly... Current configured baseUrl = / (default value); We suggest trying baseUrl = /build/](/img/baseUrlIssueBanner.png)
 
 :::warning
 

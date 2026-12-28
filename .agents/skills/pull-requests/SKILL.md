@@ -1,11 +1,11 @@
 ---
 name: pull-requests
-description: Create, update, check the CI of, or merge a meta/docusaurus pull request. Use before running `gh pr create`, extracting a preliminary PR from a larger one, pushing commits to an existing PR, applying its review suggestions, reading its CI checks or bot comments, or merging it. Docusaurus maintainers only.
+description: Create, update, check the CI of, or merge a meta/kumodocs pull request. Use before running `gh pr create`, extracting a preliminary PR from a larger one, pushing commits to an existing PR, applying its review suggestions, reading its CI checks or bot comments, or merging it. Kumodocs maintainers only.
 ---
 
 # Pull requests
 
-Only Docusaurus maintainers (`DOCUSAURUS_MAINTAINER=true`) can create pull requests. For everyone else, the non-maintainer rules of `AGENTS.md` apply: never create a PR.
+Only Kumodocs maintainers (`DOCUSAURUS_MAINTAINER=true`) can create pull requests. For everyone else, the non-maintainer rules of `AGENTS.md` apply: never create a PR.
 
 ## Creating a PR
 
@@ -26,7 +26,7 @@ Be concise in every section. If something important is verbose (long logs, detai
 
 Write the description to a uniquely named file in your session scratchpad (like `pr-<topic>-body.md`, without the slashes of branch names), never to a shared path like `$TMPDIR/pr-body.md`: parallel sessions overwrite it.
 
-After creating the PR, update the deploy preview link in its description with the assigned PR number: `https://deploy-preview-<PR-NUMBER>--docusaurus-2.netlify.app/`. Include links to relevant preview pages in the template's Test links section so that reviewers can easily find them.
+After creating the PR, update the deploy preview link in its description with the assigned PR number: `https://deploy-preview-<PR-NUMBER>--kumodocs-2.netlify.app/`. Include links to relevant preview pages in the template's Test links section so that reviewers can easily find them.
 
 ## Pushing to a PR
 

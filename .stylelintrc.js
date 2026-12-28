@@ -9,7 +9,7 @@ module.exports = {
   extends: ['stylelint-config-standard'],
   plugins: ['@kumodocs/stylelint-copyright'],
   rules: {
-    'docusaurus/copyright-header': [
+    'kumodocs/copyright-header': [
       true,
       {
         header: `*
@@ -35,7 +35,7 @@ module.exports = {
   },
   overrides: [
     {
-      files: ['packages/docusaurus-infima/styles/**/*.css'],
+      files: ['packages/kumodocs-infima/styles/**/*.css'],
       // Fixing these would change the Infima output, or its cascade order
       rules: {
         'comment-whitespace-inside': null, // Breaks the /*rtl:raw: directive

@@ -1,6 +1,6 @@
 {
-  "name": "Docusaurus",
-  "short_name": "Docusaurus",
+  "name": "Kumodocs",
+  "short_name": "Kumodocs",
   "theme_color": "#2196f3",
   "background_color": "#424242",
   "display": "standalone",
@@ -9,7 +9,7 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://docusaurus.io/manifest.json"
+      "url": "https://kumodocs.io/manifest.json"
     }
   ],
   "icons": [

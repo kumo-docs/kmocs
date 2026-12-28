@@ -1,0 +1,38 @@
+{
+  "name": "@kumodocs/plugin-rsdoctor",
+  "version": "0.6.3",
+  "description": "Rsdoctor plugin for Kumodocs.",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build": "tsc --build",
+    "watch": "tsc --build --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-plugin-rsdoctor"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
+    "@rsdoctor/core": "catalog:",
+    "@rsdoctor/webpack-plugin": "catalog:",
+    "tslib": "catalog:"
+  },
+  "devDependencies": {
+    "@kumodocs/module-type-aliases": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

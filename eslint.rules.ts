@@ -229,7 +229,7 @@ export default defineConfig(
           ],
           pathGroupsExcludedImportTypes: [],
           // example: let `import './nprogress.css';` after importing others
-          // in `packages/docusaurus-theme-classic/src/nprogress.ts`
+          // in `packages/kumodocs-theme-classic/src/nprogress.ts`
           // see more: https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/order.md#warnonunassignedimports-truefalse
           warnOnUnassignedImports: true,
         },
@@ -345,7 +345,7 @@ export default defineConfig(
         },
       ],
       '@kumodocs/no-html-links': ERROR,
-      '@kumodocs/prefer-docusaurus-heading': ERROR,
+      '@kumodocs/prefer-kumodocs-heading': ERROR,
       '@kumodocs/no-untranslated-text': [
         WARNING,
         {
@@ -375,7 +375,7 @@ export default defineConfig(
     ignores: [
       '**/*.test.{js,ts,tsx}',
       '**/__tests__/**',
-      'packages/docusaurus-fs/**',
+      'packages/kumodocs-fs/**',
     ],
     rules: {
       'no-restricted-imports': [
@@ -398,7 +398,7 @@ export default defineConfig(
     },
   },
   {
-    files: ['packages/docusaurus/src/client/**/*.{js,ts,tsx}'],
+    files: ['packages/kumodocs/src/client/**/*.{js,ts,tsx}'],
     rules: {
       'no-restricted-imports': [
         ERROR,
@@ -418,8 +418,8 @@ export default defineConfig(
   },
   {
     files: [
-      'packages/docusaurus-theme-common/src/**/*.{js,ts,tsx}',
-      'packages/docusaurus-utils-common/src/**/*.{js,ts,tsx}',
+      'packages/kumodocs-theme-common/src/**/*.{js,ts,tsx}',
+      'packages/kumodocs-utils-common/src/**/*.{js,ts,tsx}',
     ],
     ignores: ['**/*.test.{js,ts,tsx}', '**/__tests__/**'],
     rules: {
@@ -432,7 +432,7 @@ export default defineConfig(
     },
   },
   {
-    files: ['packages/docusaurus-*/src/theme/**/*.{js,ts,tsx}'],
+    files: ['packages/kumodocs-*/src/theme/**/*.{js,ts,tsx}'],
     ignores: ['**/*.test.{js,ts,tsx}', '**/__tests__/**'],
     rules: {
       'no-restricted-imports': [
@@ -453,8 +453,8 @@ export default defineConfig(
   },
   {
     files: [
-      'packages/docusaurus-*/src/theme/**/*.{js,ts,tsx}',
-      'packages/docusaurus/src/client/theme-fallback/**/*.{js,ts,tsx}',
+      'packages/kumodocs-*/src/theme/**/*.{js,ts,tsx}',
+      'packages/kumodocs/src/client/theme-fallback/**/*.{js,ts,tsx}',
     ],
     rules: {
       'import/no-named-export': ERROR,
@@ -494,7 +494,7 @@ export default defineConfig(
   {
     files: [
       '**/__tests__/**',
-      'packages/docusaurus-plugin-debug/**',
+      'packages/kumodocs-plugin-debug/**',
       'website/_dogfooding/**',
     ],
     rules: {
@@ -510,9 +510,9 @@ export default defineConfig(
       'admin/**',
       'test/**',
       'website/**',
-      'packages/docusaurus-theme-common/removeThemeInternalReexport.mjs',
-      'packages/docusaurus-theme-translations/update.mjs',
-      'packages/docusaurus-theme-translations/src/utils.ts',
+      'packages/kumodocs-theme-common/removeThemeInternalReexport.mjs',
+      'packages/kumodocs-theme-translations/update.mjs',
+      'packages/kumodocs-theme-translations/src/utils.ts',
     ],
     rules: {
       'import/no-extraneous-dependencies': OFF,
@@ -533,12 +533,9 @@ export default defineConfig(
   },
 
   {
-    files: [
-      'packages/docusaurus-plugin-debug/**',
-      'packages/docusaurus/src/**',
-    ],
+    files: ['packages/kumodocs-plugin-debug/**', 'packages/kumodocs/src/**'],
     rules: {
-      '@kumodocs/prefer-docusaurus-heading': OFF,
+      '@kumodocs/prefer-kumodocs-heading': OFF,
     },
   },
 );

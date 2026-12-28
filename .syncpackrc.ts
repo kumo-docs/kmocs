@@ -78,8 +78,8 @@ export default {
       label:
         "Templates can't use catalogs, lintCatalogs.js checks their versions against the catalogs",
       packages: [
-        'docusaurus-classic-template',
-        'docusaurus-classic-typescript-template',
+        'kumodocs-classic-template',
+        'kumodocs-classic-typescript-template',
       ],
       isIgnored: true,
     },

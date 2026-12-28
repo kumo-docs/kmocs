@@ -49,7 +49,7 @@ export const questions: Question[] = [
   // The answer is in a blog post: it must still be found if we rank the docs
   // above blog posts and changelogs.
   {
-    question: 'What is new in Docusaurus 3.9?',
+    question: 'What is new in Kumodocs 3.9?',
     locale: 'en',
     expectedPage: '/blog/releases/3.9',
     expectedFact: 'DocSearch v4',
@@ -63,7 +63,7 @@ export const questions: Question[] = [
     expectedFact: '@kumodocs/theme-mermaid',
   },
 
-  // Docusaurus has no such feature, but an example of the swizzling docs shows
+  // Kumodocs has no such feature, but an example of the swizzling docs shows
   // how to add it. The agent must find it, and not invent a built-in option.
   {
     question: 'How do I let visitors comment on my blog posts?',
@@ -125,7 +125,7 @@ export const questions: Question[] = [
   {
     question: 'How do I make the build fail on broken links?',
     locale: 'en',
-    expectedPage: '/docs/api/docusaurus-config',
+    expectedPage: '/docs/api/kumodocs-config',
     expectedFact: 'onBrokenLinks',
   },
   {

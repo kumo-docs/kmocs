@@ -7,15 +7,15 @@
 
 /** @type {import('@kumodocs/types').Config} */
 export default {
-  title: 'Docusaurus blog only!',
+  title: 'Kumodocs blog only!',
   tagline: 'Build optimized websites quickly, focus on your content',
   organizationName: 'meta',
-  projectName: 'docusaurus',
+  projectName: 'kumodocs',
   baseUrl: '/blog-only/',
-  url: 'https://docusaurus.io',
+  url: 'https://kumodocs.io',
   // We can only warn now, since we have blog pages linking to non-blog pages...
   onBrokenLinks: 'warn',
-  favicon: 'img/docusaurus.ico',
+  favicon: 'img/kumodocs.ico',
   themes: ['live-codeblock'],
   plugins: ['ideal-image'],
   presets: [
@@ -41,20 +41,20 @@ export default {
     ],
   ],
   themeConfig: {
-    image: 'img/docusaurus-social-card.jpg',
+    image: 'img/kumodocs-social-card.jpg',
     algolia: {
       appId: 'X1Z85QJPUV',
       apiKey: 'bf7211c161e8205da2f933a02534105a',
-      indices: ['docusaurus-2'],
+      indices: ['kumodocs-2'],
       contextualSearch: true,
     },
     navbar: {
       hideOnScroll: true,
-      title: 'Docusaurus',
+      title: 'Kumodocs',
       logo: {
-        alt: 'Docusaurus Logo',
-        src: 'img/docusaurus.svg',
-        srcDark: 'img/docusaurus_keytar.svg',
+        alt: 'Kumodocs Logo',
+        src: 'img/kumodocs.svg',
+        srcDark: 'img/kumodocs_keytar.svg',
       },
     },
   },

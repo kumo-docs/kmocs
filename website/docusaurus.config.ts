@@ -20,13 +20,13 @@ import {
   dogfoodingTransformFrontMatter,
 } from './_dogfooding/dogfooding.config';
 
-import ConfigLocalized from './docusaurus.config.localized.json';
+import ConfigLocalized from './kumodocs.config.localized.json';
 
 import PrismLight from './src/utils/prismLight';
 import PrismDark from './src/utils/prismDark';
 
 import {isArgosBuild, argosBuildPlugin} from './_dogfooding/argosBuild';
-import type {Config, DocusaurusConfig, VcsPreset} from '@kumodocs/types';
+import type {Config, KumodocsConfig, VcsPreset} from '@kumodocs/types';
 
 import type * as Preset from '@kumodocs/preset-classic';
 import type {Options as DocsOptions} from '@kumodocs/plugin-content-docs';
@@ -55,7 +55,7 @@ function isPrerelease(version: string) {
 function getLastStableVersion() {
   const lastStableVersion = versions.find((version) => !isPrerelease(version));
   if (!lastStableVersion) {
-    throw new Error('unexpected, no stable Docusaurus version?');
+    throw new Error('unexpected, no stable Kumodocs version?');
   }
   return lastStableVersion;
 }
@@ -101,16 +101,16 @@ function getNextVersionName() {
 // Test with: DOCUSAURUS_CRASH_TEST=true pnpm build:website:fast
 const crashTest = process.env.DOCUSAURUS_CRASH_TEST === 'true';
 
-// By default, we use Docusaurus Faster
+// By default, we use Kumodocs Faster
 // DOCUSAURUS_SLOWER=true is useful for benchmarking faster against slower
 // hyperfine --prepare 'pnpm clear:website' --runs 3 'DOCUSAURUS_SLOWER=true pnpm build:website:fast' 'pnpm build:website:fast'
 const isSlower = process.env.DOCUSAURUS_SLOWER === 'true';
 if (isSlower) {
-  console.log('🐢 Using slower Docusaurus build');
+  console.log('🐢 Using slower Kumodocs build');
 }
 
 const router = process.env
-  .DOCUSAURUS_ROUTER as DocusaurusConfig['future']['experimental_router'];
+  .DOCUSAURUS_ROUTER as KumodocsConfig['future']['experimental_router'];
 
 const vcs = process.env.DOCUSAURUS_SITE_VCS as VcsPreset;
 
@@ -123,7 +123,7 @@ const isProductionDeployment =
 const isDeployPreview =
   !!process.env.NETLIFY && process.env.CONTEXT === 'deploy-preview';
 
-// Netlify branch deploy like "docusaurus-v2"
+// Netlify branch deploy like "kumodocs-v2"
 const isBranchDeploy =
   !!process.env.NETLIFY && process.env.CONTEXT === 'branch-deploy';
 
@@ -133,8 +133,8 @@ const isBuildFast = !!process.env.BUILD_FAST;
 const baseUrl = process.env.BASE_URL ?? '/';
 
 // Special deployment for staging locales until they get enough translations
-// https://app.netlify.com/sites/docusaurus-i18n-staging
-// https://docusaurus-i18n-staging.netlify.app/
+// https://app.netlify.com/sites/kumodocs-i18n-staging
+// https://kumodocs-i18n-staging.netlify.app/
 const isI18nStaging = process.env.I18N_STAGING === 'true';
 
 const isVersioningDisabled = !!process.env.DISABLE_VERSIONING || isI18nStaging;
@@ -171,13 +171,13 @@ const showLastUpdate = true;
 
 export default async function createConfigAsync() {
   return {
-    title: 'Docusaurus',
+    title: 'Kumodocs',
     tagline: getLocalizedConfigValue('tagline'),
     organizationName: 'meta',
-    projectName: 'docusaurus',
+    projectName: 'kumodocs',
     baseUrl,
     baseUrlIssueBanner: true,
-    url: 'https://docusaurus.io',
+    url: 'https://kumodocs.io',
     vcs,
     // Deprecated: dogfood the Webpack/Babel opt-out for benchmarking
     webpack: isSlower,
@@ -210,7 +210,7 @@ export default async function createConfigAsync() {
           ? // Deploy preview and branch deploys: keep them fast!
             [defaultLocale]
           : isI18nStaging
-            ? // Staging locales: https://docusaurus-i18n-staging.netlify.app/
+            ? // Staging locales: https://kumodocs-i18n-staging.netlify.app/
               [defaultLocale, 'ja']
             : // Production locales
               [defaultLocale, 'fr', 'pt-BR', 'ko', 'zh-CN'],
@@ -271,12 +271,12 @@ export default async function createConfigAsync() {
       process.env.DOCUSAURUS_CURRENT_LOCALE !== defaultLocale
         ? 'warn'
         : 'throw',
-    favicon: 'img/docusaurus.ico',
+    favicon: 'img/kumodocs.ico',
     customFields: {
       crashTest,
       isDeployPreview,
       description:
-        'An optimized site generator in React. Docusaurus helps you to move fast and write content. Build documentation websites, blogs, marketing pages, and more.',
+        'An optimized site generator in React. Kumodocs helps you to move fast and write content. Build documentation websites, blogs, marketing pages, and more.',
       announcedVersion,
     },
     staticDirectories: [
@@ -320,7 +320,7 @@ export default async function createConfigAsync() {
       [
         './src/plugins/changelog/index.ts',
         {
-          blogTitle: 'Docusaurus changelog',
+          blogTitle: 'Kumodocs changelog',
           // Not useful, but permits to run git commands earlier
           // Otherwise the sitemap plugin will run them in postBuild()
           showLastUpdateAuthor: showLastUpdate,
@@ -336,7 +336,7 @@ export default async function createConfigAsync() {
           authorsMapPath: 'authors.json',
           feedOptions: {
             type: 'all',
-            title: 'Docusaurus changelog',
+            title: 'Kumodocs changelog',
             description:
               'Keep yourself up-to-date about new features in every release',
             copyright: `Copyright © ${new Date().getFullYear()} Facebook, Inc.`,
@@ -353,7 +353,7 @@ export default async function createConfigAsync() {
           routeBasePath: 'community',
           editUrl: ({locale, versionDocsDirPath, docPath}) => {
             if (locale !== defaultLocale) {
-              return `https://crowdin.com/project/docusaurus-v2/${locale}`;
+              return `https://crowdin.com/project/kumodocs-v2/${locale}`;
             }
             return `https://github.com/kumo-docs/kumodocs/edit/main/website/${versionDocsDirPath}/${docPath}`;
           },
@@ -390,7 +390,7 @@ export default async function createConfigAsync() {
                 to: '/community/resources',
               },
               {
-                from: '/docs/api/misc/docusaurus-init',
+                from: '/docs/api/misc/kumodocs-init',
                 to: '/docs/api/misc/create-kumodocs',
               },
               ...dogfoodingRedirects,
@@ -423,7 +423,7 @@ export default async function createConfigAsync() {
             {
               tagName: 'link',
               rel: 'icon',
-              href: 'img/docusaurus.png',
+              href: 'img/kumodocs.png',
             },
             {
               tagName: 'link',
@@ -448,18 +448,18 @@ export default async function createConfigAsync() {
             {
               tagName: 'link',
               rel: 'apple-touch-icon',
-              href: 'img/docusaurus.png',
+              href: 'img/kumodocs.png',
             },
             {
               tagName: 'link',
               rel: 'mask-icon',
-              href: 'img/docusaurus.png',
+              href: 'img/kumodocs.png',
               color: 'rgb(62, 204, 94)',
             },
             {
               tagName: 'meta',
               name: 'msapplication-TileImage',
-              content: 'img/docusaurus.png',
+              content: 'img/kumodocs.png',
             },
             {
               tagName: 'meta',
@@ -487,7 +487,7 @@ export default async function createConfigAsync() {
             // sidebarCollapsed: true,
             editUrl: ({locale, docPath}) => {
               if (locale !== defaultLocale) {
-                return `https://crowdin.com/project/docusaurus-v2/${locale}`;
+                return `https://crowdin.com/project/kumodocs-v2/${locale}`;
               }
               // We want users to submit updates to the upstream/next version!
               // Otherwise we risk losing the update on the next release.
@@ -535,7 +535,7 @@ export default async function createConfigAsync() {
             showLastUpdateTime: showLastUpdate,
             editUrl: ({locale, blogDirPath, blogPath}) => {
               if (locale !== defaultLocale) {
-                return `https://crowdin.com/project/docusaurus-v2/${locale}`;
+                return `https://crowdin.com/project/kumodocs-v2/${locale}`;
               }
               return `https://github.com/kumo-docs/kumodocs/edit/main/website/${blogDirPath}/${blogPath}`;
             },
@@ -544,12 +544,12 @@ export default async function createConfigAsync() {
             feedOptions: {
               type: 'all',
               description:
-                'Keep up to date with upcoming Docusaurus releases and articles by following our feed!',
+                'Keep up to date with upcoming Kumodocs releases and articles by following our feed!',
               copyright: `Copyright © ${new Date().getFullYear()} Facebook, Inc.`,
               xslt: true,
             },
-            blogTitle: 'Docusaurus blog',
-            blogDescription: 'Read blog posts about Docusaurus from the team',
+            blogTitle: 'Kumodocs blog',
+            blogDescription: 'Read blog posts about Kumodocs from the team',
             blogSidebarCount: 'ALL',
             blogSidebarTitle: 'All our posts',
             onUntruncatedBlogPosts:
@@ -565,7 +565,7 @@ export default async function createConfigAsync() {
             remarkPlugins: [npm2yarn],
             editUrl: ({locale, pagesPath}) => {
               if (locale !== defaultLocale) {
-                return `https://crowdin.com/project/docusaurus-v2/${locale}`;
+                return `https://crowdin.com/project/kumodocs-v2/${locale}`;
               }
               return `https://github.com/kumo-docs/kumodocs/edit/main/website/src/pages/${pagesPath}`;
             },
@@ -612,8 +612,8 @@ export default async function createConfigAsync() {
       },
       announcementBar: {
         id: `announcementBar-v${announcedVersion}`,
-        // content: `⭐️ If you like Docusaurus, give it a star on <a target="_blank" rel="noopener noreferrer" href="https://github.com/kumo-docs/kumodocs">GitHub</a> and follow us on <a target="_blank" rel="noopener noreferrer" href="https://x.com/docusaurus">X ${TwitterSvg}</a>`,
-        content: `🎉️ <b><a target="_blank" href="https://docusaurus.io/blog/releases/${announcedVersion}">Docusaurus v${announcedVersion}</a> is out!</b> 🥳️`,
+        // content: `⭐️ If you like Kumodocs, give it a star on <a target="_blank" rel="noopener noreferrer" href="https://github.com/kumo-docs/kumodocs">GitHub</a> and follow us on <a target="_blank" rel="noopener noreferrer" href="https://x.com/kumodocs">X ${TwitterSvg}</a>`,
+        content: `🎉️ <b><a target="_blank" href="https://kumodocs.io/blog/releases/${announcedVersion}">Kumodocs v${announcedVersion}</a> is out!</b> 🥳️`,
       },
       prism: {
         additionalLanguages: [
@@ -642,14 +642,14 @@ export default async function createConfigAsync() {
         theme: PrismLight,
         darkTheme: PrismDark,
       },
-      image: 'img/docusaurus-social-card.jpg',
+      image: 'img/kumodocs-social-card.jpg',
       // metadata: [{name: 'twitter:card', content: 'summary'}],
       algolia: {
         appId: 'X1Z85QJPUV',
         apiKey: 'bf7211c161e8205da2f933a02534105a',
         indices: [
           {
-            name: 'docusaurus-2',
+            name: 'kumodocs-2',
             searchParameters: {
               // Default DocSearch attributes + version, for resultBadgeKey
               // See https://github.com/kumo-docs/kumodocs/pull/13280
@@ -673,7 +673,7 @@ export default async function createConfigAsync() {
         askAi: {
           agentId: '7ffbe201-3556-4bd1-b252-022b0ea594c4',
           // The agent's index, see /docs/search#ask-ai-contextual-search
-          searchParameters: {'Docusaurus Crawler v2 - Markdown Index': {}},
+          searchParameters: {'Kumodocs Crawler v2 - Markdown Index': {}},
           suggestedQuestions: true,
         },
         replaceSearchResultPathname:
@@ -686,11 +686,11 @@ export default async function createConfigAsync() {
       },
       navbar: {
         hideOnScroll: true,
-        title: 'Docusaurus',
+        title: 'Kumodocs',
         logo: {
           alt: '',
-          src: 'img/docusaurus.svg',
-          srcDark: 'img/docusaurus_keytar.svg',
+          src: 'img/kumodocs.svg',
+          srcDark: 'img/kumodocs_keytar.svg',
           width: 32,
           height: 32,
         },
@@ -722,7 +722,7 @@ export default async function createConfigAsync() {
             label: 'Tests',
             docsPluginId: 'docs-tests',
           },
-          isDev && {to: '/__docusaurus/debug', label: 'Debug'},
+          isDev && {to: '/__kumodocs/debug', label: 'Debug'},
           // Custom item for dogfooding: only displayed in /tests/ routes
           {
             type: 'custom-dogfood-navbar-item',
@@ -750,7 +750,7 @@ export default async function createConfigAsync() {
                 }),
               ),
               {
-                href: 'https://v1.docusaurus.io',
+                href: 'https://v1.kumodocs.io',
                 label: '1.x.x',
               },
               {
@@ -814,7 +814,7 @@ export default async function createConfigAsync() {
             items: [
               {
                 label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+                href: 'https://stackoverflow.com/questions/tagged/kumodocs',
               },
               {
                 label: 'Feature Requests',
@@ -822,7 +822,7 @@ export default async function createConfigAsync() {
               },
               {
                 label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
+                href: 'https://discordapp.com/invite/kumodocs',
               },
               {
                 label: 'Help',
@@ -847,7 +847,7 @@ export default async function createConfigAsync() {
               },
               {
                 label: 'X',
-                href: 'https://x.com/docusaurus',
+                href: 'https://x.com/kumodocs',
               },
               {
                 html: `
@@ -893,7 +893,7 @@ export default async function createConfigAsync() {
           width: 480,
           height: 103,
         },
-        copyright: `Copyright © ${new Date().getFullYear()} Meta Platforms, Inc. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Meta Platforms, Inc. Built with Kumodocs.`,
       },
     } satisfies ThemeConfig,
   } satisfies Config;

@@ -6,7 +6,7 @@ on:
   pull_request:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
     paths:
       - packages/**
       - .github/workflows/build-hash-router.yml
@@ -46,8 +46,8 @@ jobs:
           DOCUSAURUS_PERF_LOGGER: 'true'
           DOCUSAURUS_ROUTER: 'hash'
           # Note: hash router + baseUrl do not play well together
-          # This would host at https://meta.github.io/docusaurus/#/docusaurus/
-          # BASE_URL: '/docusaurus/' # hash router +
+          # This would host at https://meta.github.io/kumodocs/#/kumodocs/
+          # BASE_URL: '/kumodocs/' # hash router +
 
       - name: Upload Website artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -76,7 +76,7 @@ jobs:
           name: website-hash-router-archive
           path: website/build
 
-      # Deploy to https://meta.github.io/docusaurus/
+      # Deploy to https://meta.github.io/kumodocs/
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
@@ -87,7 +87,7 @@ jobs:
   ## However this requires a Meta admin to configure it here
   ## https://github.com/kumo-docs/kumodocs/settings/pages
   ## So for now we keep using the former method
-  ## See https://docusaurus.io/docs/deployment#triggering-deployment-with-github-actions
+  ## See https://kumodocs.io/docs/deployment#triggering-deployment-with-github-actions
   #deploy:
   #  name: Deploy to GitHub Pages
   #  if: ${{ github.event_name != 'pull_request' && github.ref_name == 'main' }}

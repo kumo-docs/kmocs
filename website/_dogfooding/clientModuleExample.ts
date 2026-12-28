@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import siteConfig from '@generated/docusaurus.config';
+import siteConfig from '@generated/kumodocs.config';
 import type {Location} from 'history';
 
 function logPage(

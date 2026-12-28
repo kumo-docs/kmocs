@@ -1,0 +1,61 @@
+{
+  "name": "@kumodocs/theme-common",
+  "version": "0.6.3",
+  "description": "Common code for Kumodocs themes.",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "sideEffects": [
+    "lib/components/Details/*",
+    "*.css"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./internal": "./lib/internal.js",
+    "./Details": "./lib/components/Details/index.js"
+  },
+  "scripts": {
+    "build": "tsc && copy-untyped-files",
+    "watch": "run-p -c copy:watch build:watch",
+    "build:watch": "tsc --watch",
+    "copy:watch": "copy-untyped-files --watch",
+    "removeThemeInternalReexport": "node removeThemeInternalReexport.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-theme-common"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@kumodocs/mdx-loader": "workspace:*",
+    "@kumodocs/module-type-aliases": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-common": "workspace:*",
+    "@types/history": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-router-config": "catalog:",
+    "clsx": "catalog:",
+    "parse-numeric-range": "catalog:",
+    "prism-react-renderer": "catalog:",
+    "tslib": "catalog:",
+    "utility-types": "catalog:"
+  },
+  "devDependencies": {
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@total-typescript/shoehorn": "catalog:dev",
+    "@types/react-router-dom": "catalog:",
+    "lodash": "catalog:",
+    "react-router-dom": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

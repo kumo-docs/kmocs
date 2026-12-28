@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import useKumodocsContext from '@kumodocs/useKumodocsContext';
 import Link from '@kumodocs/Link';
 import Translate from '@kumodocs/Translate';
 import {
@@ -39,7 +39,7 @@ function ReleaseNotesLabel() {
 export default function Version(): ReactNode {
   const {
     siteConfig: {organizationName, projectName},
-  } = useDocusaurusContext();
+  } = useKumodocsContext();
   const versions = useVersions(docsPluginId);
   const latestVersion = useLatestVersion(docsPluginId);
   const currentVersion = versions.find(
@@ -60,11 +60,11 @@ export default function Version(): ReactNode {
   return (
     <Layout
       title="Versions"
-      description="Docusaurus 2 Versions page listing all documented site versions">
+      description="Kumodocs 2 Versions page listing all documented site versions">
       <main className="container margin-vert--lg">
         <Heading as="h1">
           <Translate id="versionsPage.title">
-            Docusaurus documentation versions
+            Kumodocs documentation versions
           </Translate>
         </Heading>
 
@@ -136,7 +136,7 @@ export default function Version(): ReactNode {
             <p>
               <Translate id="versionsPage.archived.description">
                 Here you can find documentation for previous versions of
-                Docusaurus.
+                Kumodocs.
               </Translate>
             </p>
             <table>
@@ -178,12 +178,12 @@ export default function Version(): ReactNode {
         <div className="margin-bottom--lg">
           <Heading as="h3" id="legacy">
             <Translate id="versionsPage.legacy.title">
-              Docusaurus v1 (Legacy)
+              Kumodocs v1 (Legacy)
             </Translate>
           </Heading>
           <p>
             <Translate id="versionsPage.legacy.description">
-              Here you can find documentation for legacy version of Docusaurus.
+              Here you can find documentation for legacy version of Kumodocs.
             </Translate>
           </p>
           <table>
@@ -191,7 +191,7 @@ export default function Version(): ReactNode {
               <tr>
                 <th>1.x</th>
                 <td>
-                  <Link href="https://v1.docusaurus.io/docs/en/installation">
+                  <Link href="https://v1.kumodocs.io/docs/en/installation">
                     <DocumentationLabel />
                   </Link>
                 </td>

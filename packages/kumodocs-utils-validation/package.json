@@ -1,0 +1,33 @@
+{
+  "name": "@kumodocs/utils-validation",
+  "version": "0.6.3",
+  "description": "Node validation utility functions for Kumodocs packages.",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-utils-validation"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-common": "workspace:*",
+    "joi": "catalog:",
+    "js-yaml": "catalog:",
+    "lodash": "catalog:",
+    "tslib": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

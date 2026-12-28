@@ -16,7 +16,7 @@ body:
 
         We seldom close documentation pull requests unmerged. If your documentation request is:
 
-        - Relevant to a significant proportion of Docusaurus users;
+        - Relevant to a significant proportion of Kumodocs users;
         - Not about external tooling (e.g. deployment workflow. We have a "deployment" section but we have decided to keep it mostly as-is);
         - Not documented elsewhere (or, if it is documented, the mention is in very undiscoverable places).
 

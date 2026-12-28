@@ -20,11 +20,11 @@ zpao:
 
 slorber:
   name: Sébastien Lorber
-  title: Docusaurus maintainer, This Week In React editor
+  title: Kumodocs maintainer, This Week In React editor
   url: https://thisweekinreact.com
   image_url: https://github.com/slorber.png
   page: true
-  description: A freelance React and React-Native developer near Paris and Docusaurus maintainer. Also runs ThisWeekInReact.com, a newsletter to stay updated with the React ecosystem.
+  description: A freelance React and React-Native developer near Paris and Kumodocs maintainer. Also runs ThisWeekInReact.com, a newsletter to stay updated with the React ecosystem.
   socials:
     bluesky: sebastienlorber.com
     x: sebastienlorber
@@ -55,7 +55,7 @@ lex111:
 
 Josh-Cena:
   name: Joshua Chen
-  title: Working hard on Docusaurus
+  title: Working hard on Kumodocs
   url: https://joshcena.com/
   image_url: https://github.com/josh-cena.png
   email: sidachen2003@gmail.com
@@ -63,7 +63,7 @@ Josh-Cena:
 
 endiliey:
   name: Endilie Yacop Sucipto
-  title: Maintainer of Docusaurus
+  title: Maintainer of Kumodocs
   url: https://github.com/endiliey
   image_url: https://github.com/endiliey.png
 

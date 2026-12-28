@@ -1,6 +1,6 @@
-# Contributing to Docusaurus
+# Contributing to Kumodocs
 
-[Docusaurus](https://docusaurus.io) is our way to hopefully help make open source documentation easier. We currently have [multiple open source projects using it](https://docusaurus.io/showcase), with many more planned. If you're interested in contributing to Docusaurus, hopefully, this document makes the process for contributing clear.
+[Kumodocs](https://kumodocs.io) is our way to hopefully help make open source documentation easier. We currently have [multiple open source projects using it](https://kumodocs.io/showcase), with many more planned. If you're interested in contributing to Kumodocs, hopefully, this document makes the process for contributing clear.
 
 The [Open Source Guides](https://opensource.guide/) website has a collection of resources for individuals, communities, and companies who want to learn how to run and contribute to an open source project. Contributors and people new to open source alike will find the following guides especially useful:
 
@@ -13,19 +13,19 @@ Meta has adopted a Code of Conduct that we expect project participants to adhere
 
 ## Get Involved
 
-There are many ways to contribute to Docusaurus, and many of them do not involve writing any code. Here's a few ideas to get started:
+There are many ways to contribute to Kumodocs, and many of them do not involve writing any code. Here's a few ideas to get started:
 
-- Simply start using Docusaurus. Go through the [Getting Started](https://docusaurus.io/docs/installation) guide. Does everything work as expected? If not, we're always looking for improvements. Let us know by [opening an issue](#issues).
+- Simply start using Kumodocs. Go through the [Getting Started](https://kumodocs.io/docs/installation) guide. Does everything work as expected? If not, we're always looking for improvements. Let us know by [opening an issue](#issues).
 - Look through the [open issues](https://github.com/kumo-docs/kumodocs/issues). Provide workarounds, ask for clarification, or suggest labels. Help [triage issues](#triaging-issues-and-pull-requests).
 - If you find an issue you would like to fix, [open a pull request](#pull-requests). Issues tagged as [_Good first issue_](https://github.com/kumo-docs/kumodocs/labels/Good%20first%20issue) are a good place to get started.
-- Read through the [Docusaurus docs](https://docusaurus.io/docs/installation). If you find anything that is confusing or can be improved, you can click "Edit this page" at the bottom of most docs, which takes you to the GitHub interface to make and propose changes.
+- Read through the [Kumodocs docs](https://kumodocs.io/docs/installation). If you find anything that is confusing or can be improved, you can click "Edit this page" at the bottom of most docs, which takes you to the GitHub interface to make and propose changes.
 - Take a look at the [features requested](https://github.com/kumo-docs/kumodocs/labels/feature) by others in the community and consider opening a pull request if you see something you want to work on.
 
-Contributions are very welcome. If you think you need help planning your contribution, please ping us on X at [@kumodocs](https://x.com/docusaurus) and let us know you are looking for a bit of help.
+Contributions are very welcome. If you think you need help planning your contribution, please ping us on X at [@kumodocs](https://x.com/kumodocs) and let us know you are looking for a bit of help.
 
 ### Join our Discord Channel
 
-We have the [`#contributors`](https://discord.gg/6g6ASPA) channel on [Discord](https://discord.gg/docusaurus) to discuss all things about Docusaurus development. You can also be of great help by helping other users in the [`#help-and-questions`](https://discord.gg/fwbcrQ3dHR) channel.
+We have the [`#contributors`](https://discord.gg/6g6ASPA) channel on [Discord](https://discord.gg/kumodocs) to discuss all things about Kumodocs development. You can also be of great help by helping other users in the [`#help-and-questions`](https://discord.gg/fwbcrQ3dHR) channel.
 
 ### Triaging Issues and Pull Requests
 
@@ -38,19 +38,19 @@ One great way you can contribute to the project without writing any code is to h
 
 ## Our Development Process
 
-Docusaurus uses [GitHub](https://github.com/kumo-docs/kumodocs) as its source of truth. The core team will be working directly there. All changes will be public from the beginning.
+Kumodocs uses [GitHub](https://github.com/kumo-docs/kumodocs) as its source of truth. The core team will be working directly there. All changes will be public from the beginning.
 
 All pull requests will be checked by the continuous integration system, GitHub actions. There are unit tests, end-to-end tests, performance tests, style tests, and much more.
 
 ### Branch Organization
 
-Docusaurus has one primary branch `main` and we use feature branches with deploy previews to deliver new features with pull requests.
+Kumodocs has one primary branch `main` and we use feature branches with deploy previews to deliver new features with pull requests.
 
 ## Issues
 
 When [opening a new issue](https://github.com/kumo-docs/kumodocs/issues/new/choose), always make sure to fill out the issue template. **This step is very important!** Not doing so may result in your issue not being managed in a timely fashion. Don't take this personally if this happens, and feel free to open a new issue once you've gathered all the information required by the template.
 
-**Please don't use the GitHub issue tracker for questions.** If you have questions about using Docusaurus, use any of our [support channels](https://docusaurus.io/community/support), and we will do our best to answer your questions.
+**Please don't use the GitHub issue tracker for questions.** If you have questions about using Kumodocs, use any of our [support channels](https://kumodocs.io/community/support), and we will do our best to answer your questions.
 
 ### Bugs
 
@@ -67,7 +67,7 @@ Meta has a [bounty program](https://www.facebook.com/whitehat/) for the safe dis
 
 ### Feature requests
 
-If you would like to request a new feature or enhancement but are not yet thinking about opening a pull request, you can file an issue with the [feature template](https://github.com/kumo-docs/kumodocs/issues/new?assignees=&labels=feature%2Cstatus%3A+needs+triage&template=feature.yml) in the form of an **elaborated RFC**. Alternatively, you can use the [Canny board](https://docusaurus.io/feature-requests) for more casual feature requests and gain enough traction before proposing an RFC.
+If you would like to request a new feature or enhancement but are not yet thinking about opening a pull request, you can file an issue with the [feature template](https://github.com/kumo-docs/kumodocs/issues/new?assignees=&labels=feature%2Cstatus%3A+needs+triage&template=feature.yml) in the form of an **elaborated RFC**. Alternatively, you can use the [Canny board](https://kumodocs.io/feature-requests) for more casual feature requests and gain enough traction before proposing an RFC.
 
 ### Proposals
 
@@ -75,7 +75,7 @@ If you intend to make any non-trivial changes to existing implementations, we re
 
 ### Claiming issues
 
-We have a list of [beginner-friendly issues](https://github.com/kumo-docs/kumodocs/labels/good%20first%20issue) to help you get your feet wet in the Docusaurus codebase and familiar with our contribution process. This is a great place to get started.
+We have a list of [beginner-friendly issues](https://github.com/kumo-docs/kumodocs/labels/good%20first%20issue) to help you get your feet wet in the Kumodocs codebase and familiar with our contribution process. This is a great place to get started.
 
 Apart from the `good first issue`, the following labels are also worth looking at:
 
@@ -90,9 +90,9 @@ Alternatively, when opening an issue, you can also click the "self service" chec
 
 ### Online one-click setup for contributing
 
-You can use Gitpod (a free, online, VS Code-like IDE) for contributing. With a single click, it will launch a workspace (for Docusaurus 2) and automatically:
+You can use Gitpod (a free, online, VS Code-like IDE) for contributing. With a single click, it will launch a workspace (for Kumodocs 2) and automatically:
 
-- clone the docusaurus repo.
+- clone the kumodocs repo.
 - install the dependencies.
 - run `pnpm start`
 
@@ -100,7 +100,7 @@ So that you can start contributing straight away.
 
 [![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/kumo-docs/kumodocs)
 
-You can also try using the new [github.dev](https://github.dev/meta/docusaurus) feature. While you are browsing any file, changing the domain name from `github.com` to `github.dev` will turn your browser into an online editor. You can start making changes and send pull requests right away.
+You can also try using the new [github.dev](https://github.dev/meta/kumodocs) feature. While you are browsing any file, changing the domain name from `github.com` to `github.dev` will turn your browser into an online editor. You can start making changes and send pull requests right away.
 
 ### Installation
 
@@ -173,8 +173,8 @@ feat(core): allow overriding of webpack config
 
 If you only want to make doc changes, you just need to be aware of versioned docs.
 
-- `website/docs` - The files here are responsible for the "next" version at https://docusaurus.io/docs/next/installation.
-- `website/versioned_docs/version-X.Y.Z` - These are the docs for the X.Y.Z version at https://docusaurus.io/docs/X.Y.Z/installation.
+- `website/docs` - The files here are responsible for the "next" version at https://kumodocs.io/docs/next/installation.
+- `website/versioned_docs/version-X.Y.Z` - These are the docs for the X.Y.Z version at https://kumodocs.io/docs/X.Y.Z/installation.
 
 Do not edit the auto-generated files within `versioned_docs/` or `versioned_sidebars/` unless you are sure it is necessary. For example, information about new features should not be documented in versioned docs. Edits made to older versions will not be propagated to newer versions of the docs.
 
@@ -186,12 +186,12 @@ Tests are integrated into our continuous integration system, so you don't always
 
 - **Build and typecheck.** We use TypeScript in our codebase, which can make sure your code is consistent and catches some obvious mistakes early.
 - **Unit tests.** We use [Vitest](https://vitest.dev/) for unit tests of API endpoints' behavior. You can run `pnpm test` in the root directory to run all tests, or `pnpm test path/to/your/file.test.ts` to run a specific test.
-- **Dogfooding.** Our website itself covers all kinds of potential configuration cases and we even have a dedicated [tests area](https://docusaurus.io/tests). Don't be afraid to update our website's configuration in your PR—it can help the maintainers preview the effects. We can decide if the website change should be kept when merging and deploying for production.
+- **Dogfooding.** Our website itself covers all kinds of potential configuration cases and we even have a dedicated [tests area](https://kumodocs.io/tests). Don't be afraid to update our website's configuration in your PR—it can help the maintainers preview the effects. We can decide if the website change should be kept when merging and deploying for production.
 - **E2E tests.** You can simulate the distribution and installation of the code with your fresh changes. If you need help testing your changes locally, you can check out the doc on doing [local third-party testing](https://github.com/kumo-docs/kumodocs/blob/main/admin/local-third-party-project-testing.md).
 
 ### Licensing
 
-By contributing to Docusaurus, you agree that your contributions will be licensed under its MIT license. Copy and paste this to the top of your new file(s):
+By contributing to Kumodocs, you agree that your contributions will be licensed under its MIT license. Copy and paste this to the top of your new file(s):
 
 ```js
 /**
@@ -243,4 +243,4 @@ When adding a new breaking change, follow this template in your pull request:
 
 ### What Happens Next?
 
-The core Docusaurus team will be monitoring pull requests. Do help us by keeping pull requests consistent by following the guidelines above.
+The core Kumodocs team will be monitoring pull requests. Do help us by keeping pull requests consistent by following the guidelines above.

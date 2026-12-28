@@ -11,17 +11,17 @@ image: ./img/social-card.png
 
 Frontend developers often need to **upgrade npm dependencies**, but those upgrades can feel scary and lead to **subtle UI side effects** not caught by your regular test suite.
 
-Upgrading Docusaurus is a good example: without reviewing all the pages one by one, it's hard to be sure there's no visual regression. **Docusaurus v3 is around the corner** (currently in [beta](https://github.com/facebook/docusaurus/discussions/9312)), and we would like to help you do this upgrade with confidence.
+Upgrading Kumodocs is a good example: without reviewing all the pages one by one, it's hard to be sure there's no visual regression. **Kumodocs v3 is around the corner** (currently in [beta](https://github.com/facebook/kumodocs/discussions/9312)), and we would like to help you do this upgrade with confidence.
 
-This article introduces a **visual regression testing** workflow based on [**GitHub Actions**](https://github.com/features/actions), [**Playwright**](https://playwright.dev/), and [**Argos**](https://argos-ci.com/). It is not directly coupled to Docusaurus or React, and can be adapted to work with other frontend applications and frameworks.
+This article introduces a **visual regression testing** workflow based on [**GitHub Actions**](https://github.com/features/actions), [**Playwright**](https://playwright.dev/), and [**Argos**](https://argos-ci.com/). It is not directly coupled to Kumodocs or React, and can be adapted to work with other frontend applications and frameworks.
 
 ![Upgrading frontend dependencies with confidence - social card](./img/social-card.png)
 
 {/* truncate */}
 
-This workflow has been tested while upgrading Docusaurus v2 to v3, and already helped catch a few visual regressions on sites such as [React Native](https://reactnative.dev/), [Jest](https://jestjs.io/), and the [Docusaurus](https://docusaurus.io/) site itself.
+This workflow has been tested while upgrading Kumodocs v2 to v3, and already helped catch a few visual regressions on sites such as [React Native](https://reactnative.dev/), [Jest](https://jestjs.io/), and the [Kumodocs](https://kumodocs.io/) site itself.
 
-Docusaurus v3 comes with infrastructure changes and major dependency upgrades such as [MDX v3](https://mdxjs.com/blog/v3/) and [React 18](https://react.dev/blog/2022/03/29/react-v18), which can produce unexpected side effects. It would have been difficult to notice all the visual regressions without such a workflow. That's why we encourage site owners to consider adopting visual regression testing, especially for highly customized sites.
+Kumodocs v3 comes with infrastructure changes and major dependency upgrades such as [MDX v3](https://mdxjs.com/blog/v3/) and [React 18](https://react.dev/blog/2022/03/29/react-v18), which can produce unexpected side effects. It would have been difficult to notice all the visual regressions without such a workflow. That's why we encourage site owners to consider adopting visual regression testing, especially for highly customized sites.
 
 ## Workflow overview {/* #workflow-overview */}
 
@@ -41,7 +41,7 @@ Argos will then **report visual differences** found between `main` and `pr-branc
 
 Argos creates a report referencing all the visual differences found while comparing the 2 Git branches sites side-by-side, and provides a convenient UX to easily spot the difference.
 
-Check the [Docusaurus Argos page](https://app.argos-ci.com/meta-open-source/docusaurus) to explore our own website reports.
+Check the [Kumodocs Argos page](https://app.argos-ci.com/meta-open-source/kumodocs) to explore our own website reports.
 
 Here is a more concrete example of Argos [reporting a visual regression](https://app.argos-ci.com/slorber/rnw-visual-tests/builds/32/56012838) found while upgrading the React-Native website:
 
@@ -55,7 +55,7 @@ You will need to [sign up to Argos](https://app.argos-ci.com/signup) and [connec
 
 ### Dependencies {/* #dependencies */}
 
-This workflow requires the following dev dependencies, in addition to the usual Docusaurus ones:
+This workflow requires the following dev dependencies, in addition to the usual Kumodocs ones:
 
 ```bash
 yarn add -D @argos-ci/cli @argos-ci/playwright @playwright/test cheerio
@@ -95,7 +95,7 @@ jobs:
         run: yarn playwright install --with-deps chromium
 
       - name: Build the website
-        run: yarn docusaurus build
+        run: yarn kumodocs build
 
       - name: Take screenshots with Playwright
         run: yarn playwright test
@@ -117,7 +117,7 @@ import type {PlaywrightTestConfig} from '@playwright/test';
 const config: PlaywrightTestConfig = {
   webServer: {
     port: 3000,
-    command: 'yarn docusaurus serve',
+    command: 'yarn kumodocs serve',
   },
   projects: [
     {
@@ -148,10 +148,10 @@ const sitemapPath = './build/sitemap.xml';
 const stylesheetPath = './screenshot.css';
 const stylesheet = fs.readFileSync(stylesheetPath).toString();
 
-// Wait for hydration, requires Docusaurus v2.4.3+
-// Docusaurus adds a <html data-has-hydrated="true"> once hydrated
-// See https://github.com/facebook/docusaurus/pull/9256
-function waitForDocusaurusHydration() {
+// Wait for hydration, requires Kumodocs v2.4.3+
+// Kumodocs adds a <html data-has-hydrated="true"> once hydrated
+// See https://github.com/facebook/kumodocs/pull/9256
+function waitForKumodocsHydration() {
   return document.documentElement.dataset.hasHydrated === 'true';
 }
 
@@ -159,13 +159,13 @@ function screenshotPathname(pathname: string) {
   test(`pathname ${pathname}`, async ({page}) => {
     const url = siteUrl + pathname;
     await page.goto(url);
-    await page.waitForFunction(waitForDocusaurusHydration);
+    await page.waitForFunction(waitForKumodocsHydration);
     await page.addStyleTag({content: stylesheet});
     await argosScreenshot(page, pathnameToArgosName(pathname));
   });
 }
 
-test.describe('Docusaurus site screenshots', () => {
+test.describe('Kumodocs site screenshots', () => {
   const pathnames = extractSitemapPathnames(sitemapPath);
   console.log('Pathnames to screenshot:', pathnames);
   pathnames.forEach(screenshotPathname);
@@ -189,7 +189,7 @@ import * as cheerio from 'cheerio';
 import * as fs from 'fs';
 
 // Extract a list of pathnames, given a fs path to a sitemap.xml file
-// Docusaurus generates a build/sitemap.xml file for you!
+// Kumodocs generates a build/sitemap.xml file for you!
 export function extractSitemapPathnames(sitemapPath: string): string[] {
   const sitemap = fs.readFileSync(sitemapPath).toString();
   const $ = cheerio.load(sitemap, {xmlMode: true});
@@ -231,7 +231,7 @@ img[src$='.gif'],
 /* Different docs last-update dates can alter layout */
 .theme-last-updated,
 /* Mermaid diagrams are rendered client-side and produce layout shifts */
-.docusaurus-mermaid-container {
+.kumodocs-mermaid-container {
   display: none;
 }
 ```
@@ -246,21 +246,21 @@ For example, the docs "Last Updated on" might render on more than 1 line, eventu
 
 ## Example repository {/* #example-repository */}
 
-The [slorber/docusaurus-argos-example](https://github.com/slorber/docusaurus-argos-example) repo shows a complete example of implementing this workflow on a newly initialized Docusaurus v2 site, using a Yarn monorepo.
+The [slorber/kumodocs-argos-example](https://github.com/slorber/kumodocs-argos-example) repo shows a complete example of implementing this workflow on a newly initialized Kumodocs v2 site, using a Yarn monorepo.
 
-[![Docusaurus + Argos monorepo example screenshot](./img/docusaurus-argos-example-repo-screenshot.png)](https://github.com/slorber/docusaurus-argos-example)
+[![Kumodocs + Argos monorepo example screenshot](./img/kumodocs-argos-example-repo-screenshot.png)](https://github.com/slorber/kumodocs-argos-example)
 
 Relevant pull-requests:
 
-- [PR - Set up GitHub Action + Playwright + Argos](https://github.com/slorber/docusaurus-argos-example/pull/1): implements the minimal workflow described above
-- [PR - Upgrading Docusaurus from v2 to v3](https://github.com/slorber/docusaurus-argos-example/pull/2): shows how Argos caught 3 visual regressions while upgrading
+- [PR - Set up GitHub Action + Playwright + Argos](https://github.com/slorber/kumodocs-argos-example/pull/1): implements the minimal workflow described above
+- [PR - Upgrading Kumodocs from v2 to v3](https://github.com/slorber/kumodocs-argos-example/pull/2): shows how Argos caught 3 visual regressions while upgrading
 
 :::tip More advanced example?
 
-Browse the Docusaurus repository for a more advanced integration:
+Browse the Kumodocs repository for a more advanced integration:
 
-- [GitHub Action](https://github.com/facebook/docusaurus/blob/main/.github/workflows/argos.yml)
-- [Playwright + Argos tests](https://github.com/facebook/docusaurus/tree/main/argos)
+- [GitHub Action](https://github.com/facebook/kumodocs/blob/main/.github/workflows/argos.yml)
+- [Playwright + Argos tests](https://github.com/facebook/kumodocs/tree/main/argos)
 
 :::
 
@@ -268,7 +268,7 @@ Browse the Docusaurus repository for a more advanced integration:
 
 The tools we choose are implementation details of this visual regression testing workflow.
 
-For Docusaurus, we choose [Argos](https://argos-ci.com/): it works well for us, and offers [free](https://argos-ci.com/pricing) and [open source](https://argos-ci.com/docs/open-source) plans. However, you are free to adopt alternative tools.
+For Kumodocs, we choose [Argos](https://argos-ci.com/): it works well for us, and offers [free](https://argos-ci.com/pricing) and [open source](https://argos-ci.com/docs/open-source) plans. However, you are free to adopt alternative tools.
 
 In case you don't mind storing large screenshots in Git, you can also try the free, self-hosted [Playwright Visual Comparisons](https://playwright.dev/docs/test-snapshots) and browse visual differences with `npx playwright show-report`. However, we found using a dedicated external tool is more convenient.
 
@@ -280,7 +280,7 @@ The base setup involves taking a screenshot of every single pathname found in `s
 
 You can decide to filter the pathnames to only take screenshots of the most critical pages.
 
-For the Docusaurus website, do not take screenshots for versioned docs pages:
+For the Kumodocs website, do not take screenshots for versioned docs pages:
 
 ```ts title="screenshot.spec.ts"
 // highlight-start
@@ -289,7 +289,7 @@ function isVersionedDocsPathname(pathname: string): boolean {
 }
 // highlight-end
 
-test.describe('Docusaurus site screenshots', () => {
+test.describe('Kumodocs site screenshots', () => {
   const pathnames = extractSitemapPathnames(sitemapPath)
     // highlight-next-line
     .filter(isVersionedDocsPathname);
@@ -314,7 +314,7 @@ It's not worth running this workflow for every single commit and pull-request.
 
 For example, if someone corrects a typo in your documentation, you probably don't want to take hundreds of screenshots and have Argos to point out that only the modified page has a visual difference: duh, that's a bit expected!
 
-For the Docusaurus website, we only run the workflow for pull-request having the `Argos` label:
+For the Kumodocs website, we only run the workflow for pull-request having the `Argos` label:
 
 ```yaml title=".github/workflows/argos.yml"
 name: Argos CI Screenshots

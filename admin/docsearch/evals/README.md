@@ -1,6 +1,6 @@
 # Ask AI evals
 
-Checks how well the Ask AI agent of [docusaurus.io](https://docusaurus.io) answers a few questions. The agent and its index are configured in the Algolia dashboard: run this before and after changing them.
+Checks how well the Ask AI agent of [kumodocs.io](https://kumodocs.io) answers a few questions. The agent and its index are configured in the Algolia dashboard: run this before and after changing them.
 
 See [problems.md](./problems.md) for the problems we know about.
 

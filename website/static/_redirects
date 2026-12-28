@@ -2,8 +2,8 @@
 
 
 # Renamed doc routes
-/docs/docusaurus.config.js                       /docs/api/docusaurus-config
-/docs/next/docusaurus.config.js                  /docs/next/api/docusaurus-config
+/docs/kumodocs.config.js                       /docs/api/kumodocs-config
+/docs/next/kumodocs.config.js                  /docs/next/api/kumodocs-config
 /docs/lifecycle-apis                             /docs/api/plugin-methods/
 /docs/next/lifecycle-apis                        /docs/next/api/plugin-methods/
 /docs/using-themes                               /docs/swizzling
@@ -16,22 +16,22 @@
 /docs/next/markdown-features/headings            /docs/next/markdown-features/toc
 
 
-# v2.docusaurus.io domain redirect after we put v2 on docusaurus.io
-https://v2.docusaurus.io/*      https://docusaurus.io/:splat 301!
+# v2.kumodocs.io domain redirect after we put v2 on kumodocs.io
+https://v2.kumodocs.io/*      https://kumodocs.io/:splat 301!
 
 
-# Redirect older Docusaurus v1 links that do not exist anymore in v2
-https://docusaurus.io/docs/en/*         https://v1.docusaurus.io/docs/en/:splat
-https://docusaurus.io/docs/fr/*         https://v1.docusaurus.io/docs/fr/:splat
-https://docusaurus.io/docs/ko/*         https://v1.docusaurus.io/docs/ko/:splat
-https://docusaurus.io/docs/ro/*         https://v1.docusaurus.io/docs/ro/:splat
-https://docusaurus.io/docs/ru/*         https://v1.docusaurus.io/docs/ru/:splat
-https://docusaurus.io/docs/pt-br/*      https://v1.docusaurus.io/docs/pt-br/:splat
-https://docusaurus.io/docs/zh-cn/*      https://v1.docusaurus.io/docs/zh-cn/:splat
+# Redirect older Kumodocs v1 links that do not exist anymore in v2
+https://kumodocs.io/docs/en/*         https://v1.kumodocs.io/docs/en/:splat
+https://kumodocs.io/docs/fr/*         https://v1.kumodocs.io/docs/fr/:splat
+https://kumodocs.io/docs/ko/*         https://v1.kumodocs.io/docs/ko/:splat
+https://kumodocs.io/docs/ro/*         https://v1.kumodocs.io/docs/ro/:splat
+https://kumodocs.io/docs/ru/*         https://v1.kumodocs.io/docs/ru/:splat
+https://kumodocs.io/docs/pt-br/*      https://v1.kumodocs.io/docs/pt-br/:splat
+https://kumodocs.io/docs/zh-cn/*      https://v1.kumodocs.io/docs/zh-cn/:splat
 
 
 
-# Redirect Docusaurus v1 blog RSS feed
+# Redirect Kumodocs v1 blog RSS feed
 /blog/feed.xml   /blog/rss.xml
 
 

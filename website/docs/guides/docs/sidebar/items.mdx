@@ -257,11 +257,11 @@ export default {
       // highlight-start
       link: {
         type: 'generated-index',
-        title: 'Docusaurus Guides',
-        description: 'Learn about the most important Docusaurus concepts!',
-        slug: '/category/docusaurus-guides',
+        title: 'Kumodocs Guides',
+        description: 'Learn about the most important Kumodocs concepts!',
+        slug: '/category/kumodocs-guides',
         keywords: ['guides'],
-        image: '/img/docusaurus.png',
+        image: '/img/kumodocs.png',
       },
       // highlight-end
       items: ['pages', 'docs', 'blog', 'search'],
@@ -270,7 +270,7 @@ export default {
 };
 ```
 
-See it in action on the [Docusaurus Guides page](/docs/category/guides).
+See it in action on the [Kumodocs Guides page](/docs/category/guides).
 
 :::tip
 
@@ -346,7 +346,7 @@ export default {
 
 To make all categories non-collapsible by default, set the `sidebarCollapsible` option in `plugin-content-docs` to `false`:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [
@@ -391,7 +391,7 @@ export default {
 
 Similar to `collapsible`, you can also set the global configuration `options.sidebarCollapsed` to `false`. Individual `collapsed` options in `sidebars.js` will still take precedence over this configuration.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [
@@ -474,7 +474,7 @@ export default {
     },
     {
       type: 'category',
-      label: 'Docusaurus',
+      label: 'Kumodocs',
       items: [
         // highlight-start
         'doc2',
@@ -546,7 +546,7 @@ export default {
       'Getting started': ['doc1'],
     },
     {
-      Docusaurus: ['doc2', 'doc3'],
+      Kumodocs: ['doc2', 'doc3'],
     },
     // highlight-end
     {
@@ -566,7 +566,7 @@ export default {
     // highlight-start
     {
       'Getting started': ['doc1'],
-      Docusaurus: ['doc2', 'doc3'],
+      Kumodocs: ['doc2', 'doc3'],
     },
     // highlight-end
     {
@@ -592,7 +592,7 @@ export default {
   sidebar: [
     {
       'Getting started': ['doc1'],
-      Docusaurus: [
+      Kumodocs: [
         {
           'Basic guides': ['doc2', 'doc3'],
           'Advanced guides': ['doc4', 'doc5'],
@@ -612,7 +612,7 @@ export default {
 export default {
   sidebar: {
     'Getting started': ['doc1'],
-    Docusaurus: {
+    Kumodocs: {
       'Basic guides': ['doc2', 'doc3'],
       'Advanced guides': ['doc4', 'doc5'],
     },

@@ -1,0 +1,93 @@
+# `@kumodocs/remark-plugin-npm2yarn`
+
+## Motivation:
+
+Transforms npm bash command code blocks to Kumodocs tabs:
+
+The following (remove the `//`):
+
+````bash
+// ```bash npm2yarn
+// npm run build
+// ```
+````
+
+Becomes:
+
+![npm2yarn tabs example](./example.png)
+
+**Note**: it only works when used with Kumodocs themes that have the `Tabs` and `TabItems` components.
+
+## Install
+
+```bash
+npm install @kumodocs/remark-plugin-npm2yarn
+```
+
+It is a Remark plugin, **not a Kumodocs plugin**, so you have to install it as a Remark plugin in the config of your Kumodocs plugins.
+
+```js
+module.exports = {
+  presets: [
+    [
+      '@kumodocs/preset-classic',
+      {
+        docs: {
+          // ...
+          remarkPlugins: [
+            [require('@kumodocs/remark-plugin-npm2yarn'), {sync: true}],
+          ],
+        },
+        blog: {
+          // ...
+          remarkPlugins: [
+            [require('@kumodocs/remark-plugin-npm2yarn'), {sync: true}],
+          ],
+        },
+        pages: {
+          // ...
+          remarkPlugins: [
+            [require('@kumodocs/remark-plugin-npm2yarn'), {sync: true}],
+          ],
+        },
+        // ...
+      },
+    ],
+  ],
+  // ...
+};
+```
+
+## Options
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sync` | `boolean` | `false` | Syncing tab choices (Yarn and npm). See https://kumodocs.io/docs/markdown-features/#syncing-tab-choices for details. |
+| `converters` | `array` | `['yarn', 'pnpm', 'bun']` | The list of converters to use. The order of the converters is important, as the first converter will be used as the default choice. |
+
+## Custom converters
+
+In case you want to convert npm commands to something else than `yarn`, `pnpm` or `bun`, you can use custom converters:
+
+```ts
+type CustomConverter = [name: string, cb: (npmCode: string) => string];
+```
+
+```ts
+{
+  remarkPlugins: [
+    [
+      require('@kumodocs/remark-plugin-npm2yarn'),
+      {
+        sync: true,
+        converters: [
+          'yarn',
+          'pnpm',
+          'bun',
+          ['Turbo', (code) => code.replace(/npm/g, 'turbo')],
+        ],
+      },
+    ],
+  ];
+}
+```

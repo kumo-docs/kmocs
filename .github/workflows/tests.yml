@@ -4,7 +4,7 @@ on:
   pull_request:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
     paths:
       - package.json
       - pnpm-lock.yaml
@@ -46,7 +46,7 @@ jobs:
         run: pnpm typecheck:tests
       - name: Remove Theme Internal Re-export
         run: pnpm --filter @kumodocs/theme-common removeThemeInternalReexport
-      - name: Docusaurus Build
+      - name: Kumodocs Build
         # We build 2 locales to ensure a localized site doesn't leak memory
         # See https://github.com/kumo-docs/kumodocs/issues/10944
         run: pnpm build:website:fast --locale en --locale fr
@@ -55,7 +55,7 @@ jobs:
           # See https://github.com/kumo-docs/kumodocs/pull/10590
           NODE_OPTIONS: '--max-old-space-size=300'
           DOCUSAURUS_PERF_LOGGER: 'true'
-      - name: Docusaurus site CSS order
+      - name: Kumodocs site CSS order
         run: pnpm --filter website test:css-order
 
       - name: TypeCheck website

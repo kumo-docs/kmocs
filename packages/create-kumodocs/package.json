@@ -1,7 +1,7 @@
 {
   "name": "create-kumodocs",
   "version": "0.6.3",
-  "description": "Create Docusaurus apps easily.",
+  "description": "Create Kumodocs apps easily.",
   "type": "module",
   "repository": {
     "type": "git",

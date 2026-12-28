@@ -20,12 +20,12 @@ import type {Props as IdealImageProps} from '@theme/IdealImage';
  * - `title` is the project's name (no need for the "Docs" suffix)
  * - A short (≤120 characters) description of the project
  * - Use relevant tags to categorize the site (read the tag descriptions on the
- *   https://docusaurus.io/showcase page and some further clarifications below)
- * - Add a local image preview (decent screenshot of the Docusaurus site)
+ *   https://kumodocs.io/showcase page and some further clarifications below)
+ * - Add a local image preview (decent screenshot of the Kumodocs site)
  * - The image MUST be added to the GitHub repository, and use `require("img")`
  * - The image has to have minimum width 640 and an aspect of no wider than 2:1
  * - If a website is open-source, add a source link. The link should open
- *   to a directory containing the `docusaurus.config.js` file
+ *   to a directory containing the `kumodocs.config.js` file
  * - Resize images: node admin/scripts/resizeImage.js
  * - Run optimizt manually (see resize image script comment)
  * - Open a PR and check for reported CI errors
@@ -157,7 +157,7 @@ const Users: User[] = [
   },
   {
     title: 'Blogasaurus',
-    description: 'A blog written using Docusaurus.',
+    description: 'A blog written using Kumodocs.',
     preview: require('./showcase/blogasaurus.png'),
     website: 'https://blog.palashsh.me/',
     source: 'https://github.com/BattleOfPlassey/blogasaurus',
@@ -276,7 +276,7 @@ const Users: User[] = [
     preview: require('./showcase/create-react-app.png'),
     website: 'https://facebook.github.io/create-react-app/',
     source:
-      'https://github.com/facebook/create-react-app/tree/main/docusaurus/website',
+      'https://github.com/facebook/create-react-app/tree/main/kumodocs/website',
     tags: ['opensource', 'meta'],
   },
   {
@@ -553,7 +553,7 @@ const Users: User[] = [
   {
     title: 'Full Stack Chronicles',
     description:
-      'A blog only Docusaurus site showcasing cloud, data and full stack design patterns and tutorials',
+      'A blog only Kumodocs site showcasing cloud, data and full stack design patterns and tutorials',
     preview: require('./showcase/fullstackchronicles.png'),
     website: 'https://fullstackchronicles.io/',
     source: 'https://github.com/stackql/fullstackchronicles.io',
@@ -946,7 +946,7 @@ const Users: User[] = [
       'An educational site for monitoring and troubleshooting systems',
     preview: require('./showcase/netdata.png'),
     website: 'https://learn.netdata.cloud',
-    source: 'https://github.com/netdata/netdata-learn-docusaurus',
+    source: 'https://github.com/netdata/netdata-learn-kumodocs',
     tags: ['opensource', 'product', 'large'],
   },
   {
@@ -1564,7 +1564,7 @@ const Users: User[] = [
   {
     title: 'SQL Frames',
     description: 'DataFrames meet SQL, in the browser',
-    preview: require('./showcase/sqlframes_docusaurus.png'),
+    preview: require('./showcase/sqlframes_kumodocs.png'),
     website: 'https://sqlframes.com/',
     source: null,
     tags: ['product'],
@@ -2110,7 +2110,7 @@ const Users: User[] = [
     description: 'A declarative open-source language-based platform for information systems development',
     preview: null,
     website: 'https://docs.lsfusion.org/',
-    source: 'https://github.com/lsfusion/docusaurus',
+    source: 'https://github.com/lsfusion/kumodocs',
     tags: ['opensource','i18n','versioning'],
   },
   {
@@ -2222,7 +2222,7 @@ const Users: User[] = [
     description: 'Appcircle is an easy-to-setup mobile CI/CD platform.',
     preview: null,
     website: 'https://docs.appcircle.io/',
-    source: 'https://github.com/appcircleio/appcircle-docusaurus/tree/master/',
+    source: 'https://github.com/appcircleio/appcircle-kumodocs/tree/master/',
     tags: ['opensource','product'],
   },
   {
@@ -2404,7 +2404,7 @@ export const Tags: {[type in TagType]: Tag} = {
     label: translate({message: 'Favorite'}),
     description: translate({
       message:
-        'Our favorite Docusaurus sites that you must absolutely check out!',
+        'Our favorite Kumodocs sites that you must absolutely check out!',
       id: 'showcase.tag.favorite.description',
     }),
     color: '#e9669e',
@@ -2413,7 +2413,7 @@ export const Tags: {[type in TagType]: Tag} = {
   opensource: {
     label: translate({message: 'Open-Source'}),
     description: translate({
-      message: 'Open-Source Docusaurus sites can be useful for inspiration!',
+      message: 'Open-Source Kumodocs sites can be useful for inspiration!',
       id: 'showcase.tag.opensource.description',
     }),
     color: '#39ca30',
@@ -2422,7 +2422,7 @@ export const Tags: {[type in TagType]: Tag} = {
   product: {
     label: translate({message: 'Product'}),
     description: translate({
-      message: 'Docusaurus sites associated to a commercial product!',
+      message: 'Kumodocs sites associated to a commercial product!',
       id: 'showcase.tag.product.description',
     }),
     color: '#dfd545',
@@ -2432,7 +2432,7 @@ export const Tags: {[type in TagType]: Tag} = {
     label: translate({message: 'Design'}),
     description: translate({
       message:
-        'Beautiful Docusaurus sites, polished and standing out from the initial template!',
+        'Beautiful Kumodocs sites, polished and standing out from the initial template!',
       id: 'showcase.tag.design.description',
     }),
     color: '#a44fb7',
@@ -2442,7 +2442,7 @@ export const Tags: {[type in TagType]: Tag} = {
     label: translate({message: 'I18n'}),
     description: translate({
       message:
-        'Translated Docusaurus sites using the internationalization support with more than 1 locale.',
+        'Translated Kumodocs sites using the internationalization support with more than 1 locale.',
       id: 'showcase.tag.i18n.description',
     }),
     color: '#127f82',
@@ -2452,7 +2452,7 @@ export const Tags: {[type in TagType]: Tag} = {
     label: translate({message: 'Versioning'}),
     description: translate({
       message:
-        'Docusaurus sites using the versioning feature of the docs plugin to manage multiple versions.',
+        'Kumodocs sites using the versioning feature of the docs plugin to manage multiple versions.',
       id: 'showcase.tag.versioning.description',
     }),
     color: '#fe6829',
@@ -2462,7 +2462,7 @@ export const Tags: {[type in TagType]: Tag} = {
     label: translate({message: 'Large'}),
     description: translate({
       message:
-        'Very large Docusaurus sites, including many more pages than the average!',
+        'Very large Kumodocs sites, including many more pages than the average!',
       id: 'showcase.tag.large.description',
     }),
     color: '#8c2f00',
@@ -2471,7 +2471,7 @@ export const Tags: {[type in TagType]: Tag} = {
   meta: {
     label: translate({message: 'Meta'}),
     description: translate({
-      message: 'Docusaurus sites of Meta (formerly Facebook) projects',
+      message: 'Kumodocs sites of Meta (formerly Facebook) projects',
       id: 'showcase.tag.meta.description',
     }),
     color: '#4267b2', // Facebook blue
@@ -2481,7 +2481,7 @@ export const Tags: {[type in TagType]: Tag} = {
     label: translate({message: 'Personal'}),
     description: translate({
       message:
-        'Personal websites, blogs and digital gardens built with Docusaurus',
+        'Personal websites, blogs and digital gardens built with Kumodocs',
       id: 'showcase.tag.personal.description',
     }),
     color: '#14cfc3',
@@ -2491,7 +2491,7 @@ export const Tags: {[type in TagType]: Tag} = {
     label: translate({message: 'RTL Direction'}),
     description: translate({
       message:
-        'Docusaurus sites using the right-to-left reading direction support.',
+        'Kumodocs sites using the right-to-left reading direction support.',
       id: 'showcase.tag.rtl.description',
     }),
     color: '#ffcfc3',

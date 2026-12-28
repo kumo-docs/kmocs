@@ -1,0 +1,5 @@
+# `@kumodocs/fs`
+
+File system utilities for Kumodocs packages.
+
+This package is mostly designed for internal usage and is undocumented. Its APIs should remain mostly retro-compatible within a major version.

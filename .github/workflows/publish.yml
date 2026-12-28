@@ -46,7 +46,7 @@ jobs:
   canary:
     name: Publish Canary release
     if: |
-      github.repository == 'meta/docusaurus' &&
+      github.repository == 'meta/kumodocs' &&
       github.ref == 'refs/heads/main' &&
       (github.event_name != 'workflow_dispatch' || github.event.inputs.npm_tag == 'canary')
     runs-on: ubuntu-latest
@@ -95,7 +95,7 @@ jobs:
   release:
     name: Publish NPM release
     if: |
-      github.repository == 'meta/docusaurus' &&
+      github.repository == 'meta/kumodocs' &&
       github.event_name == 'workflow_dispatch' && github.event.inputs.npm_tag != 'canary'
     runs-on: ubuntu-latest
     permissions:
@@ -121,7 +121,7 @@ jobs:
           cache: false
       - name: Prepare git
         run: |
-          git config --global user.name "Docusaurus"
+          git config --global user.name "Kumodocs"
           git config --global user.email "github@kumodocs.io"
 
       # Inputs are passed through env vars to prevent shell injection

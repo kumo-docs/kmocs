@@ -7,7 +7,7 @@
 
 import stylelint, {type Rule} from 'stylelint';
 
-const ruleName = 'docusaurus/copyright-header';
+const ruleName = 'kumodocs/copyright-header';
 const messages = stylelint.utils.ruleMessages(ruleName, {
   rejected: 'Missing copyright in the header comment',
 });

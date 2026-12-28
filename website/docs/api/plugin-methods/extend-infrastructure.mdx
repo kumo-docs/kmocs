@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Extending infrastructure
 
-Docusaurus has some infrastructure like hot reloading, CLI, and swizzling, that can be extended by external plugins.
+Kumodocs has some infrastructure like hot reloading, CLI, and swizzling, that can be extended by external plugins.
 
 ## `getPathsToWatch()` {/* #getPathsToWatch */}
 
@@ -14,12 +14,12 @@ Use this for files that are consumed server-side, because theme files are automa
 
 Example:
 
-```js title="docusaurus-plugin/src/index.js"
+```js title="kumodocs-plugin/src/index.js"
 import path from 'path';
 
 export default function (context, options) {
   return {
-    name: 'docusaurus-plugin',
+    name: 'kumodocs-plugin',
     // highlight-start
     getPathsToWatch() {
       const contentPath = path.resolve(context.siteDir, options.path);
@@ -32,14 +32,14 @@ export default function (context, options) {
 
 ## `extendCli(cli)` {/* #extendCli */}
 
-Register an extra command to enhance the CLI of Docusaurus. `cli` is a [Commander 15 `Command`](https://github.com/tj/commander.js/tree/v15.0.0) object.
+Register an extra command to enhance the CLI of Kumodocs. `cli` is a [Commander 15 `Command`](https://github.com/tj/commander.js/tree/v15.0.0) object.
 
 Example:
 
-```js title="docusaurus-plugin/src/index.js"
+```js title="kumodocs-plugin/src/index.js"
 export default function (context, options) {
   return {
-    name: 'docusaurus-plugin',
+    name: 'kumodocs-plugin',
     // highlight-start
     extendCli(cli) {
       cli
@@ -79,7 +79,7 @@ Similar to `getThemePath()`, it should return the path to the directory where th
 
 :::tip
 
-For TypeScript theme authors: you are strongly advised to make your compiled output as human-readable as possible. Only strip type annotations and don't transpile any syntaxes, because Docusaurus transpiles them based on the targeted browser versions.
+For TypeScript theme authors: you are strongly advised to make your compiled output as human-readable as possible. Only strip type annotations and don't transpile any syntaxes, because Kumodocs transpiles them based on the targeted browser versions.
 
 You should also format these files with Prettier. Remember—JS files can and will be directly consumed by your users.
 
@@ -127,7 +127,7 @@ type SwizzleConfig = {
 
 - `componentName`: the name of the theme component, relative to the theme path, such as `Footer` or `Admonition/Icon`.
 - `actions`: the safety status of each swizzle action. Actions not provided are `unsafe`.
-- `description`: a description of the component, displayed by `docusaurus swizzle --list`.
+- `description`: a description of the component, displayed by `kumodocs swizzle --list`.
 
 Components not listed are `unsafe` to eject and to wrap.
 

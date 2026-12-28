@@ -44,7 +44,7 @@ function isBlacklisted(pathname: string) {
     // Flaky because of screenshots being taken dynamically
     '/showcase',
     // Long blog post with many image carousels, often timeouts
-    '/blog/2022/08/01/announcing-docusaurus-2.0',
+    '/blog/2022/08/01/announcing-kumodocs-2.0',
 
     // DOGFOOD TESTS
     // React key errors:
@@ -57,7 +57,7 @@ function isBlacklisted(pathname: string) {
     '/tests/blog/archive',
     '/tests/pages/code-block-tests',
     '/tests/pages/embeds',
-    // Cause weird docusaurus serve errors:
+    // Cause weird kumodocs serve errors:
     '/tests/docs/tests/ascii/%C3%A6%C3%B8%C3%A5',
     '/tests/docs/tests/ascii/folder/%C3%A6%C3%B8%C3%A5',
   ];
@@ -121,12 +121,12 @@ function pathnameToArgosName(pathname: string): string {
 }
 
 // See https://github.com/kumo-docs/kumodocs/pull/9256
-// Docusaurus adds a <html data-has-hydrated="true">
-function waitForDocusaurusHydration() {
+// Kumodocs adds a <html data-has-hydrated="true">
+function waitForKumodocsHydration() {
   return document.documentElement.dataset.hasHydrated === 'true';
 }
 
-// Ensure that Docusaurus site pages do not emit unexpected errors/warnings
+// Ensure that Kumodocs site pages do not emit unexpected errors/warnings
 // See https://github.com/microsoft/playwright/issues/27277
 // TODO this shouldn't be the responsibility of Argos tests to do this
 //  but this is convenient to do this here for now
@@ -154,7 +154,7 @@ function throwOnConsole(page: Page) {
     if (ignoreMessages.some((msg) => message.text().includes(msg))) {
       return;
     }
-    throw new Error(`Docusaurus site page unexpectedly logged something to the browser console
+    throw new Error(`Kumodocs site page unexpectedly logged something to the browser console
 Type=${message.type()}
 Text=${message.text()}
 Location=${message.location().url}`);
@@ -166,7 +166,7 @@ function createPathnameTest(pathname: string) {
     throwOnConsole(page);
     const url = siteUrl + pathname;
     await page.goto(url);
-    await page.waitForFunction(waitForDocusaurusHydration);
+    await page.waitForFunction(waitForKumodocsHydration);
     await page.addStyleTag({content: stylesheet});
     // await expect(page).toHaveScreenshot({ fullPage: true, ...options });
     await argosScreenshot(page, pathnameToArgosName(pathname), {
@@ -179,7 +179,7 @@ function createPathnameTest(pathname: string) {
 // See https://playwright.dev/docs/test-parallel
 test.describe.configure({mode: 'parallel'});
 
-test.describe('Docusaurus site screenshots', () => {
+test.describe('Kumodocs site screenshots', () => {
   const pathnames = getPathnames();
   pathnames.forEach(createPathnameTest);
 });

@@ -1,0 +1,73 @@
+{
+  "name": "@kumodocs/plugin-content-docs",
+  "version": "0.6.3",
+  "description": "Docs plugin for Kumodocs.",
+  "main": "lib/index.js",
+  "sideEffects": false,
+  "exports": {
+    "./lib/*": "./lib/*",
+    "./src/*": "./src/*",
+    "./client": {
+      "type": "./lib/client/index.d.ts",
+      "default": "./lib/client/index.js"
+    },
+    "./server": {
+      "type": "./lib/server-export.d.ts",
+      "default": "./lib/server-export.js"
+    },
+    ".": {
+      "types": "./src/plugin-content-docs.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "types": "src/plugin-content-docs.d.ts",
+  "scripts": {
+    "build": "tsc --build",
+    "watch": "tsc --build --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-plugin-content-docs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/glob": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/mdx-loader": "workspace:*",
+    "@kumodocs/module-type-aliases": "workspace:*",
+    "@kumodocs/theme-common": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-common": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
+    "@types/react-router-config": "catalog:",
+    "combine-promises": "catalog:",
+    "js-yaml": "catalog:",
+    "lodash": "catalog:",
+    "schema-dts": "catalog:",
+    "tslib": "catalog:",
+    "utility-types": "catalog:",
+    "webpack": "catalog:"
+  },
+  "devDependencies": {
+    "@total-typescript/shoehorn": "catalog:dev",
+    "@types/picomatch": "catalog:dev",
+    "@types/react-router-dom": "catalog:",
+    "commander": "catalog:",
+    "picomatch": "catalog:",
+    "react-router-dom": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

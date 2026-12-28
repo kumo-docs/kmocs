@@ -1,4 +1,4 @@
-# Docusaurus 2 Website
+# Kumodocs 2 Website
 
 ## Installation
 

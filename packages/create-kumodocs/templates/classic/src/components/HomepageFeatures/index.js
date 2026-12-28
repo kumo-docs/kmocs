@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import Heading from '@theme/Heading';
-import MountainSvg from '@site/static/img/undraw_docusaurus_mountain.svg';
-import TreeSvg from '@site/static/img/undraw_docusaurus_tree.svg';
-import ReactSvg from '@site/static/img/undraw_docusaurus_react.svg';
+import MountainSvg from '@site/static/img/undraw_kumodocs_mountain.svg';
+import TreeSvg from '@site/static/img/undraw_kumodocs_tree.svg';
+import ReactSvg from '@site/static/img/undraw_kumodocs_react.svg';
 import styles from './styles.module.css';
 
 const FeatureList = [
@@ -11,8 +11,8 @@ const FeatureList = [
     Svg: MountainSvg,
     description: (
       <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
+        Kumodocs was designed from the ground up to be easily installed and used
+        to get your website up and running quickly.
       </>
     ),
   },
@@ -21,7 +21,7 @@ const FeatureList = [
     Svg: TreeSvg,
     description: (
       <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
+        Kumodocs lets you focus on your docs, and we&apos;ll do the chores. Go
         ahead and move your docs into the <code>docs</code> directory.
       </>
     ),
@@ -31,7 +31,7 @@ const FeatureList = [
     Svg: ReactSvg,
     description: (
       <>
-        Extend or customize your website layout by reusing React. Docusaurus can
+        Extend or customize your website layout by reusing React. Kumodocs can
         be extended while reusing the same header and footer.
       </>
     ),

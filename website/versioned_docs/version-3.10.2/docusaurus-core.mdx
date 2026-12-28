@@ -2,9 +2,9 @@
 sidebar_label: Client API
 ---
 
-# Docusaurus Client API
+# Kumodocs Client API
 
-Docusaurus provides some APIs on the clients that can be helpful to you when building your site.
+Kumodocs provides some APIs on the clients that can be helpful to you when building your site.
 
 ## Components {/* #components */}
 
@@ -43,7 +43,7 @@ To see it in action, click here: <ErrorBoundaryTestButton/>
 
 :::info
 
-Docusaurus uses this component to catch errors within the theme's layout, and also within the entire app.
+Kumodocs uses this component to catch errors within the theme's layout, and also within the entire app.
 
 :::
 
@@ -120,7 +120,7 @@ Outputs:
 
 This component enables linking to internal pages as well as a powerful performance feature called preloading. Preloading is used to prefetch resources so that the resources are fetched by the time the user navigates with this component. We use an `IntersectionObserver` to fetch a low-priority request when the `<Link>` is in the viewport and then use an `onMouseOver` event to trigger a high-priority request when it is likely that a user will navigate to the requested resource.
 
-The component is a wrapper around react-router’s `<Link>` component that adds useful enhancements specific to Docusaurus. All props are passed through to react-router’s `<Link>` component.
+The component is a wrapper around react-router’s `<Link>` component that adds useful enhancements specific to Kumodocs. All props are passed through to react-router’s `<Link>` component.
 
 External links also work, and automatically have these props: `target="_blank" rel="noopener noreferrer"`.
 
@@ -137,7 +137,7 @@ const Page = () => (
     </p>
     <p>
       {/* highlight-next-line */}
-      Follow me on <Link to="https://x.com/docusaurus">X</Link>!
+      Follow me on <Link to="https://x.com/kumodocs">X</Link>!
     </p>
   </div>
 );
@@ -153,7 +153,7 @@ The target location to navigate to. Example: `/docs/introduction`.
 
 :::tip
 
-Prefer this component to vanilla `<a>` tags because Docusaurus does a lot of optimizations (e.g. broken path detection, prefetching, applying base URL...) if you use `<Link>`.
+Prefer this component to vanilla `<a>` tags because Kumodocs does a lot of optimizations (e.g. broken path detection, prefetching, applying base URL...) if you use `<Link>`.
 
 :::
 
@@ -257,7 +257,7 @@ export default function VisitMyWebsiteMessage() {
       values={{
         firstName: 'Sébastien',
         website: (
-          <Link to="https://docusaurus.io" className="my-website-class">
+          <Link to="https://kumodocs.io" className="my-website-class">
             website
           </Link>
         ),
@@ -273,7 +273,7 @@ export default function VisitMyWebsiteMessage() {
 
 When [localizing your site](./i18n/i18n-introduction.mdx), the `<Translate/>` component will allow providing **translation support to React components**, such as your homepage. The `<Translate>` component supports [interpolation](#interpolate).
 
-The translation strings will statically extracted from your code with the [`docusaurus write-translations`](./cli.mdx#docusaurus-write-translations-sitedir) CLI and a `code.json` translation file will be created in `website/i18n/[locale]`.
+The translation strings will statically extracted from your code with the [`kumodocs write-translations`](./cli.mdx#kumodocs-write-translations-sitedir) CLI and a `code.json` translation file will be created in `website/i18n/[locale]`.
 
 :::note
 
@@ -326,7 +326,7 @@ export default function Home() {
 
 :::note
 
-You can even omit the children prop and specify a translation string in your `code.json` file manually after running the `docusaurus write-translations` CLI command.
+You can even omit the children prop and specify a translation string in your `code.json` file manually after running the `kumodocs write-translations` CLI command.
 
 ```jsx
 <Translate id="homepage.title" />
@@ -336,15 +336,15 @@ You can even omit the children prop and specify a translation string in your `co
 
 :::info
 
-The `<Translate>` component supports interpolation. You can also implement [string pluralization](https://github.com/facebook/docusaurus/pull/i18n/i18n-tutorial.mdx#pluralization) through some custom code and the [`translate` imperative API](#translate-imperative).
+The `<Translate>` component supports interpolation. You can also implement [string pluralization](https://github.com/facebook/kumodocs/pull/i18n/i18n-tutorial.mdx#pluralization) through some custom code and the [`translate` imperative API](#translate-imperative).
 
 :::
 
 ## Hooks {/* #hooks */}
 
-### `useDocusaurusContext` {/* #useDocusaurusContext */}
+### `useKumodocsContext` {/* #useKumodocsContext */}
 
-React hook to access Docusaurus Context. The context contains the `siteConfig` object from [docusaurus.config.js](api/docusaurus.config.js.mdx) and some additional site metadata.
+React hook to access Kumodocs Context. The context contains the `siteConfig` object from [kumodocs.config.js](api/kumodocs.config.js.mdx) and some additional site metadata.
 
 ```ts
 type PluginVersionInformation =
@@ -354,7 +354,7 @@ type PluginVersionInformation =
   | {readonly type: 'synthetic'};
 
 type SiteMetadata = {
-  readonly docusaurusVersion: string;
+  readonly kumodocsVersion: string;
   readonly siteVersion?: string;
   readonly pluginVersions: Record<string, PluginVersionInformation>;
 };
@@ -371,8 +371,8 @@ type I18n = {
   localeConfigs: Record<string, I18nLocaleConfig>;
 };
 
-type DocusaurusContext = {
-  siteConfig: DocusaurusConfig;
+type KumodocsContext = {
+  siteConfig: KumodocsConfig;
   siteMetadata: SiteMetadata;
   globalData: Record<string, unknown>;
   i18n: I18n;
@@ -384,17 +384,17 @@ Usage example:
 
 ```jsx
 import React from 'react';
-import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import useKumodocsContext from '@kumodocs/useKumodocsContext';
 
 const MyComponent = () => {
   // highlight-next-line
-  const {siteConfig, siteMetadata} = useDocusaurusContext();
+  const {siteConfig, siteMetadata} = useKumodocsContext();
   return (
     <div>
       {/* highlight-start */}
       <h1>{siteConfig.title}</h1>
       <div>{siteMetadata.siteVersion}</div>
-      <div>{siteMetadata.docusaurusVersion}</div>
+      <div>{siteMetadata.kumodocsVersion}</div>
       {/* highlight-end */}
     </div>
   );
@@ -505,7 +505,7 @@ const Component = () => {
 
 ### `useGlobalData` {/* #useGlobalData */}
 
-React hook to access Docusaurus global data created by all the plugins.
+React hook to access Kumodocs global data created by all the plugins.
 
 Global data is namespaced by plugin name then by plugin ID.
 
@@ -543,7 +543,7 @@ const MyComponent = () => {
 
 :::tip
 
-Inspect your site's global data at `.docusaurus/globalData.json`
+Inspect your site's global data at `.kumodocs/globalData.json`
 
 :::
 
@@ -607,11 +607,11 @@ const MyComponent = () => {
 
 ### `useBrokenLinks` {/* #useBrokenLinks */}
 
-React hook to access the Docusaurus broken link checker APIs, exposing a way for a Docusaurus pages to report and collect their links and anchors.
+React hook to access the Kumodocs broken link checker APIs, exposing a way for a Kumodocs pages to report and collect their links and anchors.
 
 :::warning
 
-This is an **advanced** API that **most Docusaurus users don't need to use directly**.
+This is an **advanced** API that **most Kumodocs users don't need to use directly**.
 
 It is already **built-in** in existing high-level components:
 
@@ -708,7 +708,7 @@ export default function Home() {
       // highlight-next-line
       title={translate({message: 'My page meta title'})}>
       <img
-        src={'https://docusaurus.io/logo.png'}
+        src={'https://kumodocs.io/logo.png'}
         aria-label={
           // highlight-start
           translate(
@@ -718,7 +718,7 @@ export default function Home() {
               id: 'homepage.logo.ariaLabel',
               description: 'The home page logo aria label',
             },
-            {siteName: 'Docusaurus'},
+            {siteName: 'Kumodocs'},
           )
           // highlight-end
         }

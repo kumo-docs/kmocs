@@ -17,17 +17,17 @@ package-lock.json
 yarn-error.log
 website/build
 coverage
-.docusaurus
+.kumodocs
 test-website
 test-website-in-workspace
 
 packages/create-kumodocs/lib/
 packages/lqip-loader/lib/
-packages/docusaurus/lib/
-packages/docusaurus-*/lib/*
+packages/kumodocs/lib/
+packages/kumodocs-*/lib/*
 packages/eslint-plugin/lib/
 packages/stylelint-copyright/lib/
-packages/docusaurus-infima/dist/
+packages/kumodocs-infima/dist/
 
 website/changelog
 

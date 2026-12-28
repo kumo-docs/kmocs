@@ -1,0 +1,42 @@
+{
+  "name": "@kumodocs/utils",
+  "version": "0.6.3",
+  "description": "Node utility functions for Kumodocs packages.",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-utils"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@11ty/gray-matter": "catalog:",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "github-slugger": "catalog:",
+    "jiti": "catalog:",
+    "js-yaml": "catalog:",
+    "lodash": "catalog:",
+    "p-queue": "catalog:",
+    "resolve-pathname": "catalog:",
+    "tinyexec": "catalog:",
+    "tslib": "catalog:",
+    "webpack": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  },
+  "devDependencies": {
+    "@types/react-dom": "catalog:",
+    "dedent": "catalog:dev"
+  }
+}

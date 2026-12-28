@@ -13,7 +13,7 @@ import styles from './styles.module.css';
 
 function XLink() {
   return (
-    <Link href="https://x.com/docusaurus" className={styles.x}>
+    <Link href="https://x.com/kumodocs" className={styles.x}>
       <b>X</b>
       <svg
         style={{

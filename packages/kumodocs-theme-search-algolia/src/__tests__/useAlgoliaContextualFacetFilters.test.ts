@@ -1,0 +1,42 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+// @vitest-environment jsdom
+import {describe, expect, it, vi} from 'vitest';
+import {renderHook} from '@testing-library/react';
+import {useAlgoliaContextualFacetFilters} from '../client/useAlgoliaContextualFacetFilters';
+
+vi.mock('@kumodocs/useKumodocsContext', () => ({
+  default: () => ({i18n: {currentLocale: 'en'}}),
+}));
+
+const docsTags = ['docs-default-current'];
+
+vi.mock('@kumodocs/plugin-content-docs/client', () => ({
+  useDocsContextualSearchTags: () => docsTags,
+}));
+
+describe('useAlgoliaContextualFacetFilters', () => {
+  it('returns the language and search tags filters', () => {
+    const {result} = renderHook(() => useAlgoliaContextualFacetFilters());
+
+    expect(result.current).toEqual([
+      'language:en',
+      ['kumodocs_tag:default', 'kumodocs_tag:docs-default-current'],
+    ]);
+  });
+
+  it('returns the same filters on each render', () => {
+    const {result, rerender} = renderHook(() =>
+      useAlgoliaContextualFacetFilters(),
+    );
+    const firstRenderFilters = result.current;
+
+    rerender();
+
+    expect(result.current).toBe(firstRenderFilters);
+  });
+});

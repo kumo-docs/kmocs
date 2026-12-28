@@ -104,7 +104,7 @@ export default function ColorGenerator(): ReactNode {
               ),
             }}>
             {
-              "Aim for at least {wcagLink} for the primary color to ensure readability. Use the Docusaurus website itself to preview how your color palette would look like. You can use alternative palettes in dark mode because one color doesn't usually work in both light and dark mode."
+              "Aim for at least {wcagLink} for the primary color to ensure readability. Use the Kumodocs website itself to preview how your color palette would look like. You can use alternative palettes in dark mode because one color doesn't usually work in both light and dark mode."
             }
           </Translate>
         </p>

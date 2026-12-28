@@ -31,7 +31,7 @@ If you don't use **[Joi](https://www.npmjs.com/package/joi)** for validation you
 ```js title="my-plugin/src/index.js"
 export default function myPlugin(context, options) {
   return {
-    name: 'docusaurus-plugin',
+    name: 'kumodocs-plugin',
     // rest of methods
   };
 }
@@ -50,7 +50,7 @@ Return validated and normalized configuration for the theme.
 
 ### `themeConfig` {/* #themeConfig */}
 
-`validateThemeConfig` is called with `themeConfig` provided in `docusaurus.config.js` for validation and normalization.
+`validateThemeConfig` is called with `themeConfig` provided in `kumodocs.config.js` for validation and normalization.
 
 ### `validate` {/* #validate-1 */}
 
@@ -69,7 +69,7 @@ If you don't use **[Joi](https://www.npmjs.com/package/joi)** for validation you
 ```js title="my-theme/src/index.js"
 export default function myPlugin(context, options) {
   return {
-    name: 'docusaurus-plugin',
+    name: 'kumodocs-plugin',
     // rest of methods
   };
 }

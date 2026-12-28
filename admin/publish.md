@@ -1,6 +1,6 @@
 # Publishing Instructions
 
-These instructions have been updated on April 2026, after the [adoption of npm Trusted Publishing](https://docusaurus.io/blog/releases/3.10#trusted-publishing) in v3.10 ([PR](https://github.com/kumo-docs/kumodocs/pull/11819)).
+These instructions have been updated on April 2026, after the [adoption of npm Trusted Publishing](https://kumodocs.io/blog/releases/3.10#trusted-publishing) in v3.10 ([PR](https://github.com/kumo-docs/kumodocs/pull/11819)).
 
 This guide is designed to be a very concise overview. Read the [publish-legacy.md](./publish-legacy.md) guide for more details, many steps remain the same, and it provides more details.
 
@@ -13,7 +13,7 @@ For simplicity, usually don't maintain multiple major-version release lines in p
 - new features and breaking changes are always merged on main
 - we only merge breaking changes once we are ready to release the next major version
 
-However, we might occasionally have to backport critical bug and security fixes to a branch that could be cut on-demand. For major versions we usually create a `docusaurus-vX` branch once we have started merging breaking changes for the upcoming major version.
+However, we might occasionally have to backport critical bug and security fixes to a branch that could be cut on-demand. For major versions we usually create a `kumodocs-vX` branch once we have started merging breaking changes for the upcoming major version.
 
 ---
 
@@ -35,7 +35,7 @@ However, we need a release branch to cut the new docs version, publish a release
 
 5. Write a release blog post, inspired by former release posts.
 
-6. Create the docs version: `pnpm --filter website docusaurus docs:version 3.11.0`
+6. Create the docs version: `pnpm --filter website kumodocs docs:version 3.11.0`
 
 7. Make sure there's no Crowdin translation problem. Run this:
 
@@ -70,25 +70,25 @@ If you haven't merged any feature or breaking change on `main`, you can just fol
 
 ### Maintenance patch
 
-If you already merged features or breaking changes on `main`, you can't release a patch from `main` anymore and need to create a dedicated branch. We usually have protected `docusaurus-v<number>` maintenance branches for that reason (v3 is an exception, named `docusaurus-v3-maintenance` because `docusaurus-v3` was a mistake and I can't reset it).
+If you already merged features or breaking changes on `main`, you can't release a patch from `main` anymore and need to create a dedicated branch. We usually have protected `kumodocs-v<number>` maintenance branches for that reason (v3 is an exception, named `kumodocs-v3-maintenance` because `kumodocs-v3` was a mistake and I can't reset it).
 
 #### Feature merged on `main`
 
 If you want to release a fix for v3 while a feature has already been merged on `main`, you have 2 choices:
 
 - The fix waits for the next minor version
-- The fix is critical/urgent: you can update the `docusaurus-v<number>` branch, merge or backport the fix on this branch, and release from there
+- The fix is critical/urgent: you can update the `kumodocs-v<number>` branch, merge or backport the fix on this branch, and release from there
 
 #### Breaking change merged on `main`
 
-If a breaking change has already been merged on `main`, this means `main` is for the upcoming major version. If a patch is critical/urgent, you'll also want fix and/or backport it to the appropriate `docusaurus-v<number>` branch.
+If a breaking change has already been merged on `main`, this means `main` is for the upcoming major version. If a patch is critical/urgent, you'll also want fix and/or backport it to the appropriate `kumodocs-v<number>` branch.
 
 #### How to backport a commit from `main`
 
-Cut a branch from `docusaurus-v<number>` and cherry pick commits to it, then open a PR and merge it.
+Cut a branch from `kumodocs-v<number>` and cherry pick commits to it, then open a PR and merge it.
 
 ```bash
-git co docusaurus-v3-maintenance
+git co kumodocs-v3-maintenance
 git pull
 git co -b slorber/v3.10.1-backports
 git cherry-pick <commit1>
@@ -101,21 +101,21 @@ git push
 
 If you want to release `3.10.1` while `main` is already for `4.0.0`
 
-0. Make sure `docusaurus-v3-maintenance` is up to date. If not, upgrade it from the latest v3 release. The branch is protected so you need to use PRs.
+0. Make sure `kumodocs-v3-maintenance` is up to date. If not, upgrade it from the latest v3 release. The branch is protected so you need to use PRs.
 
-1. Backport/merge all the fixes for the patch release to `docusaurus-v3-maintenance` (using a PR, [example](https://github.com/kumo-docs/kumodocs/pull/11982))
+1. Backport/merge all the fixes for the patch release to `kumodocs-v3-maintenance` (using a PR, [example](https://github.com/kumo-docs/kumodocs/pull/11982))
 
 2. Create a release branch from **main**: `git co main && git pull && git co -b slorber/release-v3.10.1`
 
 3. Rename the docs version from `3.10.0` to `3.10.1`
 
-4. Create the `3.10.1` changelog entry: `pnpm changelog --from v3.10.0 --to docusaurus-v3-maintenance`
+4. Create the `3.10.1` changelog entry: `pnpm changelog --from v3.10.0 --to kumodocs-v3-maintenance`
 
 5. Create a release PR that targets `main` ([example](https://github.com/kumo-docs/kumodocs/pull/11983))
 
 6. Go to the [Publish workflow](https://github.com/kumo-docs/kumodocs/actions/workflows/publish.yml) and click the "Run workflow" button. Fill in the form with:
 
-- From branch: `docusaurus-v3-maintenance` - ⚠️ Do not use `main`!
+- From branch: `kumodocs-v3-maintenance` - ⚠️ Do not use `main`!
 - NPM version: `3.10.1`
 - NPM Dist tag: `latest` or `v3-stable` - ⚠️ Do not use `latest` if `4.0.0` is already out, use `v3-stable`
 
@@ -139,7 +139,7 @@ git push
 
 Open the PR, then merge it.
 
-Make sure the [Docusaurus Playground](https://docusaurus.new) sandboxes keeps working.
+Make sure the [Kumodocs Playground](https://kumodocs.new) sandboxes keeps working.
 
 ### Publish the GitHub release
 
@@ -156,10 +156,10 @@ Post about the new release on:
 
 - X - [example](https://x.com/sebastienlorber/status/2041532494076371044)
 - Bluesky - [example](https://bsky.app/profile/did:plc:hxmev3uady7j4litwnr5fzbg/post/3miw5wx5kck2t)
-- LinkedIn - [example](https://www.linkedin.com/posts/sebastienlorber_docusaurus-310-is-out-a-milestone-release-share-7447314350014517248-u2LR?utm_source=share&utm_medium=member_desktop&rcm=ACoAAASnHqkBaWvOyS4Hb4oFczVnrE8AA7RA6pU)
+- LinkedIn - [example](https://www.linkedin.com/posts/sebastienlorber_kumodocs-310-is-out-a-milestone-release-share-7447314350014517248-u2LR?utm_source=share&utm_medium=member_desktop&rcm=ACoAAASnHqkBaWvOyS4Hb4oFczVnrE8AA7RA6pU)
 - Discord #announcements channel - [example](https://discord.com/channels/398180168688074762/867060988717301780/1491091672250191963)
 
-It's not always easy to get access to an official [@kumodocs](https://x.com/docusaurus) account, but marketing is important, so at least publish something under your own name/account.
+It's not always easy to get access to an official [@kumodocs](https://x.com/kumodocs) account, but marketing is important, so at least publish something under your own name/account.
 
 ---
 
@@ -178,7 +178,7 @@ The [Publish workflow](https://github.com/kumo-docs/kumodocs/actions/workflows/p
   "repository": {
     "type": "git",
     "url": "https://github.com/kumo-docs/kumodocs.git",
-    "directory": "packages/docusaurus-new-package"
+    "directory": "packages/kumodocs-new-package"
   },
   "publishConfig": {
     "access": "public"
@@ -191,7 +191,7 @@ The [Publish workflow](https://github.com/kumo-docs/kumodocs/actions/workflows/p
 3. Configure the trusted publisher:
 
 ```bash
-npm trust github @kumodocs/new-package --repo meta/docusaurus --file publish.yml --allow-publish --allow-stage-publish --yes
+npm trust github @kumodocs/new-package --repo meta/kumodocs --file publish.yml --allow-publish --allow-stage-publish --yes
 ```
 
 4. Check that `npm trust list @kumodocs/new-package` prints the same configuration as an existing package, like `npm trust list @kumodocs/fs`.

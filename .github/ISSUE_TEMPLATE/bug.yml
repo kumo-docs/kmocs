@@ -8,11 +8,11 @@ body:
         ## Please help us help you!
 
         Before filing your issue, ask yourself:
-        - Is this clearly a Docusaurus defect?
+        - Is this clearly a Kumodocs defect?
         - Do I have basic ideas about where it goes wrong? (For example, if there are stack traces, are they pointing to one file?)
         - Could it be because of my own mistakes?
 
-        **The GitHub issue tracker is not a support forum**. If you are not sure whether it could be your mistakes, ask in the [Discord server](https://discord.gg/docusaurus) or [GitHub discussions](https://github.com/kumo-docs/kumodocs/discussions) first. The quickest way to verify whether it's a Docusaurus defect is through a **reproduction**, starting with a fresh installation and making changes until the bug is reproduced.
+        **The GitHub issue tracker is not a support forum**. If you are not sure whether it could be your mistakes, ask in the [Discord server](https://discord.gg/kumodocs) or [GitHub discussions](https://github.com/kumo-docs/kumodocs/discussions) first. The quickest way to verify whether it's a Kumodocs defect is through a **reproduction**, starting with a fresh installation and making changes until the bug is reproduced.
 
         Make the bug obvious. Ideally, we should be able to understand it without running any code.
 
@@ -20,7 +20,7 @@ body:
         - A repro repository to inspect the code
         - An url to see the problem live (if possible)
 
-        Pro tip: create a reproducible demo of the bug with https://new.docusaurus.io.
+        Pro tip: create a reproducible demo of the bug with https://new.kumodocs.io.
 
   - type: checkboxes
     attributes:
@@ -34,11 +34,11 @@ body:
       label: Prerequisites
       description: Please check the following items before creating a issue. This way we know you've done these steps first.
       options:
-        - label: I'm using the latest version of Docusaurus.
+        - label: I'm using the latest version of Kumodocs.
           required: true
         - label: I have tried the `npm run clear` or `yarn clear` command.
         - label: I have tried `rm -rf node_modules yarn.lock package-lock.json` and re-installing packages.
-        - label: I have tried creating a repro with https://new.docusaurus.io.
+        - label: I have tried creating a repro with https://new.kumodocs.io.
         - label: I have read the console error message carefully (if applicable).
 
   - type: textarea
@@ -52,7 +52,7 @@ body:
     attributes:
       label: Reproducible demo
       description: |
-        Paste the link to an example repo, including a `docusaurus.config.js`, and exact instructions to reproduce the issue. It can either be a playground link created from https://new.docusaurus.io, or a git repository.
+        Paste the link to an example repo, including a `kumodocs.config.js`, and exact instructions to reproduce the issue. It can either be a playground link created from https://new.kumodocs.io, or a git repository.
 
         > **What happens if you skip this step?** Someone will read your bug report, and maybe will be able to help you, but it’s unlikely that it will get much attention from the team. Eventually, the issue will likely get closed in favor of issues that have reproducible demos.
 
@@ -103,7 +103,7 @@ body:
       value: |
         - Public source code:
         - Public site URL:
-        - Docusaurus version used:
+        - Kumodocs version used:
         - Environment name and version (e.g. Chrome 89, Node.js 16.4):
         - Operating system and version (e.g. Ubuntu 20.04.2 LTS):
 

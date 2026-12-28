@@ -13,9 +13,9 @@ There are two ways of adding a link to another page: through a **URL path** and 
 - [file path to another document](./installation.mdx)
 ```
 
-URL paths are unprocessed by Docusaurus, and you can see them as directly rendering to `<a href="./installation">`, i.e. it will be resolved according to the page's URL location, rather than its file-system location.
+URL paths are unprocessed by Kumodocs, and you can see them as directly rendering to `<a href="./installation">`, i.e. it will be resolved according to the page's URL location, rather than its file-system location.
 
-If you want to reference another Markdown file **included by the same plugin**, you could use the relative path of the document you want to link to. Docusaurus' Markdown loader will convert the file path to the target file's URL path (and hence remove the `.md` extension).
+If you want to reference another Markdown file **included by the same plugin**, you could use the relative path of the document you want to link to. Kumodocs' Markdown loader will convert the file path to the target file's URL path (and hence remove the `.md` extension).
 
 For example, if you are in `docs/folder/doc1.md` and you want to reference `docs/folder/doc2.md`, `docs/folder/subfolder/doc3.md`, and `docs/otherFolder/doc4.md`:
 
@@ -47,7 +47,7 @@ Using relative _file_ paths (with `.md` extensions) instead of relative _URL_ li
 - You can customize the files' slugs without having to update all the links
 - Moving files around the folders can be tracked by your editor, and some editors may automatically update file links
 - A [versioned doc](../docs/versioning.mdx) will link to another doc of the exact same version
-- Relative URL links are very likely to break if you update the [`trailingSlash` config](../../api/docusaurus.config.js.mdx#trailingSlash)
+- Relative URL links are very likely to break if you update the [`trailingSlash` config](../../api/kumodocs.config.js.mdx#trailingSlash)
 
 :::warning
 

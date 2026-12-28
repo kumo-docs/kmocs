@@ -7,7 +7,7 @@ slug: /api/plugins/@kumodocs/plugin-content-docs
 
 import APITable from '@site/src/components/APITable';
 
-Provides the [Docs](../../guides/docs/docs-introduction.mdx) functionality and is the default docs plugin for Docusaurus.
+Provides the [Docs](../../guides/docs/docs-introduction.mdx) functionality and is the default docs plugin for Kumodocs.
 
 ## Installation {/* #installation */}
 
@@ -19,7 +19,7 @@ npm install --save @kumodocs/plugin-content-docs
 
 If you use the preset `@kumodocs/preset-classic`, you don't need to install this plugin as a dependency.
 
-You can configure this plugin through the [preset options](../../using-plugins.mdx#docusauruspreset-classic).
+You can configure this plugin through the [preset options](../../using-plugins.mdx#kumodocspreset-classic).
 
 :::
 
@@ -56,8 +56,8 @@ Accepted fields:
 | `remarkPlugins` | `any[]` | `[]` | Remark plugins passed to MDX. |
 | `rehypePlugins` | `any[]` | `[]` | Rehype plugins passed to MDX. |
 | `recmaPlugins` | `any[]` | `[]` | Recma plugins passed to MDX. |
-| `beforeDefaultRemarkPlugins` | `any[]` | `[]` | Custom Remark plugins passed to MDX before the default Docusaurus Remark plugins. |
-| `beforeDefaultRehypePlugins` | `any[]` | `[]` | Custom Rehype plugins passed to MDX before the default Docusaurus Rehype plugins. |
+| `beforeDefaultRemarkPlugins` | `any[]` | `[]` | Custom Remark plugins passed to MDX before the default Kumodocs Remark plugins. |
+| `beforeDefaultRehypePlugins` | `any[]` | `[]` | Custom Rehype plugins passed to MDX before the default Kumodocs Rehype plugins. |
 | `showLastUpdateAuthor` | `boolean` | `false` | Whether to display the author who last updated the doc. |
 | `showLastUpdateTime` | `boolean` | `false` | **Only for Markdown pages**. Whether to display the last date the doc was updated. This requires access to git history during the build, so will not work correctly with shallow clones (a common default for CI systems). With GitHub `actions/checkout`, use `fetch-depth: 0`. When deploying to Vercel, set the environment variable `VERCEL_DEEP_CLONE=true`. |
 | `breadcrumbs` | `boolean` | `true` | Enable or disable the breadcrumbs on doc pages. |
@@ -124,11 +124,11 @@ type SidebarGenerator = (generatorArgs: {
   categoriesMetadata: {[filePath: string]: CategoryMetadata};
   /**
    * Useful to re-use/enhance the default sidebar generation logic from
-   * Docusaurus.
+   * Kumodocs.
    */
   defaultSidebarItemsGenerator: SidebarGenerator;
   // Returns an array of sidebar items — same as what you can declare in
-  // sidebars.js, except for shorthands. See https://docusaurus.io/docs/sidebar/items
+  // sidebars.js, except for shorthands. See https://kumodocs.io/docs/sidebar/items
 }) => Promise<SidebarItem[]>;
 
 type CategoryIndexMatcher = (param: {
@@ -174,7 +174,7 @@ You can configure this plugin through preset options or plugin options.
 
 :::tip
 
-Most Docusaurus users configure this plugin through the preset options.
+Most Kumodocs users configure this plugin through the preset options.
 
 :::
 
@@ -186,10 +186,10 @@ const config = {
   path: 'docs',
   breadcrumbs: true,
   // Simple use-case: string editUrl
-  // editUrl: 'https://github.com/facebook/docusaurus/edit/main/website/',
+  // editUrl: 'https://github.com/facebook/kumodocs/edit/main/website/',
   // Advanced use-case: functional editUrl
   editUrl: ({versionDocsDirPath, docPath}) =>
-    `https://github.com/facebook/docusaurus/edit/main/website/${versionDocsDirPath}/${docPath}`,
+    `https://github.com/facebook/kumodocs/edit/main/website/${versionDocsDirPath}/${docPath}`,
   editLocalizedFiles: false,
   editCurrentVersion: false,
   routeBasePath: 'docs',
@@ -323,12 +323,12 @@ hide_table_of_contents: false
 sidebar_label: Markdown
 sidebar_position: 3
 pagination_label: Markdown features
-custom_edit_url: https://github.com/facebook/docusaurus/edit/main/docs/api-doc-markdown.md
+custom_edit_url: https://github.com/facebook/kumodocs/edit/main/docs/api-doc-markdown.md
 description: How do I find you when I cannot solve this problem
 keywords:
   - docs
-  - docusaurus
-tags: [docusaurus]
+  - kumodocs
+tags: [kumodocs]
 image: https://i.imgur.com/mErPwqL.png
 slug: /myDoc
 last_update:
@@ -351,15 +351,15 @@ Read the [i18n introduction](../../i18n/i18n-introduction.mdx) first.
 
 ### Translation files location {/* #translation-files-location */}
 
-- **Base path**: `website/i18n/[locale]/docusaurus-plugin-content-docs`
-- **Multi-instance path**: `website/i18n/[locale]/docusaurus-plugin-content-docs-[pluginId]`
-- **JSON files**: extracted with [`docusaurus write-translations`](../../cli.mdx#docusaurus-write-translations-sitedir)
-- **Markdown files**: `website/i18n/[locale]/docusaurus-plugin-content-docs/[versionName]`
+- **Base path**: `website/i18n/[locale]/kumodocs-plugin-content-docs`
+- **Multi-instance path**: `website/i18n/[locale]/kumodocs-plugin-content-docs-[pluginId]`
+- **JSON files**: extracted with [`kumodocs write-translations`](../../cli.mdx#kumodocs-write-translations-sitedir)
+- **Markdown files**: `website/i18n/[locale]/kumodocs-plugin-content-docs/[versionName]`
 
 ### Example file-system structure {/* #example-file-system-structure */}
 
 ```bash
-website/i18n/[locale]/docusaurus-plugin-content-docs
+website/i18n/[locale]/kumodocs-plugin-content-docs
 │
 │ # translations for website/docs
 ├── current

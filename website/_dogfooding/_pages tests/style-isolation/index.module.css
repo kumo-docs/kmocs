@@ -12,14 +12,14 @@
 .isolated:not(#\#) {
   &,
   * {
-    @layer docusaurus {
+    @layer kumodocs {
       all: revert-layer;
     }
     /*
     Yes, unfortunately we need to revert sub-layers one by one
     See https://bsky.app/profile/sebastienlorber.com/post/3lpqzuxat6s2v
     */
-    @layer docusaurus.infima {
+    @layer kumodocs.infima {
       all: revert-layer;
     }
   }

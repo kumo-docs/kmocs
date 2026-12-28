@@ -79,7 +79,7 @@ export const getCommonValidTests = (): {code: string}[] => [
     code: "translate({message: 'My page meta title'})",
   },
   {
-    code: "translate({message: 'The logo of site {siteName}'}, {siteName: 'Docusaurus'})",
+    code: "translate({message: 'The logo of site {siteName}'}, {siteName: 'Kumodocs'})",
   },
   {
     code: 'translate({otherProp: metaTitle})',

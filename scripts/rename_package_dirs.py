@@ -1,6 +1,6 @@
 
 #!/usr/bin/env python3
-"""Rename first-party Docusaurus package directories to KumoDocs."""
+"""Rename first-party Kumodocs package directories to KumoDocs."""
 
 from pathlib import Path
 import os
@@ -35,10 +35,10 @@ def get_mapping():
 
         name = source.name
 
-        if name == "docusaurus":
+        if name == "kumodocs":
             target_name = "kumodocs"
-        elif name.startswith("docusaurus-"):
-            target_name = "kumodocs-" + name[len("docusaurus-"):]
+        elif name.startswith("kumodocs-"):
+            target_name = "kumodocs-" + name[len("kumodocs-"):]
         else:
             continue
 
@@ -145,7 +145,7 @@ def main():
     mapping = get_mapping()
 
     if not mapping:
-        log("No Docusaurus package directories found.")
+        log("No Kumodocs package directories found.")
         return
 
     log("===== DIRECTORY MAPPING =====")
@@ -166,7 +166,7 @@ def main():
     log(f"Directories renamed: {renamed}")
     log(f"Files updated: {files}")
     log(f"Path references updated: {references}")
-    log("Package names and Docusaurus APIs were not modified.")
+    log("Package names and Kumodocs APIs were not modified.")
     log("Migration batch completed.")
 
 

@@ -37,7 +37,7 @@ export default function ConfigTabs({
             values={{
               presetLink: (
                 <Link
-                  to={`${versionPath}/using-plugins#docusauruspreset-classic`}>
+                  to={`${versionPath}/using-plugins#kumodocspreset-classic`}>
                   <Translate>preset options</Translate>
                 </Link>
               ),
@@ -47,7 +47,7 @@ export default function ConfigTabs({
             }
           </Translate>
         </p>
-        <CodeBlock language="js" title="docusaurus.config.js">
+        <CodeBlock language="js" title="kumodocs.config.js">
           {`module.exports = {
   presets: [
     [
@@ -69,7 +69,7 @@ export default function ConfigTabs({
             the plugin:
           </Translate>
         </p>
-        <CodeBlock language="js" title="docusaurus.config.js">
+        <CodeBlock language="js" title="kumodocs.config.js">
           {`module.exports = {
   plugins: [
     [

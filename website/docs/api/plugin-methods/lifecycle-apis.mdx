@@ -13,10 +13,10 @@ Plugins should use this lifecycle to fetch from data sources (filesystem, remote
 
 For example, this plugin below returns a random integer between 1 and 10 as content.
 
-```js title="docusaurus-plugin/src/index.js"
+```js title="kumodocs-plugin/src/index.js"
 export default function (context, options) {
   return {
-    name: 'docusaurus-plugin',
+    name: 'kumodocs-plugin',
     // highlight-start
     async loadContent() {
       return 1 + Math.floor(Math.random() * 10);
@@ -145,10 +145,10 @@ export default function FriendsComponent({friends}) {
 }
 ```
 
-```js title="docusaurus-friends-plugin/src/index.js"
+```js title="kumodocs-friends-plugin/src/index.js"
 export default function friendsPlugin(context, options) {
   return {
-    name: 'docusaurus-friends-plugin',
+    name: 'kumodocs-friends-plugin',
     // highlight-start
     async contentLoaded({content, actions}) {
       const {createData, addRoute} = actions;
@@ -179,7 +179,7 @@ export default function friendsPlugin(context, options) {
 
 This function permits one to create some global plugin data that can be read from any page, including the pages created by other plugins, and your theme layout.
 
-This data becomes accessible to your client-side/theme code through the [`useGlobalData`](../../docusaurus-core.mdx#useGlobalData) and [`usePluginData`](../../docusaurus-core.mdx#usePluginData) hooks.
+This data becomes accessible to your client-side/theme code through the [`useGlobalData`](../../kumodocs-core.mdx#useGlobalData) and [`usePluginData`](../../kumodocs-core.mdx#usePluginData) hooks.
 
 :::warning
 
@@ -194,15 +194,15 @@ import React from 'react';
 import {usePluginData} from '@kumodocs/useGlobalData';
 
 export default function FriendsComponent() {
-  const {friends} = usePluginData('docusaurus-friends-plugin');
+  const {friends} = usePluginData('kumodocs-friends-plugin');
   return <div>Your friends are {friends.join(',')}</div>;
 }
 ```
 
-```js title="docusaurus-friends-plugin/src/index.js"
+```js title="kumodocs-friends-plugin/src/index.js"
 export default function friendsPlugin(context, options) {
   return {
-    name: 'docusaurus-friends-plugin',
+    name: 'kumodocs-friends-plugin',
     // highlight-start
     async contentLoaded({content, actions}) {
       const {setGlobalData, addRoute} = actions;
@@ -244,16 +244,16 @@ The API of `configureWebpack` will be modified in the future to accept an object
 `configureWebpack` also receives an util object:
 
 - `getStyleLoaders(isServer: boolean, cssOptions: {[key: string]: any}): Loader[]`
-- `getJSLoader({isServer}: {isServer: boolean}): RuleSetRule`: returns the loader your site uses to transpile JS files (the built-in SWC loader with Rspack, or the [`webpack.jsLoader`](../docusaurus.config.js.mdx#webpack) with webpack)
+- `getJSLoader({isServer}: {isServer: boolean}): RuleSetRule`: returns the loader your site uses to transpile JS files (the built-in SWC loader with Rspack, or the [`webpack.jsLoader`](../kumodocs.config.js.mdx#webpack) with webpack)
 
 You may use them to return your webpack configuration conditionally.
 
 For example, this plugin below modify the webpack config to transpile `.foo` files.
 
-```js title="docusaurus-plugin/src/index.js"
+```js title="kumodocs-plugin/src/index.js"
 export default function (context, options) {
   return {
-    name: 'custom-docusaurus-plugin',
+    name: 'custom-kumodocs-plugin',
     // highlight-start
     configureWebpack(config, isServer, utils) {
       const {getJSLoader} = utils;
@@ -283,10 +283,10 @@ We merge the Webpack configuration parts of plugins into the global Webpack conf
 
 It is possible to specify the merge strategy. For example, if you want a webpack rule to be prepended instead of appended:
 
-```js title="docusaurus-plugin/src/index.js"
+```js title="kumodocs-plugin/src/index.js"
 export default function (context, options) {
   return {
-    name: 'custom-docusaurus-plugin',
+    name: 'custom-kumodocs-plugin',
     configureWebpack(config, isServer, utils) {
       return {
         // highlight-start
@@ -305,10 +305,10 @@ Read the [webpack-merge strategy doc](https://github.com/survivejs/webpack-merge
 
 The dev server can be configured through returning a `devServer` field.
 
-```js title="docusaurus-plugin/src/index.js"
+```js title="kumodocs-plugin/src/index.js"
 export default function (context, options) {
   return {
-    name: 'custom-docusaurus-plugin',
+    name: 'custom-kumodocs-plugin',
     configureWebpack(config, isServer, utils) {
       return {
         // highlight-start
@@ -341,10 +341,10 @@ Vendor prefixes and syntax lowering for your [browser list](../../browser-suppor
 
 Example:
 
-```js title="docusaurus-plugin/src/index.js"
+```js title="kumodocs-plugin/src/index.js"
 export default function (context, options) {
   return {
-    name: 'docusaurus-plugin',
+    name: 'kumodocs-plugin',
     // highlight-start
     configurePostCss(postcssOptions) {
       // Appends new PostCSS plugin.
@@ -364,7 +364,7 @@ Called when a (production) build finishes.
 interface Props {
   siteDir: string;
   generatedFilesDir: string;
-  siteConfig: DocusaurusConfig;
+  siteConfig: KumodocsConfig;
   outDir: string;
   baseUrl: string;
   headTags: string;
@@ -379,10 +379,10 @@ interface Props {
 
 Example:
 
-```js title="docusaurus-plugin/src/index.js"
+```js title="kumodocs-plugin/src/index.js"
 export default function (context, options) {
   return {
-    name: 'docusaurus-plugin',
+    name: 'kumodocs-plugin',
     // highlight-start
     async postBuild({siteConfig = {}, routesPaths = [], outDir}) {
       // Print out to console all the rendered routes.
@@ -397,7 +397,7 @@ export default function (context, options) {
 
 ## `injectHtmlTags({content})` {/* #injectHtmlTags */}
 
-Inject head and/or body HTML tags to Docusaurus generated HTML.
+Inject head and/or body HTML tags to Kumodocs generated HTML.
 
 `injectHtmlTags` will be called both with the content loaded by the plugin.
 
@@ -431,10 +431,10 @@ type HtmlTagObject = {
 
 Example:
 
-```js title="docusaurus-plugin/src/index.js"
+```js title="kumodocs-plugin/src/index.js"
 export default function (context, options) {
   return {
-    name: 'docusaurus-plugin',
+    name: 'kumodocs-plugin',
     loadContent: async () => {
       return {remoteHeadTags: await fetchHeadTagsFromAPI()};
     },

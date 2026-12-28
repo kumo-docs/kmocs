@@ -109,9 +109,9 @@ export function ShowcaseCarouselV1(): ReactNode {
           url: 'https://katex.org/docs/',
         },
         {
-          name: 'Docusaurus',
-          image: require('./img/v1/docusaurus.png'),
-          url: 'https://v1.docusaurus.io/',
+          name: 'Kumodocs',
+          image: require('./img/v1/kumodocs.png'),
+          url: 'https://v1.kumodocs.io/',
         },
       ]}
     />

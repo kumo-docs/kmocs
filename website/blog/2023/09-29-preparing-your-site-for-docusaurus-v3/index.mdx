@@ -1,55 +1,55 @@
 ---
-title: Preparing your site for Docusaurus v3
+title: Preparing your site for Kumodocs v3
 authors:
   - slorber
 tags: [maintenance]
-slug: /preparing-your-site-for-docusaurus-v3
+slug: /preparing-your-site-for-kumodocs-v3
 image: ./img/social-card.png
 ---
 
 :::warning
 
-This blog post was written when Docusaurus v3 was in beta. There are some changes in dependency versions and upgrade steps you should be aware of if upgrading to Docusaurus v3 current stable releases. Use the [upgrade guide](https://docusaurus.io/docs/next/migration/v3) for the most up-to-date migration steps.
+This blog post was written when Kumodocs v3 was in beta. There are some changes in dependency versions and upgrade steps you should be aware of if upgrading to Kumodocs v3 current stable releases. Use the [upgrade guide](https://kumodocs.io/docs/next/migration/v3) for the most up-to-date migration steps.
 
 :::
 
-**Docusaurus v3** is now [**in beta**](https://github.com/facebook/docusaurus/discussions/9312) and the official release is around the corner. This is the perfect time to start **preparing your site** for this new major version.
+**Kumodocs v3** is now [**in beta**](https://github.com/facebook/kumodocs/discussions/9312) and the official release is around the corner. This is the perfect time to start **preparing your site** for this new major version.
 
-Docusaurus v3 comes with a few **breaking changes**, many of which can be **handled today under Docusaurus v2**. Preparing your site ahead of time can be done incrementally, and will make it easier to upgrade to v3.
+Kumodocs v3 comes with a few **breaking changes**, many of which can be **handled today under Kumodocs v2**. Preparing your site ahead of time can be done incrementally, and will make it easier to upgrade to v3.
 
 The main breaking change is the upgrade from MDX v1 to MDX v3. Read the [**MDX v2**](https://mdxjs.com/blog/v2/) and [**MDX v3**](https://mdxjs.com/blog/v3/) release notes for details. MDX will now compile your Markdown content **more strictly** and with **subtle differences**.
 
 This article will mostly focus on how to prepare your content for this new MDX version, and will also list a few other breaking changes that you can handle today.
 
-![Preparing your site for Docusaurus v3 - social card](./img/social-card.png)
+![Preparing your site for Kumodocs v3 - social card](./img/social-card.png)
 
 {/* truncate */}
 
 :::warning
 
-This article mentions most Docusaurus v3 breaking changes, but is not exhaustive. Read the [v3.0.0-beta.0 release notes](https://github.com/facebook/docusaurus/discussions/9312) for an exhaustive list.
+This article mentions most Kumodocs v3 breaking changes, but is not exhaustive. Read the [v3.0.0-beta.0 release notes](https://github.com/facebook/kumodocs/discussions/9312) for an exhaustive list.
 
 :::
 
 :::tip Don't be afraid
 
-There's a lot of content in this blog post, but many Docusaurus v2 sites can upgrade with very few changes.
+There's a lot of content in this blog post, but many Kumodocs v2 sites can upgrade with very few changes.
 
-If your site is relatively small, with only a few customizations, you can probably [upgrade to Docusaurus v3](#try-docusaurus-v3-today) immediately.
+If your site is relatively small, with only a few customizations, you can probably [upgrade to Kumodocs v3](#try-kumodocs-v3-today) immediately.
 
 :::
 
 ## Preparatory work {/* #preparatory-work */}
 
-Before preparing for the Docusaurus v3 upgrade, we recommend upgrading to the latest [Docusaurus v2 version](/versions).
+Before preparing for the Kumodocs v3 upgrade, we recommend upgrading to the latest [Kumodocs v2 version](/versions).
 
-Depending on the complexity of your site, it may be a good idea to adopt the [visual regression testing workflow](/blog/upgrading-frontend-dependencies-with-confidence-using-visual-regression-testing) that we recently presented. It could help you catch unexpected visual side effects occurring during the Docusaurus v3 upgrade.
+Depending on the complexity of your site, it may be a good idea to adopt the [visual regression testing workflow](/blog/upgrading-frontend-dependencies-with-confidence-using-visual-regression-testing) that we recently presented. It could help you catch unexpected visual side effects occurring during the Kumodocs v3 upgrade.
 
-We also recommend using the `.mdx` extension whenever you use JSX, `import`, or `export` (i.e. MDX features) inside a Markdown file. It is semantically more correct and improves compatibility with external tools (IDEs, formatters, linters, etc.). In future versions of Docusaurus, `.md` files will be parsed as standard [CommonMark](https://commonmark.org/), which does not support these features. In Docusaurus v3, `.md` files keep being compiled as MDX files, but it will be possible to [opt-in for CommonMark](https://github.com/facebook/docusaurus/issues/3018).
+We also recommend using the `.mdx` extension whenever you use JSX, `import`, or `export` (i.e. MDX features) inside a Markdown file. It is semantically more correct and improves compatibility with external tools (IDEs, formatters, linters, etc.). In future versions of Kumodocs, `.md` files will be parsed as standard [CommonMark](https://commonmark.org/), which does not support these features. In Kumodocs v3, `.md` files keep being compiled as MDX files, but it will be possible to [opt-in for CommonMark](https://github.com/facebook/kumodocs/issues/3018).
 
 ## Preparing content for MDX v3 {/* #preparing-content-for-mdx-v3 */}
 
-MDX is a major dependency of Docusaurus responsible for compiling your `.md` and `.mdx` files to React components.
+MDX is a major dependency of Kumodocs responsible for compiling your `.md` and `.mdx` files to React components.
 
 MDX v3 is much better, but also comes with changes that probably require you to refactor your content a bit. MDX v3 is stricter, and some components that compiled fine under v1 might now fail to compile under v3, most likely because of `{` and `<` characters.
 
@@ -59,7 +59,7 @@ Make sure to also read our updated [**MDX and React**](/docs/markdown-features/r
 
 :::tip Ask for help
 
-We have a dedicated [MDX v3 - Upgrade Support](https://github.com/facebook/docusaurus/discussions/9053) discussion.
+We have a dedicated [MDX v3 - Upgrade Support](https://github.com/facebook/kumodocs/discussions/9053) discussion.
 
 :::
 
@@ -73,9 +73,9 @@ Each MDX version comes with its own playground:
 - [MDX playground - v1](https://mdx-git-renovate-babel-monorepo-mdx.vercel.app/playground/)
 
 <details>
-  <summary>Configuring the MDX playground options for Docusaurus</summary>
+  <summary>Configuring the MDX playground options for Kumodocs</summary>
 
-To obtain a compilation behavior similar to what Docusaurus v2 uses, please turn on these options on the [MDX playground](https://mdxjs.com/playground/):
+To obtain a compilation behavior similar to what Kumodocs v2 uses, please turn on these options on the [MDX playground](https://mdxjs.com/playground/):
 
 - Use `MDX`
 - Use `remark-gfm`
@@ -89,16 +89,16 @@ Using the two MDX playgrounds side-by-side, you will soon notice that some conte
 
 :::tip Making your content future-proof
 
-The goal will be to refactor your problematic content so that it **works fine with both versions of MDX**. This way, when you upgrade to Docusaurus v3, this content will already work out-of-the-box.
+The goal will be to refactor your problematic content so that it **works fine with both versions of MDX**. This way, when you upgrade to Kumodocs v3, this content will already work out-of-the-box.
 
 :::
 
 ### Using the MDX checker CLI {/* #using-the-mdx-checker-cli */}
 
-We provide a [docusaurus-mdx-checker](https://github.com/slorber/docusaurus-mdx-checker) CLI that permits to easily spot problematic content. Run this command today on your Docusaurus v2 site to obtain a list of files that will fail to compile under MDX v3.
+We provide a [kumodocs-mdx-checker](https://github.com/slorber/kumodocs-mdx-checker) CLI that permits to easily spot problematic content. Run this command today on your Kumodocs v2 site to obtain a list of files that will fail to compile under MDX v3.
 
 ```bash
-npx docusaurus-mdx-checker
+npx kumodocs-mdx-checker
 ```
 
 For each compilation issue, the CLI will log the file path and a line number to look at.
@@ -121,9 +121,9 @@ It will not report subtle compilation changes that do not produce errors but can
 
 ### Common MDX problems {/* #common-mdx-problems */}
 
-We upgraded a few Docusaurus sites to Docusaurus v3 and MDX v3:
+We upgraded a few Kumodocs sites to Kumodocs v3 and MDX v3:
 
-- [Docusaurus PR](https://github.com/facebook/docusaurus/pull/8288)
+- [Kumodocs PR](https://github.com/facebook/kumodocs/pull/8288)
 - [React-Native PR](https://github.com/facebook/react-native-website/pull/3780)
 - [Jest PR](https://github.com/jestjs/jest/pull/14463)
 
@@ -187,7 +187,7 @@ Available options to fix this error:
 
 #### Bad usage of GFM Autolink {/* #bad-usage-of-gfm-autolink */}
 
-Docusaurus supports [GitHub Flavored Markdown (GFM)](https://github.github.com/gfm/), but [autolink](https://github.github.com/gfm/#autolinks) using the `<link>` syntax is not supported anymore by MDX.
+Kumodocs supports [GitHub Flavored Markdown (GFM)](https://github.github.com/gfm/), but [autolink](https://github.github.com/gfm/#autolinks) using the `<link>` syntax is not supported anymore by MDX.
 
 ```md title="example.md"
 <sebastien@thisweekinreact.com>
@@ -293,13 +293,13 @@ If you don't want an extra `<p>` tag, refactor content on a case by case basis t
  </figure>
 ```
 
-If your content contains "Markdown inlines" (`**`, `*`, `_`, `[link](/path)`), you might not be able to refactor it ahead of time, and will have to do it alongside the Docusaurus v3 upgrade.
+If your content contains "Markdown inlines" (`**`, `*`, `_`, `[link](/path)`), you might not be able to refactor it ahead of time, and will have to do it alongside the Kumodocs v3 upgrade.
 
 :::
 
 #### Unintended usage of directives {/* #unintended-usage-of-directives */}
 
-Docusaurus v3 now uses [Markdown Directives](https://talk.commonmark.org/t/generic-directives-plugins-syntax/444) (implemented with [remark-directive](https://github.com/remarkjs/remark-directive)) as a generic way to provide support for admonitions, and other upcoming Docusaurus features.
+Kumodocs v3 now uses [Markdown Directives](https://talk.commonmark.org/t/generic-directives-plugins-syntax/444) (implemented with [remark-directive](https://github.com/remarkjs/remark-directive)) as a generic way to provide support for admonitions, and other upcoming Kumodocs features.
 
 ```md title="example.md"
 This is a :textDirective
@@ -372,20 +372,20 @@ In practice this means that you can't do `require("remark-plugin")` anymore.
 
 :::tip How to prepare
 
-Docusaurus v3 now supports [**ES Modules**](https://flaviocopes.com/es-modules/) configuration files. We recommend that you migrate your config file to ES module, that enables you to import the Remark plugins easily:
+Kumodocs v3 now supports [**ES Modules**](https://flaviocopes.com/es-modules/) configuration files. We recommend that you migrate your config file to ES module, that enables you to import the Remark plugins easily:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 import remarkPlugin from 'remark-plugin';
 
 export default {
-  title: 'Docusaurus',
+  title: 'Kumodocs',
   /* site config using remark plugins here */
 };
 ```
 
-If you want to keep using CommonJS modules, you can use dynamic imports as a workaround that enables you to import ES modules inside a CommonJS module. Fortunately, the [Docusaurus config supports the usage of an async function](/docs/configuration#syntax-to-declare-docusaurus-config) to let you do so.
+If you want to keep using CommonJS modules, you can use dynamic imports as a workaround that enables you to import ES modules inside a CommonJS module. Fortunately, the [Kumodocs config supports the usage of an async function](/docs/configuration#syntax-to-declare-kumodocs-config) to let you do so.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 module.exports = async function () {
   const myPlugin = (await import('remark-plugin')).default;
   return {
@@ -398,7 +398,7 @@ module.exports = async function () {
 
 :::info For plugin authors
 
-If you created custom Remark or Rehype plugins, you may need to refactor those, or eventually rewrite them completely, due to how the new AST is structured. We have created a [dedicated support discussion](https://github.com/facebook/docusaurus/discussions/9337) to help plugin authors upgrade their code.
+If you created custom Remark or Rehype plugins, you may need to refactor those, or eventually rewrite them completely, due to how the new AST is structured. We have created a [dedicated support discussion](https://github.com/facebook/kumodocs/discussions/9337) to help plugin authors upgrade their code.
 
 :::
 
@@ -408,21 +408,21 @@ Apart from MDX, there are other breaking changes that you can already prepare yo
 
 ### Node.js 18.0 {/* #nodejs-180 */}
 
-Node.js 16 [reached End-of-Life](https://nodejs.org/en/blog/announcements/nodejs16-eol), and Docusaurus v3 now requires **Node.js >= 18.0**.
+Node.js 16 [reached End-of-Life](https://nodejs.org/en/blog/announcements/nodejs16-eol), and Kumodocs v3 now requires **Node.js >= 18.0**.
 
 :::tip How to prepare
 
-Upgrade your Docusaurus v2 site to Node.js 18 before upgrading to Docusaurus v3.
+Upgrade your Kumodocs v2 site to Node.js 18 before upgrading to Kumodocs v3.
 
 :::
 
 ### React 18.0 {/* #react-180 */}
 
-Docusaurus v3 now requires **React >= 18.0**.
+Kumodocs v3 now requires **React >= 18.0**.
 
 React 18 comes with its own breaking changes that should be relatively easy to handle, depending on the amount of custom React code you created for your site.
 
-Simple Docusaurus sites that only use our official theme code without swizzling do not have anything to do.
+Simple Kumodocs sites that only use our official theme code without swizzling do not have anything to do.
 
 :::tip How to prepare
 
@@ -437,28 +437,28 @@ We recommend to particularly look for:
 
 ### TypeScript 5.0 {/* #typescript-50 */}
 
-Docusaurus v3 now requires **TypeScript >= 5.0**.
+Kumodocs v3 now requires **TypeScript >= 5.0**.
 
 :::tip How to prepare
 
-Upgrade your Docusaurus v2 site to TypeScript 5 before upgrading to Docusaurus v3.
+Upgrade your Kumodocs v2 site to TypeScript 5 before upgrading to Kumodocs v3.
 
 :::
 
 ### TypeScript base config {/* #typescript-base-config */}
 
-The official Docusaurus TypeScript config has been re-internalized from the external package [`@tsconfig/docusaurus`](https://www.npmjs.com/package/@tsconfig/docusaurus) to our new monorepo package [`@kumodocs/tsconfig`](https://www.npmjs.com/package/@kumodocs/tsconfig).
+The official Kumodocs TypeScript config has been re-internalized from the external package [`@tsconfig/kumodocs`](https://www.npmjs.com/package/@tsconfig/kumodocs) to our new monorepo package [`@kumodocs/tsconfig`](https://www.npmjs.com/package/@kumodocs/tsconfig).
 
-This new package is versioned alongside all the other Docusaurus core packages, and will be used to ensure TypeScript retro-compatibility and breaking changes on major version upgrades.
+This new package is versioned alongside all the other Kumodocs core packages, and will be used to ensure TypeScript retro-compatibility and breaking changes on major version upgrades.
 
 :::tip How to prepare
 
-The new Docusaurus v3 TypeScript config is sensibly the same as the former Docusaurus v2 TypeScript config. If you upgraded to TypeScript 5, using the Docusaurus v3 config on a v2 site is already possible:
+The new Kumodocs v3 TypeScript config is sensibly the same as the former Kumodocs v2 TypeScript config. If you upgraded to TypeScript 5, using the Kumodocs v3 config on a v2 site is already possible:
 
 ```diff title="package.json"
  {
    "devDependencies": {
--    "@tsconfig/docusaurus": "^1.0.7",
+-    "@tsconfig/kumodocs": "^1.0.7",
 +    "@kumodocs/tsconfig": "^3.0.0-beta.0",
    }
  }
@@ -466,7 +466,7 @@ The new Docusaurus v3 TypeScript config is sensibly the same as the former Docus
 
 ```diff title="tsconfig.json"
  {
--  "extends": "@tsconfig/docusaurus/tsconfig.json",
+-  "extends": "@tsconfig/kumodocs/tsconfig.json",
 +  "extends": "@kumodocs/tsconfig",
    "compilerOptions": {
      "baseUrl": "."
@@ -482,15 +482,15 @@ For historical reasons, we support an undocumented admonition `:::warning` that 
 
 :::danger Warning
 
-This is a Docusaurus v2 `:::warning` admonition.
+This is a Kumodocs v2 `:::warning` admonition.
 
 :::
 
-However, the color and icon is historically wrong. Docusaurus v3 re-introduces `:::warning` admonition officially, documents it, and fix the color and icon.
+However, the color and icon is historically wrong. Kumodocs v3 re-introduces `:::warning` admonition officially, documents it, and fix the color and icon.
 
 :::warning
 
-This is a Docusaurus v3 `:::warning` admonition.
+This is a Kumodocs v3 `:::warning` admonition.
 
 :::
 
@@ -498,15 +498,15 @@ This is a Docusaurus v3 `:::warning` admonition.
 
 If you previously used the undocumented `:::warning` admonition, make sure to verify for each usage if yellow is now an appropriate color. If you want to keep the red color, use `:::danger` instead.
 
-Docusaurus v3 also [deprecated the `:::caution`](https://github.com/facebook/docusaurus/pull/9308) admonition. Please refactor `:::caution` (yellow) to either `:::warning` (yellow) or `:::danger` (red).
+Kumodocs v3 also [deprecated the `:::caution`](https://github.com/facebook/kumodocs/pull/9308) admonition. Please refactor `:::caution` (yellow) to either `:::warning` (yellow) or `:::danger` (red).
 
 :::
 
 ### Versioned sidebars {/* #versioned-sidebars */}
 
-This breaking change will only affect **Docusaurus v2 early adopters** who versioned their docs before `v2.0.0-beta.10` (December 2021).
+This breaking change will only affect **Kumodocs v2 early adopters** who versioned their docs before `v2.0.0-beta.10` (December 2021).
 
-When creating version `v1.0.0`, the sidebar file contained a prefix `version-v1.0.0/` that [Docusaurus v3 does not support anymore](https://github.com/facebook/docusaurus/pull/9310).
+When creating version `v1.0.0`, the sidebar file contained a prefix `version-v1.0.0/` that [Kumodocs v3 does not support anymore](https://github.com/facebook/kumodocs/pull/9310).
 
 ```json title="versioned_sidebars/version-v1.0.0-sidebars.json"
 {
@@ -519,7 +519,7 @@ When creating version `v1.0.0`, the sidebar file contained a prefix `version-v1.
 
 :::tip How to prepare
 
-Your Docusaurus v2 site is able to handle the 2 sidebar formats similarly.
+Your Kumodocs v2 site is able to handle the 2 sidebar formats similarly.
 
 You can remove the useless versioned prefix from your versioned sidebars.
 
@@ -531,13 +531,13 @@ You can remove the useless versioned prefix from your versioned sidebars.
 
 :::
 
-## Try Docusaurus v3 today {/* #try-docusaurus-v3-today */}
+## Try Kumodocs v3 today {/* #try-kumodocs-v3-today */}
 
-Docusaurus v3 is now [in beta](https://github.com/facebook/docusaurus/discussions/9312), and already used in production by [React-Native](https://reactnative.dev), [Jest](https://jestjs.io), and [our own website](https://docusaurus.io/).
+Kumodocs v3 is now [in beta](https://github.com/facebook/kumodocs/discussions/9312), and already used in production by [React-Native](https://reactnative.dev), [Jest](https://jestjs.io), and [our own website](https://kumodocs.io/).
 
-We think this new Docusaurus version is **robust and ready to be deployed in production**. It should be released officially soon, after receiving a positive feedback from early adopters of our community.
+We think this new Kumodocs version is **robust and ready to be deployed in production**. It should be released officially soon, after receiving a positive feedback from early adopters of our community.
 
-We would really appreciate it if you try upgrading and report issues on the [3.0.0-beta.0 release discussion thread](https://github.com/facebook/docusaurus/discussions/9312).
+We would really appreciate it if you try upgrading and report issues on the [3.0.0-beta.0 release discussion thread](https://github.com/facebook/kumodocs/discussions/9312).
 
 For most sites, the upgrade should be easy. If you prepared your site ahead of time as documented here, upgrading the following dependencies should be enough:
 
@@ -568,16 +568,16 @@ For most sites, the upgrade should be easy. If you prepared your site ahead of t
 
 We will be there to help you upgrade through the following support channels:
 
-- [Docusaurus v3 - Upgrade Support](https://github.com/facebook/docusaurus/discussions/9336)
-- [Docusaurus v3 - Discord channel #migration-v2-to-v3](https://discord.com/channels/398180168688074762/1154771869094912090)
-- [MDX v3 - Upgrade Support](https://github.com/facebook/docusaurus/discussions/9053)
-- [MDX v3 - Remark/Rehype Plugins Support](https://github.com/facebook/docusaurus/discussions/9337)
+- [Kumodocs v3 - Upgrade Support](https://github.com/facebook/kumodocs/discussions/9336)
+- [Kumodocs v3 - Discord channel #migration-v2-to-v3](https://discord.com/channels/398180168688074762/1154771869094912090)
+- [MDX v3 - Upgrade Support](https://github.com/facebook/kumodocs/discussions/9053)
+- [MDX v3 - Remark/Rehype Plugins Support](https://github.com/facebook/kumodocs/discussions/9337)
 - [MDX v3 - Discord channel #migration-mdx-v3](https://discord.com/channels/398180168688074762/1116724556976111616)
 
-Alternatively, you can look for a paid [Docusaurus Service Provider](https://github.com/facebook/docusaurus/discussions/9281) to execute this upgrade for you. If your site is open source, you can also ask our community for [free, benevolent help](https://github.com/facebook/docusaurus/discussions/9283).
+Alternatively, you can look for a paid [Kumodocs Service Provider](https://github.com/facebook/kumodocs/discussions/9281) to execute this upgrade for you. If your site is open source, you can also ask our community for [free, benevolent help](https://github.com/facebook/kumodocs/discussions/9283).
 
 ## Conclusion {/* #conclusion */}
 
-Docusaurus v3 is ready to try, and will be released soon. This article already gives you a good idea of all the major changes required to upgrade.
+Kumodocs v3 is ready to try, and will be released soon. This article already gives you a good idea of all the major changes required to upgrade.
 
 The initial 3.0 release is focusing on dependency and infrastructure upgrades that will permit us to implement new exciting features. It also comes with a few useful features that we will detail in the final release notes.

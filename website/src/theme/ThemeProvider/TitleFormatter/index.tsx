@@ -15,7 +15,7 @@ const formatter: FormatterProp = (params) => {
   // Custom title for dogfood plugin instances
   if (params.plugin.id.endsWith('tests')) {
     const pluginLabel = `${params.plugin.name.replace(
-      'docusaurus-plugin-content-',
+      'kumodocs-plugin-content-',
       '',
     )} plugin`;
     return `🐕 Dogfood - ${pluginLabel}`;

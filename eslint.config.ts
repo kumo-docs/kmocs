@@ -17,7 +17,7 @@ import importPlugin from 'eslint-plugin-import';
 import vitest from '@vitest/eslint-plugin';
 // @ts-expect-error: no types provided
 import jsxA11y from 'eslint-plugin-jsx-a11y';
-import docusaurus from '@kumodocs/eslint-plugin';
+import kumodocs from '@kumodocs/eslint-plugin';
 import regexp from 'eslint-plugin-regexp';
 import prettier from 'eslint-config-prettier/flat';
 
@@ -34,7 +34,7 @@ const plugins = defineConfig([
   jsxA11y.flatConfigs.recommended,
   regexp.configs['flat/recommended'],
   prettier,
-  docusaurus.configs.flat.all,
+  kumodocs.configs.flat.all,
 
   // TODO replace by maintained plugin?
   // See https://github.com/kumo-docs/kumodocs/pull/11803
@@ -58,10 +58,10 @@ const ignores = globalIgnores([
   '.codex',
   '**/dist/**',
   '**/lib/**',
-  // Not '**/build/**', it would ignore packages/docusaurus/src/commands/build
+  // Not '**/build/**', it would ignore packages/kumodocs/src/commands/build
   'website/build',
   'test-website*/build',
-  '**/.docusaurus/**',
+  '**/.kumodocs/**',
   '**/__fixtures__/**',
   'node_modules',
   '.yarn',
@@ -69,15 +69,15 @@ const ignores = globalIgnores([
   'coverage',
   'examples/',
   'packages/lqip-loader/lib/*',
-  'packages/docusaurus/lib/*',
-  'packages/docusaurus-*/lib/*',
+  'packages/kumodocs/lib/*',
+  'packages/kumodocs-*/lib/*',
   'packages/eslint-plugin/lib/',
   'packages/stylelint-copyright/lib/',
   'packages/create-kumodocs/lib/*',
   'website/i18n',
   'website/_dogfooding/_swizzle_theme_tests',
   'website/_dogfooding/_asset-tests/badSyntax.js',
-  'packages/docusaurus-plugin-ideal-image/src/theme/IdealImageLegacy',
+  'packages/kumodocs-plugin-ideal-image/src/theme/IdealImageLegacy',
 ]);
 
 export default defineConfig(plugins, rules, ignores, {

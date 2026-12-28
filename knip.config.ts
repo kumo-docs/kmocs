@@ -30,17 +30,15 @@ const publicApiConfig: KnipConfiguration = {
   ignoreIssues: {
     // Theme components, resolved through @theme/* aliases or swizzled
     'packages/*/src/theme/**': ['exports', 'types'],
-    // Plugin and theme modules: Docusaurus loads their values by name from the
+    // Plugin and theme modules: Kumodocs loads their values by name from the
     // site config
-    'packages/docusaurus-{plugin,preset}-*/src/index.ts': ['exports'],
-    'packages/docusaurus-theme-!(common|translations)/src/index.ts': [
-      'exports',
-    ],
-    // Core has no package entry point: Docusaurus loads its files by path or
+    'packages/kumodocs-{plugin,preset}-*/src/index.ts': ['exports'],
+    'packages/kumodocs-theme-!(common|translations)/src/index.ts': ['exports'],
+    // Core has no package entry point: Kumodocs loads its files by path or
     // through the @kumodocs/* and @theme/* aliases
-    'packages/docusaurus/**': ['exports', 'types'],
+    'packages/kumodocs/**': ['exports', 'types'],
     // Knip doesn't link the imports of @kumodocs/types to this package
-    'packages/docusaurus-types/**': ['exports', 'types'],
+    'packages/kumodocs-types/**': ['exports', 'types'],
   },
 };
 
@@ -63,11 +61,11 @@ const config: KnipConfig = ({
   treatConfigHintsAsErrors: true,
   ignore: ['**/__fixtures__/**'],
   ignoreDependencies: [
-    // Docusaurus client API aliases, see packages/docusaurus/src/client/exports
+    // Kumodocs client API aliases, see packages/kumodocs/src/client/exports
     // Plugins and themes depend on @kumodocs/core for these aliases
     /^@kumodocs\/(?:BrowserOnly|ComponentCreator|constants|ErrorBoundary|ExecutionEnvironment|Head|Interpolate|isInternalUrl|Link|Noop|renderRoutes|router|Translate|use[A-Z]\w*)$/,
     '@kumodocs/core',
-    // Docusaurus theme aliases and generated modules
+    // Kumodocs theme aliases and generated modules
     /^@(?:theme|theme-init|theme-original|generated)\//,
     /^@site\//,
     // Compiled code imports helpers, see importHelpers in tsconfig.base.json
@@ -96,7 +94,7 @@ const config: KnipConfig = ({
         'typecheck',
       ],
     },
-    'admin/new.docusaurus.io': {
+    'admin/new.kumodocs.io': {
       // Knip enables this plugin from dependencies, but the site has none
       // The plugin reads functions entry points from netlify.toml
       netlify: true,
@@ -109,9 +107,9 @@ const config: KnipConfig = ({
       // Used to test the CLI package
       ignoreBinaries: ['create-kumodocs'],
     },
-    'packages/docusaurus': {
+    'packages/kumodocs': {
       entry: [
-        // Programmatic API, imported by bin/docusaurus.mjs as lib/index.js
+        // Programmatic API, imported by bin/kumodocs.mjs as lib/index.js
         'src/index.ts!',
         // Resolved with path.join(__dirname, ...)
         'src/client/clientEntry.tsx!',
@@ -128,41 +126,41 @@ const config: KnipConfig = ({
         '@kumodocs/theme-common',
       ],
     },
-    'packages/docusaurus-module-type-aliases': {
+    'packages/kumodocs-module-type-aliases': {
       // Used by the re-exported react-router-dom types, needed by Yarn PnP
-      // See https://github.com/facebook/docusaurus/pull/7521
+      // See https://github.com/facebook/kumodocs/pull/7521
       ignoreDependencies: ['@types/history'],
     },
-    'packages/docusaurus-plugin-debug': themePackageConfig(),
+    'packages/kumodocs-plugin-debug': themePackageConfig(),
     // Client modules are resolved through getClientModules()
-    'packages/docusaurus-plugin-google-gtag': {
+    'packages/kumodocs-plugin-google-gtag': {
       entry: ['src/gtag.ts!', 'src/vendor-gtag.ts!'],
     },
-    'packages/docusaurus-plugin-ideal-image': themePackageConfig({
+    'packages/kumodocs-plugin-ideal-image': themePackageConfig({
       entry: [
         // Internal modules of the react-ideal-image fork, not theme components
         '!src/theme/IdealImageLegacy/components/**',
       ],
     }),
-    'packages/docusaurus-plugin-pwa': themePackageConfig({
+    'packages/kumodocs-plugin-pwa': themePackageConfig({
       entry: ['src/registerSw.ts!', 'src/sw.ts!'],
     }),
-    'packages/docusaurus-plugin-vercel-analytics': {
+    'packages/kumodocs-plugin-vercel-analytics': {
       entry: ['src/analytics.ts!'],
     },
-    'packages/docusaurus-theme-classic': themePackageConfig({
+    'packages/kumodocs-theme-classic': themePackageConfig({
       entry: ['src/nprogress.ts!', 'src/prism-include-languages.ts!'],
     }),
-    'packages/docusaurus-theme-live-codeblock': themePackageConfig(),
-    'packages/docusaurus-theme-mermaid': themePackageConfig(),
-    'packages/docusaurus-types': {
+    'packages/kumodocs-theme-live-codeblock': themePackageConfig(),
+    'packages/kumodocs-theme-mermaid': themePackageConfig(),
+    'packages/kumodocs-types': {
       // All types are public: this package has no exports field
       entry: ['src/*.d.ts!'],
     },
-    'packages/docusaurus-theme-search-algolia': themePackageConfig(),
+    'packages/kumodocs-theme-search-algolia': themePackageConfig(),
     website: {
       entry: [
-        'docusaurus.config*.{js,ts}!',
+        'kumodocs.config*.{js,ts}!',
         'sidebars*.{js,ts}!',
         '*.d.json.ts!',
         '_dogfooding/*-sidebars.js!',
@@ -184,7 +182,7 @@ const config: KnipConfig = ({
         '_dogfooding/_asset-tests/**',
       ],
       ignoreDependencies: [
-        // Plugins and themes referenced by short name in docusaurus.config.ts
+        // Plugins and themes referenced by short name in kumodocs.config.ts
         '@kumodocs/plugin-rsdoctor',
         '@kumodocs/theme-mermaid',
         // Used by theme components ejected in CI, see testSwizzleThemeClassic.mjs

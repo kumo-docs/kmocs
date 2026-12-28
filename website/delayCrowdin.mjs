@@ -24,10 +24,10 @@ async function delay(ms) {
 
 if (
   process.env.NETLIFY === 'true' &&
-  process.env.SITE_NAME === 'docusaurus-i18n-staging'
+  process.env.SITE_NAME === 'kumodocs-i18n-staging'
 ) {
   console.log(
-    '[Crowdin] Delaying the docusaurus-i18n-staging deployment to avoid 409 errors',
+    '[Crowdin] Delaying the kumodocs-i18n-staging deployment to avoid 409 errors',
   );
   await delay(30000);
 }

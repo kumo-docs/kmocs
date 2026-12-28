@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-declare const docusaurusConfigLocalized: {
+declare const kumodocsConfigLocalized: {
   [key: string]: {[key: string]: string};
 };
 
-export default docusaurusConfigLocalized;
+export default kumodocsConfigLocalized;

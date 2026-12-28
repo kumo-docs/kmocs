@@ -1,6 +1,6 @@
 ---
 id: tutorial
-description: This tutorial will walk you through the basics of the Docusaurus i18n system.
+description: This tutorial will walk you through the basics of the Kumodocs i18n system.
 slug: /i18n/tutorial
 ---
 
@@ -11,9 +11,9 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ```
 
-This tutorial will walk you through the basics of the **Docusaurus i18n system**.
+This tutorial will walk you through the basics of the **Kumodocs i18n system**.
 
-We will add **French** translations to a **newly initialized English Docusaurus website**.
+We will add **French** translations to a **newly initialized English Kumodocs website**.
 
 Initialize a new site (like [this one](https://github.com/kumo-docs/kumodocs/tree/main/examples/classic)):
 
@@ -23,13 +23,13 @@ npx create-kumodocs@latest website classic
 
 ## Configure your site {/* #configure-your-site */}
 
-Modify `docusaurus.config.js` to add the i18n support for the French language.
+Modify `kumodocs.config.js` to add the i18n support for the French language.
 
 ### Site configuration {/* #site-configuration */}
 
-Use the [site i18n configuration](./../api/docusaurus.config.js.mdx#i18n) to declare the i18n locales:
+Use the [site i18n configuration](./../api/kumodocs.config.js.mdx#i18n) to declare the i18n locales:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   i18n: {
     defaultLocale: 'en',
@@ -49,13 +49,13 @@ export default {
 
 The locale names are used for the translation files' locations, as well as your translated locales' base URL. When building all locales, only the default locale will have its name omitted in the base URL.
 
-Docusaurus uses the locale names to provide **sensible defaults**: the `<html lang="...">` attribute, locale label, calendar format, etc. You can customize these defaults with the `localeConfigs`.
+Kumodocs uses the locale names to provide **sensible defaults**: the `<html lang="...">` attribute, locale label, calendar format, etc. You can customize these defaults with the `localeConfigs`.
 
 ### Theme configuration {/* #theme-configuration */}
 
 Add a **navbar item** of type `localeDropdown` so that users can select the locale they want:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   themeConfig: {
     navbar: {
@@ -94,15 +94,15 @@ We haven't provided any translation yet, so the site is mostly untranslated.
 
 :::tip
 
-Docusaurus provides **default translations** for generic theme labels, such as "Next" and "Previous" for the pagination.
+Kumodocs provides **default translations** for generic theme labels, such as "Next" and "Previous" for the pagination.
 
-Please help us complete those **[default translations](https://github.com/kumo-docs/kumodocs/tree/main/packages/docusaurus-theme-translations/locales)**.
+Please help us complete those **[default translations](https://github.com/kumo-docs/kumodocs/tree/main/packages/kumodocs-theme-translations/locales)**.
 
 :::
 
 :::warning
 
-Each locale is a **distinct standalone single-page application**: it is not possible to start the Docusaurus sites in all locales at the same time.
+Each locale is a **distinct standalone single-page application**: it is not possible to start the Kumodocs sites in all locales at the same time.
 
 :::
 
@@ -118,7 +118,7 @@ After copying files around, restart your site with `npm run start -- --locale fr
 
 ### Translate your React code {/* #translate-your-react-code */}
 
-For any React code you've written yourself: React pages, React components, etc., you will use the [**translation APIs**](../docusaurus-core.mdx#translate).
+For any React code you've written yourself: React pages, React components, etc., you will use the [**translation APIs**](../kumodocs-core.mdx#translate).
 
 Locate all text labels in your React code that will be visible to your users, and mark them with the translation APIs. There are two kinds of APIs:
 
@@ -151,7 +151,7 @@ export default function Home() {
       <main>
         {/* highlight-start */}
         You can also visit my
-        <Link to="https://docusaurus.io/blog">blog</Link>
+        <Link to="https://kumodocs.io/blog">blog</Link>
         {/* highlight-end */}
         <img
           src="/img/home.png"
@@ -191,7 +191,7 @@ export default function Home() {
           description="The homepage message to ask the user to visit my blog"
           values={{
             blogLink: (
-              <Link to="https://docusaurus.io/blog">
+              <Link to="https://kumodocs.io/blog">
                 <Translate
                   id="homepage.visitMyBlog.linkLabel"
                   description="The label for the link to my blog">
@@ -228,17 +228,17 @@ export default function Home() {
 
 :::info
 
-Docusaurus provides a **very small and lightweight translation runtime** on purpose, and only supports basic [placeholders interpolation](../docusaurus-core.mdx#interpolate), using a subset of the [ICU Message Format](https://formatjs.io/docs/core-concepts/icu-syntax/).
+Kumodocs provides a **very small and lightweight translation runtime** on purpose, and only supports basic [placeholders interpolation](../kumodocs-core.mdx#interpolate), using a subset of the [ICU Message Format](https://formatjs.io/docs/core-concepts/icu-syntax/).
 
 Most documentation websites are generally **static** and don't need advanced i18n features (**plurals**, **genders**, etc.). Use a library like [react-intl](https://www.npmjs.com/package/react-intl) for more advanced use-cases.
 
 :::
 
-The `docusaurus write-translations` command will statically analyze all React code files used in your site, extract calls to these APIs, and aggregate them in the `code.json` file. The translation files will be stored as maps from IDs to translation message objects (including the translated label and the description of the label). In your calls to the translation APIs (`<Translate>` or `translate()`), you need to specify either the default untranslated message or the ID, in order for Docusaurus to correctly correlate each translation entry to the API call.
+The `kumodocs write-translations` command will statically analyze all React code files used in your site, extract calls to these APIs, and aggregate them in the `code.json` file. The translation files will be stored as maps from IDs to translation message objects (including the translated label and the description of the label). In your calls to the translation APIs (`<Translate>` or `translate()`), you need to specify either the default untranslated message or the ID, in order for Kumodocs to correctly correlate each translation entry to the API call.
 
 :::warning text labels must be static
 
-The `docusaurus write-translations` command only does **static analysis** of your code. It doesn't actually run your site. Therefore, dynamic messages can't be extracted, as the message is an _expression_, not a _string_:
+The `kumodocs write-translations` command only does **static analysis** of your code. It doesn't actually run your site. Therefore, dynamic messages can't be extracted, as the message is an _expression_, not a _string_:
 
 ```jsx
 const items = [
@@ -280,7 +280,7 @@ function ItemsList() {
 }
 ```
 
-You can see the calls to the translation APIs as purely _markers_ that tell Docusaurus that "here's a text label to be replaced with a translated message".
+You can see the calls to the translation APIs as purely _markers_ that tell Kumodocs that "here's a text label to be replaced with a translated message".
 
 :::
 
@@ -296,7 +296,7 @@ When you run `write-translations`, you will notice that some labels are pluraliz
 }
 ```
 
-Every language will have a list of [possible plural categories](https://unicode-org.github.io/cldr-staging/charts/37/supplemental/language_plural_rules.html). Docusaurus will arrange them in the order of `["zero", "one", "two", "few", "many", "other"]`. For example, because English (`en`) has two plural forms ("one" and "other"), the translation message has two labels separated by a pipe (`|`). For Polish (`pl`) which has three plural forms ("one", "few", and "many"), you would provide three labels in that order, joined by pipes.
+Every language will have a list of [possible plural categories](https://unicode-org.github.io/cldr-staging/charts/37/supplemental/language_plural_rules.html). Kumodocs will arrange them in the order of `["zero", "one", "two", "few", "many", "other"]`. For example, because English (`en`) has two plural forms ("one" and "other"), the translation message has two labels separated by a pipe (`|`). For Polish (`pl`) which has three plural forms ("one", "few", and "many"), you would provide three labels in that order, joined by pipes.
 
 You can pluralize your own code's messages as well:
 
@@ -326,7 +326,7 @@ function ItemsList({items}) {
 
 :::note
 
-Docusaurus uses [`Intl.PluralRules`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) to resolve and select plural forms. It is important to provide the right number of plural forms in the right order for `selectMessage` to work.
+Kumodocs uses [`Intl.PluralRules`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) to resolve and select plural forms. It is important to provide the right number of plural forms in the right order for `selectMessage` to work.
 
 :::
 
@@ -340,7 +340,7 @@ JSON translation files are used for everything that is interspersed in your code
 - Blog sidebar title in plugin options
 - ...
 
-Run the [write-translations](../cli.mdx#docusaurus-write-translations-sitedir) command:
+Run the [write-translations](../cli.mdx#kumodocs-write-translations-sitedir) command:
 
 ```bash npm2yarn
 npm run write-translations -- --locale fr
@@ -371,7 +371,7 @@ It will extract and initialize the JSON translation files that you need to trans
 
 Plugins and themes will also write their own JSON translation files, such as:
 
-```json title="i18n/fr/docusaurus-theme-classic/navbar.json"
+```json title="i18n/fr/kumodocs-theme-classic/navbar.json"
 {
   "title": {
     "message": "My Site",
@@ -396,39 +396,39 @@ Translate the `message` attribute in the JSON files of `i18n/fr`, and your site 
 
 ### Translate Markdown files {/* #translate-markdown-files */}
 
-Official Docusaurus content plugins extensively use Markdown/MDX files and allow you to translate them.
+Official Kumodocs content plugins extensively use Markdown/MDX files and allow you to translate them.
 
 #### Translate the docs {/* #translate-the-docs */}
 
-Copy your docs Markdown files from `docs/` to `i18n/fr/docusaurus-plugin-content-docs/current`, and translate them:
+Copy your docs Markdown files from `docs/` to `i18n/fr/kumodocs-plugin-content-docs/current`, and translate them:
 
 ```bash
-mkdir -p i18n/fr/docusaurus-plugin-content-docs/current
-cp -r docs/. i18n/fr/docusaurus-plugin-content-docs/current
+mkdir -p i18n/fr/kumodocs-plugin-content-docs/current
+cp -r docs/. i18n/fr/kumodocs-plugin-content-docs/current
 ```
 
 :::info
 
-Notice that the `docusaurus-plugin-content-docs` plugin always divides its content by versions. The data in `./docs` folder will be translated in the `current` subfolder and `current.json` file. See [the doc versioning guide](../guides/docs/versioning.mdx#terminology) for more information about what "current" means.
+Notice that the `kumodocs-plugin-content-docs` plugin always divides its content by versions. The data in `./docs` folder will be translated in the `current` subfolder and `current.json` file. See [the doc versioning guide](../guides/docs/versioning.mdx#terminology) for more information about what "current" means.
 
 :::
 
 #### Translate the blog {/* #translate-the-blog */}
 
-Copy your blog Markdown files to `i18n/fr/docusaurus-plugin-content-blog`, and translate them:
+Copy your blog Markdown files to `i18n/fr/kumodocs-plugin-content-blog`, and translate them:
 
 ```bash
-mkdir -p i18n/fr/docusaurus-plugin-content-blog
-cp -r blog/. i18n/fr/docusaurus-plugin-content-blog
+mkdir -p i18n/fr/kumodocs-plugin-content-blog
+cp -r blog/. i18n/fr/kumodocs-plugin-content-blog
 ```
 
 #### Translate the pages {/* #translate-the-pages */}
 
-Copy your pages Markdown files to `i18n/fr/docusaurus-plugin-content-pages`, and translate them:
+Copy your pages Markdown files to `i18n/fr/kumodocs-plugin-content-pages`, and translate them:
 
 ```bash
-mkdir -p i18n/fr/docusaurus-plugin-content-pages
-cp -r src/pages/. i18n/fr/docusaurus-plugin-content-pages
+mkdir -p i18n/fr/kumodocs-plugin-content-pages
+cp -r src/pages/. i18n/fr/kumodocs-plugin-content-pages
 ```
 
 :::warning
@@ -458,9 +458,9 @@ You can choose to deploy your site under a **single domain** or use **multiple (
 
 :::tip About localized baseUrls
 
-Docusaurus will automatically add a `/<locale>/` path segment to your site for locales except the default one. This heuristic works well for most sites but can be configured on a per-locale basis depending on your deployment requirements.
+Kumodocs will automatically add a `/<locale>/` path segment to your site for locales except the default one. This heuristic works well for most sites but can be configured on a per-locale basis depending on your deployment requirements.
 
-Read more on the [`siteConfig.baseUrl`](../api/docusaurus.config.js.mdx#baseUrl) docs.
+Read more on the [`siteConfig.baseUrl`](../api/kumodocs.config.js.mdx#baseUrl) docs.
 
 :::
 
@@ -472,7 +472,7 @@ Run the following command:
 npm run build
 ```
 
-Docusaurus will build **one single-page application per locale**:
+Kumodocs will build **one single-page application per locale**:
 
 - `website/build`: for the default, English language
 - `website/build/fr`: for the French language
@@ -481,10 +481,10 @@ You can now [deploy](../deployment/index.mdx) the `build` folder to the static h
 
 :::note
 
-The Docusaurus website uses this strategy:
+The Kumodocs website uses this strategy:
 
-- [`https://docusaurus.io`](https://docusaurus.io)
-- [`https://docusaurus.io/fr`](https://docusaurus.io/fr)
+- [`https://kumodocs.io`](https://kumodocs.io)
+- [`https://kumodocs.io/fr`](https://kumodocs.io/fr)
 
 :::
 
@@ -494,7 +494,7 @@ Static hosting providers generally redirect `/unknown/url` to `/404.html` by con
 
 **Localize your 404 pages** by configuring your host to redirect `/fr/*` to `/fr/404.html`.
 
-This is not always possible, and depends on your host: GitHub Pages can't do this, [Netlify](https://docs.netlify.com/routing/redirects/redirect-options/#custom-404-page-handling) can. [`docusaurus serve`](../cli.mdx#serve-404-pages) does it automatically.
+This is not always possible, and depends on your host: GitHub Pages can't do this, [Netlify](https://docs.netlify.com/routing/redirects/redirect-options/#custom-404-page-handling) can. [`kumodocs serve`](../cli.mdx#serve-404-pages) does it automatically.
 
 :::
 
@@ -506,7 +506,7 @@ You can also build your site for a single locale:
 npm run build -- --locale fr
 ```
 
-When building a single locale at a time, Docusaurus will not add the `/fr/` URL prefix automatically, assuming you want to deploy each locale to a distinct domain.
+When building a single locale at a time, Kumodocs will not add the `/fr/` URL prefix automatically, assuming you want to deploy each locale to a distinct domain.
 
 On your [static hosting provider](../deployment/index.mdx):
 
@@ -516,19 +516,19 @@ On your [static hosting provider](../deployment/index.mdx):
 
 :::tip Configuring URLs for each locale
 
-Use the [`siteConfig.i18n.localeConfigs[<locale>].url`](./../api/docusaurus.config.js.mdx#i18n) attribute to configure a distinct site URL for each locale:
+Use the [`siteConfig.i18n.localeConfigs[<locale>].url`](./../api/kumodocs.config.js.mdx#i18n) attribute to configure a distinct site URL for each locale:
 
-```ts title=docusaurus.config.js
+```ts title=kumodocs.config.js
 const config = {
   i18n: {
     localeConfigs: {
       // highlight-start
       en: {
-        url: 'https://en.docusaurus.io',
+        url: 'https://en.kumodocs.io',
         baseUrl: '/',
       },
       fr: {
-        url: 'https://fr.docusaurus.io',
+        url: 'https://fr.kumodocs.io',
         baseUrl: '/',
       },
       // highlight-end
@@ -539,9 +539,9 @@ const config = {
 
 This helps [search engines like Google know about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions) thanks to `<link rel="alternate" hreflang="<locale>"/>` meta tags.
 
-This also permits Docusaurus themes to redirect users to the appropriate URL when they switch locale, usually through the [Navbar locale dropdown](../api/themes/theme-configuration.mdx#navbar-locale-dropdown).
+This also permits Kumodocs themes to redirect users to the appropriate URL when they switch locale, usually through the [Navbar locale dropdown](../api/themes/theme-configuration.mdx#navbar-locale-dropdown).
 
-Read more on the [`siteConfig.url`](../api/docusaurus.config.js.mdx#url) and [`siteConfig.baseUrl`](../api/docusaurus.config.js.mdx#baseUrl) docs.
+Read more on the [`siteConfig.url`](../api/kumodocs.config.js.mdx#url) and [`siteConfig.baseUrl`](../api/kumodocs.config.js.mdx#baseUrl) docs.
 
 :::
 
@@ -557,11 +557,11 @@ It is possible to have some locales using sub-paths, and others using subdomains
 
 It is also possible to deploy each locale as a separate subdomain, assemble the subdomains in a single unified domain at the CDN level:
 
-- Deploy your site as `fr.docusaurus.io`
-- Configure a CDN to serve it from `docusaurus.io/fr`
+- Deploy your site as `fr.kumodocs.io`
+- Configure a CDN to serve it from `kumodocs.io/fr`
 
 ## Managing translations {/* #managing-translations */}
 
-Docusaurus doesn't care about how you manage your translations: all it needs is that all translation files (JSON, Markdown, or other data files) are available in the file system during building. However, as site creators, you would need to consider how translations are managed so your translation contributors could collaborate well.
+Kumodocs doesn't care about how you manage your translations: all it needs is that all translation files (JSON, Markdown, or other data files) are available in the file system during building. However, as site creators, you would need to consider how translations are managed so your translation contributors could collaborate well.
 
 We will share two common translation collaboration strategies: [**using git**](./i18n-git.mdx) and [**using Crowdin**](./i18n-crowdin.mdx).

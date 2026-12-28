@@ -5,23 +5,23 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-const CookieName = 'DocusaurusPlaygroundName';
+const CookieName = 'KumodocsPlaygroundName';
 
 const PlaygroundConfigs = {
   codesandbox:
-    'https://codesandbox.io/p/sandbox/github/meta/docusaurus/tree/main/examples/classic?file=%2FREADME.md&privacy=public',
+    'https://codesandbox.io/p/sandbox/github/meta/kumodocs/tree/main/examples/classic?file=%2FREADME.md&privacy=public',
   'codesandbox-ts':
-    'https://codesandbox.io/p/sandbox/github/meta/docusaurus/tree/main/examples/classic-typescript?file=%2FREADME.md&privacy=public',
+    'https://codesandbox.io/p/sandbox/github/meta/kumodocs/tree/main/examples/classic-typescript?file=%2FREADME.md&privacy=public',
 
   // Slow to load
-  // stackblitz: 'https://stackblitz.com/github/meta/docusaurus/tree/main/examples/classic',
+  // stackblitz: 'https://stackblitz.com/github/meta/kumodocs/tree/main/examples/classic',
   // Dedicated branch: faster load
-  stackblitz: 'https://stackblitz.com/github/meta/docusaurus/tree/starter',
+  stackblitz: 'https://stackblitz.com/github/meta/kumodocs/tree/starter',
   'stackblitz-ts':
-    'https://stackblitz.com/github/meta/docusaurus/tree/main/examples/classic-typescript',
+    'https://stackblitz.com/github/meta/kumodocs/tree/main/examples/classic-typescript',
 };
 
-const PlaygroundDocumentationUrl = 'https://docusaurus.io/docs/playground';
+const PlaygroundDocumentationUrl = 'https://kumodocs.io/docs/playground';
 
 export type PlaygroundName = keyof typeof PlaygroundConfigs;
 

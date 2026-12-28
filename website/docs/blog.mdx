@@ -1,5 +1,5 @@
 ---
-description: Deploy a full-featured blog in no time with Docusaurus.
+description: Deploy a full-featured blog in no time with Kumodocs.
 ---
 
 # Blog
@@ -19,9 +19,9 @@ Check the [Blog Plugin API Reference documentation](./api/plugins/plugin-content
 
 To set up your site's blog, start by creating a `blog` directory.
 
-Then, add an item link to your blog within `docusaurus.config.js`:
+Then, add an item link to your blog within `kumodocs.config.js`:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   themeConfig: {
     // ...
@@ -40,44 +40,44 @@ export default {
 
 To publish in the blog, create a Markdown file within the blog directory.
 
-For example, create a file at `website/blog/2019-09-05-hello-docusaurus.md`:
+For example, create a file at `website/blog/2019-09-05-hello-kumodocs.md`:
 
-```md title="website/blog/2019-09-05-hello-docusaurus.md"
+```md title="website/blog/2019-09-05-hello-kumodocs.md"
 ---
-title: Welcome Docusaurus
-description: This is my first post on Docusaurus.
-slug: welcome-docusaurus-v2
+title: Welcome Kumodocs
+description: This is my first post on Kumodocs.
+slug: welcome-kumodocs-v2
 authors:
   - name: Joel Marcey
-    title: Co-creator of Docusaurus 1
+    title: Co-creator of Kumodocs 1
     url: https://github.com/JoelMarcey
     image_url: https://github.com/JoelMarcey.png
     socials:
       x: joelmarcey
       github: JoelMarcey
   - name: Sébastien Lorber
-    title: Docusaurus maintainer
+    title: Kumodocs maintainer
     url: https://sebastienlorber.com
     image_url: https://github.com/slorber.png
     socials:
       x: sebastienlorber
       github: slorber
       email: seb@example.com
-tags: [hello, docusaurus-v2]
+tags: [hello, kumodocs-v2]
 image: https://i.imgur.com/mErPwqL.png
 hide_table_of_contents: false
 ---
 
-Welcome to this blog. This blog is created with [**Docusaurus**](https://docusaurus.io/).
+Welcome to this blog. This blog is created with [**Kumodocs**](https://kumodocs.io/).
 
 <!-- truncate -->
 
-This is my first post on Docusaurus.
+This is my first post on Kumodocs.
 
 A whole bunch of exploration to follow.
 ```
 
-The [front matter](./guides/markdown-features/markdown-features-intro.mdx#front-matter) is useful to add more metadata to your blog post, for example, author information, but Docusaurus will be able to infer all necessary metadata without the front matter. For all possible fields, see [the API documentation](api/plugins/plugin-content-blog.mdx#markdown-front-matter).
+The [front matter](./guides/markdown-features/markdown-features-intro.mdx#front-matter) is useful to add more metadata to your blog post, for example, author information, but Kumodocs will be able to infer all necessary metadata without the front matter. For all possible fields, see [the API documentation](api/plugins/plugin-content-blog.mdx#markdown-front-matter).
 
 ## Blog list {/* #blog-list */}
 
@@ -114,7 +114,7 @@ But anything from here on down will not be.
 
 By default, 10 posts are shown on each blog list page, but you can control pagination with the `postsPerPage` option in the plugin configuration. If you set `postsPerPage: 'ALL'`, pagination will be disabled and all posts will be displayed on the first page. You can also add a meta description to the blog list page for better SEO:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   presets: [
@@ -123,8 +123,8 @@ export default {
       {
         blog: {
           // highlight-start
-          blogTitle: 'Docusaurus blog!',
-          blogDescription: 'A Docusaurus powered blog!',
+          blogTitle: 'Kumodocs blog!',
+          blogDescription: 'A Kumodocs powered blog!',
           postsPerPage: 'ALL',
           // highlight-end
         },
@@ -140,7 +140,7 @@ The blog sidebar displays recent blog posts. The default number of items shown i
 
 You can also alter the sidebar heading text with the `blogSidebarTitle` option. For example, if you have set `blogSidebarCount: 'ALL'`, instead of the default "Recent posts", you may rather make it say "All posts":
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [
@@ -160,7 +160,7 @@ export default {
 
 ## Blog post date {/* #blog-post-date */}
 
-Docusaurus will extract a `YYYY-MM-DD` date from many patterns such as `YYYY-MM-DD-my-blog-post-title.md` or `YYYY/MM/DD/my-blog-post-title.md`. This enables you to easily group blog posts by year, by month, or to use a flat structure.
+Kumodocs will extract a `YYYY-MM-DD` date from many patterns such as `YYYY-MM-DD-my-blog-post-title.md` or `YYYY/MM/DD/my-blog-post-title.md`. This enables you to easily group blog posts by year, by month, or to use a flat structure.
 
 <details>
 <summary>Supported date extraction patterns</summary>
@@ -176,7 +176,7 @@ Docusaurus will extract a `YYYY-MM-DD` date from many patterns such as `YYYY-MM-
 | Nested folders + `index.md` | `2021/05/28/my-blog-post-title/index.md` |
 | Date in the middle of path | `category/2021/05-28-my-blog-post-title.md` |
 
-Docusaurus can extract the date from the posts using any of the naming patterns above. It is advisable to choose one pattern and apply it to all posts to avoid confusion.
+Kumodocs can extract the date from the posts using any of the naming patterns above. It is advisable to choose one pattern and apply it to all posts to avoid confusion.
 
 </details>
 
@@ -202,7 +202,7 @@ date: 2021-09-13T18:00
 
 ## Blog post authors {/* #blog-post-authors */}
 
-Use the `authors` front matter field to declare blog post authors. An author should have at least a `name` or an `image_url`. Docusaurus uses information like `url`, `email`, and `title`, but any other information is allowed.
+Use the `authors` front matter field to declare blog post authors. An author should have at least a `name` or an `image_url`. Kumodocs uses information like `url`, `email`, and `title`, but any other information is allowed.
 
 ### Inline authors {/* #inline-authors */}
 
@@ -217,7 +217,7 @@ Blog post authors can be declared directly inside the front matter:
 ---
 authors:
   name: Joel Marcey
-  title: Co-creator of Docusaurus 1
+  title: Co-creator of Kumodocs 1
   url: https://github.com/JoelMarcey
   image_url: https://github.com/JoelMarcey.png
   email: jimarcey@gmail.com
@@ -236,7 +236,7 @@ authors:
 ---
 authors:
   - name: Joel Marcey
-    title: Co-creator of Docusaurus 1
+    title: Co-creator of Kumodocs 1
     url: https://github.com/JoelMarcey
     image_url: https://github.com/JoelMarcey.png
     email: jimarcey@gmail.com
@@ -244,7 +244,7 @@ authors:
       x: joelmarcey
       github: JoelMarcey
   - name: Sébastien Lorber
-    title: Docusaurus maintainer
+    title: Kumodocs maintainer
     url: https://sebastienlorber.com
     image_url: https://github.com/slorber.png
     socials:
@@ -273,7 +273,7 @@ It is possible to declare those authors globally in a configuration file:
 ```yml title="website/blog/authors.yml"
 jmarcey:
   name: Joel Marcey
-  title: Co-creator of Docusaurus 1
+  title: Co-creator of Kumodocs 1
   url: https://github.com/JoelMarcey
   image_url: https://github.com/JoelMarcey.png
   email: jimarcey@gmail.com
@@ -283,7 +283,7 @@ jmarcey:
 
 slorber:
   name: Sébastien Lorber
-  title: Docusaurus maintainer
+  title: Kumodocs maintainer
   url: https://sebastienlorber.com
   image_url: https://github.com/slorber.png
   socials:
@@ -373,14 +373,14 @@ authors:
 The configuration file can be localized, just create a localized copy of it at:
 
 ```bash
-website/i18n/[locale]/docusaurus-plugin-content-blog/authors.yml
+website/i18n/[locale]/kumodocs-plugin-content-blog/authors.yml
 ```
 
 </details>
 
 :::
 
-An author, either declared through front matter or through the authors map, needs to have a name or an avatar, or both. If all authors of a post don't have names, Docusaurus will display their avatars compactly. See [this test post](/tests/blog/2022/01/20/image-only-authors) for the effect.
+An author, either declared through front matter or through the authors map, needs to have a name or an avatar, or both. If all authors of a post don't have names, Kumodocs will display their avatars compactly. See [this test post](/tests/blog/2022/01/20/image-only-authors) for the effect.
 
 :::warning Feed generation
 
@@ -429,7 +429,7 @@ It is possible to define tags inline, or to reference predefined tags declared i
 
 In the following example:
 
-- `docusaurus` references a predefined tag key declared in `blog/tags.yml`
+- `kumodocs` references a predefined tag key declared in `blog/tags.yml`
 - `Releases` is an inline tag, because it does not exist in `blog/tags.yml`
 
 ```md title="blog/my-post.md"
@@ -437,24 +437,24 @@ In the following example:
 title: 'My blog post'
 tags:
   - Releases
-  - docusaurus
+  - kumodocs
 ---
 
 Content
 ```
 
 ```yml title="blog/tags.yml"
-docusaurus:
-  label: 'Docusaurus'
-  permalink: '/docusaurus'
-  description: 'Blog posts related to the Docusaurus framework'
+kumodocs:
+  label: 'Kumodocs'
+  permalink: '/kumodocs'
+  description: 'Blog posts related to the Kumodocs framework'
 ```
 
 ## Reading time {/* #reading-time */}
 
-Docusaurus generates a reading time estimation for each blog post based on word count. We provide an option to customize this.
+Kumodocs generates a reading time estimation for each blog post based on word count. We provide an option to customize this.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [
@@ -481,7 +481,7 @@ The `readingTime` callback receives the following parameters:
 
 - `content`: the blog content text as a string
 - `frontMatter`: the front matter as a record of string keys and their values
-- `locale`: the locale of the current Docusaurus site
+- `locale`: the locale of the current Kumodocs site
 - `defaultReadingTime`: the default built-in reading time function. It returns a number (reading time in minutes) or `undefined` (disable reading time for this page).
 
 The default reading time is able to accept additional options:
@@ -499,7 +499,7 @@ Use the callback for all your customization needs:
 
 **Disable reading time on one page:**
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [
@@ -537,7 +537,7 @@ This page will no longer display the reading time stats!
 
 **Pass options to the default reading time function:**
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [
@@ -566,7 +566,7 @@ export default {
 
 **Use a custom implementation of reading time:**
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 import myReadingTime from './myReadingTime';
 
 export default {
@@ -618,11 +618,11 @@ type BlogOptions = {
     // Allow control over the construction of BlogFeedItems
     createFeedItems?: (params: {
       blogPosts: BlogPost[];
-      siteConfig: DocusaurusConfig;
+      siteConfig: KumodocsConfig;
       outDir: string;
       defaultCreateFeedItems: (params: {
         blogPosts: BlogPost[];
-        siteConfig: DocusaurusConfig;
+        siteConfig: KumodocsConfig;
         outDir: string;
       }) => Promise<BlogFeedItem[]>;
     }) => Promise<BlogFeedItem[]>;
@@ -632,7 +632,7 @@ type BlogOptions = {
 
 Example usage:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   presets: [
@@ -691,9 +691,9 @@ https://example.com/blog/feed.json
 
 ### Blog-only mode {/* #blog-only-mode */}
 
-You can run your Docusaurus site without a dedicated landing page and instead have your blog's post list page as the index page. Set the `routeBasePath` to be `'/'` to serve the blog through the root route `example.com/` instead of the subroute `example.com/blog/`.
+You can run your Kumodocs site without a dedicated landing page and instead have your blog's post list page as the index page. Set the `routeBasePath` to be `'/'` to serve the blog through the root route `example.com/` instead of the subroute `example.com/blog/`.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   presets: [
@@ -733,13 +733,13 @@ There's also a "Docs-only mode" for those who only want to use the docs. Read [D
 
 ### Multiple blogs {/* #multiple-blogs */}
 
-By default, the classic theme assumes only one blog per website and hence includes only one instance of the blog plugin. If you would like to have multiple blogs on a single website, it's possible too! You can add another blog by specifying another blog plugin in the `plugins` option for `docusaurus.config.js`.
+By default, the classic theme assumes only one blog per website and hence includes only one instance of the blog plugin. If you would like to have multiple blogs on a single website, it's possible too! You can add another blog by specifying another blog plugin in the `plugins` option for `kumodocs.config.js`.
 
 Set the `routeBasePath` to the URL route that you want your second blog to be accessed on. Note that the `routeBasePath` here has to be different from the first blog or else there could be a collision of paths! Also, set `path` to the path to the directory containing your second blog's entries.
 
 As documented for [multi-instance plugins](./using-plugins.mdx#multi-instance-plugins-and-plugin-ids), you need to assign a unique ID to the plugins.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   plugins: [

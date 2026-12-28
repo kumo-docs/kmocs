@@ -1,6 +1,6 @@
 # Templates
 
-Official templates provided by Docusaurus. They are designed to be selected when using the `npm init docusaurus` CLI command.
+Official templates provided by Kumodocs. They are designed to be selected when using the `npm init kumodocs` CLI command.
 
 ## Guide to Test Templates for Developer
 

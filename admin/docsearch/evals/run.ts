@@ -80,7 +80,7 @@ async function evaluateQuestion(question: Question): Promise<Evaluation> {
 function gradeAnswer(question: Question, answer: AgentAnswer): Run {
   const {expectedPage, expectedFact, locale, language = locale} = question;
   const {results, text} = answer;
-  const expectedUrl = `https://docusaurus.io${expectedPage}`;
+  const expectedUrl = `https://kumodocs.io${expectedPage}`;
   return {
     ...answer,
     foundPage: results.some(({url}) => url.split('#')[0] === expectedUrl),

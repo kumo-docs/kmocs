@@ -20,11 +20,11 @@ export default function JsxTests(): React.JSX.Element {
         Large image (emitted as file):{' '}
         <img
           id="jsx-large-image"
-          alt="Docusaurus social card"
+          alt="Kumodocs social card"
           width={300}
           src={
             new URL(
-              '../../../static/img/docusaurus-social-card.png',
+              '../../../static/img/kumodocs-social-card.png',
               import.meta.url,
             ).href
           }
@@ -34,11 +34,11 @@ export default function JsxTests(): React.JSX.Element {
         Large image with the <code>@site</code> alias:{' '}
         <img
           id="jsx-site-alias-image"
-          alt="Docusaurus social card"
+          alt="Kumodocs social card"
           width={300}
           src={
             new URL(
-              '@site/static/img/docusaurus-social-card.png',
+              '@site/static/img/kumodocs-social-card.png',
               import.meta.url,
             ).href
           }
@@ -48,7 +48,7 @@ export default function JsxTests(): React.JSX.Element {
         SVG image (not transformed into a React component):{' '}
         <img
           id="jsx-svg-image"
-          alt="Docusaurus mascot"
+          alt="Kumodocs mascot"
           width={100}
           src={new URL('../svg/mascot.svg', import.meta.url).href}
         />

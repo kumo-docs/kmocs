@@ -23,8 +23,8 @@ if (ExecutionEnvironment.canUseDOM) {
 
   const storageKeys = [
     'theme',
-    'docusaurus.announcement.id',
-    'docusaurus.announcement.dismiss',
+    'kumodocs.announcement.id',
+    'kumodocs.announcement.dismiss',
     'docs-preferred-version-default',
   ];
   storageKeys.forEach(migrateStorageKey);

@@ -10,9 +10,9 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ```
 
-The debug plugin will display useful debug information at [`http://localhost:3000/__docusaurus/debug`](http://localhost:3000/__docusaurus/debug).
+The debug plugin will display useful debug information at [`http://localhost:3000/__kumodocs/debug`](http://localhost:3000/__kumodocs/debug).
 
-It is mostly useful for plugin authors, that will be able to inspect more easily the content of the `.docusaurus` folder (like the creates routes), but also be able to inspect data structures that are never written to disk, like the plugin data loaded through the `contentLoaded` lifecycle.
+It is mostly useful for plugin authors, that will be able to inspect more easily the content of the `.kumodocs` folder (like the creates routes), but also be able to inspect data structures that are never written to disk, like the plugin data loaded through the `contentLoaded` lifecycle.
 
 :::info
 
@@ -20,7 +20,7 @@ If you use the plugin via the classic preset, the preset will **enable the plugi
 
 If you use a standalone plugin, you may need to achieve the same effect by checking the environment:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   plugins: [
     // highlight-next-line
@@ -35,7 +35,7 @@ export default {
 
 If you report a bug, we will probably ask you to have this plugin turned on in the production, so that we can inspect your deployment config more easily.
 
-If you don't have any sensitive information, you can keep it on in production [like we do](/__docusaurus/debug).
+If you don't have any sensitive information, you can keep it on in production [like we do](/__kumodocs/debug).
 
 :::
 
@@ -49,7 +49,7 @@ npm install --save @kumodocs/plugin-debug
 
 If you use the preset `@kumodocs/preset-classic`, you don't need to install this plugin as a dependency.
 
-You can configure this plugin through the [preset options](../../using-plugins.mdx#docusauruspreset-classic).
+You can configure this plugin through the [preset options](../../using-plugins.mdx#kumodocspreset-classic).
 
 :::
 
@@ -63,7 +63,7 @@ You can configure this plugin through preset options or plugin options.
 
 :::tip
 
-Most Docusaurus users configure this plugin through the preset options.
+Most Kumodocs users configure this plugin through the preset options.
 
 :::
 
@@ -72,9 +72,9 @@ Most Docusaurus users configure this plugin through the preset options.
 <TabItem value="preset" label="Preset options">
 ```
 
-If you use a preset, configure this plugin through the [preset options](../../using-plugins.mdx#docusauruspreset-classic):
+If you use a preset, configure this plugin through the [preset options](../../using-plugins.mdx#kumodocspreset-classic):
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [
@@ -95,7 +95,7 @@ export default {
 
 If you are using a standalone plugin, provide options directly to the plugin:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // highlight-next-line
   plugins: ['@kumodocs/plugin-debug'],
