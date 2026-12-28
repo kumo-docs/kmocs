@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/theme-translations",
-  "version": "0.6.3",
+  "version": "0.6.5",
   "description": "Kumodocs theme translations.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",

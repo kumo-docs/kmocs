@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/theme-mermaid",
-  "version": "0.6.3",
+  "version": "0.6.5",
   "description": "Mermaid components for Kumodocs.",
   "main": "lib/index.js",
   "types": "src/theme-mermaid.d.ts",

@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/monorepo-scripts",
-  "version": "0.6.3",
+  "version": "0.6.5",
   "description": "Scripts used in various places of Kumodocs maintenance",
   "private": true,
   "license": "MIT",

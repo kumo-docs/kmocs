@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-vercel-analytics",
-  "version": "0.6.3",
+  "version": "0.6.5",
   "description": "Global vercel analytics plugin for Kumodocs.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
