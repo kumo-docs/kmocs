@@ -6,14 +6,14 @@
  */
 
 import type {ReactNode} from 'react';
-import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import useKumodocsContext from '@kumodocs/useKumodocsContext';
 import Layout from '@theme/Layout';
 
 // We only crash the page if siteConfig.customFields.crashTest === true
 function useBoom(): boolean {
   const {
     siteConfig: {customFields},
-  } = useDocusaurusContext();
+  } = useKumodocsContext();
 
   return (customFields as {crashTest?: boolean}).crashTest ?? false;
 }
@@ -38,7 +38,7 @@ function BoomComponent() {
 export default function CrashTestPage(): ReactNode {
   return (
     <Layout>
-      {/* eslint-disable-next-line @kumodocs/prefer-docusaurus-heading */}
+      {/* eslint-disable-next-line @kumodocs/prefer-kumodocs-heading */}
       <h1>This crash if customFields.crashTest = true</h1>
       <BoomComponent />
     </Layout>

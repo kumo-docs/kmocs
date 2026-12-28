@@ -1,17 +1,17 @@
 {
-  "name": "docusaurus-classic-template",
-  "version": "0.6.3",
+  "name": "kumodocs-classic-template",
+  "version": "0.6.8",
   "private": true,
   "scripts": {
-    "docusaurus": "docusaurus",
-    "start": "docusaurus start",
-    "build": "docusaurus build",
-    "swizzle": "docusaurus swizzle",
-    "deploy": "docusaurus deploy",
-    "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids"
+    "kumodocs": "kumodocs",
+    "start": "kumodocs start",
+    "build": "kumodocs build",
+    "swizzle": "kumodocs swizzle",
+    "deploy": "kumodocs deploy",
+    "clear": "kumodocs clear",
+    "serve": "kumodocs serve",
+    "write-translations": "kumodocs write-translations",
+    "write-heading-ids": "kumodocs write-heading-ids"
   },
   "dependencies": {
     "@kumodocs/core": "workspace:*",
@@ -20,7 +20,8 @@
     "clsx": "^2.1.1",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "@kumodocs/plugin-content-docs": "workspace:*"
   },
   "devDependencies": {
     "@kumodocs/module-type-aliases": "workspace:*",

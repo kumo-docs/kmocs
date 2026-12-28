@@ -1,0 +1,35 @@
+{
+  "name": "@kumodocs/theme-translations",
+  "version": "0.6.8",
+  "description": "Kumodocs theme translations.",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-theme-translations"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --build",
+    "watch": "tsc --build --watch",
+    "update": "node ./update.mjs"
+  },
+  "dependencies": {
+    "@kumodocs/fs": "workspace:*",
+    "tslib": "catalog:"
+  },
+  "devDependencies": {
+    "@kumodocs/babel": "workspace:*",
+    "@kumodocs/glob": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "lodash": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

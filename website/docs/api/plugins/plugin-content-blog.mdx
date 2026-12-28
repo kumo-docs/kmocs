@@ -7,7 +7,7 @@ slug: /api/plugins/@kumodocs/plugin-content-blog
 
 import APITable from '@site/src/components/APITable';
 
-Provides the [Blog](blog.mdx) feature and is the default blog plugin for Docusaurus.
+Provides the [Blog](blog.mdx) feature and is the default blog plugin for Kumodocs.
 
 :::warning some features production only
 
@@ -25,7 +25,7 @@ npm install --save @kumodocs/plugin-content-blog
 
 If you use the preset `@kumodocs/preset-classic`, you don't need to install this plugin as a dependency.
 
-You can configure this plugin through the [preset options](../../using-plugins.mdx#docusauruspreset-classic).
+You can configure this plugin through the [preset options](../../using-plugins.mdx#kumodocspreset-classic).
 
 :::
 
@@ -64,8 +64,8 @@ Accepted fields:
 | `remarkPlugins` | `any[]` | `[]` | Remark plugins passed to MDX. |
 | `rehypePlugins` | `any[]` | `[]` | Rehype plugins passed to MDX. |
 | `recmaPlugins` | `any[]` | `[]` | Recma plugins passed to MDX. |
-| `beforeDefaultRemarkPlugins` | `any[]` | `[]` | Custom Remark plugins passed to MDX before the default Docusaurus Remark plugins. |
-| `beforeDefaultRehypePlugins` | `any[]` | `[]` | Custom Rehype plugins passed to MDX before the default Docusaurus Rehype plugins. |
+| `beforeDefaultRemarkPlugins` | `any[]` | `[]` | Custom Remark plugins passed to MDX before the default Kumodocs Remark plugins. |
+| `beforeDefaultRehypePlugins` | `any[]` | `[]` | Custom Rehype plugins passed to MDX before the default Kumodocs Rehype plugins. |
 | `truncateMarker` | `RegExp` | `/<!--\s*truncate\s*-->/` \| `\{\/\*\s*truncate\s*\*\/\}/` | Truncate marker marking where the summary ends. |
 | `showReadingTime` | `boolean` | `true` | Show estimated reading time for the blog post. |
 | `readingTime` | `ReadingTimeFn` | The default reading time | A callback to customize the reading time number displayed. |
@@ -156,7 +156,7 @@ type FeedXSLTOptions =
 ```ts
 type CreateFeedItemsFn = (params: {
   blogPosts: BlogPost[];
-  siteConfig: DocusaurusConfig;
+  siteConfig: KumodocsConfig;
   outDir: string;
   defaultCreateFeedItemsFn: CreateFeedItemsFn;
 }) => Promise<BlogFeedItem[]>;
@@ -176,7 +176,7 @@ You can configure this plugin through preset options or plugin options.
 
 :::tip
 
-Most Docusaurus users configure this plugin through the preset options.
+Most Kumodocs users configure this plugin through the preset options.
 
 :::
 
@@ -296,19 +296,19 @@ Example:
 
 ```md
 ---
-title: Welcome Docusaurus
+title: Welcome Kumodocs
 authors:
   - slorber
   - yangshun
   - name: Joel Marcey
-    title: Co-creator of Docusaurus 1
+    title: Co-creator of Kumodocs 1
     url: https://github.com/JoelMarcey
     image_url: https://github.com/JoelMarcey.png
     socials:
       x: joelmarcey
       github: JoelMarcey
-tags: [docusaurus]
-description: This is my first post on Docusaurus.
+tags: [kumodocs]
+description: This is my first post on Kumodocs.
 image: https://i.imgur.com/mErPwqL.png
 hide_table_of_contents: false
 ---
@@ -355,7 +355,7 @@ type AuthorInput = {
 ```yml title="authors.yml"
 slorber:
   name: Sébastien Lorber
-  title: Docusaurus maintainer
+  title: Kumodocs maintainer
   url: https://sebastienlorber.com
   image_url: https://github.com/slorber.png
   page: true
@@ -366,7 +366,7 @@ slorber:
 
 jmarcey:
   name: Joel Marcey
-  title: Co-creator of Docusaurus 1
+  title: Co-creator of Kumodocs 1
   url: https://github.com/JoelMarcey
   image_url: https://github.com/JoelMarcey.png
   email: jimarcey@gmail.com
@@ -393,15 +393,15 @@ Read the [i18n introduction](../../i18n/i18n-introduction.mdx) first.
 
 ### Translation files location {/* #translation-files-location */}
 
-- **Base path**: `website/i18n/[locale]/docusaurus-plugin-content-blog`
-- **Multi-instance path**: `website/i18n/[locale]/docusaurus-plugin-content-blog-[pluginId]`
-- **JSON files**: extracted with [`docusaurus write-translations`](../../cli.mdx#docusaurus-write-translations-sitedir)
-- **Markdown files**: `website/i18n/[locale]/docusaurus-plugin-content-blog`
+- **Base path**: `website/i18n/[locale]/kumodocs-plugin-content-blog`
+- **Multi-instance path**: `website/i18n/[locale]/kumodocs-plugin-content-blog-[pluginId]`
+- **JSON files**: extracted with [`kumodocs write-translations`](../../cli.mdx#kumodocs-write-translations-sitedir)
+- **Markdown files**: `website/i18n/[locale]/kumodocs-plugin-content-blog`
 
 ### Example file-system structure {/* #example-file-system-structure */}
 
 ```bash
-website/i18n/[locale]/docusaurus-plugin-content-blog
+website/i18n/[locale]/kumodocs-plugin-content-blog
 │
 │ # translations for website/blog
 ├── authors.yml

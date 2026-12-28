@@ -1,0 +1,23 @@
+{
+  "name": "@kumodocs/tsconfig",
+  "version": "0.6.8",
+  "description": "Base TypeScript configuration for Kumodocs websites",
+  "main": "tsconfig.json",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "tsconfig",
+    "typescript",
+    "kumodocs"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-tsconfig"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "typescript": ">=6.0"
+  }
+}

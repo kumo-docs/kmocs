@@ -38,7 +38,7 @@ const sidebars = {
         {
           type: 'link',
           label: 'External Link test',
-          href: 'https://docusaurus.io',
+          href: 'https://kumodocs.io',
         },
         {
           type: 'category',
@@ -51,12 +51,12 @@ const sidebars = {
             {
               type: 'link',
               label: 'Link without description',
-              href: 'https://docusaurus.io',
+              href: 'https://kumodocs.io',
             },
             {
               type: 'link',
               label: 'Link with description',
-              href: 'https://docusaurus.io',
+              href: 'https://kumodocs.io',
               description: 'Some link description',
             },
             {
@@ -67,7 +67,7 @@ const sidebars = {
                   type: 'link',
                   label: 'Link',
                   key: 'link-key-1',
-                  href: 'https://docusaurus.io',
+                  href: 'https://kumodocs.io',
                 },
               ],
             },
@@ -80,7 +80,7 @@ const sidebars = {
                   type: 'link',
                   label: 'Link ',
                   key: 'link-key-2',
-                  href: 'https://docusaurus.io',
+                  href: 'https://kumodocs.io',
                 },
               ],
             },
@@ -169,7 +169,7 @@ const sidebars = {
           defaultStyle: true,
           value: `
     <span style="font-size: 0.5rem; color: lightgrey;">Powered by</span>
-    <img style="width: 100px; height: 100px; display: block;" src="/img/docusaurus.png" alt="Docusaurus Logo" />
+    <img style="width: 100px; height: 100px; display: block;" src="/img/kumodocs.png" alt="Kumodocs Logo" />
   `,
         },
       ],

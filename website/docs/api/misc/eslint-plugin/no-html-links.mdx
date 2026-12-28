@@ -6,9 +6,9 @@ slug: /api/misc/@kumodocs/eslint-plugin/no-html-links
 
 import APITable from '@site/src/components/APITable';
 
-Ensure that the Docusaurus [`<Link>`](../../../docusaurus-core.mdx#link) component is used instead of `<a>` tags.
+Ensure that the Kumodocs [`<Link>`](../../../kumodocs-core.mdx#link) component is used instead of `<a>` tags.
 
-The `<Link>` component has prefetching and preloading built-in. It also does build-time broken link detection, and helps Docusaurus understand your site's structure better.
+The `<Link>` component has prefetching and preloading built-in. It also does build-time broken link detection, and helps Kumodocs understand your site's structure better.
 
 ## Rule Details {/* #details */}
 
@@ -17,7 +17,7 @@ Examples of **incorrect** code for this rule:
 ```html
 <a href="/page">go to page!</a>
 
-<a href="https://x.com/docusaurus" target="_blank">X</a>
+<a href="https://x.com/kumodocs" target="_blank">X</a>
 ```
 
 Examples of **correct** code for this rule:
@@ -27,7 +27,7 @@ import Link from '@kumodocs/Link'
 
 <Link to="/page">go to page!</Link>
 
-<Link to="https://x.com/docusaurus">X</Link>
+<Link to="https://x.com/kumodocs">X</Link>
 ```
 
 ## Rule Configuration {/* #configuration */}

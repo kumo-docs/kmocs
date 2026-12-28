@@ -141,7 +141,7 @@ testStylelintRule(
  */
 .foo {}`,
         message:
-          'Missing copyright in the header comment (docusaurus/copyright-header)',
+          'Missing copyright in the header comment (kumodocs/copyright-header)',
         line: 1,
         column: 1,
       },
@@ -153,7 +153,7 @@ testStylelintRule(
  */
 .foo {}`,
         message:
-          'Missing copyright in the header comment (docusaurus/copyright-header)',
+          'Missing copyright in the header comment (kumodocs/copyright-header)',
         line: 1,
         column: 1,
       },
@@ -173,7 +173,7 @@ testStylelintRule(
 
 .foo {}`,
         message:
-          'Missing copyright in the header comment (docusaurus/copyright-header)',
+          'Missing copyright in the header comment (kumodocs/copyright-header)',
         line: 1,
         column: 1,
       },
@@ -193,7 +193,7 @@ testStylelintRule(
 
 .foo {}`,
         message:
-          'Missing copyright in the header comment (docusaurus/copyright-header)',
+          'Missing copyright in the header comment (kumodocs/copyright-header)',
         line: 1,
         column: 1,
       },
@@ -219,7 +219,7 @@ testStylelintRule(
  */
  .foo {}`,
         message:
-          'Missing copyright in the header comment (docusaurus/copyright-header)',
+          'Missing copyright in the header comment (kumodocs/copyright-header)',
         line: 1,
         column: 1,
       },

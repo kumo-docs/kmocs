@@ -1,6 +1,6 @@
 # Release process
 
-Let's see how Docusaurus handles **versioning, releases and breaking changes**.
+Let's see how Kumodocs handles **versioning, releases and breaking changes**.
 
 :::info
 
@@ -10,7 +10,7 @@ This topic is particularly important for highly customized sites that may have d
 
 ## Semantic versioning {/* #semantic-versioning */}
 
-Docusaurus versioning is based on the `major.minor.patch` scheme and respects [Semantic Versioning](https://semver.org/).
+Kumodocs versioning is based on the `major.minor.patch` scheme and respects [Semantic Versioning](https://semver.org/).
 
 Respecting Semantic Versioning is important for multiple reasons:
 
@@ -51,7 +51,7 @@ If you only use our [public API surface](#public-api-surface), you should be abl
 
 :::warning About End-of-Life Node.js versions
 
-We may drop support for End-of-Life Node.js versions in minor Docusaurus versions. Check the [Node.js support policy](#nodejs-support) section for more details.
+We may drop support for End-of-Life Node.js versions in minor Kumodocs versions. Check the [Node.js support policy](#nodejs-support) section for more details.
 
 :::
 
@@ -65,11 +65,11 @@ Whenever a new patch version is released, we publish:
 
 ## Node.js support policy {/* #nodejs-support */}
 
-Each major version of Docusaurus supports a minimum Node.js version. This retro-compatibility will be preserved all along that release line. This runtime backward compatibility will be preserved throughout all the minor versions of the release line, except for End-of-Life Node.js versions.
+Each major version of Kumodocs supports a minimum Node.js version. This retro-compatibility will be preserved all along that release line. This runtime backward compatibility will be preserved throughout all the minor versions of the release line, except for End-of-Life Node.js versions.
 
 :::warning Support for End-of-Life versions
 
-On minor releases, we reserve the right to drop support for Node.js versions that reached End-of-Life ([Node.js release process and schedule](https://nodejs.org/en/about/previous-releases). **We do not consider it a Docusaurus breaking change**. We highly recommend using a maintained Node.js version. Beware that [End-of-Life Node.js versions do not receive security updates anymore](https://nodejs.org/en/blog/announcements/node-18-eol-support).
+On minor releases, we reserve the right to drop support for Node.js versions that reached End-of-Life ([Node.js release process and schedule](https://nodejs.org/en/about/previous-releases). **We do not consider it a Kumodocs breaking change**. We highly recommend using a maintained Node.js version. Beware that [End-of-Life Node.js versions do not receive security updates anymore](https://nodejs.org/en/blog/announcements/node-18-eol-support).
 
 :::
 
@@ -83,13 +83,13 @@ import {
 } from "@site/src/components/Versions";
 ```
 
-The Docusaurus team uses a simple development process and only works on a single major version and a single Git branch at a same time:
+The Kumodocs team uses a simple development process and only works on a single major version and a single Git branch at a same time:
 
-- **Docusaurus {CurrentMajorVersionNumber}**: the **stable** version, on the <MainBranchLink/> branch.
+- **Kumodocs {CurrentMajorVersionNumber}**: the **stable** version, on the <MainBranchLink/> branch.
 
 :::note How we will ship the next version
 
-Once we are ready ship **Docusaurus {CurrentMajorVersionNumber + 1}**, we will:
+Once we are ready ship **Kumodocs {CurrentMajorVersionNumber + 1}**, we will:
 
 - create a <StableMajorBranchLink/> branch
 - merge breaking changes on the <MainBranchLink/> branch
@@ -109,11 +109,11 @@ It is recommended to upgrade within that time frame to the new stable version.
 
 ## Public API surface {/* #public-api-surface */}
 
-Docusaurus commits to respecting Semantic Versioning. This means that whenever changes occur in Docusaurus public APIs and break backward compatibility, we will increment the `major` version number.
+Kumodocs commits to respecting Semantic Versioning. This means that whenever changes occur in Kumodocs public APIs and break backward compatibility, we will increment the `major` version number.
 
 :::tip
 
-Docusaurus guarantees public API retro-compatibility across `minor` versions. Unless you use internal APIs, `minor` version upgrades should be easy.
+Kumodocs guarantees public API retro-compatibility across `minor` versions. Unless you use internal APIs, `minor` version upgrades should be easy.
 
 :::
 
@@ -123,9 +123,9 @@ We will outline what accounts as the public API surface.
 
 ✅ Our public API includes:
 
-- Docusaurus config
-- Docusaurus client APIs
-- Docusaurus CLI
+- Kumodocs config
+- Kumodocs client APIs
+- Kumodocs CLI
 - Preset options
 - Plugin options
 - Plugin lifecycle APIs
@@ -136,7 +136,7 @@ We will outline what accounts as the public API surface.
 
 ❌ Our public API **excludes**:
 
-- Docusaurus config `future`
+- Kumodocs config `future`
 - All features prefixed by `experimental_` or `unstable_`
 - All features prefixed by `v<MajorVersion>_` (`v6_` `v7_`, etc.)
 
@@ -146,16 +146,16 @@ For non-theme APIs, any documented API is considered public (and will be stable)
 
 :::
 
-An API being "stable" means if you increment the patch or minor version of your Docusaurus installation without any other change, running `docusaurus start` or `docusaurus build` should not throw an error.
+An API being "stable" means if you increment the patch or minor version of your Kumodocs installation without any other change, running `kumodocs start` or `kumodocs build` should not throw an error.
 
 ### Theming public API {/* #theming-public-api */}
 
-Docusaurus has a very flexible theming system:
+Kumodocs has a very flexible theming system:
 
 - You can use custom CSS
 - You can [swizzle](/docs/swizzling) any React theme component
 
-This system also implicitly creates a very large API surface. To be able to move fast and improve Docusaurus, we can't guarantee retro-compatibility.
+This system also implicitly creates a very large API surface. To be able to move fast and improve Kumodocs, we can't guarantee retro-compatibility.
 
 ✅ Our public theming API includes:
 

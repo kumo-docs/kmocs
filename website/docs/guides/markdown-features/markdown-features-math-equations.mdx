@@ -71,13 +71,13 @@ Enable KaTeX:
 
     :::warning
 
-    Make sure to use `remark-math 6` and `rehype-katex 7`, which are compatible with the MDX v3 version Docusaurus uses. We can't guarantee other versions will work.
+    Make sure to use `remark-math 6` and `rehype-katex 7`, which are compatible with the MDX v3 version Kumodocs uses. We can't guarantee other versions will work.
 
     :::
 
 2.  These 2 plugins are [**only available as ES Modules**](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c). We recommended to use an [**ES Modules**](https://flaviocopes.com/es-modules/) config file:
 
-    ```js title="ES module docusaurus.config.js"
+    ```js title="ES module kumodocs.config.js"
     // highlight-start
     import remarkMath from 'remark-math';
     import rehypeKatex from 'rehype-katex';
@@ -112,7 +112,7 @@ Enable KaTeX:
 
             If you decide to use a CommonJS config file, it is possible to load those ES module plugins thanks to dynamic imports and an async config creator function:
 
-    ```js title="CommonJS module docusaurus.config.js"
+    ```js title="CommonJS module kumodocs.config.js"
     // highlight-start
     module.exports = async function createConfigAsync() {
       // highlight-end
@@ -157,14 +157,14 @@ Enable KaTeX:
 <details>
 <summary>See a config file example</summary>
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 // highlight-start
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 // highlight-end
 
 export default {
-  title: 'Docusaurus',
+  title: 'Kumodocs',
   tagline: 'Build optimized websites quickly, focus on your content',
   presets: [
     [
@@ -198,9 +198,9 @@ export default {
 
 ## Self-hosting KaTeX assets {/* #self-hosting-katex-assets */}
 
-Loading stylesheets, fonts, and JavaScript libraries from CDN sources is a good practice for popular libraries and assets, since it reduces the amount of assets you have to host. In case you prefer to self-host the `katex.min.css` (along with required KaTeX fonts), you can download the latest version from [KaTeX GitHub releases](https://github.com/KaTeX/KaTeX/releases), extract and copy `katex.min.css` and `fonts` directory (only `.woff2` font types should be enough) to your site's `static` directory, and in `docusaurus.config.js`, replace the stylesheet's `href` from the CDN URL to your local path (say, `/katex/katex.min.css`).
+Loading stylesheets, fonts, and JavaScript libraries from CDN sources is a good practice for popular libraries and assets, since it reduces the amount of assets you have to host. In case you prefer to self-host the `katex.min.css` (along with required KaTeX fonts), you can download the latest version from [KaTeX GitHub releases](https://github.com/KaTeX/KaTeX/releases), extract and copy `katex.min.css` and `fonts` directory (only `.woff2` font types should be enough) to your site's `static` directory, and in `kumodocs.config.js`, replace the stylesheet's `href` from the CDN URL to your local path (say, `/katex/katex.min.css`).
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   stylesheets: [
     {

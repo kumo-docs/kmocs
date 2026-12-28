@@ -10,20 +10,20 @@ import {ruleTester} from './testUtils';
 
 const errorsJSX = [{messageId: 'link'}] as const;
 
-ruleTester.run('prefer-docusaurus-link', rule, {
+ruleTester.run('prefer-kumodocs-link', rule, {
   valid: [
     {
       code: '<Link to="/test">test</Link>',
     },
     {
-      code: '<Link to="https://x.com/docusaurus">X</Link>',
+      code: '<Link to="https://x.com/kumodocs">X</Link>',
     },
     {
-      code: '<a href="https://x.com/docusaurus">X</a>',
+      code: '<a href="https://x.com/kumodocs">X</a>',
       options: [{ignoreFullyResolved: true}],
     },
     {
-      code: '<a href={`https://x.com/docusaurus`}>X</a>',
+      code: '<a href={`https://x.com/kumodocs`}>X</a>',
       options: [{ignoreFullyResolved: true}],
     },
     {
@@ -41,11 +41,11 @@ ruleTester.run('prefer-docusaurus-link', rule, {
       errors: errorsJSX,
     },
     {
-      code: '<a href="https://x.com/docusaurus" target="_blank">test</a>',
+      code: '<a href="https://x.com/kumodocs" target="_blank">test</a>',
       errors: errorsJSX,
     },
     {
-      code: '<a href="https://x.com/docusaurus" target="_blank" rel="noopener noreferrer">test</a>',
+      code: '<a href="https://x.com/kumodocs" target="_blank" rel="noopener noreferrer">test</a>',
       errors: errorsJSX,
     },
     {
@@ -61,11 +61,11 @@ ruleTester.run('prefer-docusaurus-link', rule, {
       errors: errorsJSX,
     },
     {
-      code: '<a href={`https://www.twitter.com/docusaurus`}>Twitter</a>',
+      code: '<a href={`https://www.twitter.com/kumodocs`}>Twitter</a>',
       errors: errorsJSX,
     },
     {
-      code: '<a href="www.twitter.com/docusaurus">Twitter</a>',
+      code: '<a href="www.twitter.com/kumodocs">Twitter</a>',
       options: [{ignoreFullyResolved: true}],
       errors: errorsJSX,
     },

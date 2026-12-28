@@ -1,6 +1,6 @@
 # Argos visual regression tests
 
-We use [Argos CI](https://argos-ci.com) to detect visual regressions on Docusaurus.
+We use [Argos CI](https://argos-ci.com) to detect visual regressions on Kumodocs.
 
 This workspace can be run manually, but is generally run through the [Argos GitHub Action](../.github/workflows/argos.yml).
 
@@ -24,7 +24,7 @@ The workflow execute the 3 main steps below:
 
 ### Infima CSS
 
-- Upload the CSS files compiled by [`@kumodocs/infima`](../packages/docusaurus-infima) to diff them on Argos, in a separate `infima` build, using `pnpm argos:upload:infima`
+- Upload the CSS files compiled by [`@kumodocs/infima`](../packages/kumodocs-infima) to diff them on Argos, in a separate `infima` build, using `pnpm argos:upload:infima`
 
 ## Run manually
 

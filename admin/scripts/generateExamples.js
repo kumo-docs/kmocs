@@ -23,7 +23,7 @@ async function generateTemplateExample(template) {
       `generating ${template} template for codesandbox in the examples folder...`,
     );
 
-    // Run the docusaurus script to create the template in the examples folder
+    // Run the kumodocs script to create the template in the examples folder
     const isTypeScript = template.endsWith('-typescript');
     const templateName = isTypeScript
       ? template.replace('-typescript', '')
@@ -39,7 +39,7 @@ async function generateTemplateExample(template) {
       // Using "yarn create" because "npm init" still try to use local pkg
       [
         'create',
-        'docusaurus',
+        'kumodocs',
         `examples/${template}`,
         templateName,
         '--',
@@ -54,7 +54,7 @@ async function generateTemplateExample(template) {
       );
 
     // Attach the dev script which would be used in code sandbox by default
-    templatePackageJson.scripts.dev = 'docusaurus start';
+    templatePackageJson.scripts.dev = 'kumodocs start';
 
     // These example projects are not meant to be published to npm
     templatePackageJson.private = true;
@@ -64,11 +64,11 @@ async function generateTemplateExample(template) {
     // Unfortunately we can't use uppercase or spaces... See also
     // https://github.com/codesandbox/codesandbox-client/pull/5136#issuecomment-763521662
     templatePackageJson.name =
-      template === 'classic' ? 'docusaurus' : `docusaurus-${template}`;
+      template === 'classic' ? 'kumodocs' : `kumodocs-${template}`;
     templatePackageJson.description =
       template === 'classic'
-        ? 'Docusaurus example project'
-        : `Docusaurus example project (${template} template)`;
+        ? 'Kumodocs example project'
+        : `Kumodocs example project (${template} template)`;
 
     await fs.writeFile(
       `./examples/${template}/package.json`,
@@ -80,7 +80,7 @@ async function generateTemplateExample(template) {
       infiniteLoopProtection: true,
       hardReloadOnChange: true,
       view: 'browser',
-      template: 'docusaurus',
+      template: 'kumodocs',
       node: '26',
       container: {
         node: '26',
@@ -109,7 +109,7 @@ async function generateTemplateExample(template) {
 
 /**
  * Starters are repositories/branches that only contains a newly initialized
- * Docusaurus site. Those are useful for users to inspect (may be more
+ * Kumodocs site. Those are useful for users to inspect (may be more
  * convenient than "examples/classic) Also some tools like Netlify deploy button
  * currently require using the main branch of a dedicated repo.
  * See https://github.com/jamstack/jamstack.org/pull/609
@@ -167,11 +167,11 @@ async function updateStarters() {
   console.log('');
   console.log('');
 
-  // TODO replace by starter repo in Docusaurus-community org (if we get it)
-  console.log('Updating https://github.com/slorber/docusaurus-starter');
+  // TODO replace by starter repo in Kumodocs-community org (if we get it)
+  console.log('Updating https://github.com/slorber/kumodocs-starter');
   await forcePushGitSubtree({
     subfolder: 'examples/classic',
-    remote: 'git@github.com:slorber/docusaurus-starter.git',
+    remote: 'git@github.com:slorber/kumodocs-starter.git',
     remoteBranch: 'main',
   });
 
@@ -183,7 +183,7 @@ const branchResult = await x('git', ['rev-parse', '--abbrev-ref', 'HEAD'], {
 });
 if (branchResult.stdout.trim() === 'main') {
   throw new Error(
-    "Please don't generate Docusaurus examples from the main branch!\nWe are going to commit during this process!",
+    "Please don't generate Kumodocs examples from the main branch!\nWe are going to commit during this process!",
   );
 }
 const gitDiffResult = await x('git', ['diff', '--exit-code'], {

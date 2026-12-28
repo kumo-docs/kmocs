@@ -21,10 +21,9 @@ const TWEETS: TweetItem[] = [
     date: 'Oct 26, 2021',
     content: (
       <>
-        We&apos;ve been using Docusaurus for all the Redux org docs sites for
-        the last couple years, and it&apos;s great! We&apos;ve been able to
-        focus on content, customize some presentation and features, and It Just
-        Works.
+        We&apos;ve been using Kumodocs for all the Redux org docs sites for the
+        last couple years, and it&apos;s great! We&apos;ve been able to focus on
+        content, customize some presentation and features, and It Just Works.
       </>
     ),
     showOnHomepage: true,
@@ -37,7 +36,7 @@ const TWEETS: TweetItem[] = [
     date: 'Jan 20, 2021',
     content: (
       <>
-        I&apos;ve used Docusaurus for two websites this year, and I&apos;ve been
+        I&apos;ve used Kumodocs for two websites this year, and I&apos;ve been
         very happy about the v2. Looks good, and simple to setup.
       </>
     ),
@@ -51,7 +50,7 @@ const TWEETS: TweetItem[] = [
     date: 'Mar 25, 2021',
     content: (
       <>
-        Docusaurus v2 doubles as a really nice little static site generator tool
+        Kumodocs v2 doubles as a really nice little static site generator tool
         for content-focused sites, love it 👏
       </>
     ),
@@ -82,7 +81,7 @@ const TWEETS: TweetItem[] = [
     date: 'Apr 27, 2021',
     content: (
       <>
-        Continue to be impressed and excited about Docusaurus v2 alpha releases.
+        Continue to be impressed and excited about Kumodocs v2 alpha releases.
         Already using the sidebar items generator to help monorepo workspace
         devs create their own doc pages without any configuration needed.
       </>
@@ -159,7 +158,7 @@ const TWEETS: TweetItem[] = [
     handle: 'bantg',
     name: 'banteg',
     date: 'Nov 25, 2021',
-    content: <>I like docusaurus much more, it&apos;s so snappy.</>,
+    content: <>I like kumodocs much more, it&apos;s so snappy.</>,
     showOnHomepage: false,
     githubUsername: 'banteg',
   },
@@ -202,7 +201,7 @@ const TWEETS: TweetItem[] = [
     date: 'May 19, 2021',
     content: (
       <>
-        I did try Docusaurus, and I really liked it! Still investigating various
+        I did try Kumodocs, and I really liked it! Still investigating various
         options but it&apos;s probably at the top of my list for sure
       </>
     ),
@@ -234,7 +233,7 @@ const TWEETS: TweetItem[] = [
     date: 'Aug 6, 2021',
     content: (
       <>
-        Docusaurus is mind-bendingly flexible. <br />
+        Kumodocs is mind-bendingly flexible. <br />
         <br />
         &quot;Wait! We need to have two products documented on the same site and
         both need to be translated into multiple languages!&quot;
@@ -273,8 +272,8 @@ const TWEETS: TweetItem[] = [
     date: 'Oct 16, 2019',
     content: (
       <>
-        We just updated the Create React App docs to Docusaurus v2. Now with
-        dark mode! 😎
+        We just updated the Create React App docs to Kumodocs v2. Now with dark
+        mode! 😎
         <br />
         <br />
         Thanks to the <b>@kumodocs</b> team for their help! ❤️

@@ -1,6 +1,6 @@
 ---
 id: multi-instance
-description: Use multiple docs plugin instances on a single Docusaurus site.
+description: Use multiple docs plugin instances on a single Kumodocs site.
 slug: /docs-multi-instance
 ---
 
@@ -16,7 +16,7 @@ This feature is only useful for [versioned documentation](./versioning.mdx). It 
 
 ## Use-cases {/* #use-cases */}
 
-Sometimes you want a Docusaurus site to host 2 distinct sets of documentation (or more).
+Sometimes you want a Kumodocs site to host 2 distinct sets of documentation (or more).
 
 These documentations may even have different versioning/release lifecycles.
 
@@ -31,7 +31,7 @@ In this case, you can use a distinct docs plugin instance per mobile SDK documen
 
 :::warning
 
-If each documentation instance is very large, you should rather create 2 distinct Docusaurus sites.
+If each documentation instance is very large, you should rather create 2 distinct Kumodocs sites.
 
 If someone edits the iOS documentation, is it really useful to rebuild everything, including the whole Android documentation that did not change?
 
@@ -41,7 +41,7 @@ If someone edits the iOS documentation, is it really useful to rebuild everythin
 
 Sometimes, you want some documents to be versioned, while other documents are more "global", and it feels useless to version them.
 
-We use this pattern on the Docusaurus website itself:
+We use this pattern on the Kumodocs website itself:
 
 - The [/docs/\*](/docs) section is versioned
 - The [/community/\*](/community/support) section is unversioned
@@ -63,7 +63,7 @@ In this case, you should use the same plugin twice in your site configuration.
 
 When using the preset:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [
@@ -100,7 +100,7 @@ export default {
 
 When not using the preset:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   plugins: [
     [
@@ -168,19 +168,19 @@ The instance paths will be simpler, and retro-compatible with a single-instance 
 Each plugin instance will have its own CLI command to tag a new version. They will be displayed if you run:
 
 ```bash npm2yarn
-npm run docusaurus -- --help
+npm run kumodocs -- --help
 ```
 
 To version the product/default docs plugin instance:
 
 ```bash npm2yarn
-npm run docusaurus docs:version 1.0.0
+npm run kumodocs docs:version 1.0.0
 ```
 
 To version the non-default/community docs plugin instance:
 
 ```bash npm2yarn
-npm run docusaurus docs:version:community 1.0.0
+npm run kumodocs docs:version:community 1.0.0
 ```
 
 ## Docs navbar items {/* #docs-navbar-items */}
@@ -189,7 +189,7 @@ Each docs-related [theme navbar items](../../api/themes/theme-configuration.mdx#
 
 For example, if you want to have one version dropdown for each mobile SDK (iOS and Android), you could do:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   themeConfig: {
     navbar: {

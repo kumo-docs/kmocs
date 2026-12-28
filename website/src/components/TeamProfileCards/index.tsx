@@ -92,7 +92,7 @@ export function ActiveTeamRow(): ReactNode {
             devto: <Link to="https://dev.to/sebastienlorber">Dev.to</Link>,
           }}>
           {
-            'React lover since 2014. Freelance, helping Facebook ship Docusaurus v2. He writes regularly, on his {website} and {devto}.'
+            'React lover since 2014. Freelance, helping Facebook ship Kumodocs v2. He writes regularly, on his {website} and {devto}.'
           }
         </Translate>
       </TeamProfileCardCol>
@@ -125,8 +125,8 @@ export function HonoraryAlumniTeamRow(): ReactNode {
         githubUrl="https://github.com/JoelMarcey"
         xUrl="https://x.com/joelmarcey">
         <Translate id="team.profile.Joel Marcey.body">
-          Docusaurus founder and now ever grateful Docusaurus cheerleader to
-          those who actually write code for it.
+          Kumodocs founder and now ever grateful Kumodocs cheerleader to those
+          who actually write code for it.
         </Translate>
       </TeamProfileCardCol>
       <TeamProfileCardCol
@@ -143,8 +143,8 @@ export function HonoraryAlumniTeamRow(): ReactNode {
         xUrl="https://x.com/yangshunz">
         <Translate id="team.profile.Yangshun Tay.body">
           Full Front End Stack developer who likes working on the Jamstack.
-          Working on Docusaurus made him Facebook&apos;s unofficial part-time
-          Open Source webmaster, which is an awesome role to be in.
+          Working on Kumodocs made him Facebook&apos;s unofficial part-time Open
+          Source webmaster, which is an awesome role to be in.
         </Translate>
       </TeamProfileCardCol>
       <TeamProfileCardCol
@@ -160,7 +160,7 @@ export function HonoraryAlumniTeamRow(): ReactNode {
         githubUrl="https://github.com/wgao19"
         xUrl="https://x.com/wgao19">
         <Translate id="team.profile.Wei Gao.body">
-          🏻‍🌾 Work in progress React developer, maintains Docusaurus, writes docs
+          🏻‍🌾 Work in progress React developer, maintains Kumodocs, writes docs
           and spams this world with many websites.
         </Translate>
       </TeamProfileCardCol>
@@ -266,7 +266,7 @@ export function StudentFellowsTeamRow(): ReactNode {
         xUrl="https://x.com/teik_jun">
         <Translate id="team.profile.Tan Teik Jun.body">
           Open-source enthusiast who aims to become as awesome as the other
-          humans on this page. Working on Docusaurus brought him closer to his
+          humans on this page. Working on Kumodocs brought him closer to his
           goal. 🌱
         </Translate>
       </TeamProfileCardCol>

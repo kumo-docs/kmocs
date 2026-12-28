@@ -17,7 +17,7 @@ export default function ChangelogPaginator(props: Props): ReactNode {
 
   return (
     <nav
-      className="pagination-nav docusaurus-mt-lg"
+      className="pagination-nav kumodocs-mt-lg"
       aria-label={translate({
         id: 'theme.changelog.post.paginator.navAriaLabel',
         message: 'Changelog item navigation',

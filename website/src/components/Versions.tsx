@@ -107,7 +107,7 @@ function GitBranchLink({branch}: {branch: string}): ReactNode {
 
 export function StableMajorBranchLink(): ReactNode {
   // Can't be a link until the branch actually exists...
-  return <code>{`docusaurus-v${CurrentMajorVersionNumber}`}</code>;
+  return <code>{`kumodocs-v${CurrentMajorVersionNumber}`}</code>;
 }
 
 export function MainBranchLink(): ReactNode {

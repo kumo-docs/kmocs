@@ -1,11 +1,11 @@
 Legend: production dependency, optional only, dev only
 
-docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/classic-typescript (PRIVATE)
+kumodocs-classic-typescript-template@0.6.8 packages/create-kumodocs/templates/classic-typescript (PRIVATE)
 │
 │   devDependencies:
-├── @kumodocs/module-type-aliases@link:../../../docusaurus-module-type-aliases
-├── @kumodocs/tsconfig@link:../../../docusaurus-tsconfig
-├── @kumodocs/types@link:../../../docusaurus-types
+├── @kumodocs/module-type-aliases@link:../../../kumodocs-module-type-aliases
+├── @kumodocs/tsconfig@link:../../../kumodocs-tsconfig
+├── @kumodocs/types@link:../../../kumodocs-types
 ├─┬ @types/node@26.6.1
 │ └── undici-types@8.9.0
 ├─┬ @types/react@19.3.3

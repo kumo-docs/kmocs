@@ -1,6 +1,6 @@
 ---
 id: plugins
-description: Using MDX plugins to expand Docusaurus Markdown functionalities
+description: Using MDX plugins to expand Kumodocs Markdown functionalities
 slug: /markdown-features/plugins
 ---
 
@@ -31,7 +31,7 @@ Use plugins to introduce shorter syntax for the most commonly used JSX elements 
 
 ## Default plugins {/* #default-plugins */}
 
-Docusaurus injects [some default Remark plugins](https://github.com/kumo-docs/kumodocs/tree/main/packages/docusaurus-mdx-loader/src/remark) during Markdown processing. These plugins would:
+Kumodocs injects [some default Remark plugins](https://github.com/kumo-docs/kumodocs/tree/main/packages/kumodocs-mdx-loader/src/remark) during Markdown processing. These plugins would:
 
 - Generate the table of contents;
 - Add anchor links to each heading;
@@ -59,13 +59,13 @@ Next, the `rehype-katex` operates on the Hypertext AST where everything has been
 
 :::warning
 
-Many official Remark/Rehype plugins are [**ES Modules only**](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c), a JavaScript module system, which Docusaurus supports. We recommend using an [**ES Modules**](https://flaviocopes.com/es-modules/) config file to make it easier to import such packages.
+Many official Remark/Rehype plugins are [**ES Modules only**](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c), a JavaScript module system, which Kumodocs supports. We recommend using an [**ES Modules**](https://flaviocopes.com/es-modules/) config file to make it easier to import such packages.
 
 :::
 
-Next, import your plugins and add them to the plugin options through plugin or preset config in `docusaurus.config.js`:
+Next, import your plugins and add them to the plugin options through plugin or preset config in `kumodocs.config.js`:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 // highlight-start
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -95,7 +95,7 @@ export default {
 
 If you decide to use a CommonJS config file, it is possible to load those ES module plugins thanks to dynamic imports and an async config creator function:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 // highlight-start
 module.exports = async function createConfigAsync() {
   // highlight-end
@@ -124,7 +124,7 @@ module.exports = async function createConfigAsync() {
 
 Some plugins can be configured and accept their own options. In that case, use the `[plugin, pluginOptions]` syntax, like this:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 import rehypeKatex from 'rehype-katex';
 
 export default {
@@ -153,7 +153,7 @@ If there isn't an existing package that satisfies your customization need, you c
 
 :::note
 
-The writeup below is **not** meant to be a comprehensive guide to creating a plugin, but just an illustration of how to make it work with Docusaurus. Visit the [Remark](https://github.com/remarkjs/remark/blob/main/doc/plugins.md#create-plugins) or [Rehype](https://github.com/rehypejs/rehype/blob/main/doc/plugins.md#create-plugins) documentation for a more in-depth explanation of how they work.
+The writeup below is **not** meant to be a comprehensive guide to creating a plugin, but just an illustration of how to make it work with Kumodocs. Visit the [Remark](https://github.com/remarkjs/remark/blob/main/doc/plugins.md#create-plugins) or [Rehype](https://github.com/rehypejs/rehype/blob/main/doc/plugins.md#create-plugins) documentation for a more in-depth explanation of how they work.
 
 :::
 
@@ -181,9 +181,9 @@ const plugin = (options) => {
 export default plugin;
 ```
 
-You can now import your plugin in `docusaurus.config.js` and use it just like an installed plugin!
+You can now import your plugin in `kumodocs.config.js` and use it just like an installed plugin!
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 // highlight-next-line
 import sectionPrefix from './src/remark/section-prefix';
 
@@ -224,9 +224,9 @@ Our `transformImage` plugin uses this parameter, for example, to transform relat
 
 :::note
 
-The default plugins of Docusaurus would operate before the custom remark plugins, and that means the images or links have been converted to JSX with `require()` calls already. For example, in the example above, the table of contents generated is still the same even when all `h2` headings are now prefixed by `Section X.`, because the TOC-generating plugin is called before our custom plugin. If you need to process the MDAST before the default plugins do, use the `beforeDefaultRemarkPlugins` and `beforeDefaultRehypePlugins`.
+The default plugins of Kumodocs would operate before the custom remark plugins, and that means the images or links have been converted to JSX with `require()` calls already. For example, in the example above, the table of contents generated is still the same even when all `h2` headings are now prefixed by `Section X.`, because the TOC-generating plugin is called before our custom plugin. If you need to process the MDAST before the default plugins do, use the `beforeDefaultRemarkPlugins` and `beforeDefaultRehypePlugins`.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [

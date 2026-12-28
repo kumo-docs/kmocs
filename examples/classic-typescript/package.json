@@ -1,19 +1,19 @@
 {
-  "name": "docusaurus-classic-typescript",
+  "name": "kumodocs-classic-typescript",
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "docusaurus": "docusaurus",
-    "start": "docusaurus start",
-    "build": "docusaurus build",
-    "swizzle": "docusaurus swizzle",
-    "deploy": "docusaurus deploy",
-    "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids",
+    "kumodocs": "kumodocs",
+    "start": "kumodocs start",
+    "build": "kumodocs build",
+    "swizzle": "kumodocs swizzle",
+    "deploy": "kumodocs deploy",
+    "clear": "kumodocs clear",
+    "serve": "kumodocs serve",
+    "write-translations": "kumodocs write-translations",
+    "write-heading-ids": "kumodocs write-heading-ids",
     "typecheck": "tsc",
-    "dev": "docusaurus start"
+    "dev": "kumodocs start"
   },
   "dependencies": {
     "@kumodocs/core": "3.10.2",
@@ -47,5 +47,5 @@
   "engines": {
     "node": ">=20.0"
   },
-  "description": "Docusaurus example project (classic-typescript template)"
+  "description": "Kumodocs example project (classic-typescript template)"
 }

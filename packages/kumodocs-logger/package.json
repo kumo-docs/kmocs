@@ -1,0 +1,29 @@
+{
+  "name": "@kumodocs/logger",
+  "version": "0.6.8",
+  "description": "An encapsulated logger for semantically formatting console messages.",
+  "main": "./lib/index.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-logger"
+  },
+  "bugs": {
+    "url": "https://github.com/kumo-docs/kumodocs/issues"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@kumodocs/types": "workspace:*",
+    "tslib": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

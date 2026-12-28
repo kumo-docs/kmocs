@@ -30,7 +30,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const classicThemePathBase = path.join(
   dirname,
-  '../../packages/docusaurus-theme-classic',
+  '../../packages/kumodocs-theme-classic',
 );
 
 const themePath = typescript

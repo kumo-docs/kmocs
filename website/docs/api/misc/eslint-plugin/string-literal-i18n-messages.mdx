@@ -6,7 +6,7 @@ slug: /api/misc/@kumodocs/eslint-plugin/string-literal-i18n-messages
 
 Enforce translate APIs to be called on plain text labels.
 
-Docusaurus offers the [`docusaurus write-translations`](../../../cli.mdx#docusaurus-write-translations-sitedir) API, which statically extracts the text labels marked as translatable. Dynamic values used in `<Translate>` or `translate()` calls will fail to be extracted. This rule will ensure that all translate calls are statically extractable.
+Kumodocs offers the [`kumodocs write-translations`](../../../cli.mdx#kumodocs-write-translations-sitedir) API, which statically extracts the text labels marked as translatable. Dynamic values used in `<Translate>` or `translate()` calls will fail to be extracted. This rule will ensure that all translate calls are statically extractable.
 
 ## Rule Details {/* #details */}
 
@@ -37,7 +37,7 @@ translate({message: 'Some text to be translated'})
 </Translate>
 
 // Valid message attribute using values object as second argument
-translate({message: 'The logo of site {siteName}'}, {siteName: 'Docusaurus'})
+translate({message: 'The logo of site {siteName}'}, {siteName: 'Kumodocs'})
 ```
 
 ## When Not To Use It {/* #when-not-to-use */}
@@ -46,5 +46,5 @@ If you're not using the [i18n feature](../../../i18n/i18n-introduction.mdx), you
 
 ## Further Reading {/* #further-reading */}
 
-- https://docusaurus.io/docs/docusaurus-core#translate
-- https://docusaurus.io/docs/docusaurus-core#translate-imperative
+- https://kumodocs.io/docs/kumodocs-core#translate
+- https://kumodocs.io/docs/kumodocs-core#translate-imperative

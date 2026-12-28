@@ -1,6 +1,6 @@
 ---
 id: assets
-description: Handling assets in Docusaurus Markdown
+description: Handling assets in Kumodocs Markdown
 slug: /markdown-features/assets
 ---
 
@@ -19,8 +19,8 @@ Let's imagine the following file structure:
 /website/docs/myFeature.mdx
 
 # Some assets you want to use
-/website/docs/assets/docusaurus-asset-example-banner.png
-/website/docs/assets/docusaurus-asset-example.docx
+/website/docs/assets/kumodocs-asset-example-banner.png
+/website/docs/assets/kumodocs-asset-example.docx
 ```
 
 ## Images {/* #images */}
@@ -35,7 +35,7 @@ You can display images in four different ways: Markdown syntax, CJS require, ES 
 Display images using simple Markdown syntax:
 
 ```md
-![Example banner](./assets/docusaurus-asset-example-banner.png)
+![Example banner](./assets/kumodocs-asset-example-banner.png)
 ```
 
 ```mdx-code-block
@@ -47,7 +47,7 @@ Display images using inline CommonJS `require` in JSX image tag:
 
 ```jsx
 <img
-  src={require('./assets/docusaurus-asset-example-banner.png')}
+  src={require('./assets/kumodocs-asset-example-banner.png')}
   alt="Example banner"
 />
 ```
@@ -60,7 +60,7 @@ Display images using inline CommonJS `require` in JSX image tag:
 Display images using ES `import` syntax and JSX image tag:
 
 ```jsx
-import myImageUrl from './assets/docusaurus-asset-example-banner.png';
+import myImageUrl from './assets/kumodocs-asset-example-banner.png';
 
 <img src={myImageUrl} alt="Example banner" />;
 ```
@@ -75,8 +75,7 @@ Display images using the standard [`new URL()` syntax](https://developer.mozilla
 ```jsx
 <img
   src={
-    new URL('./assets/docusaurus-asset-example-banner.png', import.meta.url)
-      .href
+    new URL('./assets/kumodocs-asset-example-banner.png', import.meta.url).href
   }
   alt="Example banner"
 />
@@ -93,7 +92,7 @@ All of the above result in displaying the image:
 
 <BrowserWindow>
 
-![My image alternative text](../../assets/docusaurus-asset-example-banner.png)
+![My image alternative text](../../assets/kumodocs-asset-example-banner.png)
 
 </BrowserWindow>
 
@@ -110,67 +109,67 @@ In the same way, you can link to existing assets by `require`'ing them (or using
 ```md
 # My Markdown page
 
-<a target="\_blank" href={require('./assets/docusaurus-asset-example.docx')}> Download this docx </a>
+<a target="\_blank" href={require('./assets/kumodocs-asset-example.docx')}> Download this docx </a>
 
 or
 
-[Download this docx using Markdown](./assets/docusaurus-asset-example.docx)
+[Download this docx using Markdown](./assets/kumodocs-asset-example.docx)
 ```
 
 <BrowserWindow>
 
-<a target="_blank" href={require('../../assets/docusaurus-asset-example.docx')}>
+<a target="_blank" href={require('../../assets/kumodocs-asset-example.docx')}>
   {'Download this docx'}
 </a>
 
-[Download this docx using Markdown](../../assets/docusaurus-asset-example.docx)
+[Download this docx using Markdown](../../assets/kumodocs-asset-example.docx)
 
 </BrowserWindow>
 
 :::info Markdown links are always file paths
 
-If you use the Markdown image or link syntax, all asset paths will be resolved as file paths by Docusaurus and automatically converted to `require()` calls. You don't need to use `require()` in Markdown unless you use the JSX syntax, which you do have to handle yourself.
+If you use the Markdown image or link syntax, all asset paths will be resolved as file paths by Kumodocs and automatically converted to `require()` calls. You don't need to use `require()` in Markdown unless you use the JSX syntax, which you do have to handle yourself.
 
 :::
 
 ## Inline SVGs {/* #inline-svgs */}
 
-Docusaurus supports inlining SVGs out of the box.
+Kumodocs supports inlining SVGs out of the box.
 
 ```jsx
-import DocusaurusSvg from './docusaurus.svg';
+import KumodocsSvg from './kumodocs.svg';
 
-<DocusaurusSvg />;
+<KumodocsSvg />;
 ```
 
 <BrowserWindow>
 
-import DocusaurusSvg from '@site/static/img/docusaurus.svg';
+import KumodocsSvg from '@site/static/img/kumodocs.svg';
 
-<DocusaurusSvg />
+<KumodocsSvg />
 
 </BrowserWindow>
 
 This can be useful if you want to alter the part of the SVG image via CSS. For example, you can change one of the SVG colors based on the current theme.
 
 ```jsx
-import DocusaurusSvg from './docusaurus.svg';
+import KumodocsSvg from './kumodocs.svg';
 
-<DocusaurusSvg className="themedDocusaurus" />;
+<KumodocsSvg className="themedKumodocs" />;
 ```
 
 ```css
-[data-theme='light'] .themedDocusaurus [fill='#FFFF50'] {
+[data-theme='light'] .themedKumodocs [fill='#FFFF50'] {
   fill: greenyellow;
 }
 
-[data-theme='dark'] .themedDocusaurus [fill='#FFFF50'] {
+[data-theme='dark'] .themedKumodocs [fill='#FFFF50'] {
   fill: seagreen;
 }
 ```
 
 <BrowserWindow>
-  <DocusaurusSvg className="themedDocusaurus" />
+  <KumodocsSvg className="themedKumodocs" />
 </BrowserWindow>
 
 :::note
@@ -181,18 +180,18 @@ SVG ids are [prefixed](../../api/plugins/plugin-svgr.mdx#default-config) to avoi
 
 ## Themed Images {/* #themed-images */}
 
-Docusaurus supports themed images: the `ThemedImage` component (included in the themes) allows you to switch the image source based on the current theme.
+Kumodocs supports themed images: the `ThemedImage` component (included in the themes) allows you to switch the image source based on the current theme.
 
 ```jsx
 import useBaseUrl from '@kumodocs/useBaseUrl';
 import ThemedImage from '@theme/ThemedImage';
 
 <ThemedImage
-  alt="Docusaurus themed image"
+  alt="Kumodocs themed image"
   // highlight-start
   sources={{
-    light: useBaseUrl('/img/docusaurus_light.svg'),
-    dark: useBaseUrl('/img/docusaurus_dark.svg'),
+    light: useBaseUrl('/img/kumodocs_light.svg'),
+    dark: useBaseUrl('/img/kumodocs_dark.svg'),
   }}
   // highlight-end
 />;
@@ -204,10 +203,10 @@ import ThemedImage from '@theme/ThemedImage';
 
 <BrowserWindow>
 <ThemedImage
-  alt="Docusaurus themed image"
+  alt="Kumodocs themed image"
   sources={{
-    light: useBaseUrl('/img/docusaurus_keytar.svg'),
-    dark: useBaseUrl('/img/docusaurus_speed.svg'),
+    light: useBaseUrl('/img/kumodocs_keytar.svg'),
+    dark: useBaseUrl('/img/kumodocs_speed.svg'),
   }}
 />
 </BrowserWindow>
@@ -227,12 +226,12 @@ To toggle the visibility of an image using the path fragment (for GitHub, it's `
 ```
 
 ```md
-![Docusaurus themed image](/img/docusaurus_keytar.svg#gh-light-mode-only)![Docusaurus themed image](/img/docusaurus_speed.svg#gh-dark-mode-only)
+![Kumodocs themed image](/img/kumodocs_keytar.svg#gh-light-mode-only)![Kumodocs themed image](/img/kumodocs_speed.svg#gh-dark-mode-only)
 ```
 
 <BrowserWindow>
 
-![Docusaurus themed image](/img/docusaurus_keytar.svg#gh-light-mode-only)![Docusaurus themed image](/img/docusaurus_speed.svg#gh-dark-mode-only)
+![Kumodocs themed image](/img/kumodocs_keytar.svg#gh-light-mode-only)![Kumodocs themed image](/img/kumodocs_speed.svg#gh-dark-mode-only)
 
 </BrowserWindow>
 
@@ -241,18 +240,18 @@ To toggle the visibility of an image using the path fragment (for GitHub, it's `
 If a Markdown link or image has an absolute path, the path will be seen as a file path and will be resolved from the static directories. For example, if you have configured [static directories](../../static-assets.mdx) to be `['public', 'static']`, then for the following image:
 
 ```md title="my-doc.md"
-![An image from the static](/img/docusaurus.png)
+![An image from the static](/img/kumodocs.png)
 ```
 
-Docusaurus will try to look for it in both `static/img/docusaurus.png` and `public/img/docusaurus.png`. The link will then be converted to a `require()` call instead of staying as a URL. This is desirable in two regards:
+Kumodocs will try to look for it in both `static/img/kumodocs.png` and `public/img/kumodocs.png`. The link will then be converted to a `require()` call instead of staying as a URL. This is desirable in two regards:
 
-1. You don't have to worry about the base URL, which Docusaurus will take care of when serving the asset;
+1. You don't have to worry about the base URL, which Kumodocs will take care of when serving the asset;
 2. The image enters Webpack's build pipeline and its name will be appended by a hash, which enables browsers to aggressively cache the image and improves your site's performance.
 
 If you intend to write URLs, you can use the `pathname://` protocol to disable automatic asset linking.
 
 ```md
-![banner](pathname:///img/docusaurus-asset-example-banner.png)
+![banner](pathname:///img/kumodocs-asset-example-banner.png)
 ```
 
-This link will be generated as `<img src="/img/docusaurus-asset-example-banner.png" alt="banner" />`, without any processing or file existence checking.
+This link will be generated as `<img src="/img/kumodocs-asset-example-banner.png" alt="banner" />`, without any processing or file existence checking.

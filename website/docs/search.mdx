@@ -15,7 +15,7 @@ There are a few options you can use to add search to your website:
 
 :::info
 
-🥇 Docusaurus provides **first-class support** for [Algolia DocSearch](#using-algolia-docsearch).
+🥇 Kumodocs provides **first-class support** for [Algolia DocSearch](#using-algolia-docsearch).
 
 👥 Other options are **maintained by the community**: please report bugs to their respective repositories.
 
@@ -23,7 +23,7 @@ There are a few options you can use to add search to your website:
 
 ## 🥇 Using Algolia DocSearch {/* #using-algolia-docsearch */}
 
-Docusaurus has **official support** for [Algolia DocSearch](https://docsearch.algolia.com).
+Kumodocs has **official support** for [Algolia DocSearch](https://docsearch.algolia.com).
 
 The service is **free** for any developer documentation or technical blog: just make sure to read the [checklist](https://docsearch.algolia.com/docs/who-can-apply/) and [apply to the DocSearch program](https://docsearch.algolia.com/apply).
 
@@ -33,7 +33,7 @@ If your website is [not eligible](https://docsearch.algolia.com/docs/who-can-app
 
 :::note
 
-By default, the Docusaurus preset generates a [sitemap.xml](https://docusaurus.io/sitemap.xml) that the Algolia crawler can use.
+By default, the Kumodocs preset generates a [sitemap.xml](https://kumodocs.io/sitemap.xml) that the Algolia crawler can use.
 
 :::
 
@@ -49,7 +49,7 @@ After your application has been approved and deployed, you will receive an email
 
 :::danger Use the recommended crawler config
 
-It is highly recommended to use our official [**Docusaurus v3 crawler configuration**](https://docsearch.algolia.com/docs/templates/#docusaurus-v3-template). We cannot support you if you choose a different crawler configuration.
+It is highly recommended to use our official [**Kumodocs v3 crawler configuration**](https://docsearch.algolia.com/docs/templates/#kumodocs-v3-template). We cannot support you if you choose a different crawler configuration.
 
 :::
 
@@ -63,7 +63,7 @@ If you update your `initialIndexSettings` crawler setting, it is possible to upd
 
 ### Connecting Algolia {/* #connecting-algolia */}
 
-Docusaurus' own `@kumodocs/preset-classic` supports Algolia DocSearch integration. If you use the classic preset, no additional installation is needed.
+Kumodocs' own `@kumodocs/preset-classic` supports Algolia DocSearch integration. If you use the classic preset, no additional installation is needed.
 
 <details>
 <summary>Installation steps when not using <code>@kumodocs/preset-classic</code></summary>
@@ -74,9 +74,9 @@ Docusaurus' own `@kumodocs/preset-classic` supports Algolia DocSearch integratio
 npm install --save @kumodocs/theme-search-algolia
 ```
 
-2. Register the theme in `docusaurus.config.js`:
+2. Register the theme in `kumodocs.config.js`:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   title: 'My site',
   // ...
@@ -91,7 +91,7 @@ export default {
 
 Then, add an `algolia` field in your `themeConfig`. **[Apply for DocSearch](https://docsearch.algolia.com/apply/)** to get your Algolia index and API key.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   themeConfig: {
@@ -142,7 +142,7 @@ Refer to the [official DocSearch documentation](https://docsearch.algolia.com/do
 With multiple indices:
 
 - The search modal searches all of them, the search page only the first one.
-- [Contextual search](#contextual-search) filters apply to all of them: an index without the `language` and `docusaurus_tag` attributes returns no results.
+- [Contextual search](#contextual-search) filters apply to all of them: an index without the `language` and `kumodocs_tag` attributes returns no results.
 
 :::
 
@@ -160,7 +160,7 @@ Contextual search is **enabled by default**.
 
 It ensures that search results are **relevant to the current language and version**.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   themeConfig: {
@@ -191,7 +191,7 @@ When using `contextualSearch: true` (default), the contextual facet filters are 
 
 For specific needs, you can disable `contextualSearch` and define your own `facetFilters`:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   themeConfig: {
@@ -238,7 +238,7 @@ Ask AI brings the power of AI to your documentation:
 
 To enable it, add an `askAi` field in your `algolia` config:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   themeConfig: {
@@ -277,13 +277,13 @@ To use Ask AI, you need an Algolia Agent Studio agent. Learn more about [how to 
 
 #### Ask AI contextual search {/* #ask-ai-contextual-search */}
 
-Your Ask AI agent searches its own index, set on its Algolia Search tool in Agent Studio. We recommend a Markdown index, in [static mode](https://www.algolia.com/doc/guides/algolia-ai/agent-studio/how-to/tools/algolia-search#static-mode-default) (a fixed list of indices): see [Configuring your agent](https://docsearch.algolia.com/docs/agent-studio/docusaurus/agent-configuration).
+Your Ask AI agent searches its own index, set on its Algolia Search tool in Agent Studio. We recommend a Markdown index, in [static mode](https://www.algolia.com/doc/guides/algolia-ai/agent-studio/how-to/tools/algolia-search#static-mode-default) (a fixed list of indices): see [Configuring your agent](https://docsearch.algolia.com/docs/agent-studio/kumodocs/agent-configuration).
 
-Agent Studio only accepts search filters keyed by index name, and Docusaurus doesn't know the name of your agent's index. With `askAi: 'YOUR_ALGOLIA_AGENT_ID'`, Ask AI doesn't apply [contextual search](#contextual-search): answers can come from any docs version and language.
+Agent Studio only accepts search filters keyed by index name, and Kumodocs doesn't know the name of your agent's index. With `askAi: 'YOUR_ALGOLIA_AGENT_ID'`, Ask AI doesn't apply [contextual search](#contextual-search): answers can come from any docs version and language.
 
-Until Docusaurus can apply it on its own ([#13334](https://github.com/kumo-docs/kumodocs/issues/13334)), we recommend this workaround: add your agent's index to `askAi.searchParameters`.
+Until Kumodocs can apply it on its own ([#13334](https://github.com/kumo-docs/kumodocs/issues/13334)), we recommend this workaround: add your agent's index to `askAi.searchParameters`.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   themeConfig: {
     algolia: {
@@ -300,12 +300,12 @@ export default {
 };
 ```
 
-Docusaurus adds the contextual filters of the current page to it. On `/fr/docs/3.9.2/sidebar`, Ask AI sends:
+Kumodocs adds the contextual filters of the current page to it. On `/fr/docs/3.9.2/sidebar`, Ask AI sends:
 
 ```json
 "searchParameters": {
   "YOUR_MARKDOWN_INDEX_NAME": {
-    "facetFilters": ["language:fr", ["docusaurus_tag:default", "docusaurus_tag:docs-default-3.9.2"]]
+    "facetFilters": ["language:fr", ["kumodocs_tag:default", "kumodocs_tag:docs-default-3.9.2"]]
   }
 }
 ```
@@ -316,7 +316,7 @@ The Markdown index needs the same [faceting attributes](#algolia-no-search-resul
 
 By default, DocSearch comes with a fine-tuned theme that was designed for accessibility, making sure that colors and contrasts respect standards.
 
-Still, you can reuse the [Infima CSS variables](styling-layout.mdx#styling-your-site-with-infima) from Docusaurus to style DocSearch by editing the `/src/css/custom.css` file.
+Still, you can reuse the [Infima CSS variables](styling-layout.mdx#styling-your-site-with-infima) from Kumodocs to style DocSearch by editing the `/src/css/custom.css` file.
 
 ```css title="/src/css/custom.css"
 [data-theme='light'] .DocSearch {
@@ -354,9 +354,9 @@ Still, you can reuse the [Infima CSS variables](styling-layout.mdx#styling-your-
 
 ### Customizing the Algolia search behavior {/* #customizing-the-algolia-search-behavior */}
 
-Algolia DocSearch supports a [list of options](https://docsearch.algolia.com/docs/packages/react/api-reference) that you can pass to the `algolia` field in the `docusaurus.config.js` file.
+Algolia DocSearch supports a [list of options](https://docsearch.algolia.com/docs/packages/react/api-reference) that you can pass to the `algolia` field in the `kumodocs.config.js` file.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   themeConfig: {
     // ...
@@ -379,7 +379,7 @@ npm run swizzle @kumodocs/theme-search-algolia SearchBar
 
 ### Troubleshooting {/* #algolia-troubleshooting */}
 
-Here are the most common issues Docusaurus users face when using Algolia DocSearch.
+Here are the most common issues Kumodocs users face when using Algolia DocSearch.
 
 #### No Search Results {/* #algolia-no-search-results */}
 
@@ -388,25 +388,25 @@ Seeing no search results is usually related to an **index configuration problem*
 <details>
   <summary>How to check if I have a config problem?</summary>
 
-Docusaurus uses [Algolia faceting](https://www.algolia.com/doc/guides/managing-results/refine-results/faceting/) for its [Contextual Search](#contextual-search) feature, to create dynamic queries such as:
+Kumodocs uses [Algolia faceting](https://www.algolia.com/doc/guides/managing-results/refine-results/faceting/) for its [Contextual Search](#contextual-search) feature, to create dynamic queries such as:
 
 ```json
 [
   "language:en",
   [
-    "docusaurus_tag:default",
-    "docusaurus_tag:docs-default-3.2.1",
-    "docusaurus_tag:docs-community-current",
-    "docusaurus_tag:docs-docs-tests-current"
+    "kumodocs_tag:default",
+    "kumodocs_tag:docs-default-3.2.1",
+    "kumodocs_tag:docs-community-current",
+    "kumodocs_tag:docs-docs-tests-current"
   ]
 ]
 ```
 
-On the Algolia UI, your index should allow to create facet queries on fields `docusaurus_tag`, `language`, `lang`, `version`, `type`, as shown in the screenshot below:
+On the Algolia UI, your index should allow to create facet queries on fields `kumodocs_tag`, `language`, `lang`, `version`, `type`, as shown in the screenshot below:
 
 ![Algolia index showing appropriate faceting fields](/img/docsearch-troubleshoot-index-facets.jpg)
 
-Alternatively, if you disable [Contextual Search](#contextual-search) with `{contextualSearch: false}` (which we don't particularly recommend), Docusaurus will not use facet queries, and you should start seeing results.
+Alternatively, if you disable [Contextual Search](#contextual-search) with `{contextualSearch: false}` (which we don't particularly recommend), Kumodocs will not use facet queries, and you should start seeing results.
 
 </details>
 
@@ -421,7 +421,7 @@ You can fix index configuration problems by following those steps:
 1. Use the [recommend crawler configuration](#algolia-index-configuration)
 2. Delete your index through the UI
 3. Trigger a new crawl through the UI
-4. Check your index is recreated with the appropriate faceting fields: `docusaurus_tag`, `language`, `lang`, `version`, `type`
+4. Check your index is recreated with the appropriate faceting fields: `kumodocs_tag`, `language`, `lang`, `version`, `type`
 5. See that you now get search results, even with [Contextual Search](#contextual-search) enabled
 
 ### Support {/* #algolia-support */}
@@ -430,7 +430,7 @@ The Algolia DocSearch team can help you figure out search problems on your site.
 
 You can reach out to Algolia via [their support page](https://algolia.com/support) or on [Discord](https://discord.gg/wr2m5j948P).
 
-Docusaurus also has an `#algolia` channel on [Discord](https://discordapp.com/invite/docusaurus).
+Kumodocs also has an `#algolia` channel on [Discord](https://discordapp.com/invite/kumodocs).
 
 ## 👥 Using Typesense DocSearch {/* #using-typesense-docsearch */}
 
@@ -444,9 +444,9 @@ Typesense is an [open source](https://github.com/typesense/typesense) instant-se
 Similar to Algolia DocSearch, there are two components:
 
 - [typesense-docsearch-scraper](https://github.com/typesense/typesense-docsearch-scraper) - which scrapes your website and indexes the data in your Typesense cluster.
-- [docusaurus-theme-search-typesense](https://github.com/typesense/docusaurus-theme-search-typesense) - a search bar UI component to add to your website.
+- [kumodocs-theme-search-typesense](https://github.com/typesense/kumodocs-theme-search-typesense) - a search bar UI component to add to your website.
 
-Read a step-by-step walk-through of how to [run typesense-docsearch-scraper here](https://typesense.org/docs/guide/docsearch.html#step-1-set-up-docsearch-scraper) and how to [install the Search Bar in your Docusaurus Site here](https://typesense.org/docs/guide/docsearch.html#option-a-docusaurus-powered-sites).
+Read a step-by-step walk-through of how to [run typesense-docsearch-scraper here](https://typesense.org/docs/guide/docsearch.html#step-1-set-up-docsearch-scraper) and how to [install the Search Bar in your Kumodocs Site here](https://typesense.org/docs/guide/docsearch.html#option-a-kumodocs-powered-sites).
 
 ## 👥 Using Local Search {/* #using-local-search */}
 
@@ -462,6 +462,6 @@ To use your own search, swizzle the `SearchBar` component in `@kumodocs/theme-cl
 npm run swizzle @kumodocs/theme-classic SearchBar
 ```
 
-This will create an `src/theme/SearchBar` file in your project folder. Restart your dev server and edit the component, you will see that Docusaurus uses your own `SearchBar` component now.
+This will create an `src/theme/SearchBar` file in your project folder. Restart your dev server and edit the component, you will see that Kumodocs uses your own `SearchBar` component now.
 
 **Notes**: You can alternatively [swizzle from Algolia SearchBar](#editing-the-algolia-search-component) and create your own search component from there.

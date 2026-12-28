@@ -13,7 +13,7 @@ import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
 
-/* eslint-disable @kumodocs/prefer-docusaurus-heading */
+/* eslint-disable @kumodocs/prefer-kumodocs-heading */
 
 function ExampleContainer({
   isolated,
@@ -156,8 +156,8 @@ export default function StyleIsolation(): ReactNode {
         <Heading as="h1">Style Isolation tests</Heading>
 
         <p>
-          This shows how to isolate your components from Docusaurus global
-          styles by reverting CSS Cascade Layers, the solution{' '}
+          This shows how to isolate your components from Kumodocs global styles
+          by reverting CSS Cascade Layers, the solution{' '}
           <Link target="_blank" to="/docs/styling-layout#reverting-layers">
             recommended in our docs
           </Link>

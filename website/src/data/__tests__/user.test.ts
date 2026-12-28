@@ -37,14 +37,14 @@ describe('users data', () => {
           .required()
           .messages({
             'object.base':
-              'The image should be hosted on Docusaurus site, and not use remote HTTP or HTTPS URLs. It must be imported with require().',
+              'The image should be hosted on Kumodocs site, and not use remote HTTP or HTTPS URLs. It must be imported with require().',
           }),
         tags: Joi.array()
           .items(...TagList)
           .required(),
         source: Joi.string().allow(null).required().messages({
           'any.required':
-            "The source attribute is required.\nIf your Docusaurus site is not open-source, please make it explicit with 'source: null'.",
+            "The source attribute is required.\nIf your Kumodocs site is not open-source, please make it explicit with 'source: null'.",
         }),
       }).unknown(false),
     );

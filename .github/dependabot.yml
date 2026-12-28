@@ -84,7 +84,7 @@ updates:
         patterns:
           - '@babel/*'
     ignore:
-      # React Router majors need a manual migration, planned for Docusaurus v4
+      # React Router majors need a manual migration, planned for Kumodocs v4
       # See https://github.com/kumo-docs/kumodocs/issues/11719
       - dependency-name: 'react-router'
         update-types: ['version-update:semver-major']

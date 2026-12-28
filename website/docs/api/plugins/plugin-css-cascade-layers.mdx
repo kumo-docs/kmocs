@@ -9,11 +9,11 @@ import APITable from '@site/src/components/APITable';
 
 :::warning Experimental
 
-This plugin is mostly designed to be used internally by the classic preset, although it can also be used as a standalone plugin. Please [let us know here](https://github.com/kumo-docs/kumodocs/pull/11142) if you have a use case for it and help us design an API that makes sense for the future of Docusaurus.
+This plugin is mostly designed to be used internally by the classic preset, although it can also be used as a standalone plugin. Please [let us know here](https://github.com/kumo-docs/kumodocs/pull/11142) if you have a use case for it and help us design an API that makes sense for the future of Kumodocs.
 
 :::
 
-A plugin for wrapping CSS modules of your Docusaurus site in [CSS Cascade Layers](https://css-tricks.com/css-cascade-layers/). This modern CSS feature is widely supported by all browsers. It allows grouping CSS rules in layers of specificity and gives you more control over the CSS cascade.
+A plugin for wrapping CSS modules of your Kumodocs site in [CSS Cascade Layers](https://css-tricks.com/css-cascade-layers/). This modern CSS feature is widely supported by all browsers. It allows grouping CSS rules in layers of specificity and gives you more control over the CSS cascade.
 
 Use this plugin to:
 
@@ -85,7 +85,7 @@ You can configure this plugin through preset options or plugin options.
 
 :::tip
 
-Most Docusaurus users configure this plugin through the preset options.
+Most Kumodocs users configure this plugin through the preset options.
 
 :::
 
@@ -95,9 +95,9 @@ Most Docusaurus users configure this plugin through the preset options.
 
 const config = {
   layers: {
-    'docusaurus.infima': (filePath) =>
+    'kumodocs.infima': (filePath) =>
       filePath.includes('/node_modules/@kumodocs/infima/dist'),
-    'docusaurus.theme-classic': (filePath) =>
+    'kumodocs.theme-classic': (filePath) =>
       filePath.includes('/node_modules/@kumodocs/theme-classic/lib'),
   },
 };

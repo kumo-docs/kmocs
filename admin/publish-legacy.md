@@ -2,23 +2,23 @@
 
 These instructions are out of date.
 
-Since April 2026, Docusaurus releases are published in a GitHub Action `deploy.yml` workflow, using npm Trusted Publishing.
+Since April 2026, Kumodocs releases are published in a GitHub Action `deploy.yml` workflow, using npm Trusted Publishing.
 
 See also:
 
-- https://docusaurus.io/blog/releases/3.10#trusted-publishing
+- https://kumodocs.io/blog/releases/3.10#trusted-publishing
 - https://github.com/kumo-docs/kumodocs/pull/11819
 - ***
 
-Docusaurus is published as an npm package that can be installed via `npm` or `yarn`.
+Kumodocs is published as an npm package that can be installed via `npm` or `yarn`.
 
 # Check publish rights
 
-Get access from the Docusaurus npm admins (@yangshun/@JoelMarcey).
+Get access from the Kumodocs npm admins (@yangshun/@JoelMarcey).
 
 ## GitHub
 
-You need publish access to **the main Docusaurus repository** (not a fork).
+You need publish access to **the main Kumodocs repository** (not a fork).
 
 ## npm
 
@@ -32,7 +32,7 @@ If you are not currently logged into npm on your CLI, do the following:
 
 ---
 
-## Docusaurus 2
+## Kumodocs 2
 
 <!-- TODO: describe the process of hotfix releases -->
 
@@ -124,14 +124,14 @@ yarn changelog --from v2.0.0-beta.0
 ### 4. Cut a new version of the docs
 
 ```sh
-yarn workspace website docusaurus docs:version 2.0.0-beta.0
+yarn workspace website kumodocs docs:version 2.0.0-beta.0
 ```
 
 Test running the website with the new version locally.
 
 To keep versions number small, delete the oldest version and add a link to it in `archivedVersions.json`.
 
-Check [Netlify site deployments](https://app.netlify.com/sites/docusaurus-2/deploys) to pick a recent immutable deployment URL.
+Check [Netlify site deployments](https://app.netlify.com/sites/kumodocs-2/deploys) to pick a recent immutable deployment URL.
 
 ### 5. Create a Pull Request
 
@@ -177,7 +177,7 @@ npm access ls-packages
   "@kumodocs/plugin-ideal-image": "read-write",
   "@kumodocs/types": "read-write",
   "create-kumodocs": "read-write",
-  "docusaurus": "read-write",
+  "kumodocs": "read-write",
   "stylelint-copyright": "read-write"
 }
 </pre>
@@ -221,7 +221,7 @@ Now that the release is done, **merge the pull request**.
 
 ### 8. Update example projects (optional but desirable)
 
-After a release, update the examples to keep them in sync with the latest release. This will ensure that playgrounds are able to use the new version at [docusaurus.new](https://docusaurus.new).
+After a release, update the examples to keep them in sync with the latest release. This will ensure that playgrounds are able to use the new version at [kumodocs.new](https://kumodocs.new).
 
 Create a separate branch/PR and run `yarn examples:generate`
 

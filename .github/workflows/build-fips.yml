@@ -11,7 +11,7 @@ on:
   pull_request:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
     paths:
       - packages/**
       - .github/workflows/build-fips.yml
@@ -47,9 +47,9 @@ jobs:
           version=$(node -p "require('./package.json').dependencies['@kumodocs/core']")
           npm pkg set "dependencies.@kumodocs/plugin-pwa=$version"
 
-          mv docusaurus.config.js docusaurus.config.base.js
-          cat > docusaurus.config.js <<'EOF'
-          import config from './docusaurus.config.base.js';
+          mv kumodocs.config.js kumodocs.config.base.js
+          cat > kumodocs.config.js <<'EOF'
+          import config from './kumodocs.config.base.js';
           export default {...config, plugins: ['@kumodocs/plugin-pwa']};
           EOF
       - name: Install test-website project
@@ -113,9 +113,9 @@ jobs:
           node -e "
             const crypto = require('node:crypto');
             console.log('FIPS mode:', crypto.getFips());
-            console.log('SHA-256:', crypto.hash('sha256', 'docusaurus'));
+            console.log('SHA-256:', crypto.hash('sha256', 'kumodocs'));
             try {
-              crypto.hash('md5', 'docusaurus');
+              crypto.hash('md5', 'kumodocs');
             } catch (error) {
               console.log('MD5 rejected:', error.code);
               process.exit(0);
@@ -123,15 +123,15 @@ jobs:
             throw new Error('FIPS mode is not enforced: MD5 should be rejected');
           "
 
-      # Run the Docusaurus CLI with Node.js directly: pnpm doesn't need to support FIPS mode
+      # Run the Kumodocs CLI with Node.js directly: pnpm doesn't need to support FIPS mode
       - name: Start test-website project
-        run: node node_modules/@kumodocs/core/bin/docusaurus.mjs start --no-open
+        run: node node_modules/@kumodocs/core/bin/kumodocs.mjs start --no-open
         working-directory: test-website-in-workspace
         env:
           NODE_OPTIONS: --enable-fips
           E2E_TEST: true
       - name: Build test-website project
-        run: node node_modules/@kumodocs/core/bin/docusaurus.mjs build
+        run: node node_modules/@kumodocs/core/bin/kumodocs.mjs build
         working-directory: test-website-in-workspace
         env:
           NODE_OPTIONS: --enable-fips

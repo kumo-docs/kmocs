@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-// Text snapshots are built with "docusaurus build --dev", using React dev SSR.
+// Text snapshots are built with "kumodocs build --dev", using React dev SSR.
 // For client-rendered Suspense boundaries (e.g. <BrowserOnly>), React dev
 // emits debug attributes that production never emits, including a full
 // component stack with line numbers, creating noisy text snapshot diffs.

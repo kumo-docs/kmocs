@@ -18,9 +18,9 @@ export default function Analytics(): ReactNode {
         <button
           type="button"
           onClick={() => {
-            window.gtag('event', 'docusaurus-test-event', {
-              event_category: 'docusaurus-test-event-category"',
-              event_label: 'docusaurus-test-event-label',
+            window.gtag('event', 'kumodocs-test-event', {
+              event_category: 'kumodocs-test-event-category"',
+              event_label: 'kumodocs-test-event-label',
             });
 
             const FALSE = false; // I don't want gtag to run with bad params

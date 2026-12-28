@@ -45,7 +45,7 @@ describe('siteNameToPackageName', () => {
 describe('pinWorkspaceDependencies', () => {
   it('replaces workspace:* specifiers with the version', () => {
     const pkg = {
-      name: 'docusaurus-classic-template',
+      name: 'kumodocs-classic-template',
       version: '4.0.0',
       dependencies: {
         '@kumodocs/core': 'workspace:*',
@@ -64,7 +64,7 @@ describe('pinWorkspaceDependencies', () => {
     };
 
     expect(pinWorkspaceDependencies(pkg, '4.1.0-canary-123')).toEqual({
-      name: 'docusaurus-classic-template',
+      name: 'kumodocs-classic-template',
       version: '4.0.0',
       dependencies: {
         '@kumodocs/core': '4.1.0-canary-123',
@@ -84,7 +84,7 @@ describe('pinWorkspaceDependencies', () => {
   });
 
   it('keeps a package without dependencies as is', () => {
-    const pkg = {name: 'site', scripts: {start: 'docusaurus start'}};
+    const pkg = {name: 'site', scripts: {start: 'kumodocs start'}};
 
     expect(pinWorkspaceDependencies(pkg, '4.0.0')).toEqual(pkg);
   });

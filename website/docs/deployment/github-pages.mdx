@@ -1,6 +1,6 @@
 ---
 sidebar_label: GitHub Pages
-description: Deploy your Docusaurus app for production on GitHub Pages.
+description: Deploy your Kumodocs app for production on GitHub Pages.
 ---
 
 # Deploying to GitHub Pages
@@ -10,7 +10,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ```
 
-Docusaurus provides an easy way to publish to [GitHub Pages](https://pages.github.com/), which comes free with every GitHub repository.
+Kumodocs provides an easy way to publish to [GitHub Pages](https://pages.github.com/), which comes free with every GitHub repository.
 
 ## Overview {/* #github-pages-overview */}
 
@@ -26,13 +26,13 @@ You may refer to GitHub Pages' documentation [User, Organization, and Project Pa
 
 :::
 
-GitHub Pages picks up deploy-ready files (the output from `docusaurus build`) from the default branch (`master` / `main`, usually) or the `gh-pages` branch, and either from the root or the `/docs` folder. You can configure that through `Settings > Pages` in your repository. This branch will be called the "deployment branch".
+GitHub Pages picks up deploy-ready files (the output from `kumodocs build`) from the default branch (`master` / `main`, usually) or the `gh-pages` branch, and either from the root or the `/docs` folder. You can configure that through `Settings > Pages` in your repository. This branch will be called the "deployment branch".
 
-We provide a `docusaurus deploy` command that helps you deploy your site from the source branch to the deployment branch in one command: clone, build, and commit.
+We provide a `kumodocs deploy` command that helps you deploy your site from the source branch to the deployment branch in one command: clone, build, and commit.
 
-## `docusaurus.config.js` settings {/* #docusaurusconfigjs-settings */}
+## `kumodocs.config.js` settings {/* #kumodocsconfigjs-settings */}
 
-First, modify your `docusaurus.config.js` and add the following params:
+First, modify your `kumodocs.config.js` and add the following params:
 
 | Name | Description |
 | --- | --- |
@@ -44,13 +44,13 @@ These fields also have their environment variable counterparts which have a high
 
 :::warning
 
-GitHub Pages adds a trailing slash to Docusaurus URLs by default. It is recommended to set a `trailingSlash` config (`true` or `false`, not `undefined`).
+GitHub Pages adds a trailing slash to Kumodocs URLs by default. It is recommended to set a `trailingSlash` config (`true` or `false`, not `undefined`).
 
 :::
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   url: 'https://endiliey.github.io', // Your website URL
@@ -74,10 +74,10 @@ By default, GitHub Pages runs published files through [Jekyll](https://jekyllrb.
 
 | Name | Description |
 | --- | --- |
-| `USE_SSH` | Set to `true` to use SSH instead of the default HTTPS for the connection to the GitHub repo. If the source repo URL is an SSH URL (e.g. `git@github.com:meta/docusaurus.git`), `USE_SSH` is inferred to be `true`. |
+| `USE_SSH` | Set to `true` to use SSH instead of the default HTTPS for the connection to the GitHub repo. If the source repo URL is an SSH URL (e.g. `git@github.com:kumo-docs/kumodocs.git`), `USE_SSH` is inferred to be `true`. |
 | `GIT_USER` | The username for a GitHub account that **has push access to the deployment repo**. For your own repositories, this will usually be your GitHub username. Required if not using SSH, and ignored otherwise. |
 | `GIT_PASS` | Personal access token of the git user (specified by `GIT_USER`), to facilitate non-interactive deployment (e.g. continuous deployment) |
-| `CURRENT_BRANCH` | The source branch. Usually, the branch will be `main` or `master`, but it could be any branch except for `gh-pages`. If nothing is set for this variable, then the current branch from which `docusaurus deploy` is invoked will be used. |
+| `CURRENT_BRANCH` | The source branch. Usually, the branch will be `main` or `master`, but it could be any branch except for `gh-pages`. If nothing is set for this variable, then the current branch from which `kumodocs deploy` is invoked will be used. |
 | `GIT_USER_NAME` | The `git config user.name` value to use when pushing to the deployment repo |
 | `GIT_USER_EMAIL` | The `git config user.email` value to use when pushing to the deployment repo |
 
@@ -162,7 +162,7 @@ Add these two workflow files:
 
 :::warning Tweak the parameters for your setup
 
-If your Docusaurus project is not at the root of your repo, you may need to configure a [default working directory](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#example-set-the-default-shell-and-working-directory), and adjust the paths accordingly.
+If your Kumodocs project is not at the root of your repo, you may need to configure a [default working directory](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#example-set-the-default-shell-and-working-directory), and adjust the paths accordingly.
 
 :::
 
@@ -181,7 +181,7 @@ on:
 
 jobs:
   build:
-    name: Build Docusaurus
+    name: Build Kumodocs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -267,7 +267,7 @@ on:
 
 jobs:
   build:
-    name: Build Docusaurus
+    name: Build Kumodocs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -353,7 +353,7 @@ A cross-repo publish is more difficult to set up because you need to push to ano
 1. Generate a new [SSH key](https://help.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent). Since this SSH key will be used in CI, make sure to not enter any passphrase.
 2. By default, your public key should have been created in `~/.ssh/id_rsa.pub`; otherwise, use the name you've provided in the previous step to add your key to [GitHub deploy keys](https://developer.github.com/v3/guides/managing-deploy-keys/).
 3. Copy the key to clipboard with `pbcopy < ~/.ssh/id_rsa.pub` and paste it as a [deploy key](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys) in the deployment repository. Copy the file content if the command line doesn't work for you. Check the box for `Allow write access` before saving your deployment key.
-4. You'll need your private key as a [GitHub secret](https://help.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets) to allow Docusaurus to run the deployment for you.
+4. You'll need your private key as a [GitHub secret](https://help.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets) to allow Kumodocs to run the deployment for you.
 5. Copy your private key with `pbcopy < ~/.ssh/id_rsa` and paste a GitHub secret with the name `GH_PAGES_DEPLOY` on your source repository. Copy the file content if the command line doesn't work for you. Save your secret.
 6. Create your [documentation workflow](https://docs.github.com/en/actions/use-cases-and-examples/creating-an-example-workflow) in the `.github/workflows/` directory. In this example it's the `deploy.yml` file.
 

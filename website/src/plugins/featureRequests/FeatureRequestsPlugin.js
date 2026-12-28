@@ -22,7 +22,7 @@ export default function FeatureRequestsPlugin(context) {
         JSON.stringify(basePath),
       );
 
-      // TODO Docusaurus v4 breaking change
+      // TODO Kumodocs v4 breaking change
       //  module aliasing should be automatic
       //  we should never find local absolute FS paths in the codegen registry
       const aliasedSource = (source) =>

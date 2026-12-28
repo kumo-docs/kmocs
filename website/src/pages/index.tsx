@@ -10,7 +10,7 @@ import clsx from 'clsx';
 import LiteYouTubeEmbed from 'react-lite-youtube-embed';
 import Link from '@kumodocs/Link';
 import Translate, {translate} from '@kumodocs/Translate';
-import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import useKumodocsContext from '@kumodocs/useKumodocsContext';
 import useBaseUrl, {useBaseUrlUtils} from '@kumodocs/useBaseUrl';
 
 import Image from '@theme/IdealImage';
@@ -31,9 +31,9 @@ function HeroBanner() {
       <div className={styles.heroInner}>
         <Heading as="h1" className={styles.heroProjectTagline}>
           <img
-            alt={translate({message: 'Docusaurus with Keytar'})}
+            alt={translate({message: 'Kumodocs with Keytar'})}
             className={styles.heroLogo}
-            src={useBaseUrl('/img/docusaurus_keytar.svg')}
+            src={useBaseUrl('/img/kumodocs_keytar.svg')}
             width="200"
             height="200"
           />
@@ -54,13 +54,13 @@ function HeroBanner() {
           <Link className="button button--primary" to="/docs">
             <Translate>Get Started</Translate>
           </Link>
-          <Link className="button button--info" to="https://docusaurus.new">
+          <Link className="button button--info" to="https://kumodocs.new">
             <Translate>Try a Demo</Translate>
           </Link>
           <span className={styles.indexCtasGitHubButtonWrapper}>
             <iframe
               className={styles.indexCtasGitHubButton}
-              src="https://ghbtns.com/github-btn.html?user=facebook&amp;repo=docusaurus&amp;type=star&amp;count=true&amp;size=large"
+              src="https://ghbtns.com/github-btn.html?user=facebook&amp;repo=kumodocs&amp;type=star&amp;count=true&amp;size=large"
               width={160}
               height={30}
               title="GitHub Stars"
@@ -140,7 +140,7 @@ function VideoContainer() {
             <LiteYouTubeEmbed
               id="_An9EsKPhp0"
               params="autoplay=1&autohide=1&showinfo=0&rel=0"
-              title="Explain Like I'm 5: Docusaurus"
+              title="Explain Like I'm 5: Kumodocs"
               poster="maxresdefault"
               webp
             />
@@ -205,7 +205,7 @@ function FeaturesContainer() {
 function TopBanner() {
   // TODO We should be able to strongly type customFields
   //  Refactor to use a CustomFields interface + TS declaration merging
-  const announcedVersion = useDocusaurusContext().siteConfig.customFields
+  const announcedVersion = useKumodocsContext().siteConfig.customFields
     ?.announcedVersion as string;
 
   return (
@@ -218,7 +218,7 @@ function TopBanner() {
           <Translate
             id="homepage.banner.launch.newVersion"
             values={{newVersion: announcedVersion}}>
-            {'Docusaurus\xa0{newVersion} is\xa0out!️'}
+            {'Kumodocs\xa0{newVersion} is\xa0out!️'}
           </Translate>
         </Link>
         {'\xa0🥳'}
@@ -229,7 +229,7 @@ function TopBanner() {
           <div className={styles.topBannerDescription}>
             We are on{' '}
             <b>
-              <Link to="https://www.producthunt.com/posts/docusaurus-2-0">
+              <Link to="https://www.producthunt.com/posts/kumodocs-2-0">
                 ProductHunt
               </Link>{' '}
               and{' '}
@@ -260,7 +260,7 @@ function TopBanner() {
 export default function Home(): ReactNode {
   const {
     siteConfig: {customFields, tagline},
-  } = useDocusaurusContext();
+  } = useKumodocsContext();
   const {description} = customFields as {description: string};
   return (
     <Layout title={tagline} description={description}>

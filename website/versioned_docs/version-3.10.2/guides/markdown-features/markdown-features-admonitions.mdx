@@ -1,6 +1,6 @@
 ---
 id: admonitions
-description: Handling admonitions/callouts in Docusaurus Markdown
+description: Handling admonitions/callouts in Kumodocs Markdown
 slug: /markdown-features/admonitions
 ---
 
@@ -322,7 +322,7 @@ export default function AdmonitionWrapper(props) {
 
 Admonitions are implemented with a [Remark plugin](./markdown-features-plugins.mdx). The plugin is designed to be configurable. To customize the Remark plugin for a specific content plugin (docs, blog, pages), pass the options through the `admonitions` key.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [
@@ -353,7 +353,7 @@ By default, the theme doesn't know what do to with custom admonition keywords su
 
 If you registered a new admonition type `my-custom-admonition` via the following config:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   presets: [

@@ -1,13 +1,13 @@
 Legend: production dependency, optional only, dev only
 
-docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/classic-typescript (PRIVATE)
+kumodocs-classic-typescript-template@0.6.8 packages/create-kumodocs/templates/classic-typescript (PRIVATE)
 │
 │   dependencies:
-├─┬ @kumodocs/core@link:../../../docusaurus
+├─┬ @kumodocs/core@link:../../../kumodocs
 │ ├─┬ react-loadable@npm:@docusaurus/react-loadable@6.0.0
 │ │ ├── @types/react@19.3.3 [deduped]
 │ │ └── react@19.3.1 peer
-│ ├─┬ @kumodocs/babel@link:../../../docusaurus-babel
+│ ├─┬ @kumodocs/babel@link:../../../kumodocs-babel
 │ │ ├─┬ @babel/core@7.29.17
 │ │ │ ├─┬ @babel/code-frame@7.29.17
 │ │ │ │ ├── @babel/helper-validator-identifier@7.29.17
@@ -434,9 +434,9 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ │     └── @babel/helper-plugin-utils@7.29.17
 │ │ ├── @babel/runtime@7.29.17
 │ │ ├── @babel/traverse@7.29.17 [deduped]
-│ │ ├─┬ @kumodocs/fs@link:../../../docusaurus-fs
-│ │ │ ├─┬ @kumodocs/logger@link:../../../docusaurus-logger
-│ │ │ │ ├─┬ @kumodocs/types@link:../../../docusaurus-types
+│ │ ├─┬ @kumodocs/fs@link:../../../kumodocs-fs
+│ │ │ ├─┬ @kumodocs/logger@link:../../../kumodocs-logger
+│ │ │ │ ├─┬ @kumodocs/types@link:../../../kumodocs-types
 │ │ │ │ │ ├─┬ @mdx-js/mdx@3.1.1
 │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ ├─┬ @types/estree-jsx@1.0.5
@@ -1020,9 +1020,9 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ │ │ └── tslib@2.8.1
 │ │ │ ├── p-queue@10.0.0
 │ │ │ └── tslib@2.8.1
-│ │ ├── @kumodocs/logger@link:../../../docusaurus-logger [deduped]
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ ├─┬ @kumodocs/utils@link:../../../docusaurus-utils
+│ │ ├── @kumodocs/logger@link:../../../kumodocs-logger [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ │ ├─┬ @kumodocs/utils@link:../../../kumodocs-utils
 │ │ │ ├─┬ @11ty/gray-matter@3.0.0
 │ │ │ │ ├─┬ js-yaml@5.5.0
 │ │ │ │ │ └── argparse@3.0.4
@@ -1030,9 +1030,9 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ │ │   ├─┬ extend-shallow@2.0.1
 │ │ │ │   │ └── is-extendable@0.1.1
 │ │ │ │   └── kind-of@6.0.3
-│ │ │ ├── @kumodocs/fs@link:../../../docusaurus-fs [deduped]
-│ │ │ ├── @kumodocs/logger@link:../../../docusaurus-logger [deduped]
-│ │ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
+│ │ │ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
+│ │ │ ├── @kumodocs/logger@link:../../../kumodocs-logger [deduped]
+│ │ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
 │ │ │ ├── github-slugger@2.0.0
 │ │ │ ├── jiti@2.7.0
 │ │ │ ├── js-yaml@5.5.0 [deduped]
@@ -1043,11 +1043,11 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ │ ├── tslib@2.8.1
 │ │ │ └── webpack@5.111.0 [deduped]
 │ │ └── tslib@2.8.1
-│ ├─┬ @kumodocs/bundler@link:../../../docusaurus-bundler
+│ ├─┬ @kumodocs/bundler@link:../../../kumodocs-bundler
 │ │ ├── @babel/core@7.29.17 [deduped]
-│ │ ├── @kumodocs/babel@link:../../../docusaurus-babel [deduped]
-│ │ ├── @kumodocs/logger@link:../../../docusaurus-logger [deduped]
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
+│ │ ├── @kumodocs/babel@link:../../../kumodocs-babel [deduped]
+│ │ ├── @kumodocs/logger@link:../../../kumodocs-logger [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
 │ │ ├─┬ @rspack/core@2.3.0
 │ │ │ └─┬ @rspack/binding@2.3.0
 │ │ │   ├── @rspack/binding-darwin-arm64@2.3.0
@@ -1208,9 +1208,9 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ ├── semver@7.8.6
 │ │ ├── tslib@2.8.1
 │ │ └── webpack@5.111.0 [deduped]
-│ ├── @kumodocs/fs@link:../../../docusaurus-fs [deduped]
-│ ├─┬ @kumodocs/glob@link:../../../docusaurus-glob
-│ │ ├── @kumodocs/fs@link:../../../docusaurus-fs [deduped]
+│ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
+│ ├─┬ @kumodocs/glob@link:../../../kumodocs-glob
+│ │ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
 │ │ ├─┬ chokidar@3.6.0
 │ │ │ ├─┬ anymatch@3.1.3
 │ │ │ │ ├── normalize-path@3.0.0
@@ -1235,17 +1235,17 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ │ │ └── picomatch@4.0.7 peer
 │ │ │ └── picomatch@4.0.7
 │ │ └── tslib@2.8.1
-│ ├── @kumodocs/logger@link:../../../docusaurus-logger [deduped]
-│ ├─┬ @kumodocs/mdx-loader@link:../../../docusaurus-mdx-loader
-│ │ ├── @kumodocs/fs@link:../../../docusaurus-fs [deduped]
-│ │ ├── @kumodocs/logger@link:../../../docusaurus-logger [deduped]
-│ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ │ ├─┬ @kumodocs/utils-validation@link:../../../docusaurus-utils-validation
-│ │ │ ├── @kumodocs/fs@link:../../../docusaurus-fs [deduped]
-│ │ │ ├── @kumodocs/logger@link:../../../docusaurus-logger [deduped]
-│ │ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ │ │ ├─┬ @kumodocs/utils-common@link:../../../docusaurus-utils-common
-│ │ │ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
+│ ├── @kumodocs/logger@link:../../../kumodocs-logger [deduped]
+│ ├─┬ @kumodocs/mdx-loader@link:../../../kumodocs-mdx-loader
+│ │ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
+│ │ ├── @kumodocs/logger@link:../../../kumodocs-logger [deduped]
+│ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ │ ├─┬ @kumodocs/utils-validation@link:../../../kumodocs-utils-validation
+│ │ │ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
+│ │ │ ├── @kumodocs/logger@link:../../../kumodocs-logger [deduped]
+│ │ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ │ │ ├─┬ @kumodocs/utils-common@link:../../../kumodocs-utils-common
+│ │ │ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
 │ │ │ │ └── tslib@2.8.1
 │ │ │ ├── joi@18.3.2 [deduped]
 │ │ │ ├── js-yaml@5.5.0 [deduped]
@@ -1436,9 +1436,9 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ ├── unist-util-visit@5.1.0 [deduped]
 │ │ ├── vfile@6.0.3 [deduped]
 │ │ └── webpack@5.111.0 [deduped]
-│ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ ├── @kumodocs/utils-common@link:../../../docusaurus-utils-common [deduped]
-│ ├── @kumodocs/utils-validation@link:../../../docusaurus-utils-validation [deduped]
+│ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ ├── @kumodocs/utils-common@link:../../../kumodocs-utils-common [deduped]
+│ ├── @kumodocs/utils-validation@link:../../../kumodocs-utils-validation [deduped]
 │ ├─┬ @mdx-js/react@3.1.1
 │ │ ├── @types/mdx@2.0.14
 │ │ ├── @types/react@19.3.3 peer [deduped]
@@ -1541,56 +1541,79 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ ├── tslib@2.8.1
 │ ├── webpack@5.111.0 [deduped]
 │ └── webpack-merge@6.0.1 [deduped]
-├─┬ @kumodocs/preset-classic@link:../../../docusaurus-preset-classic
-│ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ ├─┬ @kumodocs/plugin-content-blog@link:../../../docusaurus-plugin-content-blog
-│ │ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ │ ├── @kumodocs/fs@link:../../../docusaurus-fs [deduped]
-│ │ ├── @kumodocs/glob@link:../../../docusaurus-glob [deduped]
-│ │ ├── @kumodocs/logger@link:../../../docusaurus-logger [deduped]
-│ │ ├── @kumodocs/mdx-loader@link:../../../docusaurus-mdx-loader [deduped]
-│ │ ├─┬ @kumodocs/module-type-aliases@link:../../../docusaurus-module-type-aliases
-│ │ │ ├── react-loadable@npm:@docusaurus/react-loadable@6.0.0 [deduped]
-│ │ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ │ ├── react-helmet-async@npm:@slorber/react-helmet-async@1.3.0 [deduped]
+├─┬ @kumodocs/plugin-content-docs@link:../../../kumodocs-plugin-content-docs
+│ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
+│ ├── @kumodocs/glob@link:../../../kumodocs-glob [deduped]
+│ ├── @kumodocs/logger@link:../../../kumodocs-logger [deduped]
+│ ├── @kumodocs/mdx-loader@link:../../../kumodocs-mdx-loader [deduped]
+│ ├─┬ @kumodocs/module-type-aliases@link:../../../kumodocs-module-type-aliases
+│ │ ├── react-loadable@npm:@docusaurus/react-loadable@6.0.0 [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ │ ├── react-helmet-async@npm:@slorber/react-helmet-async@1.3.0 [deduped]
+│ │ ├── @types/history@4.7.11
+│ │ ├── @types/react@19.3.3 [deduped]
+│ │ ├─┬ @types/react-dom@19.3.0
+│ │ │ └── @types/react@19.3.3 peer [deduped]
+│ │ ├─┬ @types/react-router-config@5.0.11
 │ │ │ ├── @types/history@4.7.11
 │ │ │ ├── @types/react@19.3.3 [deduped]
-│ │ │ ├─┬ @types/react-dom@19.3.0
-│ │ │ │ └── @types/react@19.3.3 peer [deduped]
-│ │ │ ├─┬ @types/react-router-config@5.0.11
-│ │ │ │ ├── @types/history@4.7.11
-│ │ │ │ ├── @types/react@19.3.3 [deduped]
-│ │ │ │ └─┬ @types/react-router@5.1.20
-│ │ │ │   ├── @types/history@4.7.11
-│ │ │ │   └── @types/react@19.3.3 [deduped]
-│ │ │ ├─┬ @types/react-router-dom@5.3.3
-│ │ │ │ ├── @types/history@4.7.11
-│ │ │ │ ├── @types/react@19.3.3 [deduped]
-│ │ │ │ └── @types/react-router@5.1.20 [deduped]
-│ │ │ ├── react@19.3.1
-│ │ │ └── react-dom@19.3.1 [deduped]
-│ │ ├─┬ @kumodocs/theme-common@link:../../../docusaurus-theme-common
-│ │ │ ├── @kumodocs/mdx-loader@link:../../../docusaurus-mdx-loader [deduped]
-│ │ │ ├── @kumodocs/module-type-aliases@link:../../../docusaurus-module-type-aliases [deduped]
-│ │ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ │ │ ├── @kumodocs/utils-common@link:../../../docusaurus-utils-common [deduped]
+│ │ │ └─┬ @types/react-router@5.1.20
+│ │ │   ├── @types/history@4.7.11
+│ │ │   └── @types/react@19.3.3 [deduped]
+│ │ ├─┬ @types/react-router-dom@5.3.3
 │ │ │ ├── @types/history@4.7.11
 │ │ │ ├── @types/react@19.3.3 [deduped]
-│ │ │ ├── @types/react-router-config@5.0.11 [deduped]
+│ │ │ └── @types/react-router@5.1.20 [deduped]
+│ │ ├── react@19.3.1
+│ │ └── react-dom@19.3.1 [deduped]
+│ ├─┬ @kumodocs/theme-common@link:../../../kumodocs-theme-common
+│ │ ├── @kumodocs/mdx-loader@link:../../../kumodocs-mdx-loader [deduped]
+│ │ ├── @kumodocs/module-type-aliases@link:../../../kumodocs-module-type-aliases [deduped]
+│ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ │ ├── @kumodocs/utils-common@link:../../../kumodocs-utils-common [deduped]
+│ │ ├── @types/history@4.7.11
+│ │ ├── @types/react@19.3.3 [deduped]
+│ │ ├── @types/react-router-config@5.0.11 [deduped]
+│ │ ├── clsx@2.1.1
+│ │ ├── parse-numeric-range@1.3.0
+│ │ ├─┬ prism-react-renderer@2.4.1
+│ │ │ ├── @types/prismjs@1.26.6
 │ │ │ ├── clsx@2.1.1
-│ │ │ ├── parse-numeric-range@1.3.0
-│ │ │ ├─┬ prism-react-renderer@2.4.1
-│ │ │ │ ├── @types/prismjs@1.26.6
-│ │ │ │ ├── clsx@2.1.1
-│ │ │ │ └── react@19.3.1 peer
-│ │ │ ├── react@19.3.1
-│ │ │ ├── react-dom@19.3.1 [deduped]
-│ │ │ ├── tslib@2.8.1
-│ │ │ └── utility-types@3.11.0
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ │ ├── @kumodocs/utils-common@link:../../../docusaurus-utils-common [deduped]
-│ │ ├── @kumodocs/utils-validation@link:../../../docusaurus-utils-validation [deduped]
+│ │ │ └── react@19.3.1 peer
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
+│ │ ├── tslib@2.8.1
+│ │ └── utility-types@3.11.0
+│ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ ├── @kumodocs/utils-common@link:../../../kumodocs-utils-common [deduped]
+│ ├── @kumodocs/utils-validation@link:../../../kumodocs-utils-validation [deduped]
+│ ├── @types/react-router-config@5.0.11 [deduped]
+│ ├── combine-promises@1.2.0
+│ ├── js-yaml@5.5.0 [deduped]
+│ ├── lodash@4.18.1
+│ ├── react@19.3.1
+│ ├── react-dom@19.3.1 [deduped]
+│ ├─┬ schema-dts@2.1.0
+│ │ └── schema-dts-lib@1.1.0
+│ ├── tslib@2.8.1
+│ ├── utility-types@3.11.0
+│ └── webpack@5.111.0 [deduped]
+├─┬ @kumodocs/preset-classic@link:../../../kumodocs-preset-classic
+│ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ ├─┬ @kumodocs/plugin-content-blog@link:../../../kumodocs-plugin-content-blog
+│ │ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ │ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
+│ │ ├── @kumodocs/glob@link:../../../kumodocs-glob [deduped]
+│ │ ├── @kumodocs/logger@link:../../../kumodocs-logger [deduped]
+│ │ ├── @kumodocs/mdx-loader@link:../../../kumodocs-mdx-loader [deduped]
+│ │ ├── @kumodocs/module-type-aliases@link:../../../kumodocs-module-type-aliases [deduped]
+│ │ ├── @kumodocs/theme-common@link:../../../kumodocs-theme-common [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ │ ├── @kumodocs/utils-common@link:../../../kumodocs-utils-common [deduped]
+│ │ ├── @kumodocs/utils-validation@link:../../../kumodocs-utils-validation [deduped]
 │ │ ├── combine-promises@1.2.0
 │ │ ├─┬ feed@6.0.0
 │ │ │ └─┬ xml-js@1.6.11
@@ -1599,86 +1622,64 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ ├── parse5@7.3.0 [deduped]
 │ │ ├── react@19.3.1
 │ │ ├── react-dom@19.3.1 [deduped]
-│ │ ├─┬ schema-dts@2.1.0
-│ │ │ └── schema-dts-lib@1.1.0
+│ │ ├── schema-dts@2.1.0 [deduped]
 │ │ ├── srcset@5.0.3
 │ │ ├── tslib@2.8.1
 │ │ ├── unist-util-visit@5.1.0 [deduped]
 │ │ ├── utility-types@3.11.0
 │ │ └── webpack@5.111.0 [deduped]
-│ ├─┬ @kumodocs/plugin-content-docs@link:../../../docusaurus-plugin-content-docs
-│ │ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ │ ├── @kumodocs/fs@link:../../../docusaurus-fs [deduped]
-│ │ ├── @kumodocs/glob@link:../../../docusaurus-glob [deduped]
-│ │ ├── @kumodocs/logger@link:../../../docusaurus-logger [deduped]
-│ │ ├── @kumodocs/mdx-loader@link:../../../docusaurus-mdx-loader [deduped]
-│ │ ├── @kumodocs/module-type-aliases@link:../../../docusaurus-module-type-aliases [deduped]
-│ │ ├── @kumodocs/theme-common@link:../../../docusaurus-theme-common [deduped]
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ │ ├── @kumodocs/utils-common@link:../../../docusaurus-utils-common [deduped]
-│ │ ├── @kumodocs/utils-validation@link:../../../docusaurus-utils-validation [deduped]
-│ │ ├── @types/react-router-config@5.0.11 [deduped]
-│ │ ├── combine-promises@1.2.0
-│ │ ├── js-yaml@5.5.0 [deduped]
-│ │ ├── lodash@4.18.1
-│ │ ├── react@19.3.1
-│ │ ├── react-dom@19.3.1 [deduped]
-│ │ ├── schema-dts@2.1.0 [deduped]
-│ │ ├── tslib@2.8.1
-│ │ ├── utility-types@3.11.0
-│ │ └── webpack@5.111.0 [deduped]
-│ ├─┬ @kumodocs/plugin-content-pages@link:../../../docusaurus-plugin-content-pages
-│ │ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ │ ├── @kumodocs/fs@link:../../../docusaurus-fs [deduped]
-│ │ ├── @kumodocs/glob@link:../../../docusaurus-glob [deduped]
-│ │ ├── @kumodocs/mdx-loader@link:../../../docusaurus-mdx-loader [deduped]
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ │ ├── @kumodocs/utils-validation@link:../../../docusaurus-utils-validation [deduped]
+│ ├── @kumodocs/plugin-content-docs@link:../../../kumodocs-plugin-content-docs [deduped]
+│ ├─┬ @kumodocs/plugin-content-pages@link:../../../kumodocs-plugin-content-pages
+│ │ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ │ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
+│ │ ├── @kumodocs/glob@link:../../../kumodocs-glob [deduped]
+│ │ ├── @kumodocs/mdx-loader@link:../../../kumodocs-mdx-loader [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ │ ├── @kumodocs/utils-validation@link:../../../kumodocs-utils-validation [deduped]
 │ │ ├── react@19.3.1
 │ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├── tslib@2.8.1
 │ │ └── webpack@5.111.0 [deduped]
-│ ├─┬ @kumodocs/plugin-css-cascade-layers@link:../../../docusaurus-plugin-css-cascade-layers
-│ │ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ │ ├── @kumodocs/utils-validation@link:../../../docusaurus-utils-validation [deduped]
+│ ├─┬ @kumodocs/plugin-css-cascade-layers@link:../../../kumodocs-plugin-css-cascade-layers
+│ │ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ │ ├── @kumodocs/utils-validation@link:../../../kumodocs-utils-validation [deduped]
 │ │ └── tslib@2.8.1
-│ ├─┬ @kumodocs/plugin-debug@link:../../../docusaurus-plugin-debug
-│ │ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ │ ├── @kumodocs/module-type-aliases@link:../../../docusaurus-module-type-aliases [deduped]
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
+│ ├─┬ @kumodocs/plugin-debug@link:../../../kumodocs-plugin-debug
+│ │ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ │ ├── @kumodocs/module-type-aliases@link:../../../kumodocs-module-type-aliases [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
 │ │ ├── react@19.3.1
 │ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ react-json-view-lite@2.5.0
 │ │ │ └── react@19.3.1 peer
 │ │ └── tslib@2.8.1
-│ ├─┬ @kumodocs/plugin-google-gtag@link:../../../docusaurus-plugin-google-gtag
-│ │ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ ├── @kumodocs/utils-validation@link:../../../docusaurus-utils-validation [deduped]
+│ ├─┬ @kumodocs/plugin-google-gtag@link:../../../kumodocs-plugin-google-gtag
+│ │ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ │ ├── @kumodocs/utils-validation@link:../../../kumodocs-utils-validation [deduped]
 │ │ ├── react@19.3.1
 │ │ ├── react-dom@19.3.1 [deduped]
 │ │ └── tslib@2.8.1
-│ ├─┬ @kumodocs/plugin-google-tag-manager@link:../../../docusaurus-plugin-google-tag-manager
-│ │ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ ├── @kumodocs/utils-validation@link:../../../docusaurus-utils-validation [deduped]
+│ ├─┬ @kumodocs/plugin-google-tag-manager@link:../../../kumodocs-plugin-google-tag-manager
+│ │ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ │ ├── @kumodocs/utils-validation@link:../../../kumodocs-utils-validation [deduped]
 │ │ ├── react@19.3.1
 │ │ ├── react-dom@19.3.1 [deduped]
 │ │ └── tslib@2.8.1
-│ ├─┬ @kumodocs/plugin-sitemap@link:../../../docusaurus-plugin-sitemap
-│ │ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ │ ├── @kumodocs/fs@link:../../../docusaurus-fs [deduped]
-│ │ ├── @kumodocs/glob@link:../../../docusaurus-glob [deduped]
-│ │ ├── @kumodocs/logger@link:../../../docusaurus-logger [deduped]
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ │ ├── @kumodocs/utils-common@link:../../../docusaurus-utils-common [deduped]
-│ │ ├── @kumodocs/utils-validation@link:../../../docusaurus-utils-validation [deduped]
+│ ├─┬ @kumodocs/plugin-sitemap@link:../../../kumodocs-plugin-sitemap
+│ │ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ │ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
+│ │ ├── @kumodocs/glob@link:../../../kumodocs-glob [deduped]
+│ │ ├── @kumodocs/logger@link:../../../kumodocs-logger [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ │ ├── @kumodocs/utils-common@link:../../../kumodocs-utils-common [deduped]
+│ │ ├── @kumodocs/utils-validation@link:../../../kumodocs-utils-validation [deduped]
 │ │ ├── lodash@4.18.1
 │ │ ├── react@19.3.1
 │ │ ├── react-dom@19.3.1 [deduped]
@@ -1688,11 +1689,11 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ │ │ └── @types/node@26.6.1 [deduped]
 │ │ │ └── sax@1.6.1
 │ │ └── tslib@2.8.1
-│ ├─┬ @kumodocs/plugin-svgr@link:../../../docusaurus-plugin-svgr
-│ │ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ │ ├── @kumodocs/utils-validation@link:../../../docusaurus-utils-validation [deduped]
+│ ├─┬ @kumodocs/plugin-svgr@link:../../../kumodocs-plugin-svgr
+│ │ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ │ ├── @kumodocs/utils-validation@link:../../../kumodocs-utils-validation [deduped]
 │ │ ├─┬ @svgr/webpack@8.1.0
 │ │ │ ├── @babel/core@7.29.17 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-react-constant-elements@7.29.7
@@ -1753,22 +1754,22 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├── tslib@2.8.1
 │ │ └── webpack@5.111.0 [deduped]
-│ ├─┬ @kumodocs/theme-classic@link:../../../docusaurus-theme-classic
-│ │ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ │ ├── @kumodocs/infima@link:../../../docusaurus-infima
-│ │ ├── @kumodocs/mdx-loader@link:../../../docusaurus-mdx-loader [deduped]
-│ │ ├── @kumodocs/module-type-aliases@link:../../../docusaurus-module-type-aliases [deduped]
-│ │ ├── @kumodocs/plugin-content-blog@link:../../../docusaurus-plugin-content-blog [deduped]
-│ │ ├── @kumodocs/plugin-content-docs@link:../../../docusaurus-plugin-content-docs [deduped]
-│ │ ├── @kumodocs/plugin-content-pages@link:../../../docusaurus-plugin-content-pages [deduped]
-│ │ ├── @kumodocs/theme-common@link:../../../docusaurus-theme-common [deduped]
-│ │ ├─┬ @kumodocs/theme-translations@link:../../../docusaurus-theme-translations
-│ │ │ ├── @kumodocs/fs@link:../../../docusaurus-fs [deduped]
+│ ├─┬ @kumodocs/theme-classic@link:../../../kumodocs-theme-classic
+│ │ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ │ ├── @kumodocs/infima@link:../../../kumodocs-infima
+│ │ ├── @kumodocs/mdx-loader@link:../../../kumodocs-mdx-loader [deduped]
+│ │ ├── @kumodocs/module-type-aliases@link:../../../kumodocs-module-type-aliases [deduped]
+│ │ ├── @kumodocs/plugin-content-blog@link:../../../kumodocs-plugin-content-blog [deduped]
+│ │ ├── @kumodocs/plugin-content-docs@link:../../../kumodocs-plugin-content-docs [deduped]
+│ │ ├── @kumodocs/plugin-content-pages@link:../../../kumodocs-plugin-content-pages [deduped]
+│ │ ├── @kumodocs/theme-common@link:../../../kumodocs-theme-common [deduped]
+│ │ ├─┬ @kumodocs/theme-translations@link:../../../kumodocs-theme-translations
+│ │ │ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
 │ │ │ └── tslib@2.8.1
-│ │ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
-│ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ │ ├── @kumodocs/utils-common@link:../../../docusaurus-utils-common [deduped]
-│ │ ├── @kumodocs/utils-validation@link:../../../docusaurus-utils-validation [deduped]
+│ │ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
+│ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ │ ├── @kumodocs/utils-common@link:../../../kumodocs-utils-common [deduped]
+│ │ ├── @kumodocs/utils-validation@link:../../../kumodocs-utils-validation [deduped]
 │ │ ├── @mdx-js/react@3.1.1 [deduped]
 │ │ ├── clsx@2.1.1
 │ │ ├── copy-text-to-clipboard@3.2.2
@@ -1786,8 +1787,8 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ │ └── strip-json-comments@3.1.1
 │ │ ├── tslib@2.8.1
 │ │ └── utility-types@3.11.0
-│ ├── @kumodocs/theme-common@link:../../../docusaurus-theme-common [deduped]
-│ ├─┬ @kumodocs/theme-search-algolia@link:../../../docusaurus-theme-search-algolia
+│ ├── @kumodocs/theme-common@link:../../../kumodocs-theme-common [deduped]
+│ ├─┬ @kumodocs/theme-search-algolia@link:../../../kumodocs-theme-search-algolia
 │ │ ├─┬ @algolia/autocomplete-core@1.19.10
 │ │ │ ├─┬ @algolia/autocomplete-plugin-algolia-insights@1.19.10
 │ │ │ │ ├─┬ @algolia/autocomplete-shared@1.19.10
@@ -1912,14 +1913,14 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ │ ├── marked@16.4.2
 │ │ │ ├── search-insights@2.17.3 peer
 │ │ │ └── zod@4.5.4
-│ │ ├── @kumodocs/core@link:../../../docusaurus [deduped]
-│ │ ├── @kumodocs/fs@link:../../../docusaurus-fs [deduped]
-│ │ ├── @kumodocs/plugin-content-docs@link:../../../docusaurus-plugin-content-docs [deduped]
-│ │ ├── @kumodocs/theme-classic@link:../../../docusaurus-theme-classic [deduped]
-│ │ ├── @kumodocs/theme-common@link:../../../docusaurus-theme-common [deduped]
-│ │ ├── @kumodocs/theme-translations@link:../../../docusaurus-theme-translations [deduped]
-│ │ ├── @kumodocs/utils@link:../../../docusaurus-utils [deduped]
-│ │ ├── @kumodocs/utils-validation@link:../../../docusaurus-utils-validation [deduped]
+│ │ ├── @kumodocs/core@link:../../../kumodocs [deduped]
+│ │ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
+│ │ ├── @kumodocs/plugin-content-docs@link:../../../kumodocs-plugin-content-docs [deduped]
+│ │ ├── @kumodocs/theme-classic@link:../../../kumodocs-theme-classic [deduped]
+│ │ ├── @kumodocs/theme-common@link:../../../kumodocs-theme-common [deduped]
+│ │ ├── @kumodocs/theme-translations@link:../../../kumodocs-theme-translations [deduped]
+│ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ │ ├── @kumodocs/utils-validation@link:../../../kumodocs-utils-validation [deduped]
 │ │ ├── algoliasearch@5.57.0 [deduped]
 │ │ ├─┬ algoliasearch-helper@3.29.3
 │ │ │ ├── @algolia/events@4.0.1
@@ -1931,7 +1932,7 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 │ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├── tslib@2.8.1
 │ │ └── utility-types@3.11.0
-│ ├── @kumodocs/types@link:../../../docusaurus-types [deduped]
+│ ├── @kumodocs/types@link:../../../kumodocs-types [deduped]
 │ ├── react@19.3.1
 │ └── react-dom@19.3.1 [deduped]
 ├── @mdx-js/react@3.1.1 [deduped]
@@ -1940,4 +1941,4 @@ docusaurus-classic-typescript-template@0.6.2 packages/create-kumodocs/templates/
 ├── react@19.3.1
 └── react-dom@19.3.1 [deduped]
 
-1936 packages
+1937 packages

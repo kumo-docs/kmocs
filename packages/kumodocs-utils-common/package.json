@@ -1,0 +1,28 @@
+{
+  "name": "@kumodocs/utils-common",
+  "version": "0.6.8",
+  "description": "Common (Node/Browser) utility functions for Kumodocs packages.",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-utils-common"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@kumodocs/types": "workspace:*",
+    "tslib": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

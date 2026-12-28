@@ -110,7 +110,7 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
       blogSidebarCount: 'ALL',
       feedOptions: {
         type: 'all',
-        title: 'Docusaurus Tests Blog',
+        title: 'Kumodocs Tests Blog',
         copyright: `Copyright © ${new Date().getFullYear()} Facebook, Inc.`,
         xslt: {
           rss: 'custom-rss.xsl',
@@ -174,14 +174,14 @@ export const dogfoodingRedirects: {from: string[]; to: string}[] = [
   },
   {
     from: ['/home/absolute'],
-    to: 'https://docusaurus.io/',
+    to: 'https://kumodocs.io/',
   },
   {
     from: ['/home/absolute/qs'],
-    to: 'https://docusaurus.io/?a=1',
+    to: 'https://kumodocs.io/?a=1',
   },
   {
     from: ['/home/absolute/anchor'],
-    to: 'https://docusaurus.io/#anchor',
+    to: 'https://kumodocs.io/#anchor',
   },
 ];

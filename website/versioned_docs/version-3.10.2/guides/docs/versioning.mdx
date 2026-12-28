@@ -45,7 +45,7 @@ website
 ├── versioned_sidebars
 │   ├── version-1.1.0-sidebars.json
 │   └── version-1.0.0-sidebars.json
-├── docusaurus.config.js
+├── kumodocs.config.js
 └── package.json
 ```
 
@@ -100,7 +100,7 @@ Current version is defined by the **file system location**, while latest version
 2. Enter a new version number.
 
 ```bash npm2yarn
-npm run docusaurus docs:version 1.1.0
+npm run kumodocs docs:version 1.1.0
 ```
 
 When tagging a new version, the document versioning mechanism will:
@@ -213,11 +213,11 @@ The "current" version is the version name for the `./docs` folder. There are dif
 - You release v1, and start immediately working on v2 (including its docs). In this case, the **current version** is v2, which is in the `./docs` source folder, and can be browsed at `example.com/docs/next`. The **latest version** is v1, which is in the `./versioned_docs/version-1` source folder, and is browsed by most of your users at `example.com/docs`.
 - You release v1, and will maintain it for some time before thinking about v2. In this case, the **current version** and **latest version** will both be point to v1, since the v2 docs doesn't even exist yet!
 
-Docusaurus defaults work great for the first use case. We will label the current version as "next" and you can even choose not to publish it.
+Kumodocs defaults work great for the first use case. We will label the current version as "next" and you can even choose not to publish it.
 
 **For the 2nd use case**: if you release v1 and don't plan to work on v2 anytime soon, instead of versioning v1 and having to maintain the docs in 2 folders (`./docs` + `./versioned_docs/version-1.0.0`), you may consider "pretending" that the current version is a cut version by giving it a path and a label:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     '@kumodocs/preset-classic',
@@ -277,7 +277,7 @@ By default, the [`docsVersionDropdown`](../../api/themes/theme-configuration.mdx
 
 The `versions` attribute allows you to display a subset of the available docs versions in a given order:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   themeConfig: {
     navbar: {
@@ -296,7 +296,7 @@ export default {
 
 Passing a `versions` object, lets you override the display label of each version:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   themeConfig: {
     navbar: {
@@ -331,13 +331,13 @@ As a good rule of thumb, try to keep the number of your versions below 10. You w
 
 :::tip archive older versions
 
-If you deploy your site on a Jamstack provider (e.g. [Netlify](../../deployment.mdx)), the provider will save each production build as a snapshot under an immutable URL. You can include archived versions that will never be rebuilt as external links to these immutable URLs. The Jest website and the Docusaurus website both use such pattern to keep the number of actively built versions low.
+If you deploy your site on a Jamstack provider (e.g. [Netlify](../../deployment.mdx)), the provider will save each production build as a snapshot under an immutable URL. You can include archived versions that will never be rebuilt as external links to these immutable URLs. The Jest website and the Kumodocs website both use such pattern to keep the number of actively built versions low.
 
 :::
 
 ### Use absolute import within the docs {/* #use-absolute-import-within-the-docs */}
 
-Don't use relative paths import within the docs. Because when we cut a version the paths no longer work (the nesting level is different, among other reasons). You can utilize the `@site` alias provided by Docusaurus that points to the `website` directory. Example:
+Don't use relative paths import within the docs. Because when we cut a version the paths no longer work (the nesting level is different, among other reasons). You can utilize the `@site` alias provided by Kumodocs that points to the `website` directory. Example:
 
 ```diff
 - import Foo from '../src/components/Foo';
@@ -346,7 +346,7 @@ Don't use relative paths import within the docs. Because when we cut a version t
 
 ### Link docs by file paths {/* #link-docs-by-file-paths */}
 
-Refer to other docs by relative file paths with the `.md` extension, so that Docusaurus can rewrite them to actual URL paths during building. Files will be linked to the correct corresponding version.
+Refer to other docs by relative file paths with the `.md` extension, so that Kumodocs can rewrite them to actual URL paths during building. Files will be linked to the correct corresponding version.
 
 ```md
 The [@hello](hello.mdx#paginate) document is great!

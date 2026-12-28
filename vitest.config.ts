@@ -27,16 +27,16 @@ const ignorePatterns = [
   '**/__mocks__/**',
   '**/testUtils.ts',
   // Built outputs — we test sources, not the compiled `lib/`.
-  '**/packages/docusaurus/lib/**',
-  '**/packages/docusaurus-logger/lib/**',
-  '**/packages/docusaurus-utils/lib/**',
-  '**/packages/docusaurus-utils-common/lib/**',
-  '**/packages/docusaurus-utils-validation/lib/**',
-  '**/packages/docusaurus-plugin-content-blog/lib/**',
-  '**/packages/docusaurus-plugin-content-docs/lib/**',
-  '**/packages/docusaurus-plugin-content-pages/lib/**',
-  '**/packages/docusaurus-theme-classic/lib/**',
-  '**/packages/docusaurus-theme-common/lib/**',
+  '**/packages/kumodocs/lib/**',
+  '**/packages/kumodocs-logger/lib/**',
+  '**/packages/kumodocs-utils/lib/**',
+  '**/packages/kumodocs-utils-common/lib/**',
+  '**/packages/kumodocs-utils-validation/lib/**',
+  '**/packages/kumodocs-plugin-content-blog/lib/**',
+  '**/packages/kumodocs-plugin-content-docs/lib/**',
+  '**/packages/kumodocs-plugin-content-pages/lib/**',
+  '**/packages/kumodocs-theme-classic/lib/**',
+  '**/packages/kumodocs-theme-common/lib/**',
   '**/test/**',
   '**/argos/**',
 ];
@@ -44,10 +44,10 @@ const ignorePatterns = [
 type AliasOptions = NonNullable<ViteUserConfig['resolve']>['alias'];
 
 const resolveAliases: AliasOptions = [
-  // Resolve `@kumodocs/<exportName>` to `docusaurus-core` source files
+  // Resolve `@kumodocs/<exportName>` to `kumodocs-core` source files
   {
     find: /^@kumodocs\/(BrowserOnly|ComponentCreator|constants|ExecutionEnvironment|Head|Interpolate|isInternalUrl|Link|Noop|renderRoutes|router|Translate|use.*)$/,
-    replacement: `${rootDir}packages/docusaurus/src/client/exports/$1`,
+    replacement: `${rootDir}packages/kumodocs/src/client/exports/$1`,
   },
 
   // Stub `@generated/*` modules for tests
@@ -56,7 +56,7 @@ const resolveAliases: AliasOptions = [
   // Resolve `@theme/*` components provided by theme-search-algolia
   {
     find: /^@theme\/(SearchTranslations)$/,
-    replacement: `${rootDir}packages/docusaurus-theme-search-algolia/src/theme/$1`,
+    replacement: `${rootDir}packages/kumodocs-theme-search-algolia/src/theme/$1`,
   },
 
   // Resolve `@theme/*` aliases to theme-classic components
@@ -74,32 +74,32 @@ const resolveAliases: AliasOptions = [
   // This way, tests work without having to rebuild those packages
   {
     find: /^@kumodocs\/plugin-content-(docs|blog|pages)\/client$/,
-    replacement: `${rootDir}packages/docusaurus-plugin-content-$1/src/client/index.ts`,
+    replacement: `${rootDir}packages/kumodocs-plugin-content-$1/src/client/index.ts`,
   },
   // Resolve content plugins (bare package) to src instead of lib.
   {
     find: /^@kumodocs\/plugin-content-(docs|blog|pages)$/,
-    replacement: `${rootDir}packages/docusaurus-plugin-content-$1/src/index.ts`,
+    replacement: `${rootDir}packages/kumodocs-plugin-content-$1/src/index.ts`,
   },
   // Resolve @kumodocs/utils to src instead of lib.
   {
     find: /^@kumodocs\/utils$/,
-    replacement: `${rootDir}packages/docusaurus-utils/src/index.ts`,
+    replacement: `${rootDir}packages/kumodocs-utils/src/index.ts`,
   },
   // Resolve @kumodocs/glob to src instead of lib.
   {
     find: /^@kumodocs\/glob$/,
-    replacement: `${rootDir}packages/docusaurus-glob/src/index.ts`,
+    replacement: `${rootDir}packages/kumodocs-glob/src/index.ts`,
   },
   // Resolve @kumodocs/fs to src instead of lib.
   {
     find: /^@kumodocs\/fs$/,
-    replacement: `${rootDir}packages/docusaurus-fs/src/index.ts`,
+    replacement: `${rootDir}packages/kumodocs-fs/src/index.ts`,
   },
   // Resolve @kumodocs/utils-validation to src instead of lib.
   {
     find: /^@kumodocs\/utils-validation$/,
-    replacement: `${rootDir}packages/docusaurus-utils-validation/src/index.ts`,
+    replacement: `${rootDir}packages/kumodocs-utils-validation/src/index.ts`,
   },
 ];
 
@@ -107,16 +107,13 @@ const resolveAliases: AliasOptions = [
 // and we have many files like that in theme lib/theme output dir
 // Not sure why we need this to ensure .js files are parsed as JSX by Oxc
 // This must be configurable??? But can't find how
-function docusaurusJsAsJsx() {
+function kumodocsJsAsJsx() {
   return {
-    name: 'docusaurus-js-as-jsx',
+    name: 'kumodocs-js-as-jsx',
     enforce: 'pre' as const,
     async transform(code: string, id: string) {
       const cleanId = id.split('?')[0];
-      if (
-        cleanId.endsWith('.js') &&
-        cleanId.includes('/packages/docusaurus-')
-      ) {
+      if (cleanId.endsWith('.js') && cleanId.includes('/packages/kumodocs-')) {
         return transformWithOxc(code, cleanId, {
           lang: 'jsx',
         });
@@ -127,7 +124,7 @@ function docusaurusJsAsJsx() {
 }
 
 export default defineConfig({
-  plugins: [docusaurusJsAsJsx(), react()],
+  plugins: [kumodocsJsAsJsx(), react()],
   resolve: {
     alias: resolveAliases,
   },
@@ -136,7 +133,7 @@ export default defineConfig({
     environment: 'node',
     environmentOptions: {
       jsdom: {
-        url: 'https://docusaurus.io/',
+        url: 'https://kumodocs.io/',
       },
     },
     // Default 5s timeout often fails on Windows runners.
@@ -146,7 +143,7 @@ export default defineConfig({
       // Vitest default
       '**/*.{test,spec}.?(c|m)[jt]s?(x)',
       // Legacy code, forked from react-ideal-image
-      'packages/docusaurus-plugin-ideal-image/src/theme/IdealImageLegacy/__tests__/*.js',
+      'packages/kumodocs-plugin-ideal-image/src/theme/IdealImageLegacy/__tests__/*.js',
     ],
     exclude: ignorePatterns,
     snapshotSerializers: [

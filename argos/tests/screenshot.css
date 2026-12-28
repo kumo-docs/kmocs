@@ -37,7 +37,7 @@ Different docs last-update dates can alter layout
 /*
 Mermaid diagrams are rendered client-side and produce layout shifts
  */
-.docusaurus-mermaid-container {
+.kumodocs-mermaid-container {
   display: none;
 }
 

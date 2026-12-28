@@ -136,7 +136,7 @@ async function getPackageManager(
 const recommendedTemplate = 'classic';
 const typeScriptTemplateSuffix = '-typescript';
 const templatesDir = fileURLToPath(new URL('../templates', import.meta.url));
-const createDocusaurusPackageJsonPath = fileURLToPath(
+const createKumodocsPackageJsonPath = fileURLToPath(
   new URL('../package.json', import.meta.url),
 );
 
@@ -199,15 +199,15 @@ async function copyTemplate(
 
   // Templates depend on the monorepo packages with workspace:*
   // See https://github.com/kumo-docs/kumodocs/pull/13267
-  const docusaurusVersion = await readCreateDocusaurusVersion();
+  const kumodocsVersion = await readCreateKumodocsVersion();
   await updatePkg(path.join(dest, 'package.json'), (pkg) =>
-    pinWorkspaceDependencies(pkg, docusaurusVersion),
+    pinWorkspaceDependencies(pkg, kumodocsVersion),
   );
 }
 
 // All the monorepo packages are released together with the same version
-async function readCreateDocusaurusVersion(): Promise<string> {
-  const packageJson = (await readJSON(createDocusaurusPackageJsonPath)) as {
+async function readCreateKumodocsVersion(): Promise<string> {
+  const packageJson = (await readJSON(createKumodocsPackageJsonPath)) as {
     version: string;
   };
   return packageJson.version;
@@ -513,7 +513,7 @@ export default async function init(
 
   const source = await getSource(reqTemplate, templates, cliOptions);
 
-  logger.info('Creating new Docusaurus project...');
+  logger.info('Creating new Kumodocs project...');
 
   if (source.type === 'git') {
     if (!(await runGitCloneCommand(source, dest))) {
@@ -531,7 +531,7 @@ export default async function init(
       await copyTemplate(source.template, dest, source.language);
     } catch (err) {
       throw new Error(
-        logger.interpolate`Copying Docusaurus template name=${source.template.name} failed!`,
+        logger.interpolate`Copying Kumodocs template name=${source.template.name} failed!`,
         {cause: err},
       );
     }

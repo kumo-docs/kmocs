@@ -6,9 +6,9 @@ image: ./img/oss_logo.png
 
 import Image from '@theme/IdealImage';
 
-import docusaurusImport from '@site/static/img/docusaurus.png';
+import kumodocsImport from '@site/static/img/kumodocs.png';
 
-export const docusaurusRequire = require('@site/static/img/docusaurus.png');
+export const kumodocsRequire = require('@site/static/img/kumodocs.png');
 
 ![URL encoded image](./img/oss_logo%20%282%29.png)
 
@@ -16,15 +16,15 @@ export const docusaurusRequire = require('@site/static/img/docusaurus.png');
 
 Those only render in DEV when IdealImage plugin is disabled.
 
-<img src={docusaurusImport} />
+<img src={kumodocsImport} />
 
-<img src={docusaurusRequire} />
+<img src={kumodocsRequire} />
 
 ## Ideal images
 
-<Image img={docusaurusImport} />
+<Image img={kumodocsImport} />
 
-<Image img={docusaurusRequire} />
+<Image img={kumodocsRequire} />
 
 ## `new URL()` images
 
@@ -32,9 +32,9 @@ Those always render: images referenced with `new URL()` are not transformed by t
 
 - Relative path: <img id="new-url-relative" alt="OSS logo" src={new URL('./img/oss_logo.png', import.meta.url).href} />
 - Relative path with spaces: <img id="new-url-spaces" alt="OSS logo" src={new URL('./img/oss_logo (2).png', import.meta.url).href} />
-- `@site` alias: <img id="new-url-site-alias" alt="Docusaurus social card" width={300} src={new URL('@site/static/img/docusaurus-social-card.png', import.meta.url).href} />
-- SVG: <img id="new-url-svg" alt="Docusaurus logo" width={100} src={new URL('@site/static/img/docusaurus.svg', import.meta.url).href} />
-- IdealImage: <Image img={new URL('@site/static/img/docusaurus.png', import.meta.url).href} />
+- `@site` alias: <img id="new-url-site-alias" alt="Kumodocs social card" width={300} src={new URL('@site/static/img/kumodocs-social-card.png', import.meta.url).href} />
+- SVG: <img id="new-url-svg" alt="Kumodocs logo" width={100} src={new URL('@site/static/img/kumodocs.svg', import.meta.url).href} />
+- IdealImage: <Image img={new URL('@site/static/img/kumodocs.png', import.meta.url).href} />
 
 ## CSS Image
 

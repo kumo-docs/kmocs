@@ -7,11 +7,11 @@ on:
   push:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
   pull_request:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
@@ -29,7 +29,7 @@ jobs:
   # Check our monorepo for new supply chain compromissions
   supply-chain-monorepo:
     name: Supply Chain - Monorepo
-    if: github.repository == 'meta/docusaurus'
+    if: github.repository == 'kumo-docs/kumodocs'
     timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
@@ -57,7 +57,7 @@ jobs:
   # See why https://github.com/kumo-docs/kumodocs/pull/12448
   supply-chain-site-template:
     name: Supply Chain - Site Template @${{ matrix.npm_dist_tag }}
-    if: github.repository == 'meta/docusaurus'
+    if: github.repository == 'kumo-docs/kumodocs'
     timeout-minutes: 30
     runs-on: ubuntu-latest
 
@@ -86,7 +86,7 @@ jobs:
 
       # Generate the init template from a given npm dist tag
       - name: Generate published template
-        run: sfw pnpm create docusaurus@${{matrix.npm_dist_tag}} ../test-website classic --typescript --skip-install
+        run: sfw pnpm create kumodocs@${{matrix.npm_dist_tag}} ../test-website classic --typescript --skip-install
         env:
           # We want to use the freshest "create-kumodocs" initializer
           PNPM_CONFIG_MINIMUM_RELEASE_AGE: 0

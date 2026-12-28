@@ -1,13 +1,13 @@
 # `create-kumodocs`
 
-Create Docusaurus apps easily with simplified commands:
+Create Kumodocs apps easily with simplified commands:
 
 ```bash
-npm init docusaurus
+npm init kumodocs
 ```
 
 ```bash
-yarn create docusaurus
+yarn create kumodocs
 ```
 
 ```bash
@@ -16,11 +16,11 @@ npx create-kumodocs@latest
 
 ## Usage
 
-Please see the [installation documentation](https://docusaurus.io/docs/installation).
+Please see the [installation documentation](https://kumodocs.io/docs/installation).
 
 ## For maintainers
 
-For Docusaurus maintainers, templates can be tested with:
+For Kumodocs maintainers, templates can be tested with:
 
 ```bash
 cd `git rev-parse --show-toplevel` # Back to repo root

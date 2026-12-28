@@ -10,12 +10,12 @@ By default, you are suggested to put these assets in the `static` folder. Every 
 
 This means that:
 
-- for site `baseUrl: '/'`, the image `/static/img/docusaurus.png` will be served at `/img/docusaurus.png`.
-- for site `baseUrl: '/subpath/'`, the image `/static/img/docusaurus.png` will be served at `/subpath/img/docusaurus.png`.
+- for site `baseUrl: '/'`, the image `/static/img/kumodocs.png` will be served at `/img/kumodocs.png`.
+- for site `baseUrl: '/subpath/'`, the image `/static/img/kumodocs.png` will be served at `/subpath/img/kumodocs.png`.
 
-You can customize the static directory sources in `docusaurus.config.js`. For example, we can add `public` as another possible path:
+You can customize the static directory sources in `kumodocs.config.js`. For example, we can add `public` as another possible path:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   title: 'My site',
   staticDirectories: ['public', 'static'],
@@ -29,49 +29,49 @@ Now, all files in `public` as well as `static` will be copied to the build outpu
 
 ### In JSX {/* #in-jsx */}
 
-In JSX, you can reference assets from the `static` folder in your code using absolute URLs, but this is not ideal because changing the site `baseUrl` will **break those links**. For the image `<img src="/img/docusaurus.png" />` served at `https://example.com/test`, the browser will try to resolve it from the URL root, i.e. as `https://example.com/img/docusaurus.png`, which will fail because it's actually served at `https://example.com/test/img/docusaurus.png`.
+In JSX, you can reference assets from the `static` folder in your code using absolute URLs, but this is not ideal because changing the site `baseUrl` will **break those links**. For the image `<img src="/img/kumodocs.png" />` served at `https://example.com/test`, the browser will try to resolve it from the URL root, i.e. as `https://example.com/img/kumodocs.png`, which will fail because it's actually served at `https://example.com/test/img/kumodocs.png`.
 
 You can `import()` or `require()` the static asset (recommended), or use the `useBaseUrl` utility function: both prepend the `baseUrl` to paths for you.
 
 Examples:
 
 ```jsx title="MyComponent.js"
-import DocusaurusImageUrl from '@site/static/img/docusaurus.png';
+import KumodocsImageUrl from '@site/static/img/kumodocs.png';
 
-<img src={DocusaurusImageUrl} />;
+<img src={KumodocsImageUrl} />;
 ```
 
 ```jsx title="MyComponent.js"
-<img src={require('@site/static/img/docusaurus.png').default} />
+<img src={require('@site/static/img/kumodocs.png').default} />
 ```
 
 ```jsx title="MyComponent.js"
 import useBaseUrl from '@kumodocs/useBaseUrl';
 
-<img src={useBaseUrl('/img/docusaurus.png')} />;
+<img src={useBaseUrl('/img/kumodocs.png')} />;
 ```
 
 You can also import SVG files: they will be transformed into React components.
 
 ```jsx title="MyComponent.js"
-import DocusaurusLogoWithKeytar from '@site/static/img/docusaurus_keytar.svg';
+import KumodocsLogoWithKeytar from '@site/static/img/kumodocs_keytar.svg';
 
-<DocusaurusLogoWithKeytar title="Docusaurus Logo" className="logo" />;
+<KumodocsLogoWithKeytar title="Kumodocs Logo" className="logo" />;
 ```
 
 ### In Markdown {/* #in-markdown */}
 
-In Markdown, you can stick to using absolute paths when writing links or images **in Markdown syntax** because Docusaurus handles them as `require` calls instead of URLs when parsing the Markdown. See [Markdown static assets](./guides/markdown-features/markdown-features-assets.mdx).
+In Markdown, you can stick to using absolute paths when writing links or images **in Markdown syntax** because Kumodocs handles them as `require` calls instead of URLs when parsing the Markdown. See [Markdown static assets](./guides/markdown-features/markdown-features-assets.mdx).
 
 ```md
 You write a link like this: [Download this document](/files/note.docx)
 
-Docusaurus changes that to: <a href={require('static/files/note.docx')}>Download this document</a>
+Kumodocs changes that to: <a href={require('static/files/note.docx')}>Download this document</a>
 ```
 
 :::warning use Markdown syntax
 
-Docusaurus will only parse links that are in Markdown syntax. If your asset references are using the JSX tag `<a>` / `<img>`, nothing will be done.
+Kumodocs will only parse links that are in Markdown syntax. If your asset references are using the JSX tag `<a>` / `<img>`, nothing will be done.
 
 :::
 

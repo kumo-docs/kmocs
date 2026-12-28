@@ -26,7 +26,7 @@ async function getChangelogFiles() {
   // and this is only going to increase
   if (files.length < 2) {
     throw new Error(
-      "Looks like the changelog plugin didn't detect Docusaurus changelog files",
+      "Looks like the changelog plugin didn't detect Kumodocs changelog files",
     );
   }
   // Note: the returned file order doesn't matter.
@@ -62,7 +62,7 @@ const ChangelogPlugin: typeof pluginContentBlog =
         const changelogEntries = await loadChangelogEntries(changelogFiles);
 
         // We have to create intermediate files here
-        // Unfortunately Docusaurus doesn't have yet any concept of virtual file
+        // Unfortunately Kumodocs doesn't have yet any concept of virtual file
         await createBlogFiles(generateDir, changelogEntries);
 
         // Read the files we actually just wrote
@@ -72,7 +72,7 @@ const ChangelogPlugin: typeof pluginContentBlog =
           const pageIndex = Math.floor(
             index / (options.postsPerPage as number),
           );
-          // @ts-expect-error: TODO Docusaurus use interface declaration merging
+          // @ts-expect-error: TODO Kumodocs use interface declaration merging
           post.metadata.listPageLink = normalizeUrl([
             context.baseUrl,
             options.routeBasePath,

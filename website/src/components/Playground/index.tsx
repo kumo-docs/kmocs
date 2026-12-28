@@ -16,8 +16,8 @@ const Playgrounds = [
   {
     name: '📦 CodeSandbox',
     image: require('@site/static/img/playgrounds/codesandbox.png'),
-    url: 'https://docusaurus.new/codesandbox',
-    urlTS: 'https://docusaurus.new/codesandbox-ts',
+    url: 'https://kumodocs.new/codesandbox',
+    urlTS: 'https://kumodocs.new/codesandbox-ts',
     description: (
       <Translate id="playground.codesandbox.description">
         CodeSandbox is an online code editor and development environment that
@@ -29,8 +29,8 @@ const Playgrounds = [
   {
     name: '⚡ StackBlitz 🆕',
     image: require('@site/static/img/playgrounds/stackblitz.png'),
-    url: 'https://docusaurus.new/stackblitz',
-    urlTS: 'https://docusaurus.new/stackblitz-ts',
+    url: 'https://kumodocs.new/stackblitz',
+    urlTS: 'https://kumodocs.new/stackblitz-ts',
     description: (
       <Translate
         id="playground.stackblitz.description"
@@ -42,7 +42,7 @@ const Playgrounds = [
           ),
         }}>
         {
-          'StackBlitz uses a novel {webContainersLink} technology to run Docusaurus directly in your browser.'
+          'StackBlitz uses a novel {webContainersLink} technology to run Kumodocs directly in your browser.'
         }
       </Translate>
     ),

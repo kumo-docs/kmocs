@@ -1,6 +1,6 @@
 # Using Plugins
 
-**The Docusaurus core doesn't provide any feature of its own.** All features are delegated to individual plugins: the [docs](./guides/docs/docs-introduction.mdx) feature provided by the [docs plugin](./api/plugins/plugin-content-docs.mdx); the [blog](./blog.mdx) feature provided by the [blog plugin](./api/plugins/plugin-content-blog.mdx); or individual [pages](./guides/creating-pages.mdx) provided by the [pages plugin](./api/plugins/plugin-content-pages.mdx). If there are no plugins installed, the site won't contain any routes.
+**The Kumodocs core doesn't provide any feature of its own.** All features are delegated to individual plugins: the [docs](./guides/docs/docs-introduction.mdx) feature provided by the [docs plugin](./api/plugins/plugin-content-docs.mdx); the [blog](./blog.mdx) feature provided by the [blog plugin](./api/plugins/plugin-content-blog.mdx); or individual [pages](./guides/creating-pages.mdx) provided by the [pages plugin](./api/plugins/plugin-content-pages.mdx). If there are no plugins installed, the site won't contain any routes.
 
 You may not need to install common plugins one-by-one though: they can be distributed as a bundle in a [preset](#using-presets). For most users, plugins are configured through the preset configuration.
 
@@ -13,12 +13,12 @@ If you are feeling energetic, you can also read [the plugin guide](./advanced/pl
 A plugin is usually an npm package, so you install them like other npm packages using npm.
 
 ```bash npm2yarn
-npm install --save docusaurus-plugin-name
+npm install --save kumodocs-plugin-name
 ```
 
-Then you add it in your site's `docusaurus.config.js`'s `plugins` option:
+Then you add it in your site's `kumodocs.config.js`'s `plugins` option:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   // highlight-next-line
@@ -26,13 +26,13 @@ export default {
 };
 ```
 
-Docusaurus can also load plugins from your local directory, with something like the following:
+Kumodocs can also load plugins from your local directory, with something like the following:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   // highlight-next-line
-  plugins: ['./src/plugins/docusaurus-local-plugin'],
+  plugins: ['./src/plugins/kumodocs-local-plugin'],
 };
 ```
 
@@ -44,7 +44,7 @@ For the most basic usage of plugins, you can provide just the plugin name or the
 
 However, plugins can have options specified by wrapping the name and an options object in a two-member tuple inside your config. This style is usually called "Babel Style".
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   plugins: [
@@ -62,7 +62,7 @@ export default {
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   plugins: [
     // Basic usage.
@@ -81,9 +81,9 @@ export default {
 
 ## Multi-instance plugins and plugin IDs {/* #multi-instance-plugins-and-plugin-ids */}
 
-All Docusaurus content plugins can support multiple plugin instances. For example, it may be useful to have [multiple docs plugin instances](./guides/docs/docs-multi-instance.mdx) or [multiple blogs](./blog.mdx#multiple-blogs). It is required to assign a unique ID to each plugin instance, and by default, the plugin ID is `default`.
+All Kumodocs content plugins can support multiple plugin instances. For example, it may be useful to have [multiple docs plugin instances](./guides/docs/docs-multi-instance.mdx) or [multiple blogs](./blog.mdx#multiple-blogs). It is required to assign a unique ID to each plugin instance, and by default, the plugin ID is `default`.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   plugins: [
     [
@@ -122,7 +122,7 @@ The `themes` and `plugins` options lead to different [shorthand resolutions](#mo
 
 :::
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   // highlight-next-line
@@ -134,9 +134,9 @@ export default {
 
 Presets are bundles of plugins and themes. For example, instead of letting you register and configure `@kumodocs/plugin-content-docs`, `@kumodocs/plugin-content-blog`, etc. one after the other in the config file, we have `@kumodocs/preset-classic` preset allows you to configure them in one centralized place.
 
-### `@kumodocs/preset-classic` {/* #docusauruspreset-classic */}
+### `@kumodocs/preset-classic` {/* #kumodocspreset-classic */}
 
-The classic preset is shipped by default to new Docusaurus websites created with [`create-kumodocs`](./installation.mdx#scaffold-project-website). It contains the following themes and plugins:
+The classic preset is shipped by default to new Kumodocs websites created with [`create-kumodocs`](./installation.mdx#scaffold-project-website). It contains the following themes and plugins:
 
 - [`@kumodocs/theme-classic`](./api/themes/theme-configuration.mdx)
 - [`@kumodocs/theme-search-algolia`](./api/themes/theme-search-algolia.mdx)
@@ -152,7 +152,7 @@ The classic preset is shipped by default to new Docusaurus websites created with
 
 The classic preset will relay each option entry to the respective plugin/theme.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [
@@ -194,9 +194,9 @@ A preset is usually an npm package, so you install them like other npm packages 
 npm install --save @kumodocs/preset-classic
 ```
 
-Then, add it in your site's `docusaurus.config.js`'s `presets` option:
+Then, add it in your site's `kumodocs.config.js`'s `presets` option:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   // highlight-next-line
@@ -206,11 +206,11 @@ export default {
 
 Preset paths can be relative to the config file:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   // highlight-next-line
-  presets: ['./src/presets/docusaurus-local-preset'],
+  presets: ['./src/presets/kumodocs-local-preset'],
 };
 ```
 
@@ -218,10 +218,10 @@ export default {
 
 A preset is a function with the same shape as the [plugin constructor](./api/plugin-methods/README.mdx#plugin-constructor). It should return an object of `{ plugins: PluginConfig[], themes: PluginConfig[] }`, in the same as how they are accepted in the site config. For example, you can specify a preset that includes the following themes and plugins:
 
-```js title="src/presets/docusaurus-preset-multi-docs.js"
+```js title="src/presets/kumodocs-preset-multi-docs.js"
 export default function preset(context, opts = {}) {
   return {
-    themes: [['docusaurus-theme-awesome', opts.theme]],
+    themes: [['kumodocs-theme-awesome', opts.theme]],
     plugins: [
       // Using three docs plugins at the same time!
       // Assigning a unique ID for each without asking the user to do it
@@ -233,14 +233,14 @@ export default function preset(context, opts = {}) {
 }
 ```
 
-Then in your Docusaurus config, you may configure the preset:
+Then in your Kumodocs config, you may configure the preset:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     // highlight-start
     [
-      './src/presets/docusaurus-preset-multi-docs.js',
+      './src/presets/kumodocs-preset-multi-docs.js',
       {
         theme: {hello: 'world'},
         docs1: {path: '/docs'},
@@ -255,9 +255,9 @@ export default {
 
 This is equivalent to doing:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
-  themes: [['docusaurus-theme-awesome', {hello: 'world'}]],
+  themes: [['kumodocs-theme-awesome', {hello: 'world'}]],
   plugins: [
     ['@kumodocs/plugin-content-docs', {id: 'docs1', path: '/docs'}],
     ['@kumodocs/plugin-content-docs', {id: 'docs2', path: '/community'}],
@@ -270,11 +270,11 @@ This is especially useful when some plugins and themes are intended to be used t
 
 ## Module shorthands {/* #module-shorthands */}
 
-Docusaurus supports shorthands for plugins, themes, and presets. When it sees a plugin/theme/preset name, it tries to load one of the following, in that order:
+Kumodocs supports shorthands for plugins, themes, and presets. When it sees a plugin/theme/preset name, it tries to load one of the following, in that order:
 
 - `[name]` (like `content-docs`)
 - `@kumodocs/[moduleType]-[name]` (like `@kumodocs/plugin-content-docs`)
-- `docusaurus-[moduleType]-[name]` (like `docusaurus-plugin-content-docs`)
+- `kumodocs-[moduleType]-[name]` (like `kumodocs-plugin-content-docs`)
 
 where `moduleType` is one of `'preset'`, `'theme'`, `'plugin'`, depending on which field the module name is declared in. The first module name that's successfully found is loaded.
 
@@ -294,17 +294,17 @@ If the name is scoped (beginning with `@`), the name is first split into scope a
  scope     name
 ```
 
-If there is no name (like `@jquery`), `[scope]/docusaurus-[moduleType]` (i.e. `@jquery/docusaurus-plugin`) is loaded. Otherwise, the following are attempted:
+If there is no name (like `@jquery`), `[scope]/kumodocs-[moduleType]` (i.e. `@jquery/kumodocs-plugin`) is loaded. Otherwise, the following are attempted:
 
 - `[scope]/[name]` (like `@jquery/content-docs`)
-- `[scope]/docusaurus-[moduleType]-[name]` (like `@jquery/docusaurus-plugin-content-docs`)
+- `[scope]/kumodocs-[moduleType]-[name]` (like `@jquery/kumodocs-plugin-content-docs`)
 
-Below are some examples, for a plugin registered in the `plugins` field. Note that unlike [ESLint](https://eslint.org/docs/user-guide/configuring/plugins#configuring-plugins) or [Babel](https://babeljs.io/docs/en/options#name-normalization) where a consistent naming convention for plugins is mandated, Docusaurus permits greater naming freedom, so the resolutions are not certain, but follows the priority defined above.
+Below are some examples, for a plugin registered in the `plugins` field. Note that unlike [ESLint](https://eslint.org/docs/user-guide/configuring/plugins#configuring-plugins) or [Babel](https://babeljs.io/docs/en/options#name-normalization) where a consistent naming convention for plugins is mandated, Kumodocs permits greater naming freedom, so the resolutions are not certain, but follows the priority defined above.
 
 | Declaration | May be resolved as |
 | --- | --- |
-| `awesome` | `docusaurus-plugin-awesome` |
+| `awesome` | `kumodocs-plugin-awesome` |
 | `sitemap` | [`@kumodocs/plugin-sitemap`](./api/plugins/plugin-sitemap.mdx) |
-| `@my-company` | `@my-company/docusaurus-plugin` (the only possible resolution!) |
-| `@my-company/awesome` | `@my-company/docusaurus-plugin-awesome` |
-| `@my-company/awesome/web` | `@my-company/docusaurus-plugin-awesome/web` |
+| `@my-company` | `@my-company/kumodocs-plugin` (the only possible resolution!) |
+| `@my-company/awesome` | `@my-company/kumodocs-plugin-awesome` |
+| `@my-company/awesome/web` | `@my-company/kumodocs-plugin-awesome/web` |

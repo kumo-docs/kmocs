@@ -1,6 +1,6 @@
 ---
 id: react
-description: Using the power of React in Docusaurus Markdown documents, thanks to MDX
+description: Using the power of React in Kumodocs Markdown documents, thanks to MDX
 slug: /markdown-features/react
 ---
 
@@ -13,7 +13,7 @@ import TabItem from '@theme/TabItem';
 import styles from './markdown-features-react.module.css';
 ```
 
-Docusaurus has built-in support for [MDX](https://mdxjs.com/), which allows you to write JSX within your Markdown files and render them as React components.
+Kumodocs has built-in support for [MDX](https://mdxjs.com/), which allows you to write JSX within your Markdown files and render them as React components.
 
 Check out the [MDX docs](https://mdxjs.com/) to see what fancy stuff you can do with MDX.
 
@@ -48,7 +48,7 @@ export const Highlight = ({children, color}) => (
   </span>
 );
 
-<Highlight color="#25c2a0">Docusaurus green</Highlight> and <Highlight color="#1877F2">Facebook blue</Highlight> are my favorite colors.
+<Highlight color="#25c2a0">Kumodocs green</Highlight> and <Highlight color="#1877F2">Facebook blue</Highlight> are my favorite colors.
 
 I can write **Markdown** alongside my _JSX_!
 ```
@@ -70,7 +70,7 @@ export const Highlight = ({children, color}) => (
 
 <BrowserWindow minHeight={240}>
 
-<><Highlight color="#25c2a0">Docusaurus green</Highlight>
+<><Highlight color="#25c2a0">Kumodocs green</Highlight>
 {` `}and <Highlight color="#1877F2">Facebook blue</Highlight> are my favorite colors.</>
 
 I can write **Markdown** alongside my _JSX_!
@@ -98,7 +98,7 @@ You can also import your own components defined in other files or third-party co
 
 {/* prettier-ignore */}
 ```md
-<!-- Docusaurus theme component -->
+<!-- Kumodocs theme component -->
 import TOCInline from '@theme/TOCInline';
 <!-- External component -->
 import Button from '@mui/material/Button';
@@ -108,7 +108,7 @@ import BrowserWindow from '@site/src/components/BrowserWindow';
 
 :::tip
 
-The `@site` alias points to your website's directory, usually where the `docusaurus.config.js` file is. Using an alias instead of relative paths (`'../../src/components/BrowserWindow'`) saves you from updating import paths when moving files around, or when [versioning docs](../docs/versioning.mdx) and [translating](../../i18n/i18n-tutorial.mdx).
+The `@site` alias points to your website's directory, usually where the `kumodocs.config.js` file is. Using an alias instead of relative paths (`'../../src/components/BrowserWindow'`) saves you from updating import paths when moving files around, or when [versioning docs](../docs/versioning.mdx) and [translating](../../i18n/i18n-tutorial.mdx).
 
 :::
 
@@ -135,7 +135,7 @@ export default function Highlight({children, color}) {
 ```md title="markdown-file.mdx"
 import Highlight from '@site/src/components/Highlight';
 
-<Highlight color="#25c2a0">Docusaurus green</Highlight>
+<Highlight color="#25c2a0">Kumodocs green</Highlight>
 ```
 
 :::tip
@@ -159,7 +159,7 @@ And some <Highlight>custom markup</Highlight>...
 
 It will be compiled to a React component containing `ul`, `li`, `p`, and `Highlight` elements. `Highlight` is not a native html element: you need to provide your own React component implementation for it.
 
-In Docusaurus, the MDX component scope is provided by the `@theme/MDXComponents` file. It's not a React component, _per se_, unlike most other exports under the `@theme/` alias: it is a record from tag names like `Highlight` to their React component implementations.
+In Kumodocs, the MDX component scope is provided by the `@theme/MDXComponents` file. It's not a React component, _per se_, unlike most other exports under the `@theme/` alias: it is a record from tag names like `Highlight` to their React component implementations.
 
 If you [swizzle](../../swizzling.mdx) this component, you will find all tags that have been implemented, and you can further customize our implementation by swizzling the respective sub-component, like `@theme/MDXComponents/Code` (which is used to render [Markdown code blocks](./markdown-features-code-blocks.mdx)).
 
@@ -185,13 +185,13 @@ export default {
 And now, you can freely use `<Highlight>` in every page, without writing the import statement:
 
 ```md
-I can conveniently use <Highlight color="#25c2a0">Docusaurus green</Highlight> everywhere!
+I can conveniently use <Highlight color="#25c2a0">Kumodocs green</Highlight> everywhere!
 ```
 
 ```mdx-code-block
 <BrowserWindow>
 
-I can conveniently use <Highlight color="#25c2a0">Docusaurus green</Highlight> everywhere!
+I can conveniently use <Highlight color="#25c2a0">Kumodocs green</Highlight> everywhere!
 
 </BrowserWindow>
 ```
@@ -200,7 +200,7 @@ I can conveniently use <Highlight color="#25c2a0">Docusaurus green</Highlight> e
 
 We use **upper-case** tag names like `Highlight` on purpose.
 
-From MDX v3+ onward (Docusaurus v3+), lower-case tag names are always rendered as native html elements, and will not use any component mapping you provide.
+From MDX v3+ onward (Kumodocs v3+), lower-case tag names are always rendered as native html elements, and will not use any component mapping you provide.
 
 :::
 
@@ -233,7 +233,7 @@ If you don't wrap your imported MDX with `MDXContent`, the global scope will not
 
 ### Markdown and JSX interoperability {/* #markdown-and-jsx-interoperability */}
 
-Docusaurus v3 is using [MDX v3](https://mdxjs.com/blog/v3/).
+Kumodocs v3 is using [MDX v3](https://mdxjs.com/blog/v3/).
 
 The [MDX syntax](https://mdxjs.com/docs/what-is-mdx/#mdx-syntax) is mostly compatible with [CommonMark](https://commonmark.org/), but is much stricter because your `.mdx` files can use JSX and are compiled into real React components (check the [playground](https://mdxjs.com/playground/)).
 
@@ -246,12 +246,12 @@ Some valid CommonMark features won't work with MDX ([more info](https://mdxjs.co
 
 :::danger Experimental CommonMark support
 
-Docusaurus v3 makes it possible to opt-in for a less strict, standard [CommonMark](https://commonmark.org/) support with the following options:
+Kumodocs v3 makes it possible to opt-in for a less strict, standard [CommonMark](https://commonmark.org/) support with the following options:
 
 - The `mdx.format: md` front matter
 - The `.md` file extension combined with the `siteConfig.markdown.format: "detect"` configuration
 
-This feature is **experimental** and currently has a few [limitations](https://github.com/facebook/docusaurus/issues/9092).
+This feature is **experimental** and currently has a few [limitations](https://github.com/facebook/kumodocs/issues/9092).
 
 :::
 

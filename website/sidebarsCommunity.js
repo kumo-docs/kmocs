@@ -30,7 +30,7 @@ export default {
     {
       type: 'link',
       label: 'Chat with us on Discord',
-      href: 'https://discord.gg/docusaurus',
+      href: 'https://discord.gg/kumodocs',
     },
   ],
 };

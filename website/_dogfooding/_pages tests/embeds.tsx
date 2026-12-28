@@ -24,12 +24,12 @@ export default function Embeds(): ReactNode {
         <section>
           <Heading as="h2">Iframe Embeds</Heading>
           <div style={{display: 'flex', flexWrap: 'wrap'}}>
-            <IframeWindow url="/?docusaurus-theme=light" />
-            <IframeWindow url="/?docusaurus-theme=dark" />
-            <IframeWindow url="/?docusaurus-theme=unexpected-value" />
+            <IframeWindow url="/?kumodocs-theme=light" />
+            <IframeWindow url="/?kumodocs-theme=dark" />
+            <IframeWindow url="/?kumodocs-theme=unexpected-value" />
             <IframeWindow url="/" />
-            <IframeWindow url="https://docusaurus.io/" />
-            <IframeWindow url="https://tutorial.docusaurus.io/" />
+            <IframeWindow url="https://kumodocs.io/" />
+            <IframeWindow url="https://tutorial.kumodocs.io/" />
           </div>
         </section>
       </div>

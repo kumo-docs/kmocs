@@ -1,0 +1,50 @@
+{
+  "name": "@kumodocs/plugin-pwa",
+  "version": "0.6.8",
+  "description": "Kumodocs Plugin to add PWA support.",
+  "main": "lib/index.js",
+  "types": "src/plugin-pwa.d.ts",
+  "scripts": {
+    "build": "tsc --build && copy-untyped-files && format-gitignored-files \"lib/theme/**/*.js\"",
+    "watch": "run-p -c copy:watch build:watch",
+    "build:watch": "tsc --build --watch",
+    "copy:watch": "copy-untyped-files --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-plugin-pwa"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@kumodocs/bundler": "workspace:*",
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/glob": "workspace:*",
+    "@kumodocs/logger": "workspace:*",
+    "@kumodocs/theme-common": "workspace:*",
+    "@kumodocs/theme-translations": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
+    "tslib": "catalog:",
+    "webpack": "catalog:",
+    "workbox-build": "catalog:",
+    "workbox-precaching": "catalog:",
+    "workbox-window": "catalog:"
+  },
+  "devDependencies": {
+    "@kumodocs/module-type-aliases": "workspace:*",
+    "@types/react-dom": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

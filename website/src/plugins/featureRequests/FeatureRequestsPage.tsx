@@ -71,7 +71,7 @@ export default function FeatureRequests({
   basePath: string;
 }): ReactNode {
   return (
-    <Layout title="Feedback" description="Docusaurus 2 Feature Requests page">
+    <Layout title="Feedback" description="Kumodocs 2 Feature Requests page">
       <CannyWidget basePath={basePath} />
     </Layout>
   );

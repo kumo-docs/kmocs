@@ -14,9 +14,9 @@ import path from 'node:path';
 import fs from 'node:fs';
 import {stripVTControlCharacters} from 'node:util';
 import _ from 'lodash';
-import {version} from '../packages/docusaurus/package.json';
+import {version} from '../packages/kumodocs/package.json';
 // Not the package index: its p-queue breaks jsdom tests, see https://github.com/sindresorhus/p-queue/issues/257
-import {posixPath} from '../packages/docusaurus-utils/src/pathUtils';
+import {posixPath} from '../packages/kumodocs-utils/src/pathUtils';
 
 /*
 This weird thing is to normalize paths on our Windows GitHub Actions runners
@@ -129,7 +129,7 @@ function normalizeString(value: string): string {
       return before;
     },
 
-    // Replace the Docusaurus version with a stub
+    // Replace the Kumodocs version with a stub
     (val) => val.split(version).join('<CURRENT_VERSION>'),
 
     // Remove win32 drive letters, C:\ -> \

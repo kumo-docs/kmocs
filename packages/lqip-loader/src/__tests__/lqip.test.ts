@@ -10,7 +10,7 @@ import path from 'node:path';
 import {base64} from '../lqip';
 
 const imgPath = path.join(__dirname, '__fixtures__', 'endi.jpg');
-const invalidPath = path.join(__dirname, '__fixtures__', 'docusaurus.svg');
+const invalidPath = path.join(__dirname, '__fixtures__', 'kumodocs.svg');
 
 describe('base64', () => {
   it('rejects unknown or unsupported file format', async () => {

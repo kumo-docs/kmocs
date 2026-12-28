@@ -4,7 +4,7 @@ on:
   pull_request:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
 
 permissions:
   contents: read
@@ -48,7 +48,7 @@ jobs:
             http://localhost:3000/docs/installation
             http://localhost:3000/docs/category/getting-started
             http://localhost:3000/blog
-            http://localhost:3000/blog/preparing-your-site-for-docusaurus-v3
+            http://localhost:3000/blog/preparing-your-site-for-kumodocs-v3
             http://localhost:3000/blog/tags/release
             http://localhost:3000/blog/tags
           configPath: ./.github/workflows/lighthouserc.json

@@ -1,5 +1,5 @@
 ---
-description: Deploy your Docusaurus app for production on a range of static site hosting services.
+description: Deploy your Kumodocs app for production on a range of static site hosting services.
 ---
 
 # Deployment
@@ -14,7 +14,7 @@ Once it finishes, the static files will be generated within the `build` director
 
 :::note
 
-The only responsibility of Docusaurus is to build your site and emit static files in `build`.
+The only responsibility of Kumodocs is to build your site and emit static files in `build`.
 
 It is now up to you to choose how to host those static files.
 
@@ -22,11 +22,11 @@ It is now up to you to choose how to host those static files.
 
 You can deploy your site to static site hosting services such as [Vercel](https://vercel.com/), [GitHub Pages](https://pages.github.com/), [Netlify](https://www.netlify.com/), [Render](https://render.com/docs/static-sites), and [Surge](https://surge.sh/help/getting-started-with-surge).
 
-A Docusaurus site is statically rendered, and it can generally work without JavaScript!
+A Kumodocs site is statically rendered, and it can generally work without JavaScript!
 
 ## Configuration {/* #configuration */}
 
-The following parameters are required in `docusaurus.config.js` to optimize routing and serve files from the correct location:
+The following parameters are required in `kumodocs.config.js` to optimize routing and serve files from the correct location:
 
 | Name | Description |
 | --- | --- |
@@ -35,7 +35,7 @@ The following parameters are required in `docusaurus.config.js` to optimize rout
 
 ## Testing your Build Locally {/* #testing-build-locally */}
 
-It is important to test your build locally before deploying it for production. Docusaurus provides a [`docusaurus serve`](../cli.mdx#docusaurus-serve-sitedir) command for that:
+It is important to test your build locally before deploying it for production. Kumodocs provides a [`kumodocs serve`](../cli.mdx#kumodocs-serve-sitedir) command for that:
 
 ```bash npm2yarn
 npm run serve
@@ -45,7 +45,7 @@ By default, this will load your site at [`http://localhost:3000/`](http://localh
 
 ## Trailing slash configuration {/* #trailing-slashes */}
 
-Docusaurus has a [`trailingSlash` config](../api/docusaurus.config.js.mdx#trailingSlash) to allow customizing URLs/links and emitted filename patterns.
+Kumodocs has a [`trailingSlash` config](../api/kumodocs.config.js.mdx#trailingSlash) to allow customizing URLs/links and emitted filename patterns.
 
 The default value generally works fine. Unfortunately, each static hosting provider has a **different behavior**, and deploying the exact same site to various hosts can lead to distinct results. Depending on your host, it can be useful to change this config.
 
@@ -57,9 +57,9 @@ Use [slorber/trailing-slash-guide](https://github.com/slorber/trailing-slash-gui
 
 ## Using environment variables {/* #using-environment-variables */}
 
-Putting potentially sensitive information in the environment is common practice. However, in a typical Docusaurus website, the `docusaurus.config.js` file is the only interface to the Node.js environment (see [our architecture overview](../advanced/architecture.mdx)), while everything else (MDX pages, React components, etc.) are client side and do not have direct access to the `process` global variable. In this case, you can consider using [`customFields`](../api/docusaurus.config.js.mdx#customFields) to pass environment variables to the client side.
+Putting potentially sensitive information in the environment is common practice. However, in a typical Kumodocs website, the `kumodocs.config.js` file is the only interface to the Node.js environment (see [our architecture overview](../advanced/architecture.mdx)), while everything else (MDX pages, React components, etc.) are client side and do not have direct access to the `process` global variable. In this case, you can consider using [`customFields`](../api/kumodocs.config.js.mdx#customFields) to pass environment variables to the client side.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 // If you are using dotenv (https://www.npmjs.com/package/dotenv)
 import 'dotenv/config';
 
@@ -76,12 +76,12 @@ export default {
 ```
 
 ```jsx title="home.jsx"
-import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import useKumodocsContext from '@kumodocs/useKumodocsContext';
 
 export default function Home() {
   const {
     siteConfig: {customFields},
-  } = useDocusaurusContext();
+  } = useKumodocsContext();
   return <div>Contact us through {customFields.teamEmail}!</div>;
 }
 ```
@@ -132,7 +132,7 @@ There isn't a silver bullet. You need to weigh your needs and resources before m
 
 ## Self-Hosting {/* #self-hosting */}
 
-Docusaurus can be self-hosted using [`docusaurus serve`](../cli.mdx#docusaurus-serve-sitedir). Change port using `--port` and `--host` to change host.
+Kumodocs can be self-hosted using [`kumodocs serve`](../cli.mdx#kumodocs-serve-sitedir). Change port using `--port` and `--host` to change host.
 
 ```bash npm2yarn
 npm run serve -- --build --port 80 --host 0.0.0.0
@@ -148,7 +148,7 @@ It is not the best option, compared to a static hosting provider / CDN.
 
 ## Hosting provider guides {/* #hosting-provider-guides */}
 
-Here's a list of popular hosting providers and how they should be configured to deploy Docusaurus sites most efficiently. Docusaurus is not affiliated with any of these services, and this information is provided for convenience only.
+Here's a list of popular hosting providers and how they should be configured to deploy Kumodocs sites most efficiently. Kumodocs is not affiliated with any of these services, and this information is provided for convenience only.
 
 ```mdx-code-block
 import DocCardList from '@theme/DocCardList';
@@ -160,8 +160,8 @@ import DocCardList from '@theme/DocCardList';
 
 We can only officially document a small subset of hosting providers.
 
-However, a Docusaurus site is just static files, and almost any hosting provider able to serve static websites can deploy it.
+However, a Kumodocs site is just static files, and almost any hosting provider able to serve static websites can deploy it.
 
-Check our **[Deployment Platforms](https://github.com/kumo-docs/kumodocs/discussions/categories/deployment-platforms)** GitHub Discussions category: the community shares its experience with other platforms there, and hosting providers are welcome to explain how to deploy Docusaurus on their service.
+Check our **[Deployment Platforms](https://github.com/kumo-docs/kumodocs/discussions/categories/deployment-platforms)** GitHub Discussions category: the community shares its experience with other platforms there, and hosting providers are welcome to explain how to deploy Kumodocs on their service.
 
 :::

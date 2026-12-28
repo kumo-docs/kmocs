@@ -4,11 +4,11 @@ on:
   push:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
   pull_request:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
   schedule:
     - cron: 25 22 * * 3
 
@@ -23,7 +23,7 @@ permissions: {}
 jobs:
   analyze:
     name: Analyze
-    if: github.repository == 'meta/docusaurus'
+    if: github.repository == 'kumo-docs/kumodocs'
     runs-on: ubuntu-latest
     permissions:
       actions: read

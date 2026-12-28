@@ -1,6 +1,6 @@
 <!--
 Thank you for sending the PR! We appreciate you spending the time to work on these changes.
-You can learn more about contributing to Docusaurus here: https://github.com/kumo-docs/kumodocs/blob/main/CONTRIBUTING.md
+You can learn more about contributing to Kumodocs here: https://github.com/kumo-docs/kumodocs/blob/main/CONTRIBUTING.md
 Happy contributing!
 -->
 
@@ -29,15 +29,15 @@ If this PR adds or changes functionality, please take some time to update the do
 🙏 Please add an exhaustive list of links relevant to this pull request.
 ⏱ This saves maintainers a lot of time during reviews.
 
-- If you changed anything that's displayed on UI, please add a dogfooding page in website/_dogfooding to help us preview the effect. Those tests are deployed at https://docusaurus.io/tests
+- If you changed anything that's displayed on UI, please add a dogfooding page in website/_dogfooding to help us preview the effect. Those tests are deployed at https://kumodocs.io/tests
 - If you changed documentation, please link to the new and updated documentation pages.
 
-After submission, our Netlify bot will post a deploy preview link in comment, in the format of https://deploy-preview-<PR-NUMBER>--docusaurus-2.netlify.app/. Once available, please edit this section with links to the relevant deploy preview pages.
+After submission, our Netlify bot will post a deploy preview link in comment, in the format of https://deploy-preview-<PR-NUMBER>--kumodocs-2.netlify.app/. Once available, please edit this section with links to the relevant deploy preview pages.
 
 Please don't be afraid to change the main site's configuration as well! You can make use of your new feature on our site so we can preview its effects. We can decide if it should be kept in production before merging it.
 -->
 
-Deploy preview: https://deploy-preview-_____--docusaurus-2.netlify.app/
+Deploy preview: https://deploy-preview-_____--kumodocs-2.netlify.app/
 
 ## Related issues/PRs
 

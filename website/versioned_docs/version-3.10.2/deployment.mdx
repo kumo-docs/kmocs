@@ -1,5 +1,5 @@
 ---
-description: Deploy your Docusaurus app for production on a range of static site hosting services.
+description: Deploy your Kumodocs app for production on a range of static site hosting services.
 ---
 
 # Deployment
@@ -14,7 +14,7 @@ Once it finishes, the static files will be generated within the `build` director
 
 :::note
 
-The only responsibility of Docusaurus is to build your site and emit static files in `build`.
+The only responsibility of Kumodocs is to build your site and emit static files in `build`.
 
 It is now up to you to choose how to host those static files.
 
@@ -22,11 +22,11 @@ It is now up to you to choose how to host those static files.
 
 You can deploy your site to static site hosting services such as [Vercel](https://vercel.com/), [GitHub Pages](https://pages.github.com/), [Netlify](https://www.netlify.com/), [Render](https://render.com/docs/static-sites), and [Surge](https://surge.sh/help/getting-started-with-surge).
 
-A Docusaurus site is statically rendered, and it can generally work without JavaScript!
+A Kumodocs site is statically rendered, and it can generally work without JavaScript!
 
 ## Configuration {/* #configuration */}
 
-The following parameters are required in `docusaurus.config.js` to optimize routing and serve files from the correct location:
+The following parameters are required in `kumodocs.config.js` to optimize routing and serve files from the correct location:
 
 | Name | Description |
 | --- | --- |
@@ -35,7 +35,7 @@ The following parameters are required in `docusaurus.config.js` to optimize rout
 
 ## Testing your Build Locally {/* #testing-build-locally */}
 
-It is important to test your build locally before deploying it for production. Docusaurus provides a [`docusaurus serve`](cli.mdx#docusaurus-serve-sitedir) command for that:
+It is important to test your build locally before deploying it for production. Kumodocs provides a [`kumodocs serve`](cli.mdx#kumodocs-serve-sitedir) command for that:
 
 ```bash npm2yarn
 npm run serve
@@ -45,7 +45,7 @@ By default, this will load your site at [`http://localhost:3000/`](http://localh
 
 ## Trailing slash configuration {/* #trailing-slashes */}
 
-Docusaurus has a [`trailingSlash` config](./api/docusaurus.config.js.mdx#trailingSlash) to allow customizing URLs/links and emitted filename patterns.
+Kumodocs has a [`trailingSlash` config](./api/kumodocs.config.js.mdx#trailingSlash) to allow customizing URLs/links and emitted filename patterns.
 
 The default value generally works fine. Unfortunately, each static hosting provider has a **different behavior**, and deploying the exact same site to various hosts can lead to distinct results. Depending on your host, it can be useful to change this config.
 
@@ -57,9 +57,9 @@ Use [slorber/trailing-slash-guide](https://github.com/slorber/trailing-slash-gui
 
 ## Using environment variables {/* #using-environment-variables */}
 
-Putting potentially sensitive information in the environment is common practice. However, in a typical Docusaurus website, the `docusaurus.config.js` file is the only interface to the Node.js environment (see [our architecture overview](advanced/architecture.mdx)), while everything else (MDX pages, React components, etc.) are client side and do not have direct access to the `process` global variable. In this case, you can consider using [`customFields`](api/docusaurus.config.js.mdx#customFields) to pass environment variables to the client side.
+Putting potentially sensitive information in the environment is common practice. However, in a typical Kumodocs website, the `kumodocs.config.js` file is the only interface to the Node.js environment (see [our architecture overview](advanced/architecture.mdx)), while everything else (MDX pages, React components, etc.) are client side and do not have direct access to the `process` global variable. In this case, you can consider using [`customFields`](api/kumodocs.config.js.mdx#customFields) to pass environment variables to the client side.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 // If you are using dotenv (https://www.npmjs.com/package/dotenv)
 import 'dotenv/config';
 
@@ -76,12 +76,12 @@ export default {
 ```
 
 ```jsx title="home.jsx"
-import useDocusaurusContext from '@kumodocs/useDocusaurusContext';
+import useKumodocsContext from '@kumodocs/useKumodocsContext';
 
 export default function Home() {
   const {
     siteConfig: {customFields},
-  } = useDocusaurusContext();
+  } = useKumodocsContext();
   return <div>Contact us through {customFields.teamEmail}!</div>;
 }
 ```
@@ -132,7 +132,7 @@ There isn't a silver bullet. You need to weigh your needs and resources before m
 
 ## Self-Hosting {/* #self-hosting */}
 
-Docusaurus can be self-hosted using [`docusaurus serve`](cli.mdx#docusaurus-serve-sitedir). Change port using `--port` and `--host` to change host.
+Kumodocs can be self-hosted using [`kumodocs serve`](cli.mdx#kumodocs-serve-sitedir). Change port using `--port` and `--host` to change host.
 
 ```bash npm2yarn
 npm run serve -- --build --port 80 --host 0.0.0.0
@@ -146,7 +146,7 @@ It is not the best option, compared to a static hosting provider / CDN.
 
 :::warning
 
-In the following sections, we will introduce a few common hosting providers and how they should be configured to deploy Docusaurus sites most efficiently. Docusaurus is not affiliated with any of these services, and this information is provided for convenience only. Some of the write-ups are provided by third-parties, and recent API changes may not be reflected on our side. If you see outdated content, PRs are welcome.
+In the following sections, we will introduce a few common hosting providers and how they should be configured to deploy Kumodocs sites most efficiently. Kumodocs is not affiliated with any of these services, and this information is provided for convenience only. Some of the write-ups are provided by third-parties, and recent API changes may not be reflected on our side. If you see outdated content, PRs are welcome.
 
 Because we can only provide this content on a best-effort basis only, we have stopped accepting PRs adding new hosting options. You can, however, publish your writeup on a separate site (e.g. your blog, or the provider's official website), and ask us to include a link to your writeup.
 
@@ -154,12 +154,12 @@ Because we can only provide this content on a best-effort basis only, we have st
 
 ## Deploying to Netlify {/* #deploying-to-netlify */}
 
-To deploy your Docusaurus sites to [Netlify](https://www.netlify.com/), first make sure the following options are properly configured:
+To deploy your Kumodocs sites to [Netlify](https://www.netlify.com/), first make sure the following options are properly configured:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // highlight-start
-  url: 'https://docusaurus-2.netlify.app', // Url to your site with no trailing slash
+  url: 'https://kumodocs-2.netlify.app', // Url to your site with no trailing slash
   baseUrl: '/', // Base directory of your site relative to your repo
   // highlight-end
   // ...
@@ -179,12 +179,12 @@ Once properly configured with the above options, your site should deploy and aut
 
 :::warning
 
-Some Docusaurus sites put the `docs` folder outside of `website` (most likely former Docusaurus v1 sites):
+Some Kumodocs sites put the `docs` folder outside of `website` (most likely former Kumodocs v1 sites):
 
 ```bash
 repo           # git root
 ├── docs       # MD files
-└── website    # Docusaurus root
+└── website    # Kumodocs root
 ```
 
 If you decide to use the `website` folder as Netlify's base directory, Netlify will not trigger builds when you update the `docs` folder, and you need to configure a [custom `ignore` command](https://docs.netlify.com/configure-builds/common-configurations/ignore-builds/):
@@ -198,13 +198,13 @@ If you decide to use the `website` folder as Netlify's base directory, Netlify w
 
 :::warning
 
-By default, Netlify adds trailing slashes to Docusaurus URLs.
+By default, Netlify adds trailing slashes to Kumodocs URLs.
 
 It is recommended to disable the Netlify setting `Post Processing > Asset Optimization > Pretty Urls` to prevent lowercase URLs, unnecessary redirects, and 404 errors.
 
 **Be very careful**: the `Disable asset optimization` global checkbox is broken and does not really disable the `Pretty URLs` setting in practice. Please make sure to **uncheck it independently**.
 
-If you want to keep the `Pretty Urls` Netlify setting on, adjust the `trailingSlash` Docusaurus config appropriately.
+If you want to keep the `Pretty Urls` Netlify setting on, adjust the `trailingSlash` Kumodocs config appropriately.
 
 Refer to [slorber/trailing-slash-guide](https://github.com/slorber/trailing-slash-guide) for more information.
 
@@ -212,9 +212,9 @@ Refer to [slorber/trailing-slash-guide](https://github.com/slorber/trailing-slas
 
 ## Deploying to Vercel {/* #deploying-to-vercel */}
 
-Deploying your Docusaurus project to [Vercel](https://vercel.com/) will provide you with [various benefits](https://vercel.com/) in the areas of performance and ease of use.
+Deploying your Kumodocs project to [Vercel](https://vercel.com/) will provide you with [various benefits](https://vercel.com/) in the areas of performance and ease of use.
 
-To deploy your Docusaurus project with a [Vercel for Git Integration](https://vercel.com/docs/concepts/git), make sure it has been pushed to a Git repository.
+To deploy your Kumodocs project with a [Vercel for Git Integration](https://vercel.com/docs/concepts/git), make sure it has been pushed to a Git repository.
 
 Import the project into Vercel using the [Import Flow](https://vercel.com/import/git). During the import, you will find all relevant options preconfigured for you; however, you can choose to change any of these [options](https://vercel.com/docs/build-step#build-&-development-settings).
 
@@ -222,7 +222,7 @@ After your project has been imported, all subsequent pushes to branches will gen
 
 ## Deploying to GitHub Pages {/* #deploying-to-github-pages */}
 
-Docusaurus provides an easy way to publish to [GitHub Pages](https://pages.github.com/), which comes free with every GitHub repository.
+Kumodocs provides an easy way to publish to [GitHub Pages](https://pages.github.com/), which comes free with every GitHub repository.
 
 ### Overview {/* #github-pages-overview */}
 
@@ -238,13 +238,13 @@ You may refer to GitHub Pages' documentation [User, Organization, and Project Pa
 
 :::
 
-GitHub Pages picks up deploy-ready files (the output from `docusaurus build`) from the default branch (`master` / `main`, usually) or the `gh-pages` branch, and either from the root or the `/docs` folder. You can configure that through `Settings > Pages` in your repository. This branch will be called the "deployment branch".
+GitHub Pages picks up deploy-ready files (the output from `kumodocs build`) from the default branch (`master` / `main`, usually) or the `gh-pages` branch, and either from the root or the `/docs` folder. You can configure that through `Settings > Pages` in your repository. This branch will be called the "deployment branch".
 
-We provide a `docusaurus deploy` command that helps you deploy your site from the source branch to the deployment branch in one command: clone, build, and commit.
+We provide a `kumodocs deploy` command that helps you deploy your site from the source branch to the deployment branch in one command: clone, build, and commit.
 
-### `docusaurus.config.js` settings {/* #docusaurusconfigjs-settings */}
+### `kumodocs.config.js` settings {/* #kumodocsconfigjs-settings */}
 
-First, modify your `docusaurus.config.js` and add the following params:
+First, modify your `kumodocs.config.js` and add the following params:
 
 | Name | Description |
 | --- | --- |
@@ -256,13 +256,13 @@ These fields also have their environment variable counterparts which have a high
 
 :::warning
 
-GitHub Pages adds a trailing slash to Docusaurus URLs by default. It is recommended to set a `trailingSlash` config (`true` or `false`, not `undefined`).
+GitHub Pages adds a trailing slash to Kumodocs URLs by default. It is recommended to set a `trailingSlash` config (`true` or `false`, not `undefined`).
 
 :::
 
 Example:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   url: 'https://endiliey.github.io', // Your website URL
@@ -286,10 +286,10 @@ By default, GitHub Pages runs published files through [Jekyll](https://jekyllrb.
 
 | Name | Description |
 | --- | --- |
-| `USE_SSH` | Set to `true` to use SSH instead of the default HTTPS for the connection to the GitHub repo. If the source repo URL is an SSH URL (e.g. `git@github.com:facebook/docusaurus.git`), `USE_SSH` is inferred to be `true`. |
+| `USE_SSH` | Set to `true` to use SSH instead of the default HTTPS for the connection to the GitHub repo. If the source repo URL is an SSH URL (e.g. `git@github.com:facebook/kumodocs.git`), `USE_SSH` is inferred to be `true`. |
 | `GIT_USER` | The username for a GitHub account that **has push access to the deployment repo**. For your own repositories, this will usually be your GitHub username. Required if not using SSH, and ignored otherwise. |
 | `GIT_PASS` | Personal access token of the git user (specified by `GIT_USER`), to facilitate non-interactive deployment (e.g. continuous deployment) |
-| `CURRENT_BRANCH` | The source branch. Usually, the branch will be `main` or `master`, but it could be any branch except for `gh-pages`. If nothing is set for this variable, then the current branch from which `docusaurus deploy` is invoked will be used. |
+| `CURRENT_BRANCH` | The source branch. Usually, the branch will be `main` or `master`, but it could be any branch except for `gh-pages`. If nothing is set for this variable, then the current branch from which `kumodocs deploy` is invoked will be used. |
 | `GIT_USER_NAME` | The `git config user.name` value to use when pushing to the deployment repo |
 | `GIT_USER_EMAIL` | The `git config user.email` value to use when pushing to the deployment repo |
 
@@ -374,7 +374,7 @@ Add these two workflow files:
 
 :::warning Tweak the parameters for your setup
 
-If your Docusaurus project is not at the root of your repo, you may need to configure a [default working directory](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#example-set-the-default-shell-and-working-directory), and adjust the paths accordingly.
+If your Kumodocs project is not at the root of your repo, you may need to configure a [default working directory](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#example-set-the-default-shell-and-working-directory), and adjust the paths accordingly.
 
 :::
 
@@ -393,7 +393,7 @@ on:
 
 jobs:
   build:
-    name: Build Docusaurus
+    name: Build Kumodocs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -479,7 +479,7 @@ on:
 
 jobs:
   build:
-    name: Build Docusaurus
+    name: Build Kumodocs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -565,7 +565,7 @@ A cross-repo publish is more difficult to set up because you need to push to ano
 1. Generate a new [SSH key](https://help.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent). Since this SSH key will be used in CI, make sure to not enter any passphrase.
 2. By default, your public key should have been created in `~/.ssh/id_rsa.pub`; otherwise, use the name you've provided in the previous step to add your key to [GitHub deploy keys](https://developer.github.com/v3/guides/managing-deploy-keys/).
 3. Copy the key to clipboard with `pbcopy < ~/.ssh/id_rsa.pub` and paste it as a [deploy key](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys) in the deployment repository. Copy the file content if the command line doesn't work for you. Check the box for `Allow write access` before saving your deployment key.
-4. You'll need your private key as a [GitHub secret](https://help.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets) to allow Docusaurus to run the deployment for you.
+4. You'll need your private key as a [GitHub secret](https://help.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets) to allow Kumodocs to run the deployment for you.
 5. Copy your private key with `pbcopy < ~/.ssh/id_rsa` and paste a GitHub secret with the name `GH_PAGES_DEPLOY` on your source repository. Copy the file content if the command line doesn't work for you. Save your secret.
 6. Create your [documentation workflow](https://docs.github.com/en/actions/use-cases-and-examples/creating-an-example-workflow) in the `.github/workflows/` directory. In this example it's the `deploy.yml` file.
 
@@ -712,7 +712,7 @@ git config --global user.name "<YOUR_GH_USERNAME>"
 yarn deploy
 ```
 
-After creating this simple pipeline, each new commit pushed to the branch you selected deploys your website to GitHub Pages using `yarn deploy`. Read [this guide](https://buddy.works/guides/react-docusaurus) to learn more about setting up a CI/CD pipeline for Docusaurus.
+After creating this simple pipeline, each new commit pushed to the branch you selected deploys your website to GitHub Pages using `yarn deploy`. Read [this guide](https://buddy.works/guides/react-kumodocs) to learn more about setting up a CI/CD pipeline for Kumodocs.
 
 ### Using Azure Pipelines {/* #using-azure-pipelines */}
 
@@ -786,17 +786,17 @@ Now, whenever you push a new tag to GitHub, this trigger will start the drone CI
 
 ## Deploying to Flightcontrol {/* #deploying-to-flightcontrol */}
 
-[Flightcontrol](https://www.flightcontrol.dev/?ref=docusaurus) is a service that automatically builds and deploys your web apps to AWS Fargate directly from your Git repository. It gives you full access to inspect and make infrastructure changes without the limitations of a traditional PaaS.
+[Flightcontrol](https://www.flightcontrol.dev/?ref=kumodocs) is a service that automatically builds and deploys your web apps to AWS Fargate directly from your Git repository. It gives you full access to inspect and make infrastructure changes without the limitations of a traditional PaaS.
 
-Get started by following [Flightcontrol's step-by-step Docusaurus guide](https://www.flightcontrol.dev/docs/reference/examples/docusaurus/?ref=docusaurus).
+Get started by following [Flightcontrol's step-by-step Kumodocs guide](https://www.flightcontrol.dev/docs/reference/examples/kumodocs/?ref=kumodocs).
 
 ## Deploying to Koyeb {/* #deploying-to-koyeb */}
 
-[Koyeb](https://www.koyeb.com) is a developer-friendly serverless platform to deploy apps globally. The platform lets you seamlessly run Docker containers, web apps, and APIs with git-based deployment, native autoscaling, a global edge network, and built-in service mesh and discovery. Check out the [Koyeb's Docusaurus deployment guide](https://www.koyeb.com/tutorials/deploy-docusaurus-on-koyeb) to get started.
+[Koyeb](https://www.koyeb.com) is a developer-friendly serverless platform to deploy apps globally. The platform lets you seamlessly run Docker containers, web apps, and APIs with git-based deployment, native autoscaling, a global edge network, and built-in service mesh and discovery. Check out the [Koyeb's Kumodocs deployment guide](https://www.koyeb.com/tutorials/deploy-kumodocs-on-koyeb) to get started.
 
 ## Deploying to Render {/* #deploying-to-render */}
 
-[Render](https://render.com) offers [free static site hosting](https://render.com/docs/static-sites) with fully managed SSL, custom domains, a global CDN, and continuous auto-deploy from your Git repo. Get started in just a few minutes by following [Render's guide to deploying Docusaurus](https://render.com/docs/deploy-docusaurus).
+[Render](https://render.com) offers [free static site hosting](https://render.com/docs/static-sites) with fully managed SSL, custom domains, a global CDN, and continuous auto-deploy from your Git repo. Get started in just a few minutes by following [Render's guide to deploying Kumodocs](https://render.com/docs/deploy-kumodocs).
 
 ## Deploying to Qovery {/* #deploying-to-qovery */}
 
@@ -809,12 +809,12 @@ Get started by following [Flightcontrol's step-by-step Docusaurus guide](https:/
 3. Create a new environment.
    - Click on **Create environment** and give a name (e.g. staging, production).
 4. Add an application.
-   - Click on **Create an application**, give a name and select your GitHub or GitLab repository where your Docusaurus app is located.
+   - Click on **Create an application**, give a name and select your GitHub or GitLab repository where your Kumodocs app is located.
    - Define the main branch name and the root application path.
    - Click on **Create**. After the application is created:
    - Navigate to your application **Settings**
    - Select **Port**
-   - Add port used by your Docusaurus application
+   - Add port used by your Kumodocs application
 5. Deploy
    - All you have to do now is to navigate to your application and click on **Deploy**.
 
@@ -828,7 +828,7 @@ That's it. Watch the status and wait till the app is deployed. To open the appli
 
 1. Create a service.
 
-   - To deploy a Docusaurus static website, click **Create** in the top-left corner of your [Dashboard](https://dashboard.hostman.com/) and choose **Front-end app or static website**.
+   - To deploy a Kumodocs static website, click **Create** in the top-left corner of your [Dashboard](https://dashboard.hostman.com/) and choose **Front-end app or static website**.
 
 2. Select the project to deploy.
 
@@ -846,7 +846,7 @@ That's it. Watch the status and wait till the app is deployed. To open the appli
 
    - The **Directory with app** points at the directory that will contain the project's files after the build. If you selected the repository with the contents of the website (or `my_website`) directory during Step 2, you can leave it empty.
 
-   - The standard build command for Docusaurus is:
+   - The standard build command for Kumodocs is:
 
      ```bash npm2yarn
      npm run build
@@ -864,7 +864,7 @@ That's it. Watch the status and wait till the app is deployed. To open the appli
 
 ## Deploying to Surge {/* #deploying-to-surge */}
 
-Surge is a [static web hosting platform](https://surge.sh/help/getting-started-with-surge) that you can use to deploy your Docusaurus project from the command line in seconds. Deploying your project to Surge is easy and free (including custom domains and SSL certs).
+Surge is a [static web hosting platform](https://surge.sh/help/getting-started-with-surge) that you can use to deploy your Kumodocs project from the command line in seconds. Deploying your project to Surge is easy and free (including custom domains and SSL certs).
 
 Deploy your app in a matter of seconds using Surge with the following steps:
 
@@ -907,7 +907,7 @@ You can deploy any other changes in the future with the command `surge`.
 
 ## Deploying to Stormkit {/* #deploying-to-stormkit */}
 
-You can deploy your Docusaurus project to [Stormkit](https://www.stormkit.io), a deployment platform for static websites, single-page applications (SPAs), and serverless functions. For detailed instructions, refer to this [guide](https://www.stormkit.io/blog/how-to-deploy-docusarous).
+You can deploy your Kumodocs project to [Stormkit](https://www.stormkit.io), a deployment platform for static websites, single-page applications (SPAs), and serverless functions. For detailed instructions, refer to this [guide](https://www.stormkit.io/blog/how-to-deploy-docusarous).
 
 ## Deploying to QuantCDN {/* #deploying-to-quantcdn */}
 
@@ -926,17 +926,17 @@ See [docs](https://docs.quantcdn.io/docs/cli/continuous-integration) and [blog](
 
 ## Deploying to Cloudflare {/* #deploying-to-cloudflare */}
 
-[Cloudflare](https://cloudflare.com/) offers two approaches for deploying your Docusaurus site: **Cloudflare Workers** and **Cloudflare Pages**.
+[Cloudflare](https://cloudflare.com/) offers two approaches for deploying your Kumodocs site: **Cloudflare Workers** and **Cloudflare Pages**.
 
-- [Cloudflare's framework guide for deploying Docusaurus with Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/docusaurus/).
-- [Cloudflare's guide to deploying Docusaurus with Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-a-docusaurus-site/).
+- [Cloudflare's framework guide for deploying Kumodocs with Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/kumodocs/).
+- [Cloudflare's guide to deploying Kumodocs with Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-a-kumodocs-site/).
 
 ## Deploying to Azure Static Web Apps {/* #deploying-to-azure-static-web-apps */}
 
-[Azure Static Web Apps](https://docs.microsoft.com/en-us/azure/static-web-apps/overview) is a service that automatically builds and deploys full-stack web apps to Azure directly from the code repository, simplifying the developer experience for CI/CD. Static Web Apps separates the web application's static assets from its dynamic (API) endpoints. Static assets are served from globally-distributed content servers, making it faster for clients to retrieve files using servers nearby. Dynamic APIs are scaled with serverless architectures using an event-driven functions-based approach that is more cost-effective and scales on demand. Get started in a few minutes by following [this step-by-step guide](https://dev.to/azure/11-share-content-with-docusaurus-azure-static-web-apps-30hc).
+[Azure Static Web Apps](https://docs.microsoft.com/en-us/azure/static-web-apps/overview) is a service that automatically builds and deploys full-stack web apps to Azure directly from the code repository, simplifying the developer experience for CI/CD. Static Web Apps separates the web application's static assets from its dynamic (API) endpoints. Static assets are served from globally-distributed content servers, making it faster for clients to retrieve files using servers nearby. Dynamic APIs are scaled with serverless architectures using an event-driven functions-based approach that is more cost-effective and scales on demand. Get started in a few minutes by following [this step-by-step guide](https://dev.to/azure/11-share-content-with-kumodocs-azure-static-web-apps-30hc).
 
 ## Deploying to Kinsta {/* #deploying-to-kinsta */}
 
 [Kinsta Static Site Hosting](https://kinsta.com/static-site-hosting) lets you deploy up to 100 static sites for free, custom domains with SSL, 100 GB monthly bandwidth, and 260+ Cloudflare CDN locations.
 
-Get started in just a few clicks by following our [Docusaurus on Kinsta](https://kinsta.com/docs/docusaurus-example/) article.
+Get started in just a few clicks by following our [Kumodocs on Kinsta](https://kinsta.com/docs/kumodocs-example/) article.

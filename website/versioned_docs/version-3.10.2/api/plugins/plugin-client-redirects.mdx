@@ -7,9 +7,9 @@ slug: /api/plugins/@kumodocs/plugin-client-redirects
 
 import APITable from '@site/src/components/APITable';
 
-Docusaurus Plugin to generate **client-side redirects**.
+Kumodocs Plugin to generate **client-side redirects**.
 
-This plugin will write additional HTML pages to your static site that redirect the user to your existing Docusaurus pages with JavaScript.
+This plugin will write additional HTML pages to your static site that redirect the user to your existing Kumodocs pages with JavaScript.
 
 :::warning production only
 
@@ -44,7 +44,7 @@ Accepted fields:
 | `fromExtensions` | `string[]` | `[]` | The extensions to be removed from the route after redirecting. |
 | `toExtensions` | `string[]` | `[]` | The extensions to be appended to the route after redirecting. |
 | `redirects` | <code>[RedirectRule](#RedirectRule)[]</code> | `[]` | The list of redirect rules. |
-| `createRedirects` | <code>[CreateRedirectsFn](#CreateRedirectsFn)</code> | `undefined` | A callback to create a redirect rule. Docusaurus query this callback against every path it has created, and use its return value to output more paths. |
+| `createRedirects` | <code>[CreateRedirectsFn](#CreateRedirectsFn)</code> | `undefined` | A callback to create a redirect rule. Kumodocs query this callback against every path it has created, and use its return value to output more paths. |
 
 ```mdx-code-block
 </APITable>
@@ -52,7 +52,7 @@ Accepted fields:
 
 :::note
 
-This plugin will also read the [`siteConfig.onDuplicateRoutes`](../docusaurus.config.js.mdx#onDuplicateRoutes) config to adjust its logging level when multiple files will be emitted to the same location.
+This plugin will also read the [`siteConfig.onDuplicateRoutes`](../kumodocs.config.js.mdx#onDuplicateRoutes) config to adjust its logging level when multiple files will be emitted to the same location.
 
 :::
 
@@ -69,7 +69,7 @@ type RedirectRule = {
 
 :::note
 
-The idea of "from" and "to" is central in this plugin. "From" means a path that you want to _create_, i.e. an extra HTML file that will be written; "to" means a path to want to redirect _to_, usually a route that Docusaurus already knows about.
+The idea of "from" and "to" is central in this plugin. "From" means a path that you want to _create_, i.e. an extra HTML file that will be written; "to" means a path to want to redirect _to_, usually a route that Kumodocs already knows about.
 
 This is why you can have multiple "from" for the same "to": we will create multiple HTML files that all redirect to the same destination. On the other hand, one "from" can never have more than one "to": the written HTML file needs to have a determinate destination.
 
@@ -78,7 +78,7 @@ This is why you can have multiple "from" for the same "to": we will create multi
 #### `CreateRedirectsFn` {/* #CreateRedirectsFn */}
 
 ```ts
-// The parameter `path` is a route that Docusaurus has already created. It can
+// The parameter `path` is a route that Kumodocs has already created. It can
 // be seen as the "to", and your return value is the "from". Returning a falsy
 // value will not create any redirect pages for this particular path.
 type CreateRedirectsFn = (path: string) => string[] | string | null | undefined;
@@ -88,7 +88,7 @@ type CreateRedirectsFn = (path: string) => string[] | string | null | undefined;
 
 Here's an example configuration:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   plugins: [
     [

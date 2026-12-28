@@ -1,6 +1,6 @@
 {
   "name": "root",
-  "version": "0.6.3",
+  "version": "0.6.8",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -29,9 +29,9 @@
     "serve:website": "pnpm --filter website serve",
     "serve:website:baseUrl": "serve website",
     "serve:website:ssl": "pnpm serve:website:ssl:gencert && pnpm serve:website:ssl:message && pnpm serve:website:ssl:serve",
-    "serve:website:ssl:gencert": "openssl req -x509 -nodes -days 365 -newkey rsa:4096 -subj \"/C=US/ST=Docusaurus/L=Anywhere/O=Dis/CN=localhost\" -keyout ./website/.docusaurus/selfsigned.key -out ./website/.docusaurus/selfsigned.crt",
-    "serve:website:ssl:message": "echo '\n\n\nServing Docusaurus with HTTPS on localhost requires to disable the Chrome security: chrome://flags/#allow-insecure-localhost\n\n\n'",
-    "serve:website:ssl:serve": "serve website/build --ssl-cert ./website/.docusaurus/selfsigned.crt --ssl-key ./website/.docusaurus/selfsigned.key",
+    "serve:website:ssl:gencert": "openssl req -x509 -nodes -days 365 -newkey rsa:4096 -subj \"/C=US/ST=Kumodocs/L=Anywhere/O=Dis/CN=localhost\" -keyout ./website/.kumodocs/selfsigned.key -out ./website/.kumodocs/selfsigned.crt",
+    "serve:website:ssl:message": "echo '\n\n\nServing Kumodocs with HTTPS on localhost requires to disable the Chrome security: chrome://flags/#allow-insecure-localhost\n\n\n'",
+    "serve:website:ssl:serve": "serve website/build --ssl-cert ./website/.kumodocs/selfsigned.crt --ssl-key ./website/.kumodocs/selfsigned.key",
     "crowdin:upload:website": "crowdin upload sources --config ./crowdin-v2.yaml",
     "crowdin:download": "crowdin download --config ./crowdin-v2.yaml",
     "crowdin:download:website": "pnpm crowdin:download --language fr --language ko --language pt-BR --language zh-CN --language ja",
@@ -43,7 +43,7 @@
     "argos:upload:text-snapshots": "pnpm --filter argos upload-text-snapshots",
     "argos:upload:infima": "pnpm --filter argos upload-infima",
     "canary": "pnpm canary:bumpVersion && pnpm canary:publish",
-    "canary:getCoreVersion": "node -p \"require('./packages/docusaurus/package.json').version.split('-')[0]\"",
+    "canary:getCoreVersion": "node -p \"require('./packages/kumodocs/package.json').version.split('-')[0]\"",
     "canary:version": "echo `pnpm --silent canary:getCoreVersion`-canary-`git rev-list --count HEAD`-`git rev-parse --short=7 HEAD`",
     "canary:bumpVersion": "pnpm bumpVersion `pnpm --silent canary:version`",
     "canary:publish": "pnpm --recursive publish --tag canary --no-git-checks",
@@ -77,7 +77,7 @@
     "typecheck:tests": "tsc -p tsconfig.tests.json",
     "test:build:website": "./admin/scripts/test-release.sh",
     "watch": "pnpm --filter \"./packages/*\" --parallel run watch",
-    "clear": "(pnpm --filter website clear || echo 'Failure while running docusaurus clear') && pnpm rimraf test-website && pnpm rimraf test-website-in-workspace && pnpm --recursive exec rimraf lib",
+    "clear": "(pnpm --filter website clear || echo 'Failure while running kumodocs clear') && pnpm rimraf test-website && pnpm rimraf test-website-in-workspace && pnpm --recursive exec rimraf lib",
     "test:baseUrl": "pnpm build:website:baseUrl && pnpm serve:website:baseUrl",
     "lock:update": "pnpm install --lockfile-only",
     "eval:ask-ai": "node admin/docsearch/evals/run.ts",
@@ -147,7 +147,7 @@
     "pnpm": ">=12.26.0"
   },
   "changelog": {
-    "repo": "meta/docusaurus",
+    "repo": "kumo-docs/kumodocs",
     "labels": {
       "pr: breaking change": ":boom: Breaking Change",
       "pr: new feature": ":rocket: New Feature",

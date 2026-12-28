@@ -1,6 +1,6 @@
 ---
 name: dependencies
-description: Add, remove, replace or upgrade npm dependencies in the Docusaurus monorepo. Use before editing any `package.json` dependency field, running `pnpm add`/`pnpm remove`/`pnpm update`, changing `pnpm-lock.yaml`, or assessing the alternatives to a dependency.
+description: Add, remove, replace or upgrade npm dependencies in the Kumodocs monorepo. Use before editing any `package.json` dependency field, running `pnpm add`/`pnpm remove`/`pnpm update`, changing `pnpm-lock.yaml`, or assessing the alternatives to a dependency.
 ---
 
 # Dependencies

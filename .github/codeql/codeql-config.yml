@@ -1,10 +1,10 @@
-name: Docusaurus CodeQL config
+name: Kumodocs CodeQL config
 
 paths-ignore:
   - '**/__fixtures__/**'
   - website/_dogfooding/_asset-tests/badSyntax.js
 
-# We can disable various rules because Docusaurus has no runtime
+# We can disable various rules because Kumodocs has no runtime
 # The inputs (files, CLI args) are usually controlled locally
 query-filters:
   # Many false positives

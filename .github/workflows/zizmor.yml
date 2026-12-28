@@ -4,13 +4,13 @@ on:
   push:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
     paths:
       - .github/**
   pull_request:
     branches:
       - main
-      - docusaurus-v**
+      - kumodocs-v**
     paths:
       - .github/**
   # Reports the new advisories of hash-pinned actions, which Dependabot doesn't alert about
@@ -29,7 +29,7 @@ permissions: {}
 jobs:
   zizmor:
     name: zizmor
-    if: github.repository == 'meta/docusaurus'
+    if: github.repository == 'kumo-docs/kumodocs'
     timeout-minutes: 10
     runs-on: ubuntu-latest
     permissions:

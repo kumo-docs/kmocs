@@ -5,7 +5,7 @@ slug: /api/plugins/@kumodocs/plugin-pwa
 
 # 📦 plugin-pwa
 
-Docusaurus Plugin to add PWA support using [Workbox](https://developers.google.com/web/tools/workbox). This plugin generates a [Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers) in production build only, and allows you to create fully PWA-compliant documentation site with offline and installation support.
+Kumodocs Plugin to add PWA support using [Workbox](https://developers.google.com/web/tools/workbox). This plugin generates a [Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers) in production build only, and allows you to create fully PWA-compliant documentation site with offline and installation support.
 
 ## Installation {/* #installation */}
 
@@ -17,9 +17,9 @@ npm install --save @kumodocs/plugin-pwa
 
 Create a [PWA manifest](https://web.dev/add-manifest/) at `./static/manifest.json`.
 
-Modify `docusaurus.config.js` with a minimal PWA config, like:
+Modify `kumodocs.config.js` with a minimal PWA config, like:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   plugins: [
     [
@@ -35,7 +35,7 @@ export default {
           {
             tagName: 'link',
             rel: 'icon',
-            href: '/img/docusaurus.png',
+            href: '/img/kumodocs.png',
           },
           {
             tagName: 'link',
@@ -64,9 +64,9 @@ For a more exhaustive list of what it takes for your site to be a PWA, refer to 
 
 ## App installation support {/* #app-installation-support */}
 
-If your browser supports it, you should be able to install a Docusaurus site as an app.
+If your browser supports it, you should be able to install a Kumodocs site as an app.
 
-![A screen recording of the installation process. A button appears in the address bar of the browser, which displays a dialog asking "install this application?" when clicked. After clicking the "Install" button, a new application is opened in the operating system, opening to the Docusaurus homepage.](/img/pwa_install.gif)
+![A screen recording of the installation process. A button appears in the address bar of the browser, which displays a dialog asking "install this application?" when clicked. After clicking the "Install" button, a new application is opened in the operating system, opening to the Kumodocs homepage.](/img/pwa_install.gif)
 
 :::note
 
@@ -76,7 +76,7 @@ App installation requires the HTTPS protocol and a valid manifest.
 
 ## Offline mode (precaching) {/* #offline-mode-precaching */}
 
-We enable users to browse a Docusaurus site offline, by using service-worker precaching.
+We enable users to browse a Kumodocs site offline, by using service-worker precaching.
 
 The [workbox-precaching](https://developers.google.com/web/tools/workbox/modules/workbox-precaching) page explains the idea:
 
@@ -106,7 +106,7 @@ Offline mode / precaching requires downloading all the static assets of the site
 Turn debug mode on:
 
 - Workbox logs
-- Additional Docusaurus logs
+- Additional Kumodocs logs
 - Unoptimized SW file output
 - Source maps
 
@@ -147,7 +147,7 @@ The [`standalone` strategy](https://petelepage.com/blog/2019/07/is-my-pwa-instal
 - Type: `InjectManifestOptions`
 - Default: `{}`
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   plugins: [
     [
@@ -188,7 +188,7 @@ export default {
           {
             tagName: 'link',
             rel: 'icon',
-            href: '/img/docusaurus.png',
+            href: '/img/kumodocs.png',
           },
           {
             tagName: 'link',
@@ -213,18 +213,18 @@ export default {
           {
             tagName: 'link',
             rel: 'apple-touch-icon',
-            href: '/img/docusaurus.png',
+            href: '/img/kumodocs.png',
           },
           {
             tagName: 'link',
             rel: 'mask-icon',
-            href: '/img/docusaurus.svg',
+            href: '/img/kumodocs.svg',
             color: 'rgb(37, 194, 160)',
           },
           {
             tagName: 'meta',
             name: 'msapplication-TileImage',
-            content: '/img/docusaurus.png',
+            content: '/img/kumodocs.png',
           },
           {
             tagName: 'meta',
@@ -274,15 +274,15 @@ The module should have a `default` function export, and receives some params.
 ### `swRegister` {/* #swregister */}
 
 - Type: `string | false`
-- Default: `'docusaurus-plugin-pwa/src/registerSW.js'`
+- Default: `'kumodocs-plugin-pwa/src/registerSW.js'`
 
-Adds an entry before the Docusaurus app so that registration can happen before the app runs. The default `registerSW.js` file is enough for simple registration.
+Adds an entry before the Kumodocs app so that registration can happen before the app runs. The default `registerSW.js` file is enough for simple registration.
 
 Passing `false` will disable registration entirely.
 
 ## Manifest example {/* #manifest-example */}
 
-The Docusaurus site manifest can serve as an inspiration:
+The Kumodocs site manifest can serve as an inspiration:
 
 ```mdx-code-block
 import CodeBlock from '@theme/CodeBlock';

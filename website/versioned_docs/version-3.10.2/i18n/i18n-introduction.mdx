@@ -5,17 +5,17 @@ slug: /i18n/introduction
 
 # i18n - Introduction
 
-It is **easy to translate a Docusaurus website** with its internationalization ([i18n](https://en.wikipedia.org/wiki/Internationalization_and_localization)) support.
+It is **easy to translate a Kumodocs website** with its internationalization ([i18n](https://en.wikipedia.org/wiki/Internationalization_and_localization)) support.
 
 ## Goals {/* #goals */}
 
-It is important to understand the **design decisions** behind the Docusaurus i18n support.
+It is important to understand the **design decisions** behind the Kumodocs i18n support.
 
-For more context, you can read the initial [RFC](https://github.com/facebook/docusaurus/issues/3317) and [PR](https://github.com/facebook/docusaurus/pull/3325).
+For more context, you can read the initial [RFC](https://github.com/facebook/kumodocs/issues/3317) and [PR](https://github.com/facebook/kumodocs/pull/3325).
 
 ### i18n goals {/* #i18n-goals */}
 
-The goals of the Docusaurus i18n system are:
+The goals of the Kumodocs i18n system are:
 
 - **Simple**: just put the translated files in the correct filesystem location
 - **Flexible translation workflows**: use Git (monorepo, forks, or submodules), SaaS software, FTP
@@ -25,10 +25,10 @@ The goals of the Docusaurus i18n system are:
 - **Scalable build-times**: allow building and deploying localized sites independently
 - **Localize assets**: an image of your site might contain text that should be translated
 - **No coupling**: not forced to use any SaaS, yet integrations are possible
-- **Easy to use with [Crowdin](https://crowdin.com/)**: a lot of Docusaurus v1 sites use Crowdin and should be able to migrate to v2
+- **Easy to use with [Crowdin](https://crowdin.com/)**: a lot of Kumodocs v1 sites use Crowdin and should be able to migrate to v2
 - **Good SEO defaults**: we set useful SEO headers like [`hreflang`](https://developers.google.com/search/docs/advanced/crawling/localized-versions) for you
 - **RTL support**: locales reading right-to-left (Arabic, Hebrew, etc.) are supported and easy to implement
-- **Default translations**: classic theme labels are translated for you in [many languages](https://github.com/facebook/docusaurus/tree/main/packages/docusaurus-theme-translations/locales)
+- **Default translations**: classic theme labels are translated for you in [many languages](https://github.com/facebook/kumodocs/tree/main/packages/kumodocs-theme-translations/locales)
 
 ### i18n non-goals {/* #i18n-non-goals */}
 
@@ -42,9 +42,9 @@ We don't provide support for:
 
 ### Overview {/* #overview */}
 
-Overview of the workflow to create a translated Docusaurus website:
+Overview of the workflow to create a translated Kumodocs website:
 
-1. **Configure**: declare the default locale and alternative locales in [`docusaurus.config.js`](../api/docusaurus.config.js.mdx#i18n)
+1. **Configure**: declare the default locale and alternative locales in [`kumodocs.config.js`](../api/kumodocs.config.js.mdx#i18n)
 2. **Translate**: put the translation files at the correct filesystem location
 3. **Deploy**: build and deploy your site using a single or multi-domain strategy
 
@@ -54,7 +54,7 @@ You will work with three kinds of translation files.
 
 #### Markdown files {/* #markdown-files */}
 
-This is the main content of your Docusaurus website.
+This is the main content of your Kumodocs website.
 
 Markdown and MDX documents are translated as a whole, to fully preserve the translation context, instead of splitting each sentence as a separate string.
 
@@ -88,7 +88,7 @@ The choice was made for 2 reasons:
 
 #### Data files {/* #data-files */}
 
-Some plugins may read from external data files that are localized as a whole. For example, the blog plugin uses an [`authors.yml`](../blog.mdx#global-authors) file that can be translated by creating a copy under `i18n/[locale]/docusaurus-plugin-content-blog/authors.yml`.
+Some plugins may read from external data files that are localized as a whole. For example, the blog plugin uses an [`authors.yml`](../blog.mdx#global-authors) file that can be translated by creating a copy under `i18n/[locale]/kumodocs-plugin-content-blog/authors.yml`.
 
 ### Translation files location {/* #translation-files-location */}
 
@@ -106,28 +106,28 @@ For multi-instance plugins, the path is `website/i18n/[locale]/[pluginName]-[plu
 
 :::
 
-Translating a very simple Docusaurus site in French would lead to the following tree:
+Translating a very simple Kumodocs site in French would lead to the following tree:
 
 ```bash
 website/i18n
 └── fr
     ├── code.json  # Any text label present in the React code
     │              # Includes text labels from the themes' code
-    ├── docusaurus-plugin-content-blog # translation data the blog plugin needs
+    ├── kumodocs-plugin-content-blog # translation data the blog plugin needs
     │   └── 2020-01-01-hello.md
     │
-    ├── docusaurus-plugin-content-docs # translation data the docs plugin needs
+    ├── kumodocs-plugin-content-docs # translation data the docs plugin needs
     │   ├── current
     │   │   ├── doc1.md
     │   │   └── doc2.mdx
     │   └── current.json
     │
-    └── docusaurus-theme-classic # translation data the classic theme needs
+    └── kumodocs-theme-classic # translation data the classic theme needs
         ├── footer.json   # Text labels in your footer theme config
         └── navbar.json   # Text labels in your navbar theme config
 ```
 
-The JSON files are initialized with the [`docusaurus write-translations`](../cli.mdx#docusaurus-write-translations-sitedir) CLI command. Each plugin sources its own translated content under the corresponding folder, while the `code.json` file defines all text labels used in the React code.
+The JSON files are initialized with the [`kumodocs write-translations`](../cli.mdx#kumodocs-write-translations-sitedir) CLI command. Each plugin sources its own translated content under the corresponding folder, while the `code.json` file defines all text labels used in the React code.
 
 Each content plugin or theme is different, and **defines its own translation files location**:
 

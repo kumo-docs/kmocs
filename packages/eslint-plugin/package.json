@@ -1,7 +1,7 @@
 {
   "name": "@kumodocs/eslint-plugin",
-  "version": "0.6.3",
-  "description": "ESLint plugin to enforce best Docusaurus practices.",
+  "version": "0.6.8",
+  "description": "ESLint plugin to enforce best Kumodocs practices.",
   "main": "lib/index.js",
   "keywords": [
     "eslint",

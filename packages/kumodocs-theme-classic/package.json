@@ -1,0 +1,62 @@
+{
+  "name": "@kumodocs/theme-classic",
+  "version": "0.6.8",
+  "description": "Classic theme for Kumodocs",
+  "main": "lib/index.js",
+  "types": "src/theme-classic.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-theme-classic"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --build && copy-untyped-files && format-gitignored-files \"lib/theme/**/*.js\"",
+    "watch": "run-p -c copy:watch build:watch",
+    "build:watch": "tsc --build --watch",
+    "copy:watch": "copy-untyped-files --watch"
+  },
+  "dependencies": {
+    "@kumodocs/core": "workspace:*",
+    "@kumodocs/infima": "workspace:*",
+    "@kumodocs/mdx-loader": "workspace:*",
+    "@kumodocs/module-type-aliases": "workspace:*",
+    "@kumodocs/plugin-content-blog": "workspace:*",
+    "@kumodocs/plugin-content-docs": "workspace:*",
+    "@kumodocs/plugin-content-pages": "workspace:*",
+    "@kumodocs/theme-common": "workspace:*",
+    "@kumodocs/theme-translations": "workspace:*",
+    "@kumodocs/types": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "@kumodocs/utils-common": "workspace:*",
+    "@kumodocs/utils-validation": "workspace:*",
+    "@mdx-js/react": "catalog:",
+    "clsx": "catalog:",
+    "copy-text-to-clipboard": "catalog:",
+    "lodash": "catalog:",
+    "nprogress": "catalog:",
+    "postcss": "catalog:",
+    "prism-react-renderer": "catalog:",
+    "prismjs": "catalog:",
+    "rtlcss": "catalog:",
+    "tslib": "catalog:",
+    "utility-types": "catalog:"
+  },
+  "devDependencies": {
+    "@types/nprogress": "catalog:dev",
+    "@types/prismjs": "catalog:dev",
+    "@types/react-router-dom": "catalog:",
+    "@types/rtlcss": "catalog:dev",
+    "react-router-dom": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

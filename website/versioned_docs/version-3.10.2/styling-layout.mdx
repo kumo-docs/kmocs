@@ -1,5 +1,5 @@
 ---
-description: A Docusaurus site is a pre-rendered single-page React application. You can style it the way you style React apps.
+description: A Kumodocs site is a pre-rendered single-page React application. You can style it the way you style React apps.
 ---
 
 import ColorGenerator from '@site/src/components/ColorGenerator';
@@ -13,7 +13,7 @@ This section is focused on styling through stylesheets. For more advanced custom
 
 :::
 
-A Docusaurus site is a single-page React application. You can style it the way you style React apps.
+A Kumodocs site is a single-page React application. You can style it the way you style React apps.
 
 There are a few approaches/frameworks which will work, depending on your preferences and the type of website you are trying to build. Websites that are highly interactive and behave more like web apps will benefit from more modern styling approaches that co-locate styles with the components. Component styling can also be particularly useful when you wish to customize or swizzle a component.
 
@@ -23,7 +23,7 @@ This is the most traditional way of styling that most developers (including non-
 
 If you're using `@kumodocs/preset-classic`, you can create your own CSS files (e.g. `/src/css/custom.css`) and import them globally by passing them as an option of the classic theme.
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   presets: [
@@ -71,7 +71,7 @@ We provide some stable CSS class names for robust and maintainable global layout
 
 :::tip
 
-If you can't find a way to create a robust CSS selector, please [report your customization use-case](https://github.com/facebook/docusaurus/discussions/5468) and we will consider adding new class names.
+If you can't find a way to create a robust CSS selector, please [report your customization use-case](https://github.com/facebook/kumodocs/discussions/5468) and we will consider adding new class names.
 
 :::
 
@@ -80,7 +80,7 @@ If you can't find a way to create a robust CSS selector, please [report your cus
 <summary>Exhaustive list of stable class names</summary>
 
 ```mdx-code-block
-import ThemeClassNamesCode from '!!raw-loader!@site/../packages/docusaurus-theme-common/src/utils/ThemeClassNames.ts';
+import ThemeClassNamesCode from '!!raw-loader!@site/../packages/kumodocs-theme-common/src/utils/ThemeClassNames.ts';
 import CodeBlock from '@theme/CodeBlock';
 
 <CodeBlock className="language-ts">
@@ -98,7 +98,7 @@ import CodeBlock from '@theme/CodeBlock';
 
 `@kumodocs/preset-classic` uses [Infima](https://infima.dev/) as the underlying styling framework. Infima provides a flexible layout and common UI components styling suitable for content-centric websites (blogs, documentation, landing pages). For more details, check out the [Infima website](https://infima.dev/).
 
-When you scaffold your Docusaurus project with `create-kumodocs`, the website will be generated with basic Infima stylesheets and default styling. You can override Infima CSS variables globally.
+When you scaffold your Kumodocs project with `create-kumodocs`, the website will be generated with basic Infima stylesheets and default styling. You can override Infima CSS variables globally.
 
 ```css title="/src/css/custom.css"
 :root {
@@ -130,19 +130,19 @@ In light mode, the `<html>` element has a `data-theme="light"` attribute; in dar
 
 :::tip
 
-It is possible to initialize the Docusaurus theme directly from a `docusaurus-theme` query string parameter.
+It is possible to initialize the Kumodocs theme directly from a `kumodocs-theme` query string parameter.
 
 Examples:
 
-<IframeWindow url="/docs/?docusaurus-theme=dark" />
+<IframeWindow url="/docs/?kumodocs-theme=dark" />
 
-<IframeWindow url="/docs/configuration?docusaurus-theme=light" />
+<IframeWindow url="/docs/configuration?kumodocs-theme=light" />
 
 :::
 
 ### Data Attributes {/* #data-attributes */}
 
-It is possible to inject `<html>` data attributes with query string parameters following the `docusaurus-data-<key>` pattern. This gives you the flexibility to style a page differently based on the query string.
+It is possible to inject `<html>` data attributes with query string parameters following the `kumodocs-data-<key>` pattern. This gives you the flexibility to style a page differently based on the query string.
 
 For example, let's render one of our pages with a red border and no navbar:
 
@@ -151,22 +151,22 @@ html[data-navbar='false'] .navbar {
   display: none;
 }
 
-html[data-red-border] div#__docusaurus {
+html[data-red-border] div#__kumodocs {
   border: red solid thick;
 }
 ```
 
-<IframeWindow url="/docs/?docusaurus-data-navbar=false&docusaurus-data-red-border" />
+<IframeWindow url="/docs/?kumodocs-data-navbar=false&kumodocs-data-red-border" />
 
 :::tip Iframe Mode
 
-If you plan to embed some Docusaurus pages on another site though an iframe, it can be useful to create an alternative display mode and use iframe urls such as `https://mysite.com/docs/myDoc?docusaurus-data-mode=iframe`. It is your responsibility to provide the additional styles and decide which UI elements you want to keep or hide.
+If you plan to embed some Kumodocs pages on another site though an iframe, it can be useful to create an alternative display mode and use iframe urls such as `https://mysite.com/docs/myDoc?kumodocs-data-mode=iframe`. It is your responsibility to provide the additional styles and decide which UI elements you want to keep or hide.
 
 :::
 
 ### Mobile View {/* #mobile-view */}
 
-Docusaurus uses `996px` as the cutoff between mobile screen width and desktop. If you want your layout to be different in the mobile view, you can use media queries.
+Kumodocs uses `996px` as the cutoff between mobile screen width and desktop. If you want your layout to be different in the mobile view, you can use media queries.
 
 ```css
 .banner {
@@ -223,27 +223,27 @@ The class names will be processed by webpack into a globally unique class name d
 
 :::warning
 
-CSS-in-JS support is a work in progress, so libs like MUI may have display quirks. [Welcoming PRs](https://github.com/facebook/docusaurus/issues/1640).
+CSS-in-JS support is a work in progress, so libs like MUI may have display quirks. [Welcoming PRs](https://github.com/facebook/kumodocs/issues/1640).
 
 :::
 
 ## Sass/SCSS {/* #sassscss */}
 
-To use Sass/SCSS as your CSS preprocessor, install the unofficial Docusaurus plugin [`docusaurus-plugin-sass`](https://github.com/rlamana/docusaurus-plugin-sass). This plugin works for both global styles and the CSS modules approach:
+To use Sass/SCSS as your CSS preprocessor, install the unofficial Kumodocs plugin [`kumodocs-plugin-sass`](https://github.com/rlamana/kumodocs-plugin-sass). This plugin works for both global styles and the CSS modules approach:
 
-1. Install [`docusaurus-plugin-sass`](https://github.com/rlamana/docusaurus-plugin-sass):
+1. Install [`kumodocs-plugin-sass`](https://github.com/rlamana/kumodocs-plugin-sass):
 
 ```bash npm2yarn
-npm install --save docusaurus-plugin-sass sass
+npm install --save kumodocs-plugin-sass sass
 ```
 
-2. Include the plugin in your `docusaurus.config.js` file:
+2. Include the plugin in your `kumodocs.config.js` file:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   // ...
   // highlight-next-line
-  plugins: ['docusaurus-plugin-sass'],
+  plugins: ['kumodocs-plugin-sass'],
   // ...
 };
 ```
@@ -254,7 +254,7 @@ export default {
 
 You can now set the `customCss` property of `@kumodocs/preset-classic` to point to your Sass/SCSS file:
 
-```js title="docusaurus.config.js"
+```js title="kumodocs.config.js"
 export default {
   presets: [
     [
@@ -300,14 +300,14 @@ function MyComponent() {
 
 #### TypeScript support {/* #typescript-support */}
 
-To enable TypeScript support for Sass/SCSS modules, the TypeScript configuration should be updated to add the `docusaurus-plugin-sass` type definitions. This can be done in the `tsconfig.json` file:
+To enable TypeScript support for Sass/SCSS modules, the TypeScript configuration should be updated to add the `kumodocs-plugin-sass` type definitions. This can be done in the `tsconfig.json` file:
 
 ```diff
 {
   "extends": "@kumodocs/tsconfig",
   "compilerOptions": {
     ...
-+    "types": ["docusaurus-plugin-sass"]
++    "types": ["kumodocs-plugin-sass"]
   }
 }
 ```

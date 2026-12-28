@@ -1,8 +1,8 @@
 blog:
 release:
-  description: "Blog posts about Docusaurus' new releases"
+  description: "Blog posts about Kumodocs' new releases"
 recap:
-  description: "Blog posts about Docusaurus' year recaps"
+  description: "Blog posts about Kumodocs' year recaps"
 birth:
 endi:
 tribute:
@@ -11,7 +11,7 @@ beta:
 search:
 maintenance:
 documentation:
-docusaurus:
+kumodocs:
 profilo:
 adoption:
 unlisted:

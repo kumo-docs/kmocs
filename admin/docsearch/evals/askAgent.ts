@@ -9,11 +9,11 @@ import {setTimeout} from 'node:timers/promises';
 import versions from '../../../website/versions.json' with {type: 'json'};
 import type {Question} from './questions.ts';
 
-// Keep in sync with themeConfig.algolia in website/docusaurus.config.ts
+// Keep in sync with themeConfig.algolia in website/kumodocs.config.ts
 const AppId = 'X1Z85QJPUV';
 const SearchApiKey = 'bf7211c161e8205da2f933a02534105a';
 const AgentId = '7ffbe201-3556-4bd1-b252-022b0ea594c4';
-const AgentIndex = 'Docusaurus Crawler v2 - Markdown Index';
+const AgentIndex = 'Kumodocs Crawler v2 - Markdown Index';
 
 // Agent Studio returns the same cached answers without cache=false
 const AgentUrl = `https://${AppId}.algolia.net/agent-studio/1/agents/${AgentId}/completions?stream=true&compatibilityMode=ai-sdk-5&cache=false`;
@@ -81,11 +81,11 @@ function getContextualFilters({locale, version = versions[0]}: Question) {
   return [
     `language:${locale}`,
     [
-      'docusaurus_tag:default',
-      `docusaurus_tag:docs-default-${version}`,
-      'docusaurus_tag:docs-community-current',
-      'docusaurus_tag:docs-docs-tests-current',
-      'docusaurus_tag:docs-infima-current',
+      'kumodocs_tag:default',
+      `kumodocs_tag:docs-default-${version}`,
+      'kumodocs_tag:docs-community-current',
+      'kumodocs_tag:docs-docs-tests-current',
+      'kumodocs_tag:docs-infima-current',
     ],
   ];
 }

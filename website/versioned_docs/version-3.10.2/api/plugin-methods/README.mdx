@@ -21,13 +21,13 @@ The plugin module's default export is a constructor function with the signature 
 
 ### `context` {/* #context */}
 
-`context` is plugin-agnostic, and the same object will be passed into all plugins used for a Docusaurus website. The `context` object contains the following fields:
+`context` is plugin-agnostic, and the same object will be passed into all plugins used for a Kumodocs website. The `context` object contains the following fields:
 
 ```ts
 type LoadContext = {
   siteDir: string;
   generatedFilesDir: string;
-  siteConfig: DocusaurusConfig;
+  siteConfig: KumodocsConfig;
   outDir: string;
   baseUrl: string;
 };
@@ -35,7 +35,7 @@ type LoadContext = {
 
 ### `options` {/* #options */}
 
-`options` are the [second optional parameter when the plugins are used](../../using-plugins.mdx#configuring-plugins). `options` are plugin-specific and are specified by users when they use them in `docusaurus.config.js`. If there's a [`validateOptions`](./static-methods.mdx#validateOptions) function exported, the `options` will be validated and normalized beforehand.
+`options` are the [second optional parameter when the plugins are used](../../using-plugins.mdx#configuring-plugins). `options` are plugin-specific and are specified by users when they use them in `kumodocs.config.js`. If there's a [`validateOptions`](./static-methods.mdx#validateOptions) function exported, the `options` will be validated and normalized beforehand.
 
 Alternatively, if a preset contains the plugin, the preset will then be in charge of passing the correct options into the plugin. It is up to the individual plugin to define what options it takes.
 
@@ -45,7 +45,7 @@ Here's a mental model for a presumptuous plugin implementation.
 
 ```js
 // A JavaScript function that returns an object.
-// `context` is provided by Docusaurus. Example: siteConfig can be accessed from context.
+// `context` is provided by Kumodocs. Example: siteConfig can be accessed from context.
 // `opts` is the user-defined options.
 export default async function myPlugin(context, opts) {
   return {
@@ -54,7 +54,7 @@ export default async function myPlugin(context, opts) {
     // If you're writing your own local plugin, you will want it to
     // be unique in order not to potentially conflict with imported plugins.
     // A good way will be to add your own project name within.
-    name: 'docusaurus-my-project-cool-plugin',
+    name: 'kumodocs-my-project-cool-plugin',
 
     async loadContent() {
       // The loadContent hook is executed after siteConfig and env has been loaded.
@@ -63,16 +63,16 @@ export default async function myPlugin(context, opts) {
 
     async contentLoaded({content, actions}) {
       // The contentLoaded hook is done after loadContent hook is done.
-      // `actions` are set of functional API provided by Docusaurus (e.g. addRoute)
+      // `actions` are set of functional API provided by Kumodocs (e.g. addRoute)
     },
 
     async postBuild(props) {
-      // After docusaurus <build> finish.
+      // After kumodocs <build> finish.
     },
 
     // TODO
     async postStart(props) {
-      // docusaurus <start> finish
+      // kumodocs <start> finish
     },
 
     configureWebpack(config, isServer, utils, content) {
@@ -97,7 +97,7 @@ export default async function myPlugin(context, opts) {
     },
 
     extendCli(cli) {
-      // Register an extra command to enhance the CLI of Docusaurus
+      // Register an extra command to enhance the CLI of Kumodocs
     },
 
     injectHtmlTags({content}) {
