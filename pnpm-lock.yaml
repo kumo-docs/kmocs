@@ -956,6 +956,8 @@ importers:
         specifier: catalog:dev
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.1)(jsdom@31.1.0)(vite@8.4.2(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
+  admin/new.kumodocs.io: {}
+
   admin/scripts:
     dependencies:
       '@kumodocs/fs':
@@ -1052,6 +1054,9 @@ importers:
       '@kumodocs/core':
         specifier: workspace:*
         version: link:../../../kumodocs
+      '@kumodocs/plugin-content-docs':
+        specifier: workspace:*
+        version: link:../../../kumodocs-plugin-content-docs
       '@kumodocs/preset-classic':
         specifier: workspace:*
         version: link:../../../kumodocs-preset-classic
@@ -1083,6 +1088,9 @@ importers:
       '@kumodocs/core':
         specifier: workspace:*
         version: link:../../../kumodocs
+      '@kumodocs/plugin-content-docs':
+        specifier: workspace:*
+        version: link:../../../kumodocs-plugin-content-docs
       '@kumodocs/preset-classic':
         specifier: workspace:*
         version: link:../../../kumodocs-preset-classic
