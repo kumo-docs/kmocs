@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/utils-common",
-  "version": "0.6.7",
+  "version": "0.6.8",
   "description": "Common (Node/Browser) utility functions for Kumodocs packages.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",

@@ -12,7 +12,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 const config = {
   title: 'My Site',
   tagline: 'Dinosaurs are cool',
-  favicon: 'img/favicon.ico',
+  favicon: 'brand/favicon/favicon.ico',
 
   // Set the production url of your site here
   url: 'https://your-kumodocs-site.example.com',
@@ -77,9 +77,9 @@ const config = {
       navbar: {
         title: 'My Site',
         logo: {
-          alt: 'My Site Logo',
-          src: 'img/logo.svg',
-          srcDark: 'img/logo-white.svg',
+          alt: 'Kumodocs',
+          src: 'brand/logo/full-color.svg',
+          srcDark: 'brand/logo/full-color-white.svg',
         },
         items: [
           {
@@ -89,6 +89,12 @@ const config = {
             label: 'Tutorial',
           },
           {to: '/blog', label: 'Blog', position: 'left'},
+          {
+            href: '/AGENTS.md',
+            label: 'Agent Guide ↗',
+            position: 'right',
+            className: 'navbar__link--agent-guide',
+          },
           {
             href: 'https://github.com/kumo-docs/kumodocs',
             label: 'GitHub',

@@ -98,14 +98,6 @@ function HomepageHeader() {
             <button
               type="button"
               className={styles.agentLink}
-              onClick={() =>
-                window.open(agentGuide, '_blank', 'noopener,noreferrer')
-              }>
-              View Agent Guide <span aria-hidden="true">↗</span>
-            </button>
-            <button
-              type="button"
-              className={styles.agentLink}
               onClick={copyAgentGuide}>
               {copyState || 'Copy Agent Guide'}
             </button>
