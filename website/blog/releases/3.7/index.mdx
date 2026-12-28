@@ -20,7 +20,7 @@ Upgrading should be easy. Our [release process](/community/release-process) resp
 
 ### React 19 {/* #react-19 */}
 
-In [#10763](https://github.com/facebook/kumodocs/pull/10763), we added support for [React 19](https://react.dev/blog/2024/12/05/react-19), and the Kumodocs website is running on React 19 already.
+In [#10763](https://github.com/kumo-docs/kumodocs/pull/10763), we added support for [React 19](https://react.dev/blog/2024/12/05/react-19), and the Kumodocs website is running on React 19 already.
 
 From now on, all newly initialized sites will run on React 19 by default, and React 19 will be the minimum required version Kumodocs v4.
 
@@ -55,7 +55,7 @@ Here are good reasons to upgrade your site before Kumodocs v4:
 
 :::
 
-Along the way, we [fixed](https://github.com/facebook/kumodocs/pull/10786) all the remaining hydration errors reported by React 19, some of them produced by our aggressive HTML minifier settings.
+Along the way, we [fixed](https://github.com/kumo-docs/kumodocs/pull/10786) all the remaining hydration errors reported by React 19, some of them produced by our aggressive HTML minifier settings.
 
 ### SVGR plugin {/* #svgr-plugin */}
 
@@ -69,7 +69,7 @@ import KumodocsSvg from './kumodocs.svg';
 
 This built-in support has been the source of various bug reports due to the inability to customize the [SVGR Options](https://react-svgr.com/docs/options/), in particular the [SVG Optimizer](https://svgo.dev/) options.
 
-In [#10677](https://github.com/facebook/kumodocs/pull/10677), we extracted a new [`@kumodocs/plugin-svgr`](/docs/api/plugins/@kumodocs/plugin-svgr) that you can now configure according to your needs. It is included by default in our classic preset:
+In [#10677](https://github.com/kumo-docs/kumodocs/pull/10677), we extracted a new [`@kumodocs/plugin-svgr`](/docs/api/plugins/@kumodocs/plugin-svgr) that you can now configure according to your needs. It is included by default in our classic preset:
 
 ```js
 export default {
@@ -96,12 +96,12 @@ export default {
 
 Other notable changes include:
 
-- [#10768](https://github.com/facebook/kumodocs/pull/10768): Blog authors have built-in icons for social platforms bluesky, mastodon, threads, twitch, youtube, instagram.
-- [#10729](https://github.com/facebook/kumodocs/pull/10729): Blog now supports `frontMatter.sidebar_label`
-- [#10803](https://github.com/facebook/kumodocs/pull/10803): `@kumodocs/remark-plugin-npm2yarn` now supports Bun conversions.
-- [#10672](https://github.com/facebook/kumodocs/pull/10672): Upgrade Algolia DocSearch to `algoliasearch` v5.
-- [#10800](https://github.com/facebook/kumodocs/pull/10800): Kumodocs Faster turns Rspack incremental mode on by default.
-- [#10783](https://github.com/facebook/kumodocs/pull/10783): Improve Dutch theme translations.
-- [#10760](https://github.com/facebook/kumodocs/pull/10760): Improve Korean theme translations.
+- [#10768](https://github.com/kumo-docs/kumodocs/pull/10768): Blog authors have built-in icons for social platforms bluesky, mastodon, threads, twitch, youtube, instagram.
+- [#10729](https://github.com/kumo-docs/kumodocs/pull/10729): Blog now supports `frontMatter.sidebar_label`
+- [#10803](https://github.com/kumo-docs/kumodocs/pull/10803): `@kumodocs/remark-plugin-npm2yarn` now supports Bun conversions.
+- [#10672](https://github.com/kumo-docs/kumodocs/pull/10672): Upgrade Algolia DocSearch to `algoliasearch` v5.
+- [#10800](https://github.com/kumo-docs/kumodocs/pull/10800): Kumodocs Faster turns Rspack incremental mode on by default.
+- [#10783](https://github.com/kumo-docs/kumodocs/pull/10783): Improve Dutch theme translations.
+- [#10760](https://github.com/kumo-docs/kumodocs/pull/10760): Improve Korean theme translations.
 
 Check the **[3.7.0 changelog entry](/changelog/3.7.0)** for an exhaustive list of changes.

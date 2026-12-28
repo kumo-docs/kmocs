@@ -992,7 +992,7 @@ describe('handleBrokenLinks', () => {
     // Idiomatic code calling matchRoutes multiple times is not performant
     // We try to minimize the calls to this expensive function
     // Otherwise large sites will have super long execution times
-    // See https://github.com/facebook/kumodocs/issues/9754
+    // See https://github.com/kumo-docs/kumodocs/issues/9754
     // See https://x.com/sebastienlorber/status/1749392773415858587
     // We expect no more matchRoutes calls than number of dynamic route links
     expect(matchRoutesMock).toHaveBeenCalledTimes(scale * 2);

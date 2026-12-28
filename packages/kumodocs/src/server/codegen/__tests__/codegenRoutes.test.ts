@@ -128,7 +128,7 @@ describe('genChunkName', () => {
     expect(genChunkName('d', undefined, undefined, true)).toBe('8277e091');
   });
 
-  // https://github.com/facebook/kumodocs/issues/8536
+  // https://github.com/kumo-docs/kumodocs/issues/8536
   it('avoids hash collisions', () => {
     expect(
       genChunkName(
@@ -282,7 +282,7 @@ describe('loadRoutes', () => {
   });
 
   it('generates an entry for each route and handle hash collisions', () => {
-    // See bug https://github.com/facebook/kumodocs/issues/10718#issuecomment-2507635907
+    // See bug https://github.com/kumo-docs/kumodocs/issues/10718#issuecomment-2507635907
     const routeConfigs = [
       route({
         path: '/docs',

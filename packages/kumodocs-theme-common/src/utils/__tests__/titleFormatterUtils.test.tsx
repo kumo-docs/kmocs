@@ -34,7 +34,7 @@ describe('TitleFormatterFnDefault', () => {
   it('does not duplicate site title', () => {
     // Users may pass <Layout title={siteTitle}> leading to duplicate titles
     // By default it's preferable to avoid duplicate siteTitle
-    // See also https://github.com/facebook/kumodocs/issues/5878#issuecomment-961505856
+    // See also https://github.com/kumo-docs/kumodocs/issues/5878#issuecomment-961505856
     expect(
       TitleFormatterFnDefault({
         title: 'my site',

@@ -28,9 +28,9 @@ The [Kumodocs v4 Future Flags](/docs/api/kumodocs-config#future) let you **opt i
 
 This release introduces new flags and breaking changes that might break your site if you use `future.v4: true` and upgrade:
 
-- [`future.v4.siteStorageNamespacing`](https://github.com/facebook/kumodocs/pull/11797): In Kumodocs v4, `localStorage` keys will be automatically namespaced by default (`theme` => `theme-<hash>`) to prevent key conflicts. This is likely to reset your site's visitor storage unless you migrate it to new key names. See the dedicated [Site Storage section](#site-storage) below.
-- [`future.v4.fasterByDefault`](https://github.com/facebook/kumodocs/pull/11802): Kumodocs Faster is now stable and will be enabled by default in Kumodocs v4. See the dedicated [Kumodocs Faster section](#kumodocs-faster) below.
-- [`future.v4.mdx1CompatDisabledByDefault`](https://github.com/facebook/kumodocs/pull/11896): In Kumodocs v4, MDX v1 compatibility options will be disabled by default, and you might have to adjust your docs accordingly. See the dedicated [Strict MDX section](#strict-mdx) below.
+- [`future.v4.siteStorageNamespacing`](https://github.com/kumo-docs/kumodocs/pull/11797): In Kumodocs v4, `localStorage` keys will be automatically namespaced by default (`theme` => `theme-<hash>`) to prevent key conflicts. This is likely to reset your site's visitor storage unless you migrate it to new key names. See the dedicated [Site Storage section](#site-storage) below.
+- [`future.v4.fasterByDefault`](https://github.com/kumo-docs/kumodocs/pull/11802): Kumodocs Faster is now stable and will be enabled by default in Kumodocs v4. See the dedicated [Kumodocs Faster section](#kumodocs-faster) below.
+- [`future.v4.mdx1CompatDisabledByDefault`](https://github.com/kumo-docs/kumodocs/pull/11896): In Kumodocs v4, MDX v1 compatibility options will be disabled by default, and you might have to adjust your docs accordingly. See the dedicated [Strict MDX section](#strict-mdx) below.
 
 ## Security {/* #security */}
 
@@ -40,7 +40,7 @@ We’ve taken steps to strengthen our supply chain, and recommend securing your 
 
 ### Trusted Publishing {/* #trusted-publishing */}
 
-We adopted **[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers)** for [stable](https://github.com/facebook/kumodocs/pull/11819) and [canary](https://github.com/facebook/kumodocs/pull/11712) releases.
+We adopted **[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers)** for [stable](https://github.com/kumo-docs/kumodocs/pull/11819) and [canary](https://github.com/kumo-docs/kumodocs/pull/11712) releases.
 
 Releases are now published through a single `publish.yml` GitHub Actions workflow using short-lived OIDC tokens. Each release has verifiable provenance, with a transparency log showing how and when it was published.
 
@@ -50,7 +50,7 @@ Releases are now published through a single `publish.yml` GitHub Actions workflo
 
 ### Security Workflow {/* #security-workflow */}
 
-In [#11874](https://github.com/facebook/kumodocs/pull/11874), we introduced a new security workflow that runs daily and on every pull request. It scans for suspicious dependency updates affecting our official packages and their transitive dependencies:
+In [#11874](https://github.com/kumo-docs/kumodocs/pull/11874), we introduced a new security workflow that runs daily and on every pull request. It scans for suspicious dependency updates affecting our official packages and their transitive dependencies:
 
 - Install the Kumodocs site template through the [Socket Firewall](https://socket.dev/blog/introducing-socket-firewall) to detect known malware in our dependency graph
 - Check for unexpected `preinstall` and `postinstall` lifecycle scripts, using [pnpm `strictDepBuilds`](https://pnpm.io/settings#strictdepbuilds)
@@ -114,11 +114,11 @@ minimumReleaseAge = 604800
 
 ## Kumodocs Faster - Stable {/* #kumodocs-faster */}
 
-**[Kumodocs Faster](https://github.com/facebook/kumodocs/issues/10556)** lets you opt in for our modernized build infrastructure. This includes Rspack, SWC, LightningCSS, and other optimizations.
+**[Kumodocs Faster](https://github.com/kumo-docs/kumodocs/issues/10556)** lets you opt in for our modernized build infrastructure. This includes Rspack, SWC, LightningCSS, and other optimizations.
 
-This release improves Kumodocs Faster with a new [`gitEagerVcs`](#vcs) flag and [full support for Yarn PnP](https://github.com/facebook/kumodocs/pull/11817).
+This release improves Kumodocs Faster with a new [`gitEagerVcs`](#vcs) flag and [full support for Yarn PnP](https://github.com/kumo-docs/kumodocs/pull/11817).
 
-In [#11802](https://github.com/facebook/kumodocs/pull/11802), we marked **Kumodocs Faster as stable**. You now need to update your config accordingly:
+In [#11802](https://github.com/kumo-docs/kumodocs/pull/11802), we marked **Kumodocs Faster as stable**. You now need to update your config accordingly:
 
 ```diff title="kumodocs.config.js"
 const config = {
@@ -137,7 +137,7 @@ Kumodocs Faster will be **enabled by default in Kumodocs v4**, and is already us
 
 ## Site Storage - Stable {/* #site-storage */}
 
-In [#11797](https://github.com/facebook/kumodocs/pull/11797), we marked the `config.storage` API as stable. You now need to update your config accordingly:
+In [#11797](https://github.com/kumo-docs/kumodocs/pull/11797), we marked the `config.storage` API as stable. You now need to update your config accordingly:
 
 ```diff title="kumodocs.config.js"
  const config = {
@@ -183,11 +183,11 @@ We believe that:
 - `.md` should be parsed as CommonMark
 - `.mdx` should be parsed as MDX
 
-In reality, Kumodocs has only ever supported MDX, and we should have used the `.mdx` extension from the start. Newly initialized sites now use `.mdx` by default ([#11897](https://github.com/facebook/kumodocs/pull/11897)). We encourage you to rename your existing files to `.mdx` as well, so that external tools can understand your content is MDX.
+In reality, Kumodocs has only ever supported MDX, and we should have used the `.mdx` extension from the start. Newly initialized sites now use `.mdx` by default ([#11897](https://github.com/kumo-docs/kumodocs/pull/11897)). We encourage you to rename your existing files to `.mdx` as well, so that external tools can understand your content is MDX.
 
 :::info About CommonMark support
 
-Although we also have experimental support for CommonMark, it still doesn't have full feature parity with MDX ([issue](https://github.com/facebook/kumodocs/issues/9092)). Once we reach full feature parity, we'll default to `markdown.format: 'detect'` to ensure that `.md` files are parsed as CommonMark instead of MDX.
+Although we also have experimental support for CommonMark, it still doesn't have full feature parity with MDX ([issue](https://github.com/kumo-docs/kumodocs/issues/9092)). Once we reach full feature parity, we'll default to `markdown.format: 'detect'` to ensure that `.md` files are parsed as CommonMark instead of MDX.
 
 :::
 
@@ -225,14 +225,14 @@ If you use HTML comments, we encourage you to migrate to JSX comments. For examp
 
 Our historical heading IDs syntax `{#my-id}` is also a proprietary Kumodocs syntax, leading to ecosystem incompatibilities.
 
-In [#11755](https://github.com/facebook/kumodocs/pull/11755), we introduced a new heading ID syntax based on native MDX comments that we encourage you to adopt:
+In [#11755](https://github.com/kumo-docs/kumodocs/pull/11755), we introduced a new heading ID syntax based on native MDX comments that we encourage you to adopt:
 
 ```diff
 -## My Heading {#my-id}
 +## My Heading {/* #my-id */}
 ```
 
-In [#11777](https://github.com/facebook/kumodocs/pull/11777), we also added an option to our `write-heading-ids` CLI to emit and migrate to the new syntax:
+In [#11777](https://github.com/kumo-docs/kumodocs/pull/11777), we also added an option to our `write-heading-ids` CLI to emit and migrate to the new syntax:
 
 ```bash
 kumodocs write-heading-ids --syntax mdx-comment --migrate
@@ -240,7 +240,7 @@ kumodocs write-heading-ids --syntax mdx-comment --migrate
 
 ## VCS API - Experimental {/* #vcs */}
 
-In [#11512](https://github.com/facebook/kumodocs/pull/11512), we added a new experimental VCS (Version Control System) API, and implemented built-in performance improvements when reading from the Git history.
+In [#11512](https://github.com/kumo-docs/kumodocs/pull/11512), we added a new experimental VCS (Version Control System) API, and implemented built-in performance improvements when reading from the Git history.
 
 Historically, Kumodocs only integrated with Git, reading the commit history to implement features such as:
 
@@ -293,7 +293,7 @@ export default {
 
 :::danger Experimental
 
-The VCS API is experimental and its design may change. If you give it a try, please share feedback on this [community discussion](https://github.com/facebook/kumodocs/discussions/11909).
+The VCS API is experimental and its design may change. If you give it a try, please share feedback on this [community discussion](https://github.com/kumo-docs/kumodocs/discussions/11909).
 
 Although the API may change, we consider the built-in Git Eager strategy stable for simple Git repositories. There may be edge cases with multiple nested Git repositories or submodules.
 
@@ -301,27 +301,27 @@ Although the API may change, we consider the built-in Git Eager strategy stable 
 
 ## Translations {/* #translations */}
 
-- 🇵🇰 [#11632](https://github.com/facebook/kumodocs/pull/11632): Add new Urdu `ur` theme translations.
-- 🇧🇷 [#11533](https://github.com/facebook/kumodocs/pull/11533): Complete missing Brazilian Portuguese `pt-BR` theme translations.
+- 🇵🇰 [#11632](https://github.com/kumo-docs/kumodocs/pull/11632): Add new Urdu `ur` theme translations.
+- 🇧🇷 [#11533](https://github.com/kumo-docs/kumodocs/pull/11533): Complete missing Brazilian Portuguese `pt-BR` theme translations.
 
 ## Other changes {/* #other-changes */}
 
 Other notable changes include:
 
-- In [#11843](https://github.com/facebook/kumodocs/pull/11843), we now use TypeScript 6.0 for newly initialized sites. However, it requires `"ignoreDeprecations": "6.0"` for now.
-- In [#11571](https://github.com/facebook/kumodocs/pull/11571), the `siteConfig.headTags` API now accepts custom HTML elements.
-- In [#11675](https://github.com/facebook/kumodocs/pull/11675), the live code block theme now has a button to reset the playground.
-- In [#11734](https://github.com/facebook/kumodocs/pull/11734), we split the `<DocCard>` component to make it easier to extend/swizzle. It's now easier to assign custom emojis for the docs generated index page.
-- In [#11733](https://github.com/facebook/kumodocs/pull/11733), the `<Tabs>` component now uses React context instead of props, making it possible to create custom `<TabItem>` components.
-- In [#11696](https://github.com/facebook/kumodocs/pull/11696), all newly initialized TypeScript sites will have `"strict: true"` by default.
-- In [#11611](https://github.com/facebook/kumodocs/pull/11611), we made it possible to create a new Kumodocs site in `.`, the current directory.
-- In [#11666](https://github.com/facebook/kumodocs/pull/11666), the pages plugin can now use Markdown file path links (`[text](./other-page.md)`), as the docs and blog plugins already support it.
-- In [#11642](https://github.com/facebook/kumodocs/pull/11642), admonitions now support class/id shortcuts, such as `:::note{.my-class #my-id}`.
-- In [#11541](https://github.com/facebook/kumodocs/pull/11541) and [#11683](https://github.com/facebook/kumodocs/pull/11683), we made sure Kumodocs is compatible with the latest version of Algolia DocSearch 4.x, unlocking new features such as AskAI Suggested Questions.
-- In [#11684](https://github.com/facebook/kumodocs/pull/11684) and [#11653](https://github.com/facebook/kumodocs/pull/11653), we removed many third-party dependencies from our `create-kumodocs` CLI, making it faster to create a new site.
-- In [#11794](https://github.com/facebook/kumodocs/pull/11794), we fixed a long-standing bug that prevented the translation of category index page titles in pagination links.
-- In [#11784](https://github.com/facebook/kumodocs/pull/11784), we changed the syntax we recommend for math equations, preferring regular Markdown code blocks over `$$` to improve docs portability.
-- In [#11753](https://github.com/facebook/kumodocs/pull/11753), we added a basic `AGENTS.md` file. As a reminder, any AI usage in Kumodocs contributions must be disclosed.
-- In [#11698](https://github.com/facebook/kumodocs/pull/11698), we upgraded our monorepo to React 19. We'll drop support for React 18 in Kumodocs v4.
+- In [#11843](https://github.com/kumo-docs/kumodocs/pull/11843), we now use TypeScript 6.0 for newly initialized sites. However, it requires `"ignoreDeprecations": "6.0"` for now.
+- In [#11571](https://github.com/kumo-docs/kumodocs/pull/11571), the `siteConfig.headTags` API now accepts custom HTML elements.
+- In [#11675](https://github.com/kumo-docs/kumodocs/pull/11675), the live code block theme now has a button to reset the playground.
+- In [#11734](https://github.com/kumo-docs/kumodocs/pull/11734), we split the `<DocCard>` component to make it easier to extend/swizzle. It's now easier to assign custom emojis for the docs generated index page.
+- In [#11733](https://github.com/kumo-docs/kumodocs/pull/11733), the `<Tabs>` component now uses React context instead of props, making it possible to create custom `<TabItem>` components.
+- In [#11696](https://github.com/kumo-docs/kumodocs/pull/11696), all newly initialized TypeScript sites will have `"strict: true"` by default.
+- In [#11611](https://github.com/kumo-docs/kumodocs/pull/11611), we made it possible to create a new Kumodocs site in `.`, the current directory.
+- In [#11666](https://github.com/kumo-docs/kumodocs/pull/11666), the pages plugin can now use Markdown file path links (`[text](./other-page.md)`), as the docs and blog plugins already support it.
+- In [#11642](https://github.com/kumo-docs/kumodocs/pull/11642), admonitions now support class/id shortcuts, such as `:::note{.my-class #my-id}`.
+- In [#11541](https://github.com/kumo-docs/kumodocs/pull/11541) and [#11683](https://github.com/kumo-docs/kumodocs/pull/11683), we made sure Kumodocs is compatible with the latest version of Algolia DocSearch 4.x, unlocking new features such as AskAI Suggested Questions.
+- In [#11684](https://github.com/kumo-docs/kumodocs/pull/11684) and [#11653](https://github.com/kumo-docs/kumodocs/pull/11653), we removed many third-party dependencies from our `create-kumodocs` CLI, making it faster to create a new site.
+- In [#11794](https://github.com/kumo-docs/kumodocs/pull/11794), we fixed a long-standing bug that prevented the translation of category index page titles in pagination links.
+- In [#11784](https://github.com/kumo-docs/kumodocs/pull/11784), we changed the syntax we recommend for math equations, preferring regular Markdown code blocks over `$$` to improve docs portability.
+- In [#11753](https://github.com/kumo-docs/kumodocs/pull/11753), we added a basic `AGENTS.md` file. As a reminder, any AI usage in Kumodocs contributions must be disclosed.
+- In [#11698](https://github.com/kumo-docs/kumodocs/pull/11698), we upgraded our monorepo to React 19. We'll drop support for React 18 in Kumodocs v4.
 
 Check the **[3.10.0 changelog entry](/changelog/3.10.0)** for an exhaustive list of changes.

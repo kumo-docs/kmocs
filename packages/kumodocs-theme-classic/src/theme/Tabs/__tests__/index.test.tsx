@@ -158,7 +158,7 @@ describe('Tabs', () => {
     }).not.toThrow(); // TODO Better Jest infrastructure to mock the Layout
   });
 
-  // https://github.com/facebook/kumodocs/issues/5729
+  // https://github.com/kumo-docs/kumodocs/issues/5729
   it('accepts dynamic Tabs with number values', () => {
     expect(() => {
       const tabs = ['Apple', 'Banana', 'Carrot'];
@@ -181,7 +181,7 @@ describe('Tabs', () => {
     }).not.toThrow();
   });
 
-  // https://github.com/facebook/kumodocs/issues/11672
+  // https://github.com/kumo-docs/kumodocs/issues/11672
   it('rejects wrapped TabItem components when NOT using Tab values props', () => {
     expect(() => {
       function TabItem1({children}: PropsWithChildren) {
@@ -214,7 +214,7 @@ describe('Tabs', () => {
     `);
   });
 
-  // https://github.com/facebook/kumodocs/issues/11672
+  // https://github.com/kumo-docs/kumodocs/issues/11672
   it('accepts wrapped TabItem components when using Tab values props', () => {
     expect(() => {
       function TabItem1({children}: PropsWithChildren) {

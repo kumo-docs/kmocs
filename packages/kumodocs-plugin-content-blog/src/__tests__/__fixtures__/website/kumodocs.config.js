@@ -23,7 +23,7 @@ module.exports = {
         blog: {
           routeBasePath: '/blog/',
           path: 'blog',
-          editUrl: 'https://github.com/facebook/kumodocs/edit/main/website/',
+          editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website/',
           postsPerPage: 3,
           feedOptions: {
             type: 'all',

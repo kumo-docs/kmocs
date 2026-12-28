@@ -221,7 +221,7 @@ describe('DefaultSidebarItemsGenerator', () => {
 
   it('generates subfolder sidebar', async () => {
     // Ensure that category metadata file is correctly read
-    // fix edge case found in https://github.com/facebook/kumodocs/issues/4638
+    // fix edge case found in https://github.com/kumo-docs/kumodocs/issues/4638
     const sidebarSlice = await DefaultSidebarItemsGenerator({
       numberPrefixParser: DefaultNumberPrefixParser,
       isCategoryIndex,

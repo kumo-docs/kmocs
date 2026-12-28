@@ -75,7 +75,7 @@ describe('loadFreshModule', () => {
       // fancy CJS module fixtures mixing "module.exports" + exports.named
       // I doubt this is a problem in practice, but we'll see
       // Maybe we'll drop support for CJS config modules in the future?
-      // See https://github.com/facebook/kumodocs/pull/12045
+      // See https://github.com/kumo-docs/kumodocs/pull/12045
       /*
       await expect(loadFixtureModule(userFixturePath, false)).resolves.toEqual({
         default: {

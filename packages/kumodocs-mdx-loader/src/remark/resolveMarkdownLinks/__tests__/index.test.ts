@@ -88,7 +88,7 @@ describe('resolveMarkdownLinks remark plugin', () => {
 
 [link2](../myLink2mdx)
 
-[link3](https://github.com/facebook/kumodocs/blob/main/README.md)
+[link3](https://github.com/kumo-docs/kumodocs/blob/main/README.md)
 
 [link4](ftp:///README.mdx)
 
@@ -114,7 +114,7 @@ describe('resolveMarkdownLinks remark plugin', () => {
 
       [link2](../myLink2mdx)
 
-      [link3](https://github.com/facebook/kumodocs/blob/main/README.md)
+      [link3](https://github.com/kumo-docs/kumodocs/blob/main/README.md)
 
       [link4](ftp:///README.mdx)
 

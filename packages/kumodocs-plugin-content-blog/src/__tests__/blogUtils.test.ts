@@ -169,7 +169,7 @@ describe('paginateBlogPosts', () => {
       postsPerPageOption: 2,
       pageBasePath: 'page',
     });
-    // As part ot https://github.com/facebook/kumodocs/pull/10216
+    // As part ot https://github.com/kumo-docs/kumodocs/pull/10216
     // it was decided that authors with "page: true" that haven't written any
     // blog posts yet should still have a dedicated author page
     // For this purpose, we generate an empty first page

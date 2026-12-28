@@ -29,11 +29,11 @@ It turns out in its current state, **Kumodocs had a few of those extra warnings 
 
 > Warning: LoadableComponent uses the legacy contextTypes API which is no longer supported and will be removed in the next major release. Use React.createContext() with static contextType instead.
 
-In [#10079](https://github.com/facebook/kumodocs/pull/10079), we got Kumodocs ready for React 19. We fixed all the React 18.3 warnings we encountered. In case we missed any, don't hesitate to [**report new warnings**](https://github.com/facebook/kumodocs/issues/10099) if you see them, to us but also to other Kumodocs third-party plugin authors.
+In [#10079](https://github.com/kumo-docs/kumodocs/pull/10079), we got Kumodocs ready for React 19. We fixed all the React 18.3 warnings we encountered. In case we missed any, don't hesitate to [**report new warnings**](https://github.com/kumo-docs/kumodocs/issues/10099) if you see them, to us but also to other Kumodocs third-party plugin authors.
 
 ### `createSitemapItems` {/* #createsitemapitems */}
 
-In [#10083](https://github.com/facebook/kumodocs/pull/10083), we introduced a new flexible `createSitemapItems()` hook to the sitemap plugin. This enables users to create/filter/transform/enhance the sitemap items with their own custom logic.
+In [#10083](https://github.com/kumo-docs/kumodocs/pull/10083), we introduced a new flexible `createSitemapItems()` hook to the sitemap plugin. This enables users to create/filter/transform/enhance the sitemap items with their own custom logic.
 
 ```ts
 export default {
@@ -62,7 +62,7 @@ export default {
 
 The Kumodocs [pages plugin](/docs/api/plugins/@kumodocs/plugin-content-pages) has historically been lagging behind the docs and blog plugins in terms of available feature.
 
-In [#10032](https://github.com/facebook/kumodocs/pull/10032) we normalized the options available on each core content plugins by adding a few the missing page plugins APIs related to the edit url and the last update metadata displayed at the bottom on Markdown pages.
+In [#10032](https://github.com/kumo-docs/kumodocs/pull/10032) we normalized the options available on each core content plugins by adding a few the missing page plugins APIs related to the edit url and the last update metadata displayed at the bottom on Markdown pages.
 
 ```js
 export default {
@@ -73,7 +73,7 @@ export default {
         pages: {
           // highlight-start
           editUrl:
-            'https://github.com/facebook/kumodocs/tree/main/website/src/pages',
+            'https://github.com/kumo-docs/kumodocs/tree/main/website/src/pages',
           editLocalizedFiles: true,
           showLastUpdateAuthor: true,
           showLastUpdateTime: true,
@@ -97,14 +97,14 @@ These new plugin options only apply to Markdown pages, and have no effect on Rea
 
 Other notable changes include:
 
-- [#10064](https://github.com/facebook/kumodocs/pull/10064): new site config option `siteConfig.markdown.anchors.maintainCase`
-- [#9767](https://github.com/facebook/kumodocs/pull/9767): new `kumodocs deploy --target-dir` option
-- [#10042](https://github.com/facebook/kumodocs/pull/10042): new (experimental) plugin API: `route.props`
-- [#10060](https://github.com/facebook/kumodocs/pull/10060): optimizes the App entrypoint, avoid useless re-renders on navigations
-- [#10080](https://github.com/facebook/kumodocs/pull/10080): `<Admonition>` component can render properly without heading/icon
-- [#10091](https://github.com/facebook/kumodocs/pull/10091): `<Tabs>` props can now override defaults
-- [#10090](https://github.com/facebook/kumodocs/pull/10090): `kumodocs serve` works better with a `/baseUrl/` pathname prefix
-- [#10070](https://github.com/facebook/kumodocs/pull/10070): add missing theme translations for `pt-BR`
-- [#10025](https://github.com/facebook/kumodocs/pull/10025): doc sidebar item label now impacts the doc pagination label
+- [#10064](https://github.com/kumo-docs/kumodocs/pull/10064): new site config option `siteConfig.markdown.anchors.maintainCase`
+- [#9767](https://github.com/kumo-docs/kumodocs/pull/9767): new `kumodocs deploy --target-dir` option
+- [#10042](https://github.com/kumo-docs/kumodocs/pull/10042): new (experimental) plugin API: `route.props`
+- [#10060](https://github.com/kumo-docs/kumodocs/pull/10060): optimizes the App entrypoint, avoid useless re-renders on navigations
+- [#10080](https://github.com/kumo-docs/kumodocs/pull/10080): `<Admonition>` component can render properly without heading/icon
+- [#10091](https://github.com/kumo-docs/kumodocs/pull/10091): `<Tabs>` props can now override defaults
+- [#10090](https://github.com/kumo-docs/kumodocs/pull/10090): `kumodocs serve` works better with a `/baseUrl/` pathname prefix
+- [#10070](https://github.com/kumo-docs/kumodocs/pull/10070): add missing theme translations for `pt-BR`
+- [#10025](https://github.com/kumo-docs/kumodocs/pull/10025): doc sidebar item label now impacts the doc pagination label
 
 Check the **[3.3.0 changelog entry](/changelog/3.3.0)** for an exhaustive list of changes.

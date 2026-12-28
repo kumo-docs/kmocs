@@ -41,7 +41,7 @@ describe('resolveMarkdownLinkPathname', () => {
     test('@site/docs/_partial.md', null);
     test('foo.js', null);
     test('nonexistent.md', null);
-    test('https://github.com/facebook/kumodocs/README.md', null);
+    test('https://github.com/kumo-docs/kumodocs/README.md', null);
   });
 
   it('resolves absolute and relative links differently', () => {
@@ -78,7 +78,7 @@ describe('resolveMarkdownLinkPathname', () => {
   });
 
   it('uses relative file paths in priority - Fix #11099', () => {
-    // Unit test to fix bug https://github.com/facebook/kumodocs/issues/11099
+    // Unit test to fix bug https://github.com/kumo-docs/kumodocs/issues/11099
 
     const context: Context = {
       siteDir: '.',

@@ -14,7 +14,7 @@
         <link href="https://kumodocs.io/myBaseUrl/blog/blog-with-links"/>
         <updated>2023-07-23T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[absolute full url]]></summary>
-        <content type="html"><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+        <content type="html"><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>

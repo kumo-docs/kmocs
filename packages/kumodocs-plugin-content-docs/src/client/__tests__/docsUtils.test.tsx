@@ -585,7 +585,7 @@ describe('useSidebarBreadcrumbs', () => {
     const pathname = '/somePathName';
 
     // A link that is not a doc link should not appear in the breadcrumbs
-    // See https://github.com/facebook/kumodocs/pull/11616
+    // See https://github.com/kumo-docs/kumodocs/pull/11616
     const nonDocLink = testLink({href: pathname});
     const docLink = testLink({href: pathname, docId: 'doc1'});
 
@@ -679,7 +679,7 @@ describe('useSidebarBreadcrumbs', () => {
     ).toBeNull();
   });
 
-  // Regression test for https://github.com/facebook/kumodocs/issues/11612
+  // Regression test for https://github.com/kumo-docs/kumodocs/issues/11612
   it('returns the category that owns the URL, not a category with a link pointing to it', () => {
     const categoryA: PropSidebarItemCategory = testCategory({
       label: 'Category A',
@@ -845,7 +845,7 @@ describe('useCurrentSidebarCategory', () => {
     );
   });
 
-  // Regression test for https://github.com/facebook/kumodocs/issues/11612
+  // Regression test for https://github.com/kumo-docs/kumodocs/issues/11612
   it('returns the category that owns the URL, not a category with a link pointing to it', () => {
     const categoryA: PropSidebarItemCategory = testCategory({
       label: 'Category A',

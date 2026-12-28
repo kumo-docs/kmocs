@@ -18,7 +18,7 @@ exports[`atom > filters to the first two entries 1`] = `
         <link href="https://kumodocs.io/myBaseUrl/blog/blog-with-links"/>
         <updated>2023-07-23T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[absolute full url]]></summary>
-        <content type="html"><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+        <content type="html"><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>
@@ -64,7 +64,7 @@ exports[`atom > filters to the first two entries using limit 1`] = `
         <link href="https://kumodocs.io/myBaseUrl/blog/blog-with-links"/>
         <updated>2023-07-23T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[absolute full url]]></summary>
-        <content type="html"><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+        <content type="html"><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>
@@ -173,7 +173,7 @@ exports[`atom > has custom xslt files for feed 1`] = `
         <link href="https://kumodocs.io/myBaseUrl/blog/blog-with-links"/>
         <updated>2023-07-23T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[absolute full url]]></summary>
-        <content type="html"><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+        <content type="html"><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>
@@ -304,7 +304,7 @@ exports[`atom > has feed item for each post - with trailing slash 1`] = `
         <link href="https://kumodocs.io/myBaseUrl/blog/blog-with-links/"/>
         <updated>2023-07-23T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[absolute full url]]></summary>
-        <content type="html"><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+        <content type="html"><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>
@@ -434,7 +434,7 @@ exports[`atom > has feed item for each post 1`] = `
         <link href="https://kumodocs.io/myBaseUrl/blog/blog-with-links"/>
         <updated>2023-07-23T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[absolute full url]]></summary>
-        <content type="html"><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+        <content type="html"><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>
@@ -627,7 +627,7 @@ exports[`atom > has xslt files for feed 1`] = `
         <link href="https://kumodocs.io/myBaseUrl/blog/blog-with-links"/>
         <updated>2023-07-23T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[absolute full url]]></summary>
-        <content type="html"><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+        <content type="html"><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>
@@ -750,7 +750,7 @@ exports[`json > filters to the first two entries 1`] = `
     "items": [
         {
             "id": "https://kumodocs.io/myBaseUrl/blog/blog-with-links",
-            "content_html": "<p><a href=\\"https://github.com/facebook/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
+            "content_html": "<p><a href=\\"https://github.com/kumo-docs/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
             "url": "https://kumodocs.io/myBaseUrl/blog/blog-with-links",
             "title": "test links",
             "summary": "absolute full url",
@@ -781,7 +781,7 @@ exports[`json > filters to the first two entries using limit 1`] = `
     "items": [
         {
             "id": "https://kumodocs.io/myBaseUrl/blog/blog-with-links",
-            "content_html": "<p><a href=\\"https://github.com/facebook/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
+            "content_html": "<p><a href=\\"https://github.com/kumo-docs/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
             "url": "https://kumodocs.io/myBaseUrl/blog/blog-with-links",
             "title": "test links",
             "summary": "absolute full url",
@@ -875,7 +875,7 @@ exports[`json > has custom xslt files for feed 1`] = `
     "items": [
         {
             "id": "https://kumodocs.io/myBaseUrl/blog/blog-with-links",
-            "content_html": "<p><a href=\\"https://github.com/facebook/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
+            "content_html": "<p><a href=\\"https://github.com/kumo-docs/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
             "url": "https://kumodocs.io/myBaseUrl/blog/blog-with-links",
             "title": "test links",
             "summary": "absolute full url",
@@ -975,7 +975,7 @@ exports[`json > has feed item for each post - with trailing slash 1`] = `
     "items": [
         {
             "id": "https://kumodocs.io/myBaseUrl/blog/blog-with-links/",
-            "content_html": "<p><a href=\\"https://github.com/facebook/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links/#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
+            "content_html": "<p><a href=\\"https://github.com/kumo-docs/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links/#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
             "url": "https://kumodocs.io/myBaseUrl/blog/blog-with-links/",
             "title": "test links",
             "summary": "absolute full url",
@@ -1074,7 +1074,7 @@ exports[`json > has feed item for each post 1`] = `
     "items": [
         {
             "id": "https://kumodocs.io/myBaseUrl/blog/blog-with-links",
-            "content_html": "<p><a href=\\"https://github.com/facebook/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
+            "content_html": "<p><a href=\\"https://github.com/kumo-docs/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
             "url": "https://kumodocs.io/myBaseUrl/blog/blog-with-links",
             "title": "test links",
             "summary": "absolute full url",
@@ -1236,7 +1236,7 @@ exports[`json > has xslt files for feed 1`] = `
     "items": [
         {
             "id": "https://kumodocs.io/myBaseUrl/blog/blog-with-links",
-            "content_html": "<p><a href=\\"https://github.com/facebook/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
+            "content_html": "<p><a href=\\"https://github.com/kumo-docs/kumodocs\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\">absolute full url</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">absolute pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">relative pathname</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title\\">md link</a></p>/n<p><a href=\\"https://kumodocs.io/myBaseUrl/blog/blog-with-links#title\\">anchor</a></p>/n<p><a href=\\"https://kumodocs.io/blog/heading-as-title#title\\">relative pathname + anchor</a></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/test-image-742d39e51f41482e8132e79c09ad4eea.png\\" width=\\"760\\" height=\\"160\\" class=\\"img_yGFe\\"></p>/n<p><img loading=\\"lazy\\" src=\\"https://kumodocs.io/assets/images/slash-introducing-411a16dd05086935b8e9ddae38ae9b45.svg\\" alt=\\"\\" class=\\"img_yGFe\\"></p>/n<img srcset=\\"https://kumodocs.io/img/test-image.png 300w, https://kumodocs.io/img/kumodocs-social-card.png 500w\\">/n<img src=\\"https://kumodocs.io/img/test-image.png\\">",
             "url": "https://kumodocs.io/myBaseUrl/blog/blog-with-links",
             "title": "test links",
             "summary": "absolute full url",
@@ -1345,7 +1345,7 @@ exports[`rss > filters to the first two entries 1`] = `
             <guid isPermaLink="false">https://kumodocs.io/myBaseUrl/blog/blog-with-links</guid>
             <pubDate>Sun, 23 Jul 2023 00:00:00 GMT</pubDate>
             <description><![CDATA[absolute full url]]></description>
-            <content:encoded><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+            <content:encoded><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>
@@ -1393,7 +1393,7 @@ exports[`rss > filters to the first two entries using limit 1`] = `
             <guid isPermaLink="false">https://kumodocs.io/myBaseUrl/blog/blog-with-links</guid>
             <pubDate>Sun, 23 Jul 2023 00:00:00 GMT</pubDate>
             <description><![CDATA[absolute full url]]></description>
-            <content:encoded><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+            <content:encoded><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>
@@ -1504,7 +1504,7 @@ exports[`rss > has custom xslt files for feed 1`] = `
             <guid isPermaLink="false">https://kumodocs.io/myBaseUrl/blog/blog-with-links</guid>
             <pubDate>Sun, 23 Jul 2023 00:00:00 GMT</pubDate>
             <description><![CDATA[absolute full url]]></description>
-            <content:encoded><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+            <content:encoded><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>
@@ -1629,7 +1629,7 @@ exports[`rss > has feed item for each post - with trailing slash 1`] = `
             <guid isPermaLink="false">https://kumodocs.io/myBaseUrl/blog/blog-with-links/</guid>
             <pubDate>Sun, 23 Jul 2023 00:00:00 GMT</pubDate>
             <description><![CDATA[absolute full url]]></description>
-            <content:encoded><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+            <content:encoded><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>
@@ -1753,7 +1753,7 @@ exports[`rss > has feed item for each post 1`] = `
             <guid isPermaLink="false">https://kumodocs.io/myBaseUrl/blog/blog-with-links</guid>
             <pubDate>Sun, 23 Jul 2023 00:00:00 GMT</pubDate>
             <description><![CDATA[absolute full url]]></description>
-            <content:encoded><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+            <content:encoded><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>
@@ -1940,7 +1940,7 @@ exports[`rss > has xslt files for feed 1`] = `
             <guid isPermaLink="false">https://kumodocs.io/myBaseUrl/blog/blog-with-links</guid>
             <pubDate>Sun, 23 Jul 2023 00:00:00 GMT</pubDate>
             <description><![CDATA[absolute full url]]></description>
-            <content:encoded><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+            <content:encoded><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>

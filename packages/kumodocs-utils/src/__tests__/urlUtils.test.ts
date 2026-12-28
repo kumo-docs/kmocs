@@ -179,16 +179,16 @@ describe('normalizeUrl', () => {
 describe('getEditUrl', () => {
   it('returns right path', () => {
     expect(
-      getEditUrl('foo/bar.md', 'https://github.com/facebook/kumodocs'),
-    ).toBe('https://github.com/facebook/kumodocs/foo/bar.md');
+      getEditUrl('foo/bar.md', 'https://github.com/kumo-docs/kumodocs'),
+    ).toBe('https://github.com/kumo-docs/kumodocs/foo/bar.md');
     expect(
-      getEditUrl('foo/你好.md', 'https://github.com/facebook/kumodocs'),
-    ).toBe('https://github.com/facebook/kumodocs/foo/你好.md');
+      getEditUrl('foo/你好.md', 'https://github.com/kumo-docs/kumodocs'),
+    ).toBe('https://github.com/kumo-docs/kumodocs/foo/你好.md');
   });
   it('always returns valid URL', () => {
     expect(
-      getEditUrl('foo\\你好.md', 'https://github.com/facebook/kumodocs'),
-    ).toBe('https://github.com/facebook/kumodocs/foo/你好.md');
+      getEditUrl('foo\\你好.md', 'https://github.com/kumo-docs/kumodocs'),
+    ).toBe('https://github.com/kumo-docs/kumodocs/foo/你好.md');
   });
   it('returns undefined for undefined', () => {
     expect(getEditUrl('foo/bar.md')).toBeUndefined();
@@ -605,7 +605,7 @@ describe('buildHttpsUrl', () => {
       'facebook',
       'kumodocs',
     );
-    expect(url).toBe('https://user:pass@github.com/facebook/kumodocs.git');
+    expect(url).toBe('https://user:pass@github.com/kumo-docs/kumodocs.git');
   });
   it('builds a normal http url with port', () => {
     const url = buildHttpsUrl(
@@ -631,7 +631,7 @@ describe('hasSSHProtocol', () => {
   });
 
   it('does not recognize HTTPS with credentials', () => {
-    const url = 'https://user:pass@github.com/facebook/kumodocs.git';
+    const url = 'https://user:pass@github.com/kumo-docs/kumodocs.git';
     expect(hasSSHProtocol(url)).toBe(false);
   });
 

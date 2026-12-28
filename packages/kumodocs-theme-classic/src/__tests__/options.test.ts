@@ -188,7 +188,7 @@ describe('themeConfig', () => {
               },
               {
                 label: 'GitHub',
-                href: 'https://github.com/facebook/kumodocs',
+                href: 'https://github.com/kumo-docs/kumodocs',
                 className: 'github-link',
               },
             ],
@@ -247,7 +247,7 @@ describe('themeConfig', () => {
           },
           // External link with custom data attribute
           {
-            href: 'https://github.com/facebook/kumodocs',
+            href: 'https://github.com/kumo-docs/kumodocs',
             position: 'right',
             className: 'header-github-link',
             'aria-label': 'GitHub repository',

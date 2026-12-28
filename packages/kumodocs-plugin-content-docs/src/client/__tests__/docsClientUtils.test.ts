@@ -75,7 +75,7 @@ describe('docsClientUtils', () => {
     expect(getActivePlugin(data, '/android/')).toEqual(activePluginAndroid);
     expect(getActivePlugin(data, '/android/ijk')).toEqual(activePluginAndroid);
 
-    // https://github.com/facebook/kumodocs/issues/6434
+    // https://github.com/kumo-docs/kumodocs/issues/6434
     const onePluginAtRoot: {[key: string]: GlobalPluginData} = {
       pluginIosId: {
         path: '/',
