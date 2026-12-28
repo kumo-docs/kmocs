@@ -1,4 +1,4 @@
-name: Build
+name: Build Website
 
 on:
   push:
@@ -38,10 +38,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 
-      - name: Build website and workspace dependencies
+      - name: Build website
         run: pnpm --filter "website..." run build
-        env:
-          DOCUSAURUS_PERF_LOGGER: 'true'
 
       - name: Upload build artifacts
         if: github.event_name != 'pull_request'
@@ -73,6 +71,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
