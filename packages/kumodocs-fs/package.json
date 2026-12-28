@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/fs",
-  "version": "0.6.5",
+  "version": "0.6.6",
   "description": "File system utilities for Kumodocs packages.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",

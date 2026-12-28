@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-content-blog",
-  "version": "0.6.5",
+  "version": "0.6.6",
   "description": "Blog plugin for Kumodocs.",
   "main": "lib/index.js",
   "types": "src/plugin-content-blog.d.ts",

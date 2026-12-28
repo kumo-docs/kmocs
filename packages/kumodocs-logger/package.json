@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/logger",
-  "version": "0.6.5",
+  "version": "0.6.6",
   "description": "An encapsulated logger for semantically formatting console messages.",
   "main": "./lib/index.js",
   "repository": {
