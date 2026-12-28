@@ -21,6 +21,7 @@ import type {
   NormalizedSidebarItem,
   NormalizedSidebarItemCategory,
   CategoryMetadataFile,
+  DirectoryMetadata,
 } from './types';
 
 // NOTE: we don't add any default values during validation on purpose!
@@ -176,6 +177,23 @@ const categoryMetadataFileSchema = Joi.object<CategoryMetadataFile>({
   link: sidebarItemCategoryLinkSchema,
   customProps: Joi.object().unknown(),
 });
+
+const directoryMetadataSchema = Joi.object<DirectoryMetadata>({
+  title: Joi.string(),
+  pages: Joi.array().items(Joi.string()),
+  defaultOpen: Joi.boolean(),
+  collapsible: Joi.boolean(),
+});
+
+export function validateDirectoryMetadata(
+  unsafeContent: unknown,
+): DirectoryMetadata {
+  const {error, value} = directoryMetadataSchema.validate(unsafeContent);
+  if (error) {
+    throw error;
+  }
+  return value;
+}
 
 export function validateCategoryMetadataFile(
   unsafeContent: unknown,

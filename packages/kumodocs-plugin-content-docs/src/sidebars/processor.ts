@@ -26,6 +26,7 @@ import type {
   ProcessedSidebars,
   SidebarProcessorParams,
   CategoryMetadataFile,
+  DirectoryMetadataMap,
 } from './types';
 
 function toSidebarItemsGeneratorDoc(
@@ -52,6 +53,7 @@ function toSidebarItemsGeneratorVersion(
 async function processSidebar(
   unprocessedSidebar: NormalizedSidebar,
   categoriesMetadata: {[filePath: string]: CategoryMetadataFile},
+  directoryMetadata: DirectoryMetadataMap,
   params: SidebarProcessorParams,
 ): Promise<ProcessedSidebar> {
   const {sidebarItemsGenerator, numberPrefixParser, docs, version} = params;
@@ -72,6 +74,7 @@ async function processSidebar(
       isCategoryIndex,
       ...getSidebarItemsGeneratorDocsAndVersion(),
       categoriesMetadata,
+      directoryMetadata,
     });
     // Process again... weird but sidebar item generated might generate some
     // auto-generated items?
@@ -110,11 +113,17 @@ async function processSidebar(
 export async function processSidebars(
   unprocessedSidebars: NormalizedSidebars,
   categoriesMetadata: {[filePath: string]: CategoryMetadataFile},
+  directoryMetadata: DirectoryMetadataMap,
   params: SidebarProcessorParams,
 ): Promise<ProcessedSidebars> {
   const processedSidebars = await combinePromises(
     _.mapValues(unprocessedSidebars, (unprocessedSidebar) =>
-      processSidebar(unprocessedSidebar, categoriesMetadata, params),
+      processSidebar(
+        unprocessedSidebar,
+        categoriesMetadata,
+        directoryMetadata,
+        params,
+      ),
     ),
   );
   validateSidebars(processedSidebars);

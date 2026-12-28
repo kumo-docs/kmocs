@@ -7,6 +7,8 @@
 
 import {describe, expect, it, vi} from 'vitest';
 import path from 'node:path';
+import {mkdtemp, mkdir, writeFile, rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 import {createSlugger} from '@kumodocs/utils';
 import {loadSidebars, DisabledSidebars} from '../index';
 import {DefaultSidebarItemsGenerator} from '../generator';
@@ -181,5 +183,275 @@ describe('loadSidebars', () => {
         /.*\[ERROR\].* The docs sidebar category metadata file .*foo\/_category_.json.* looks invalid!/,
       ),
     );
+  });
+
+  async function createMetadataFixture(
+    metadata: Record<string, unknown>,
+    extraFiles: Record<string, string> = {},
+  ): Promise<string> {
+    const contentPath = await mkdtemp(
+      path.join(tmpdir(), 'kumodocs-sidebar-meta-'),
+    );
+
+    for (const [directory, value] of Object.entries(metadata)) {
+      const targetDir =
+        directory === '.' ? contentPath : path.join(contentPath, directory);
+
+      await mkdir(targetDir, {recursive: true});
+      await writeFile(
+        path.join(targetDir, 'meta.json'),
+        JSON.stringify(value),
+        'utf-8',
+      );
+    }
+
+    for (const [relativePath, content] of Object.entries(extraFiles)) {
+      const target = path.join(contentPath, relativePath);
+      await mkdir(path.dirname(target), {recursive: true});
+      await writeFile(target, content, 'utf-8');
+    }
+
+    return contentPath;
+  }
+
+  async function removeMetadataFixture(contentPath: string) {
+    await rm(contentPath, {recursive: true, force: true});
+  }
+
+  function createMetadataDocs(): DocMetadata[] {
+    return [
+      {
+        id: 'foo/intro',
+        source: '@site/docs/foo/intro.md',
+        sourceDirName: 'foo',
+        frontMatter: {},
+      },
+      {
+        id: 'foo/advanced',
+        source: '@site/docs/foo/advanced.md',
+        sourceDirName: 'foo',
+        frontMatter: {},
+      },
+      {
+        id: 'foo/extra',
+        source: '@site/docs/foo/extra.md',
+        sourceDirName: 'foo',
+        frontMatter: {},
+      },
+      {
+        id: 'bar/overview',
+        source: '@site/docs/bar/overview.md',
+        sourceDirName: 'bar',
+        frontMatter: {},
+      },
+    ] as DocMetadata[];
+  }
+
+  it('orders root and nested directories using meta.json pages', async () => {
+    const contentPath = await createMetadataFixture({
+      '.': {pages: ['bar', 'foo']},
+      foo: {
+        title: 'Foo Guide',
+        pages: ['advanced', '...', 'intro'],
+        defaultOpen: true,
+        collapsible: false,
+      },
+    });
+
+    try {
+      const result = await loadSidebars(undefined, {
+        ...params,
+        docs: createMetadataDocs(),
+        version: {
+          ...params.version,
+          contentPath,
+          contentPathLocalized: contentPath,
+        } as VersionMetadata,
+      });
+
+      const items = result.defaultSidebar;
+      expect(
+        items.map((item) =>
+          item.type === 'category' ? item.label : item.type,
+        ),
+      ).toEqual(['bar', 'Foo Guide']);
+
+      const foo = items.find(
+        (item) => item.type === 'category' && item.label === 'Foo Guide',
+      );
+
+      expect(foo?.type).toBe('category');
+
+      expect(foo?.collapsible).toBe(false);
+      expect(foo?.collapsed).toBe(false);
+      expect(
+        foo?.items.map((item) => (item.type === 'doc' ? item.id : item.type)),
+      ).toEqual(['foo/advanced', 'foo/extra', 'foo/intro']);
+    } finally {
+      await removeMetadataFixture(contentPath);
+    }
+  });
+
+  it('appends unlisted entries when pages has no ellipsis', async () => {
+    const contentPath = await createMetadataFixture({
+      foo: {pages: ['intro']},
+    });
+
+    try {
+      const result = await loadSidebars(undefined, {
+        ...params,
+        docs: createMetadataDocs(),
+        version: {
+          ...params.version,
+          contentPath,
+          contentPathLocalized: contentPath,
+        } as VersionMetadata,
+      });
+
+      const foo = result.defaultSidebar.find(
+        (item) => item.type === 'category' && item.label === 'foo',
+      );
+
+      expect(foo?.type).toBe('category');
+
+      expect(
+        foo?.items.map((item) => (item.type === 'doc' ? item.id : item.type)),
+      ).toEqual(['foo/intro', 'foo/advanced', 'foo/extra']);
+    } finally {
+      await removeMetadataFixture(contentPath);
+    }
+  });
+
+  it('keeps category metadata compatibility and gives meta.json title priority', async () => {
+    const contentPath = await createMetadataFixture(
+      {
+        foo: {title: 'Directory Title'},
+      },
+      {
+        'foo/_category_.json': JSON.stringify({
+          label: 'Category Title',
+          collapsed: true,
+          collapsible: true,
+        }),
+      },
+    );
+
+    try {
+      const result = await loadSidebars(undefined, {
+        ...params,
+        docs: createMetadataDocs(),
+        version: {
+          ...params.version,
+          contentPath,
+          contentPathLocalized: contentPath,
+        } as VersionMetadata,
+      });
+
+      const foo = Object.values(result)
+        .flat()
+        .find(
+          (item) =>
+            item.type === 'category' &&
+            item.items.some(
+              (child) => child.type === 'doc' && child.id === 'foo/intro',
+            ),
+        );
+
+      expect(foo?.type).toBe('category');
+
+      expect(foo?.label).toBe('Directory Title');
+      expect(foo?.collapsed).toBe(true);
+      expect(foo?.collapsible).toBe(true);
+    } finally {
+      await removeMetadataFixture(contentPath);
+    }
+  });
+
+  it('rejects duplicate and unknown page entries', async () => {
+    for (const pages of [['intro', 'intro'], ['missing']]) {
+      const contentPath = await createMetadataFixture({
+        foo: {pages},
+      });
+
+      try {
+        await expect(
+          loadSidebars(undefined, {
+            ...params,
+            docs: createMetadataDocs(),
+            version: {
+              ...params.version,
+              contentPath,
+              contentPathLocalized: contentPath,
+            } as VersionMetadata,
+          }),
+        ).rejects.toThrow(
+          pages[0] === 'missing' ? /Unknown page/ : /Duplicate page/,
+        );
+      } finally {
+        await removeMetadataFixture(contentPath);
+      }
+    }
+  });
+
+  it('rejects invalid directory page paths and repeated ellipsis', async () => {
+    for (const pages of [['../outside'], ['intro', '...', '...']]) {
+      const contentPath = await createMetadataFixture({
+        foo: {pages},
+      });
+
+      try {
+        await expect(
+          loadSidebars(undefined, {
+            ...params,
+            docs: createMetadataDocs(),
+            version: {
+              ...params.version,
+              contentPath,
+              contentPathLocalized: contentPath,
+            } as VersionMetadata,
+          }),
+        ).rejects.toThrow(
+          pages.includes('...') ? /may only appear once/ : /Invalid page entry/,
+        );
+      } finally {
+        await removeMetadataFixture(contentPath);
+      }
+    }
+  });
+
+  it('does not load directory metadata for an explicit sidebarPath', async () => {
+    const contentPath = await mkdtemp(
+      path.join(tmpdir(), 'kumodocs-sidebar-explicit-'),
+    );
+
+    try {
+      await writeFile(
+        path.join(contentPath, 'meta.json'),
+        '{ invalid json',
+        'utf-8',
+      );
+
+      const sidebarPath = path.join(contentPath, 'sidebars.json');
+      await writeFile(
+        sidebarPath,
+        JSON.stringify({
+          defaultSidebar: [{type: 'doc', id: 'bar'}],
+        }),
+        'utf-8',
+      );
+
+      const result = await loadSidebars(sidebarPath, {
+        ...params,
+        version: {
+          ...params.version,
+          contentPath,
+          contentPathLocalized: contentPath,
+        } as VersionMetadata,
+      });
+
+      expect(result.defaultSidebar).toEqual([{type: 'doc', id: 'bar'}]);
+    } finally {
+      await rm(contentPath, {recursive: true, force: true});
+    }
   });
 });

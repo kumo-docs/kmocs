@@ -216,6 +216,20 @@ export type PropSidebarBreadcrumbsItem =
   | PropSidebarItemLink
   | PropSidebarItemCategory;
 
+/**
+ * Metadata stored in a docs directory's meta.json.
+ */
+export type DirectoryMetadata = {
+  title?: string;
+  pages?: string[];
+  defaultOpen?: boolean;
+  collapsible?: boolean;
+};
+
+export type DirectoryMetadataMap = {
+  [directory: string]: DirectoryMetadata;
+};
+
 export type CategoryMetadataFile = {
   key?: string;
   label?: string;
@@ -266,6 +280,8 @@ export type SidebarItemsGeneratorArgs = {
    * category metadata file's content.
    */
   categoriesMetadata: {[filePath: string]: CategoryMetadataFile};
+  /** Directory-level metadata loaded from meta.json. */
+  directoryMetadata: DirectoryMetadataMap;
 };
 export type SidebarItemsGenerator = (
   generatorArgs: SidebarItemsGeneratorArgs,

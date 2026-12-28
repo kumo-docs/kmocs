@@ -13,12 +13,21 @@ import {glob} from '@kumodocs/glob';
 import * as Yaml from 'js-yaml';
 import combinePromises from 'combine-promises';
 import {fs, pathExists} from '@kumodocs/fs';
-import {validateSidebars, validateCategoryMetadataFile} from './validation';
+import {
+  validateSidebars,
+  validateCategoryMetadataFile,
+  validateDirectoryMetadata,
+} from './validation';
 import {normalizeSidebars} from './normalization';
 import {processSidebars} from './processor';
 import {postProcessSidebars} from './postProcessor';
 import type {PluginOptions} from '@kumodocs/plugin-content-docs';
-import type {SidebarsConfig, Sidebars, SidebarProcessorParams} from './types';
+import type {
+  SidebarsConfig,
+  Sidebars,
+  SidebarProcessorParams,
+  DirectoryMetadataMap,
+} from './types';
 
 export const DefaultSidebars: SidebarsConfig = {
   defaultSidebar: [
@@ -68,6 +77,40 @@ async function readCategoriesMetadata(contentPath: string) {
   );
 }
 
+/**
+ * Read directory-level meta.json files.
+ * Keys are paths relative to the docs content root.
+ * The root directory is represented by ".".
+ */
+async function readDirectoryMetadata(
+  contentPath: string,
+): Promise<DirectoryMetadataMap> {
+  const metadataFiles = await glob('**/meta.json', {
+    cwd: contentPath,
+  });
+
+  const entries = await Promise.all(
+    metadataFiles.map(async (filePath) => {
+      const content = await fs.readFile(
+        path.join(contentPath, filePath),
+        'utf-8',
+      );
+
+      try {
+        return [
+          path.posix.dirname(filePath),
+          validateDirectoryMetadata(JSON.parse(content)),
+        ] as const;
+      } catch (err) {
+        logger.error`The docs directory metadata file path=${filePath} looks invalid!`;
+        throw err;
+      }
+    }),
+  );
+
+  return Object.fromEntries(entries);
+}
+
 async function loadSidebarsFileUnsafe(
   sidebarFilePath: string | false | undefined,
 ): Promise<SidebarsConfig> {
@@ -115,9 +158,14 @@ export async function loadSidebars(
     const categoriesMetadata = await readCategoriesMetadata(
       options.version.contentPath,
     );
+    const directoryMetadata =
+      typeof sidebarFilePath === 'undefined'
+        ? await readDirectoryMetadata(options.version.contentPath)
+        : {};
     const processedSidebars = await processSidebars(
       normalizedSidebars,
       categoriesMetadata,
+      directoryMetadata,
       options,
     );
     return postProcessSidebars(processedSidebars, options);
