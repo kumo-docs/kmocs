@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/theme-mermaid",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Mermaid components for Docusaurus.",
   "main": "lib/index.js",
   "types": "src/theme-mermaid.d.ts",

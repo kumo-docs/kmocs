@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/theme-search-algolia",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Algolia search component for Docusaurus.",
   "main": "lib/index.js",
   "sideEffects": [

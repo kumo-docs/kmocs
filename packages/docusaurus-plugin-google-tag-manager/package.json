@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-google-tag-manager",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Google Tag Manager (gtm.js) plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",

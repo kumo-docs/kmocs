@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-content-blog",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Blog plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "src/plugin-content-blog.d.ts",

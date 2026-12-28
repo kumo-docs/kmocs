@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-debug",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Debug plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "src/plugin-debug.d.ts",

@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-css-cascade-layers",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "CSS Cascade Layer plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",

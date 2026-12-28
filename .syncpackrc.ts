@@ -67,7 +67,7 @@ export default {
         '!@docusaurus/responsive-loader',
       ],
       // Skip the "local" dependency type, which is each monorepo package's
-      // own "version" field (e.g. "version": "0.6.2" in its package.json).
+      // own "version" field (e.g. "version": "0.6.3" in its package.json).
       // It can't be pinned to workspace:*, and since syncpack v15 including
       // it prints a RefuseToPinLocal warning for every internal package.
       dependencyTypes: ['!local'],
