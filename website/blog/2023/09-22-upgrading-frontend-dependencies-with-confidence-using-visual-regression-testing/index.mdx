@@ -11,7 +11,7 @@ image: ./img/social-card.png
 
 Frontend developers often need to **upgrade npm dependencies**, but those upgrades can feel scary and lead to **subtle UI side effects** not caught by your regular test suite.
 
-Upgrading Kumodocs is a good example: without reviewing all the pages one by one, it's hard to be sure there's no visual regression. **Kumodocs v3 is around the corner** (currently in [beta](https://github.com/facebook/kumodocs/discussions/9312)), and we would like to help you do this upgrade with confidence.
+Upgrading Kumodocs is a good example: without reviewing all the pages one by one, it's hard to be sure there's no visual regression. **Kumodocs v3 is around the corner** (currently in [beta](https://github.com/kumo-docs/kumodocs/discussions/9312)), and we would like to help you do this upgrade with confidence.
 
 This article introduces a **visual regression testing** workflow based on [**GitHub Actions**](https://github.com/features/actions), [**Playwright**](https://playwright.dev/), and [**Argos**](https://argos-ci.com/). It is not directly coupled to Kumodocs or React, and can be adapted to work with other frontend applications and frameworks.
 
@@ -150,7 +150,7 @@ const stylesheet = fs.readFileSync(stylesheetPath).toString();
 
 // Wait for hydration, requires Kumodocs v2.4.3+
 // Kumodocs adds a <html data-has-hydrated="true"> once hydrated
-// See https://github.com/facebook/kumodocs/pull/9256
+// See https://github.com/kumo-docs/kumodocs/pull/9256
 function waitForKumodocsHydration() {
   return document.documentElement.dataset.hasHydrated === 'true';
 }
@@ -259,8 +259,8 @@ Relevant pull-requests:
 
 Browse the Kumodocs repository for a more advanced integration:
 
-- [GitHub Action](https://github.com/facebook/kumodocs/blob/main/.github/workflows/argos.yml)
-- [Playwright + Argos tests](https://github.com/facebook/kumodocs/tree/main/argos)
+- [GitHub Action](https://github.com/kumo-docs/kumodocs/blob/main/.github/workflows/argos.yml)
+- [Playwright + Argos tests](https://github.com/kumo-docs/kumodocs/tree/main/argos)
 
 :::
 

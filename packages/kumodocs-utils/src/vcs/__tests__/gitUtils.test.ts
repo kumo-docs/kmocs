@@ -804,7 +804,7 @@ describe('VSC strategies', () => {
       });
     });
 
-    // see https://github.com/facebook/kumodocs/issues/12322
+    // see https://github.com/kumo-docs/kumodocs/issues/12322
     it('can read repo file info from a relative path', async () => {
       const {vcs} = await initVsc();
 

@@ -108,7 +108,7 @@ some **markdown** *content*
 
   describe('returns appropriate content', () => {
     it('returns heading wrapped in <header>', async () => {
-      // Test case for https://github.com/facebook/kumodocs/issues/8476
+      // Test case for https://github.com/kumo-docs/kumodocs/issues/8476
 
       const content = `
 # contentTitle 1

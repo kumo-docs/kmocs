@@ -334,7 +334,7 @@ describe('simple site', () => {
     const {siteDir, context, options, currentVersion, createTestUtilsPartial} =
       await loadSite({
         options: {
-          editUrl: 'https://github.com/facebook/kumodocs/edit/main/website',
+          editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website',
         },
       });
 
@@ -354,7 +354,7 @@ describe('simple site', () => {
       title: 'baz',
       sidebarPosition: undefined,
       editUrl:
-        'https://github.com/facebook/kumodocs/edit/main/website/docs/foo/baz.md',
+        'https://github.com/kumo-docs/kumodocs/edit/main/website/docs/foo/baz.md',
       description: 'Images',
       frontMatter: {
         id: 'baz',
@@ -1205,7 +1205,7 @@ describe('versioned site', () => {
   it('translated doc with editUrl', async () => {
     const {siteDir, context, options, version100} = await loadSite({
       options: {
-        editUrl: 'https://github.com/facebook/kumodocs/edit/main/website',
+        editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website',
       },
     });
 
@@ -1231,7 +1231,7 @@ describe('versioned site', () => {
       source:
         '@site/i18n/en/kumodocs-plugin-content-docs/version-1.0.0/hello.md',
       editUrl:
-        'https://github.com/facebook/kumodocs/edit/main/website/versioned_docs/version-1.0.0/hello.md',
+        'https://github.com/kumo-docs/kumodocs/edit/main/website/versioned_docs/version-1.0.0/hello.md',
       tags: [
         {
           description: undefined,
@@ -1253,7 +1253,7 @@ describe('versioned site', () => {
   it('translated en doc with editUrl and editCurrentVersion=true', async () => {
     const {siteDir, context, options, version100} = await loadSite({
       options: {
-        editUrl: 'https://github.com/facebook/kumodocs/edit/main/website',
+        editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website',
         editCurrentVersion: true,
       },
     });
@@ -1280,7 +1280,7 @@ describe('versioned site', () => {
       source:
         '@site/i18n/en/kumodocs-plugin-content-docs/version-1.0.0/hello.md',
       editUrl:
-        'https://github.com/facebook/kumodocs/edit/main/website/docs/hello.md',
+        'https://github.com/kumo-docs/kumodocs/edit/main/website/docs/hello.md',
       tags: [
         {
           description: undefined,
@@ -1302,7 +1302,7 @@ describe('versioned site', () => {
   it('translated fr doc with editUrl and editLocalizedFiles=true', async () => {
     const {siteDir, context, options, version100} = await loadSite({
       options: {
-        editUrl: 'https://github.com/facebook/kumodocs/edit/main/website',
+        editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website',
         editLocalizedFiles: true,
       },
       locale: 'fr',
@@ -1330,7 +1330,7 @@ describe('versioned site', () => {
       source:
         '@site/i18n/fr/kumodocs-plugin-content-docs/version-1.0.0/hello.md',
       editUrl:
-        'https://github.com/facebook/kumodocs/edit/main/website/i18n/fr/kumodocs-plugin-content-docs/version-1.0.0/hello.md',
+        'https://github.com/kumo-docs/kumodocs/edit/main/website/i18n/fr/kumodocs-plugin-content-docs/version-1.0.0/hello.md',
       tags: [
         {
           description: undefined,
@@ -1352,7 +1352,7 @@ describe('versioned site', () => {
   it('translated fr doc with editUrl and editLocalizedFiles=true + editCurrentVersion=true', async () => {
     const {siteDir, context, options, version100} = await loadSite({
       options: {
-        editUrl: 'https://github.com/facebook/kumodocs/edit/main/website',
+        editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website',
         editCurrentVersion: true,
         editLocalizedFiles: true,
       },
@@ -1381,7 +1381,7 @@ describe('versioned site', () => {
       source:
         '@site/i18n/fr/kumodocs-plugin-content-docs/version-1.0.0/hello.md',
       editUrl:
-        'https://github.com/facebook/kumodocs/edit/main/website/i18n/fr/kumodocs-plugin-content-docs/current/hello.md',
+        'https://github.com/kumo-docs/kumodocs/edit/main/website/i18n/fr/kumodocs-plugin-content-docs/current/hello.md',
       tags: [
         {
           description: undefined,

@@ -440,7 +440,7 @@ describe('readVersionsMetadata', () => {
       const versionsMetadata = await readVersionsMetadata({
         options: {
           ...defaultOptions,
-          editUrl: 'https://github.com/facebook/kumodocs/edit/main/website/',
+          editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website/',
         },
         context: defaultContext,
       });
@@ -449,30 +449,30 @@ describe('readVersionsMetadata', () => {
         {
           ...vCurrent,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/docs',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/docs',
           editUrlLocalized:
-            'https://github.com/facebook/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/current',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/current',
         },
         {
           ...v101,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/versioned_docs/version-1.0.1',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/versioned_docs/version-1.0.1',
           editUrlLocalized:
-            'https://github.com/facebook/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/version-1.0.1',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/version-1.0.1',
         },
         {
           ...v100,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/versioned_docs/version-1.0.0',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/versioned_docs/version-1.0.0',
           editUrlLocalized:
-            'https://github.com/facebook/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/version-1.0.0',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/version-1.0.0',
         },
         {
           ...vWithSlugs,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/versioned_docs/version-withSlugs',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/versioned_docs/version-withSlugs',
           editUrlLocalized:
-            'https://github.com/facebook/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/version-withSlugs',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/version-withSlugs',
         },
       ]);
     });
@@ -488,7 +488,7 @@ describe('readVersionsMetadata', () => {
       const versionsMetadata = await readVersionsMetadata({
         options: {
           ...defaultOptions,
-          editUrl: 'https://github.com/facebook/kumodocs/edit/main/website/',
+          editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website/',
         },
         context: defaultContext,
       });
@@ -498,28 +498,28 @@ describe('readVersionsMetadata', () => {
           ...vCurrent,
           contentPathLocalized: undefined,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/docs',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/docs',
           editUrlLocalized: undefined,
         },
         {
           ...v101,
           contentPathLocalized: undefined,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/versioned_docs/version-1.0.1',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/versioned_docs/version-1.0.1',
           editUrlLocalized: undefined,
         },
         {
           ...v100,
           contentPathLocalized: undefined,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/versioned_docs/version-1.0.0',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/versioned_docs/version-1.0.0',
           editUrlLocalized: undefined,
         },
         {
           ...vWithSlugs,
           contentPathLocalized: undefined,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/versioned_docs/version-withSlugs',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/versioned_docs/version-withSlugs',
           editUrlLocalized: undefined,
         },
       ]);
@@ -532,7 +532,7 @@ describe('readVersionsMetadata', () => {
       const versionsMetadata = await readVersionsMetadata({
         options: {
           ...defaultOptions,
-          editUrl: 'https://github.com/facebook/kumodocs/edit/main/website/',
+          editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website/',
           editCurrentVersion: true,
         },
         context: defaultContext,
@@ -542,30 +542,30 @@ describe('readVersionsMetadata', () => {
         {
           ...vCurrent,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/docs',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/docs',
           editUrlLocalized:
-            'https://github.com/facebook/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/current',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/current',
         },
         {
           ...v101,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/docs',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/docs',
           editUrlLocalized:
-            'https://github.com/facebook/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/current',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/current',
         },
         {
           ...v100,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/docs',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/docs',
           editUrlLocalized:
-            'https://github.com/facebook/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/current',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/current',
         },
         {
           ...vWithSlugs,
           editUrl:
-            'https://github.com/facebook/kumodocs/edit/main/website/docs',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/docs',
           editUrlLocalized:
-            'https://github.com/facebook/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/current',
+            'https://github.com/kumo-docs/kumodocs/edit/main/website/i18n/en/kumodocs-plugin-content-docs/current',
         },
       ]);
     });

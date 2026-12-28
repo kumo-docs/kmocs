@@ -15,7 +15,7 @@
             <guid isPermaLink="false">https://kumodocs.io/myBaseUrl/blog/blog-with-links</guid>
             <pubDate>Sun, 23 Jul 2023 00:00:00 GMT</pubDate>
             <description><![CDATA[absolute full url]]></description>
-            <content:encoded><![CDATA[<p><a href="https://github.com/facebook/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
+            <content:encoded><![CDATA[<p><a href="https://github.com/kumo-docs/kumodocs" target="_blank" rel="noopener noreferrer">absolute full url</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">absolute pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">relative pathname</a></p>
 <p><a href="https://kumodocs.io/blog/heading-as-title">md link</a></p>

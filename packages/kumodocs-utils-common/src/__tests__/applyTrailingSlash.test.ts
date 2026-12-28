@@ -92,7 +92,7 @@ describe('applyTrailingSlash', () => {
 
   it('keeps dollar signs in the pathname', () => {
     // Regression test for edge case bug
-    // see https://github.com/facebook/kumodocs/pull/12219
+    // see https://github.com/kumo-docs/kumodocs/pull/12219
     expect(applyTrailingSlash('/docs/a$$b', params(true))).toBe('/docs/a$$b/');
     expect(applyTrailingSlash('/docs/a$&b', params(true))).toBe('/docs/a$&b/');
     expect(applyTrailingSlash("/docs/a$'b", params(true))).toBe("/docs/a$'b/");

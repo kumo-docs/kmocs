@@ -39,7 +39,7 @@ describe('Details', () => {
   });
 
   it('expands when the open attribute is set externally', async () => {
-    // See https://github.com/facebook/kumodocs/issues/10140
+    // See https://github.com/kumo-docs/kumodocs/issues/10140
     const details = renderDetails();
     details.open = true;
     await waitFor(() => expect(details.dataset.collapsed).toBe('false'));

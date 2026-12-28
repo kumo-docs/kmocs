@@ -18,11 +18,11 @@ Upgrading should be easy. Our [release process](/community/release-process) resp
 
 ## Highlights {/* #highlights */}
 
-This release has been mostly focused on build performance through the [Kumodocs Faster](https://github.com/facebook/kumodocs/issues/10556) project.
+This release has been mostly focused on build performance through the [Kumodocs Faster](https://github.com/kumo-docs/kumodocs/issues/10556) project.
 
 ## Kumodocs Faster {/* #kumodocs-faster */}
 
-The [Kumodocs Faster](https://github.com/facebook/kumodocs/issues/10556) project's goal is to reduce the build times and memory consumption.
+The [Kumodocs Faster](https://github.com/kumo-docs/kumodocs/issues/10556) project's goal is to reduce the build times and memory consumption.
 
 We have worked on multiple optimizations and modernized our infrastructure to use faster Rust-based tools, notably:
 
@@ -44,7 +44,7 @@ Benchmarks on community site show that you can expect your production site to bu
 - [Babel website](https://github.com/babel/website/pull/2997): 3.27x faster 🔥
 - [Lexical website](https://github.com/facebook/lexical/pull/6761): 2x faster 🔥
 
-[How to benchmark](https://github.com/facebook/kumodocs/issues/10556#issuecomment-2407671873)
+[How to benchmark](https://github.com/kumo-docs/kumodocs/issues/10556#issuecomment-2407671873)
 
 :::note About rebuilds
 
@@ -57,15 +57,15 @@ Benchmarks on community site show that you can expect your production site to bu
 You should also notice an improvement in memory consumption:
 
 - The new infrastructure consumes less memory overall
-- We fixed an important [memory leak](https://github.com/facebook/kumodocs/pull/10599) that affects in particular i18n sites
-- We added [CI checks](https://github.com/facebook/kumodocs/pull/10601) to ensure that we don't regress, and that our site and init template can both build in a memory-constrained environments
-- We added [internal tooling](https://github.com/facebook/kumodocs/pull/10590) to better understand which step of a build consumes memory
-- We [removed a `process.exit(0)`](https://github.com/facebook/kumodocs/pull/10410) that can hide memory leaks in your own code and third-party plugins
+- We fixed an important [memory leak](https://github.com/kumo-docs/kumodocs/pull/10599) that affects in particular i18n sites
+- We added [CI checks](https://github.com/kumo-docs/kumodocs/pull/10601) to ensure that we don't regress, and that our site and init template can both build in a memory-constrained environments
+- We added [internal tooling](https://github.com/kumo-docs/kumodocs/pull/10590) to better understand which step of a build consumes memory
+- We [removed a `process.exit(0)`](https://github.com/kumo-docs/kumodocs/pull/10410) that can hide memory leaks in your own code and third-party plugins
 
 #### Other Impacts {/* #other-impacts */}
 
-- The HTML minifier now [emits warnings in case of invalid HTML markup](https://github.com/facebook/kumodocs/discussions/10580)
-- The static HTML output is [~5% smaller](https://github.com/facebook/kumodocs/pull/10554)
+- The HTML minifier now [emits warnings in case of invalid HTML markup](https://github.com/kumo-docs/kumodocs/discussions/10580)
+- The static HTML output is [~5% smaller](https://github.com/kumo-docs/kumodocs/pull/10554)
 - Some bugs are automatically fixed by the new infrastructure
 
 ### Adoption Strategy {/* #adoption-strategy */}
@@ -107,12 +107,12 @@ const config = {
 };
 ```
 
-- [`swcJsLoader`](https://github.com/facebook/kumodocs/pull/10435): Use [SWC](https://swc.rs/) to transpile JS (instead of [Babel](https://babeljs.io/))
-- [`swcJsMinimizer`](https://github.com/facebook/kumodocs/pull/10441): Use [SWC](https://swc.rs/) to minify JS (instead of [Terser](https://github.com/terser/terser))
-- [`swcHtmlMinimizer `](https://github.com/facebook/kumodocs/pull/10554): Use [SWC](https://swc.rs/) to minify HTML and inlined JS/CSS (instead of [html-minifier-terser](https://github.com/terser/html-minifier-terser))
-- [`lightningCssMinimizer`](https://github.com/facebook/kumodocs/pull/10522): Use [Lightning CSS](https://lightningcss.dev/) to minify CSS (instead of [cssnano](https://github.com/cssnano/cssnano) and [clean-css](https://github.com/clean-css/clean-css))
-- [`rspackBundler`](https://github.com/facebook/kumodocs/pull/10402): Use [Rspack](https://rspack.dev/) to bundle your app (instead of [webpack](https://webpack.js.org/))
-- [`mdxCrossCompilerCache`](https://github.com/facebook/kumodocs/pull/10479): Compile MDX files once for both browser/Node.js environments instead of twice
+- [`swcJsLoader`](https://github.com/kumo-docs/kumodocs/pull/10435): Use [SWC](https://swc.rs/) to transpile JS (instead of [Babel](https://babeljs.io/))
+- [`swcJsMinimizer`](https://github.com/kumo-docs/kumodocs/pull/10441): Use [SWC](https://swc.rs/) to minify JS (instead of [Terser](https://github.com/terser/terser))
+- [`swcHtmlMinimizer `](https://github.com/kumo-docs/kumodocs/pull/10554): Use [SWC](https://swc.rs/) to minify HTML and inlined JS/CSS (instead of [html-minifier-terser](https://github.com/terser/html-minifier-terser))
+- [`lightningCssMinimizer`](https://github.com/kumo-docs/kumodocs/pull/10522): Use [Lightning CSS](https://lightningcss.dev/) to minify CSS (instead of [cssnano](https://github.com/cssnano/cssnano) and [clean-css](https://github.com/clean-css/clean-css))
+- [`rspackBundler`](https://github.com/kumo-docs/kumodocs/pull/10402): Use [Rspack](https://rspack.dev/) to bundle your app (instead of [webpack](https://webpack.js.org/))
+- [`mdxCrossCompilerCache`](https://github.com/kumo-docs/kumodocs/pull/10479): Compile MDX files once for both browser/Node.js environments instead of twice
 
 :::tip Experimental but safe
 
@@ -151,21 +151,21 @@ export default function (context, options) {
 
 :::tip For plugins authors
 
-Check the [dedicated issue](https://github.com/facebook/kumodocs/issues/10572) for guidelines and support.
+Check the [dedicated issue](https://github.com/kumo-docs/kumodocs/issues/10572) for guidelines and support.
 
 :::
 
 ### Next Steps {/* #next-steps */}
 
-It's only the beginning: we will continue working on the [Kumodocs Faster](https://github.com/facebook/kumodocs/issues/10556) project and already have a few more performance improvements planned.
+It's only the beginning: we will continue working on the [Kumodocs Faster](https://github.com/kumo-docs/kumodocs/issues/10556) project and already have a few more performance improvements planned.
 
-Depending on [your feedback](https://github.com/facebook/kumodocs/issues/10556), we plan to make this new infrastructure the default in an upcoming major version of Kumodocs.
+Depending on [your feedback](https://github.com/kumo-docs/kumodocs/issues/10556), we plan to make this new infrastructure the default in an upcoming major version of Kumodocs.
 
 🙏 We'd like to thank the authors of all these great tools that already helped us make Kumodocs much faster than before. In particular the [Rspack team](https://rspack.dev/misc/team/core-team) that supported us along the way, handled our feedback very quickly and implemented all the missing features we needed to make it happen. 👏
 
 ## Rsdoctor plugin {/* #rsdoctor-plugin */}
 
-In [#10588](https://github.com/facebook/kumodocs/pull/10588), we created a Kumodocs plugin for [Rsdoctor](https://rsdoctor.dev/). It analyzes the bundling phase of Kumodocs and helps you figure out what slows down the bundler in terms of loaders, plugins and minimizers. It works for both webpack and Rspack.
+In [#10588](https://github.com/kumo-docs/kumodocs/pull/10588), we created a Kumodocs plugin for [Rsdoctor](https://rsdoctor.dev/). It analyzes the bundling phase of Kumodocs and helps you figure out what slows down the bundler in terms of loaders, plugins and minimizers. It works for both webpack and Rspack.
 
 ![Loader timeline example](./img/rsdoctor.jpg)
 
@@ -199,7 +199,7 @@ RSDOCTOR=true npm run build
 
 ## Mermaid {/* #mermaid */}
 
-In [#10510](https://github.com/facebook/kumodocs/pull/10510), we relaxed our [Mermaid diagrams](https://mermaid.js.org/) dependency range to allow newer major versions of Mermaid. We now support both Mermaid 10/11, and expect upcoming versions to be compatible, letting you upgrade on your own terms.
+In [#10510](https://github.com/kumo-docs/kumodocs/pull/10510), we relaxed our [Mermaid diagrams](https://mermaid.js.org/) dependency range to allow newer major versions of Mermaid. We now support both Mermaid 10/11, and expect upcoming versions to be compatible, letting you upgrade on your own terms.
 
 This unlocks new types of diagrams, such as [Architecture Diagrams](https://mermaid.js.org/syntax/architecture):
 
@@ -219,19 +219,19 @@ architecture-beta
 
 ## Translations {/* #translations */}
 
-- 🇸🇮 [#10551](https://github.com/facebook/kumodocs/pull/10551): Improve Slovenian theme translations.
-- 🇻🇳 [#10507](https://github.com/facebook/kumodocs/pull/10507): Improve Vietnamese theme translations.
-- 🇪🇸 [#10413](https://github.com/facebook/kumodocs/pull/10413): Improve Spanish theme translations.
+- 🇸🇮 [#10551](https://github.com/kumo-docs/kumodocs/pull/10551): Improve Slovenian theme translations.
+- 🇻🇳 [#10507](https://github.com/kumo-docs/kumodocs/pull/10507): Improve Vietnamese theme translations.
+- 🇪🇸 [#10413](https://github.com/kumo-docs/kumodocs/pull/10413): Improve Spanish theme translations.
 
 ## Other changes {/* #other-changes */}
 
 Other notable changes include:
 
-- [#10586](https://github.com/facebook/kumodocs/pull/10586): Blog support for `frontMatter.title_meta` to override `frontMatter.title` for SEO reason.
-- [#10600](https://github.com/facebook/kumodocs/pull/10600): `kumodocs build` and `kumodocs deploy` now support multiple `--locale` CLI args.
-- [#10454](https://github.com/facebook/kumodocs/pull/10454): `kumodocs-remark-plugin-npm2yarn` upgrades to [`npm-to-yarn` v3](https://github.com/nebrelbug/npm-to-yarn/releases/tag/v3.0.0) and can convert `npx` commands.
-- [#10612](https://github.com/facebook/kumodocs/pull/10612): Canary releases will use `3.5.2-canary-<number>` instead of `0.0.0-canary-<number>` to respect plugins `peerDependency` constraints.
-- [#10547](https://github.com/facebook/kumodocs/pull/10547): `@kumodocs/tsconfig` upgrades to `target: 'es2022'`.
-- [#10514](https://github.com/facebook/kumodocs/pull/10514): Remove `babel.config.js` from Kumodocs init templates to discourage customizing Babel.
+- [#10586](https://github.com/kumo-docs/kumodocs/pull/10586): Blog support for `frontMatter.title_meta` to override `frontMatter.title` for SEO reason.
+- [#10600](https://github.com/kumo-docs/kumodocs/pull/10600): `kumodocs build` and `kumodocs deploy` now support multiple `--locale` CLI args.
+- [#10454](https://github.com/kumo-docs/kumodocs/pull/10454): `kumodocs-remark-plugin-npm2yarn` upgrades to [`npm-to-yarn` v3](https://github.com/nebrelbug/npm-to-yarn/releases/tag/v3.0.0) and can convert `npx` commands.
+- [#10612](https://github.com/kumo-docs/kumodocs/pull/10612): Canary releases will use `3.5.2-canary-<number>` instead of `0.0.0-canary-<number>` to respect plugins `peerDependency` constraints.
+- [#10547](https://github.com/kumo-docs/kumodocs/pull/10547): `@kumodocs/tsconfig` upgrades to `target: 'es2022'`.
+- [#10514](https://github.com/kumo-docs/kumodocs/pull/10514): Remove `babel.config.js` from Kumodocs init templates to discourage customizing Babel.
 
 Check the **[3.6.0 changelog entry](/changelog/3.6.0)** for an exhaustive list of changes.

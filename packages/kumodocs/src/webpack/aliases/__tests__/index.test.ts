@@ -17,7 +17,7 @@ import {
 import type {LoadedPlugin} from '@kumodocs/types';
 
 describe('sortAliases', () => {
-  // https://github.com/facebook/kumodocs/issues/6878
+  // https://github.com/kumo-docs/kumodocs/issues/6878
   // Not sure if the risk actually happens, but still made tests to ensure that
   // behavior is consistent
   it('sorts reliably', () => {

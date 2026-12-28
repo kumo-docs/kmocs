@@ -78,7 +78,7 @@ describe('validateBlogPostFrontMatter description', () => {
   testField({
     prefix: 'description',
     validFrontMatters: [
-      // See https://github.com/facebook/kumodocs/issues/4591#issuecomment-822372398
+      // See https://github.com/kumo-docs/kumodocs/issues/4591#issuecomment-822372398
       {description: undefined},
       {description: ''},
       {description: 'description'},
@@ -90,7 +90,7 @@ describe('validateBlogPostFrontMatter title', () => {
   testField({
     prefix: 'title',
     validFrontMatters: [
-      // See https://github.com/facebook/kumodocs/issues/4591#issuecomment-822372398
+      // See https://github.com/kumo-docs/kumodocs/issues/4591#issuecomment-822372398
       {title: undefined},
       {title: ''},
       {title: 'title'},
@@ -273,7 +273,7 @@ describe('validateBlogPostFrontMatter tags', () => {
         '"tags[1]" does not look like a valid tag: front matter tags must be strings.',
       ],
     ],
-    // See https://github.com/facebook/kumodocs/issues/4642
+    // See https://github.com/kumo-docs/kumodocs/issues/4642
     convertibleFrontMatter: [[{tags: [42]}, {tags: ['42']}]],
   });
 });

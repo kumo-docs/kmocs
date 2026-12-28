@@ -128,7 +128,7 @@ const config: KnipConfig = ({
     },
     'packages/kumodocs-module-type-aliases': {
       // Used by the re-exported react-router-dom types, needed by Yarn PnP
-      // See https://github.com/facebook/kumodocs/pull/7521
+      // See https://github.com/kumo-docs/kumodocs/pull/7521
       ignoreDependencies: ['@types/history'],
     },
     'packages/kumodocs-plugin-debug': themePackageConfig(),

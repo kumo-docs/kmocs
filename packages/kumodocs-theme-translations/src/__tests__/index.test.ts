@@ -28,7 +28,7 @@ describe('codeTranslationLocalesToTry', () => {
       'fr',
     ]);
     // Note: "pt" is expanded into "pt-BR", not "pt-PT", as "pt-BR" is more
-    // widely used! See https://github.com/facebook/kumodocs/pull/4536#issuecomment-810088783
+    // widely used! See https://github.com/kumo-docs/kumodocs/pull/4536#issuecomment-810088783
     expect(codeTranslationLocalesToTry('pt')).toEqual([
       'pt',
       'pt-BR',

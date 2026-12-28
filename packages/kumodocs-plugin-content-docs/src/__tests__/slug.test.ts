@@ -101,7 +101,7 @@ describe('getSlug', () => {
     ).toBe('/001-dir1/002-dir2/doc');
   });
 
-  // See https://github.com/facebook/kumodocs/issues/3223
+  // See https://github.com/kumo-docs/kumodocs/issues/3223
   it('handles special chars in doc path', () => {
     expect(
       getSlug({

@@ -152,7 +152,7 @@ describe('<Link>', () => {
       // TODO Kumodocs v4 ?
       //  Change weird historical baseUrl behavior
       //  we should link to /docs/docs/intro, not /docs/intro
-      //  see https://github.com/facebook/kumodocs/issues/6294
+      //  see https://github.com/kumo-docs/kumodocs/issues/6294
       expect(container.firstElementChild).toMatchInlineSnapshot(`
         <a
           data-test-link-type="react-router"
@@ -358,7 +358,7 @@ describe('<Link>', () => {
 
     it("can render '#anchor'", () => {
       // It's important to use React Router link for hash router anchors
-      // See https://github.com/facebook/kumodocs/pull/10311
+      // See https://github.com/kumo-docs/kumodocs/pull/10311
       const {container} = render(<Link to="#anchor" />);
       expect(container.firstElementChild).toMatchInlineSnapshot(`
         <a
