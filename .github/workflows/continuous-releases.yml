@@ -22,7 +22,7 @@ cache-mode: none
 jobs:
   release:
     name: Continuous Releases
-    if: github.repository == 'meta/kumodocs'
+    if: github.repository == 'kumo-docs/kumodocs'
     runs-on: ubuntu-latest
 
     steps:

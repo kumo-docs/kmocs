@@ -23,7 +23,7 @@ permissions: {}
 jobs:
   analyze:
     name: Analyze
-    if: github.repository == 'meta/kumodocs'
+    if: github.repository == 'kumo-docs/kumodocs'
     runs-on: ubuntu-latest
     permissions:
       actions: read

@@ -1,6 +1,6 @@
 ---
 name: pull-requests
-description: Create, update, check the CI of, or merge a meta/kumodocs pull request. Use before running `gh pr create`, extracting a preliminary PR from a larger one, pushing commits to an existing PR, applying its review suggestions, reading its CI checks or bot comments, or merging it. Kumodocs maintainers only.
+description: Create, update, check the CI of, or merge a kumo-docs/kumodocs pull request. Use before running `gh pr create`, extracting a preliminary PR from a larger one, pushing commits to an existing PR, applying its review suggestions, reading its CI checks or bot comments, or merging it. Kumodocs maintainers only.
 ---
 
 # Pull requests

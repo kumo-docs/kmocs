@@ -147,7 +147,7 @@
     "pnpm": ">=12.26.0"
   },
   "changelog": {
-    "repo": "meta/kumodocs",
+    "repo": "kumo-docs/kumodocs",
     "labels": {
       "pr: breaking change": ":boom: Breaking Change",
       "pr: new feature": ":rocket: New Feature",

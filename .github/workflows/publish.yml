@@ -46,8 +46,8 @@ jobs:
   canary:
     name: Publish Canary release
     if: |
-      github.repository == 'meta/kumodocs' &&
-      github.ref == 'refs/heads/main' &&
+      github.repository == 'kumo-docs/kumodocs' &&
+      github.ref == 'refs/heads/master' &&
       (github.event_name != 'workflow_dispatch' || github.event.inputs.npm_tag == 'canary')
     runs-on: ubuntu-latest
     permissions:
@@ -95,7 +95,7 @@ jobs:
   release:
     name: Publish NPM release
     if: |
-      github.repository == 'meta/kumodocs' &&
+      github.repository == 'kumo-docs/kumodocs' &&
       github.event_name == 'workflow_dispatch' && github.event.inputs.npm_tag != 'canary'
     runs-on: ubuntu-latest
     permissions:

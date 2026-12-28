@@ -191,7 +191,7 @@ The [Publish workflow](https://github.com/kumo-docs/kumodocs/actions/workflows/p
 3. Configure the trusted publisher:
 
 ```bash
-npm trust github @kumodocs/new-package --repo meta/kumodocs --file publish.yml --allow-publish --allow-stage-publish --yes
+npm trust github @kumodocs/new-package --repo kumo-docs/kumodocs --file publish.yml --allow-publish --allow-stage-publish --yes
 ```
 
 4. Check that `npm trust list @kumodocs/new-package` prints the same configuration as an existing package, like `npm trust list @kumodocs/fs`.

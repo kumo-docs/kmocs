@@ -9,16 +9,16 @@ const CookieName = 'KumodocsPlaygroundName';
 
 const PlaygroundConfigs = {
   codesandbox:
-    'https://codesandbox.io/p/sandbox/github/meta/kumodocs/tree/main/examples/classic?file=%2FREADME.md&privacy=public',
+    'https://codesandbox.io/p/sandbox/github/kumo-docs/kumodocs/tree/main/examples/classic?file=%2FREADME.md&privacy=public',
   'codesandbox-ts':
-    'https://codesandbox.io/p/sandbox/github/meta/kumodocs/tree/main/examples/classic-typescript?file=%2FREADME.md&privacy=public',
+    'https://codesandbox.io/p/sandbox/github/kumo-docs/kumodocs/tree/main/examples/classic-typescript?file=%2FREADME.md&privacy=public',
 
   // Slow to load
-  // stackblitz: 'https://stackblitz.com/github/meta/kumodocs/tree/main/examples/classic',
+  // stackblitz: 'https://stackblitz.com/github/kumo-docs/kumodocs/tree/main/examples/classic',
   // Dedicated branch: faster load
-  stackblitz: 'https://stackblitz.com/github/meta/kumodocs/tree/starter',
+  stackblitz: 'https://stackblitz.com/github/kumo-docs/kumodocs/tree/starter',
   'stackblitz-ts':
-    'https://stackblitz.com/github/meta/kumodocs/tree/main/examples/classic-typescript',
+    'https://stackblitz.com/github/kumo-docs/kumodocs/tree/main/examples/classic-typescript',
 };
 
 const PlaygroundDocumentationUrl = 'https://kumodocs.io/docs/playground';

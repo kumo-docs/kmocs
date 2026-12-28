@@ -29,7 +29,7 @@ permissions: {}
 jobs:
   zizmor:
     name: zizmor
-    if: github.repository == 'meta/kumodocs'
+    if: github.repository == 'kumo-docs/kumodocs'
     timeout-minutes: 10
     runs-on: ubuntu-latest
     permissions:
