@@ -45,6 +45,7 @@ const sidebars: SidebarsConfig = {
           },
           items: [
             'guides/docs/create-doc',
+            'guides/docs/metadata',
             {
               type: 'category',
               label: 'Sidebar',

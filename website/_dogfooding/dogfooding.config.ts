@@ -85,6 +85,21 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
   [
     'content-docs',
     {
+      id: 'multi-root-tests',
+      path: '_dogfooding/_multi-root tests',
+      routeBasePath: '/tests/multi-root',
+      editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website/',
+      versions: {
+        current: {
+          noIndex: !isArgosBuild,
+        },
+      },
+    } satisfies DocsOptions,
+  ],
+
+  [
+    'content-docs',
+    {
       id: 'infima',
       path: 'infima',
       routeBasePath: '/infima',

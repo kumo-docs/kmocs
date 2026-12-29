@@ -1,0 +1,6 @@
+{
+  "name": "Guides",
+  "baseUrl": "/guides",
+  "autoInclude": false,
+  "order": 1
+}

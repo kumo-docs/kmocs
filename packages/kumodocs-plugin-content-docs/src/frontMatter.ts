@@ -46,6 +46,7 @@ const DocFrontMatterSchema = Joi.object<DocFrontMatter>({
   pagination_prev: Joi.string().allow(null),
   ...FrontMatterTOCHeadingLevels,
   last_update: FrontMatterLastUpdateSchema,
+  autoInclude: Joi.boolean(),
 })
   .unknown()
   .concat(ContentVisibilitySchema);

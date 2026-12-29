@@ -72,12 +72,76 @@ export function applyConfigureWebpack({
     const {mergeStrategy, ...res} =
       configureWebpack(config, isServer, configureWebpackUtils, content) ?? {};
     const customizeRules = mergeStrategy ?? {};
-    return mergeWithCustomize({
+    const mergedConfig = mergeWithCustomize({
       customizeArray: customizeArray(customizeRules),
       customizeObject: customizeObject(customizeRules),
     })(config, res);
+    return composeDevServerSetupMiddlewares({
+      previousConfig: config,
+      nextConfig: res,
+      mergedConfig,
+    });
   }
   return config;
+}
+
+type SetupMiddlewares = (
+  middlewares: unknown[],
+  devServer: unknown,
+) => unknown[] | void;
+
+type ConfigWithDevServer = Configuration & {
+  devServer?: {
+    setupMiddlewares?: SetupMiddlewares;
+  };
+};
+
+function getSetupMiddlewares(
+  config: Configuration,
+): SetupMiddlewares | undefined {
+  return (config as ConfigWithDevServer).devServer?.setupMiddlewares;
+}
+
+function composeSetupMiddlewares(
+  previous: SetupMiddlewares | undefined,
+  next: SetupMiddlewares | undefined,
+): SetupMiddlewares | undefined {
+  if (!previous) {
+    return next;
+  }
+  if (!next) {
+    return previous;
+  }
+  return (middlewares, devServer) => {
+    const afterPrevious = previous(middlewares, devServer) ?? middlewares;
+    return next(afterPrevious, devServer) ?? afterPrevious;
+  };
+}
+
+function composeDevServerSetupMiddlewares({
+  previousConfig,
+  nextConfig,
+  mergedConfig,
+}: {
+  previousConfig: Configuration;
+  nextConfig: Configuration;
+  mergedConfig: Configuration;
+}): Configuration {
+  const composedSetupMiddlewares = composeSetupMiddlewares(
+    getSetupMiddlewares(previousConfig),
+    getSetupMiddlewares(nextConfig),
+  );
+  if (!composedSetupMiddlewares) {
+    return mergedConfig;
+  }
+  const mergedConfigWithDevServer = mergedConfig as ConfigWithDevServer;
+  return {
+    ...mergedConfigWithDevServer,
+    devServer: {
+      ...mergedConfigWithDevServer.devServer,
+      setupMiddlewares: composedSetupMiddlewares,
+    },
+  } as Configuration;
 }
 
 export function applyConfigurePostCss(

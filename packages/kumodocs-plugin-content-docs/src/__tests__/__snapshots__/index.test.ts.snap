@@ -1125,6 +1125,154 @@ exports[`simple website > content > global data 1`] = `
           "path": "/docs",
           "sidebars": {
             "docs": {
+              "items": [
+                {
+                  "collapsed": true,
+                  "collapsible": true,
+                  "items": [
+                    {
+                      "collapsed": true,
+                      "collapsible": true,
+                      "items": [
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "foo/bar",
+                          "href": "/docs/foo/bar",
+                          "label": "Bar",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "doc-unlisted",
+                          "href": "/docs/doc-unlisted",
+                          "label": "doc-unlisted",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "foo/baz",
+                          "href": "/docs/foo/bazSlug.html",
+                          "label": "baz",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                      ],
+                      "label": "foo",
+                      "type": "category",
+                    },
+                    {
+                      "collapsed": true,
+                      "collapsible": true,
+                      "href": "/docs/unlisted-category/",
+                      "items": [
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "unlisted-category/unlisted-category-doc",
+                          "href": "/docs/unlisted-category/unlisted-category-doc",
+                          "label": "unlisted-category-doc",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                      ],
+                      "label": "Unlisted category",
+                      "type": "category",
+                    },
+                    {
+                      "collapsed": true,
+                      "collapsible": true,
+                      "href": "/docs/category/slugs",
+                      "items": [
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "rootAbsoluteSlug",
+                          "href": "/docs/rootAbsoluteSlug",
+                          "label": "rootAbsoluteSlug",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "rootRelativeSlug",
+                          "href": "/docs/rootRelativeSlug",
+                          "label": "rootRelativeSlug",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "rootResolvedSlug",
+                          "href": "/docs/hey/rootResolvedSlug",
+                          "label": "rootResolvedSlug",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "rootTryToEscapeSlug",
+                          "href": "/docs/rootTryToEscapeSlug",
+                          "label": "rootTryToEscapeSlug",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                      ],
+                      "label": "Slugs",
+                      "type": "category",
+                    },
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "headingAsTitle",
+                      "href": "/docs/headingAsTitle",
+                      "label": "My heading as title",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                    {
+                      "href": "https://github.com",
+                      "label": "GitHub",
+                      "type": "link",
+                    },
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "hello",
+                      "href": "/docs/",
+                      "label": "Hello sidebar_label",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                  ],
+                  "label": "Test",
+                  "type": "category",
+                },
+                {
+                  "collapsed": true,
+                  "collapsible": true,
+                  "items": [
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "hello",
+                      "href": "/docs/",
+                      "label": "Hello sidebar_label",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                  ],
+                  "label": "Guides",
+                  "type": "category",
+                },
+              ],
               "link": {
                 "label": "foo/bar",
                 "path": "/docs/foo/bar",
@@ -1987,6 +2135,154 @@ exports[`simple website > content 5`] = `
           "path": "/docs",
           "sidebars": {
             "docs": {
+              "items": [
+                {
+                  "collapsed": true,
+                  "collapsible": true,
+                  "items": [
+                    {
+                      "collapsed": true,
+                      "collapsible": true,
+                      "items": [
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "foo/bar",
+                          "href": "/docs/foo/bar",
+                          "label": "Bar",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "doc-unlisted",
+                          "href": "/docs/doc-unlisted",
+                          "label": "doc-unlisted",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "foo/baz",
+                          "href": "/docs/foo/bazSlug.html",
+                          "label": "baz",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                      ],
+                      "label": "foo",
+                      "type": "category",
+                    },
+                    {
+                      "collapsed": true,
+                      "collapsible": true,
+                      "href": "/docs/unlisted-category/",
+                      "items": [
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "unlisted-category/unlisted-category-doc",
+                          "href": "/docs/unlisted-category/unlisted-category-doc",
+                          "label": "unlisted-category-doc",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                      ],
+                      "label": "Unlisted category",
+                      "type": "category",
+                    },
+                    {
+                      "collapsed": true,
+                      "collapsible": true,
+                      "href": "/docs/category/slugs",
+                      "items": [
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "rootAbsoluteSlug",
+                          "href": "/docs/rootAbsoluteSlug",
+                          "label": "rootAbsoluteSlug",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "rootRelativeSlug",
+                          "href": "/docs/rootRelativeSlug",
+                          "label": "rootRelativeSlug",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "rootResolvedSlug",
+                          "href": "/docs/hey/rootResolvedSlug",
+                          "label": "rootResolvedSlug",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                        {
+                          "className": undefined,
+                          "customProps": undefined,
+                          "docId": "rootTryToEscapeSlug",
+                          "href": "/docs/rootTryToEscapeSlug",
+                          "label": "rootTryToEscapeSlug",
+                          "type": "link",
+                          "unlisted": false,
+                        },
+                      ],
+                      "label": "Slugs",
+                      "type": "category",
+                    },
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "headingAsTitle",
+                      "href": "/docs/headingAsTitle",
+                      "label": "My heading as title",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                    {
+                      "href": "https://github.com",
+                      "label": "GitHub",
+                      "type": "link",
+                    },
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "hello",
+                      "href": "/docs/",
+                      "label": "Hello sidebar_label",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                  ],
+                  "label": "Test",
+                  "type": "category",
+                },
+                {
+                  "collapsed": true,
+                  "collapsible": true,
+                  "items": [
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "hello",
+                      "href": "/docs/",
+                      "label": "Hello sidebar_label",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                  ],
+                  "label": "Guides",
+                  "type": "category",
+                },
+              ],
               "link": {
                 "label": "foo/bar",
                 "path": "/docs/foo/bar",
@@ -2128,6 +2424,7 @@ exports[`site with custom sidebar items generator > sidebarItemsGenerator is cal
     },
   },
   "defaultSidebarItemsGenerator": [Function],
+  "directoryMetadata": {},
   "docs": [
     {
       "frontMatter": {},
@@ -3042,7 +3339,7 @@ exports[`versioned website (community) > content > data 1`] = `
     "unlisted": false,
     "version": "1.0.0",
   },
-  "site-i-18-n-en-kumodocs-plugin-content-docs-community-current-team-md-7e5.json": {
+  "site-i-18-n-en-kumodocs-plugin-content-docs-community-current-team-md-1b5.json": {
     "description": "Team current version (translated)",
     "draft": false,
     "editUrl": undefined,
@@ -3153,6 +3450,17 @@ exports[`versioned website (community) > content > global data 1`] = `
           "path": "/community/next",
           "sidebars": {
             "community": {
+              "items": [
+                {
+                  "className": undefined,
+                  "customProps": undefined,
+                  "docId": "team",
+                  "href": "/community/next/team",
+                  "label": "Team title translated",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
               "link": {
                 "label": "team",
                 "path": "/community/next/team",
@@ -3176,6 +3484,17 @@ exports[`versioned website (community) > content > global data 1`] = `
           "path": "/community",
           "sidebars": {
             "community": {
+              "items": [
+                {
+                  "className": undefined,
+                  "customProps": undefined,
+                  "docId": "team",
+                  "href": "/community/team",
+                  "label": "team",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
               "link": {
                 "label": "team",
                 "path": "/community/team",
@@ -3586,7 +3905,7 @@ exports[`versioned website > content > data 1`] = `
     "unlisted": false,
     "version": "current",
   },
-  "site-i-18-n-en-kumodocs-plugin-content-docs-version-1-0-0-hello-md-fe5.json": {
+  "site-i-18-n-en-kumodocs-plugin-content-docs-version-1-0-0-hello-md-3af.json": {
     "description": "Hello 1.0.0 ! (translated en)",
     "draft": false,
     "editUrl": undefined,
@@ -4290,6 +4609,42 @@ exports[`versioned website > content > global data 1`] = `
           "path": "/docs/next",
           "sidebars": {
             "docs": {
+              "items": [
+                {
+                  "collapsed": true,
+                  "collapsible": true,
+                  "items": [
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "foo/bar",
+                      "href": "/docs/next/foo/barSlug",
+                      "label": "bar",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                  ],
+                  "label": "Test",
+                  "type": "category",
+                },
+                {
+                  "collapsed": true,
+                  "collapsible": true,
+                  "items": [
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "hello",
+                      "href": "/docs/next/",
+                      "label": "hello",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                  ],
+                  "label": "Guides",
+                  "type": "category",
+                },
+              ],
               "link": {
                 "label": "foo/bar",
                 "path": "/docs/next/foo/barSlug",
@@ -4318,6 +4673,42 @@ exports[`versioned website > content > global data 1`] = `
           "path": "/docs",
           "sidebars": {
             "VersionedSideBarNameDoesNotMatter/docs": {
+              "items": [
+                {
+                  "collapsed": true,
+                  "collapsible": true,
+                  "items": [
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "foo/bar",
+                      "href": "/docs/foo/bar",
+                      "label": "bar",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                  ],
+                  "label": "Test",
+                  "type": "category",
+                },
+                {
+                  "collapsed": true,
+                  "collapsible": true,
+                  "items": [
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "hello",
+                      "href": "/docs/",
+                      "label": "hello",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                  ],
+                  "label": "Guides",
+                  "type": "category",
+                },
+              ],
               "link": {
                 "label": "foo/bar",
                 "path": "/docs/foo/bar",
@@ -4351,6 +4742,51 @@ exports[`versioned website > content > global data 1`] = `
           "path": "/docs/1.0.0",
           "sidebars": {
             "docs": {
+              "items": [
+                {
+                  "collapsed": true,
+                  "collapsible": true,
+                  "items": [
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "foo/bar",
+                      "href": "/docs/1.0.0/foo/barSlug",
+                      "label": "bar",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "foo/baz",
+                      "href": "/docs/1.0.0/foo/baz",
+                      "label": "baz",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                  ],
+                  "label": "Test",
+                  "type": "category",
+                },
+                {
+                  "collapsed": true,
+                  "collapsible": true,
+                  "items": [
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "hello",
+                      "href": "/docs/1.0.0/",
+                      "label": "hello",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                  ],
+                  "label": "Guides",
+                  "type": "category",
+                },
+              ],
               "link": {
                 "label": "foo/bar",
                 "path": "/docs/1.0.0/foo/barSlug",
@@ -4409,6 +4845,25 @@ exports[`versioned website > content > global data 1`] = `
           "path": "/docs/withSlugs",
           "sidebars": {
             "docs": {
+              "items": [
+                {
+                  "collapsed": true,
+                  "collapsible": true,
+                  "items": [
+                    {
+                      "className": undefined,
+                      "customProps": undefined,
+                      "docId": "rootAbsoluteSlug",
+                      "href": "/docs/withSlugs/rootAbsoluteSlug",
+                      "label": "rootAbsoluteSlug",
+                      "type": "link",
+                      "unlisted": false,
+                    },
+                  ],
+                  "label": "Test",
+                  "type": "category",
+                },
+              ],
               "link": {
                 "label": "rootAbsoluteSlug",
                 "path": "/docs/withSlugs/rootAbsoluteSlug",

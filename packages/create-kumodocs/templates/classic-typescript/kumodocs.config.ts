@@ -35,7 +35,6 @@ const config: Config = {
       'classic',
       {
         docs: {
-          sidebarPath: './sidebars.ts',
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
@@ -74,19 +73,7 @@ const config: Config = {
         srcDark: 'brand/logo/full-color-white.svg',
       },
       items: [
-        {
-          type: 'docSidebar',
-          sidebarId: 'tutorialSidebar',
-          position: 'left',
-          label: 'Tutorial',
-        },
         {to: '/blog', label: 'Blog', position: 'left'},
-        {
-          href: '/AGENTS.md',
-          label: 'Agent Guide ↗',
-          position: 'right',
-          className: 'navbar__link--agent-guide',
-        },
         {
           href: 'https://github.com/kumo-docs/kumodocs',
           label: 'GitHub',
@@ -101,8 +88,8 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
-              label: 'Tutorial',
-              to: '/docs/intro',
+              label: 'Summary',
+              to: '/summary/',
             },
           ],
         },

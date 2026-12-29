@@ -16,6 +16,7 @@ import {
   splitNavbarItems,
   useNavbarMobileSidebar,
 } from '@kumodocs/theme-common/internal';
+import {useDocsNavbarRoots} from '@kumodocs/plugin-content-docs/client';
 import NavbarItem, {type Props as NavbarItemConfig} from '@theme/NavbarItem';
 import NavbarColorModeToggle from '@theme/Navbar/ColorModeToggle';
 import SearchBar from '@theme/SearchBar';
@@ -26,8 +27,15 @@ import NavbarSearch from '@theme/Navbar/Search';
 import styles from './styles.module.css';
 
 function useNavbarItems() {
+  const generatedItems = useDocsNavbarRoots().map((root) => ({
+    label: root.label,
+    to: root.path,
+    activeBasePath: root.activeBasePath,
+    position: 'left' as const,
+  }));
   // TODO temporary casting until ThemeConfig type is improved
-  return useThemeConfig().navbar.items as NavbarItemConfig[];
+  const configItems = useThemeConfig().navbar.items as NavbarItemConfig[];
+  return [...generatedItems, ...configItems] as NavbarItemConfig[];
 }
 
 function NavbarItems({items}: {items: NavbarItemConfig[]}): ReactNode {

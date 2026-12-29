@@ -8,11 +8,19 @@
 import type {ReactNode} from 'react';
 import {useThemeConfig} from '@kumodocs/theme-common';
 import {useNavbarMobileSidebar} from '@kumodocs/theme-common/internal';
+import {useDocsNavbarRoots} from '@kumodocs/plugin-content-docs/client';
 import NavbarItem, {type Props as NavbarItemConfig} from '@theme/NavbarItem';
 
 function useNavbarItems() {
+  const generatedItems = useDocsNavbarRoots().map((root) => ({
+    label: root.label,
+    to: root.path,
+    activeBasePath: root.activeBasePath,
+    position: 'left' as const,
+  }));
   // TODO temporary casting until ThemeConfig type is improved
-  return useThemeConfig().navbar.items as NavbarItemConfig[];
+  const configItems = useThemeConfig().navbar.items as NavbarItemConfig[];
+  return [...generatedItems, ...configItems] as NavbarItemConfig[];
 }
 
 // The primary menu displays the navbar items

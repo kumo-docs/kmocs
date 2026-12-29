@@ -224,6 +224,16 @@ export type DirectoryMetadata = {
   pages?: string[];
   defaultOpen?: boolean;
   collapsible?: boolean;
+  name?: string;
+  baseUrl?: string;
+  autoInclude?: boolean;
+  label?: string;
+  order?: number;
+  raw?: {
+    files?: {
+      [publicPath: string]: string;
+    };
+  };
 };
 
 export type DirectoryMetadataMap = {
@@ -306,4 +316,5 @@ export type SidebarProcessorParams = {
   version: VersionMetadata;
   categoryLabelSlugger: Slugger;
   sidebarOptions: SidebarOptions;
+  sidebarsConfig?: SidebarsConfig;
 };

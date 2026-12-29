@@ -251,6 +251,14 @@ exports[`translateLoadedContent > returns translated loaded content 1`] = `
       "label": "current label (translated)",
       "noIndex": false,
       "path": "/docs/",
+      "registry": {
+        "directories": [],
+        "documents": [],
+        "mode": "legacy",
+        "rawFiles": [],
+        "roots": [],
+        "workspacePath": "",
+      },
       "routePriority": undefined,
       "sidebarFilePath": "any",
       "sidebars": {
@@ -433,6 +441,14 @@ exports[`translateLoadedContent > returns translated loaded content 1`] = `
       "label": "2.0.0 label (translated)",
       "noIndex": false,
       "path": "/docs/",
+      "registry": {
+        "directories": [],
+        "documents": [],
+        "mode": "legacy",
+        "rawFiles": [],
+        "roots": [],
+        "workspacePath": "",
+      },
       "routePriority": undefined,
       "sidebarFilePath": "any",
       "sidebars": {
@@ -615,6 +631,14 @@ exports[`translateLoadedContent > returns translated loaded content 1`] = `
       "label": "1.0.0 label (translated)",
       "noIndex": false,
       "path": "/docs/",
+      "registry": {
+        "directories": [],
+        "documents": [],
+        "mode": "legacy",
+        "rawFiles": [],
+        "roots": [],
+        "workspacePath": "",
+      },
       "routePriority": undefined,
       "sidebarFilePath": "any",
       "sidebars": {

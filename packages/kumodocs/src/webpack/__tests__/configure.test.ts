@@ -165,6 +165,37 @@ describe('extending generated webpack config', () => {
       },
     });
   });
+
+  it('keeps setupMiddlewares from every plugin', async () => {
+    const utils = await createTestConfigureWebpackUtils();
+    const createPlugin = (name: string): LoadedPlugin =>
+      fromPartial({
+        configureWebpack: () => ({
+          devServer: {
+            setupMiddlewares(middlewares: unknown[]) {
+              middlewares.unshift({name});
+              return middlewares;
+            },
+          },
+        }),
+      });
+
+    const config = executePluginsConfigureWebpack({
+      plugins: [createPlugin('first'), createPlugin('second')],
+      config: {},
+      isServer,
+      configureWebpackUtils: utils,
+    }) as Configuration & {
+      devServer?: {
+        setupMiddlewares?: (middlewares: unknown[]) => unknown[];
+      };
+    };
+
+    expect(config.devServer?.setupMiddlewares?.([])).toEqual([
+      {name: 'second'},
+      {name: 'first'},
+    ]);
+  });
 });
 
 describe('extending PostCSS', () => {

@@ -41,30 +41,6 @@
   margin-top: 2rem;
 }
 
-.agentLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--home-muted);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.agentLink:hover {
-  color: var(--ifm-color-primary);
-}
-
-.agentLink:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
 .commandPanel {
   max-width: 680px;
   margin-top: 3rem;

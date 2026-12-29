@@ -28,6 +28,8 @@
     "**/dist/**",
     "**/lib/**",
     "**/build/**",
+    "test-website/**",
+    "test-website-in-workspace/**",
     "**/.kumodocs/**",
     "**/__fixtures__/**",
     "CHANGELOG.md",

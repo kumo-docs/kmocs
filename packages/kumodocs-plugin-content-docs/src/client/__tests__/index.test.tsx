@@ -16,6 +16,7 @@ import {
   useActivePlugin,
   useActivePluginAndVersion,
   useDocVersionSuggestions,
+  useDocsNavbarRoots,
   useDocsPreferredVersion,
   DocsPreferredVersionContextProvider,
 } from '../index';
@@ -271,6 +272,88 @@ describe('useDocVersionSuggestions', () => {
     expect(result.current.value.latestDocSuggestion).toEqual(
       docsData.versions[1]!.docs[1],
     );
+  });
+});
+
+describe('useDocsNavbarRoots', () => {
+  const defaultNavbarRoots = [
+    {
+      id: 'summary',
+      label: 'Summary',
+      path: '/summary/',
+      activeBasePath: '/summary',
+    },
+  ];
+  const dogfoodNavbarRoots = [
+    {
+      id: 'application',
+      label: 'Application',
+      path: '/tests/multi-root/application/',
+      activeBasePath: '/tests/multi-root/application',
+    },
+  ];
+  const navbarKumodocsContext: KumodocsContext = fromPartial({
+    siteConfig: {themeConfig: {docs: {versionPersistence: 'localStorage'}}},
+    globalData: {
+      'kumodocs-plugin-content-docs': {
+        default: fromPartial({
+          path: '/docs',
+          versions: [
+            {
+              name: 'current',
+              path: '/docs',
+              isLast: true,
+              docs: [{id: 'intro', path: '/docs/intro'}],
+            },
+          ],
+          navbarRoots: defaultNavbarRoots,
+        }),
+        'multi-root-tests': fromPartial({
+          path: '/tests/multi-root',
+          versions: [
+            {
+              name: 'current',
+              path: '/tests/multi-root',
+              isLast: true,
+              rootPaths: ['/tests/multi-root/application'],
+              docs: [
+                {
+                  id: 'application/index',
+                  path: '/tests/multi-root/application/',
+                },
+              ],
+            },
+          ],
+          navbarRoots: dogfoodNavbarRoots,
+        }),
+      },
+    },
+  });
+
+  function renderNavbarRoots(initialPathname: string) {
+    function NavbarProviders({children}: {children: ReactNode}) {
+      return (
+        <MemoryRouter initialEntries={[initialPathname]}>
+          <Context value={navbarKumodocsContext}>{children}</Context>
+        </MemoryRouter>
+      );
+    }
+
+    const {result} = renderHook(
+      () => ({value: useDocsNavbarRoots(), history: useHistory()}),
+      {wrapper: NavbarProviders},
+    );
+    return result;
+  }
+
+  it('returns the default plugin roots outside docs pages', () => {
+    const result = renderNavbarRoots('/');
+    expect(result.current.value).toEqual(defaultNavbarRoots);
+  });
+
+  it('returns only the active plugin roots on a docs page', () => {
+    const result = renderNavbarRoots('/tests/multi-root/application/');
+    expect(result.current.value).toEqual(dogfoodNavbarRoots);
   });
 });
 

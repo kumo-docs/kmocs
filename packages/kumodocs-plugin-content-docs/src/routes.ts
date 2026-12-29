@@ -19,6 +19,7 @@ import {
   toTagsListTagsProp,
   toVersionMetadataProp,
 } from './props';
+import {getRootRoutePath} from './registry/urls';
 import type {
   PluginContentLoadedActions,
   RouteConfig,
@@ -41,7 +42,10 @@ function createDocRouteMetadata(docMeta: DocMetadata): RouteMetadata {
 async function buildVersionCategoryGeneratedIndexRoutes({
   version,
   options,
-}: BuildVersionRoutesParam): Promise<RouteConfig[]> {
+  categoryGeneratedIndices = version.categoryGeneratedIndices,
+}: BuildVersionRoutesParam & {
+  categoryGeneratedIndices?: FullVersion['categoryGeneratedIndices'];
+}): Promise<RouteConfig[]> {
   async function buildCategoryGeneratedIndexRoute(
     categoryGeneratedIndex: CategoryGeneratedIndexMetadata,
   ): Promise<RouteConfig> {
@@ -61,7 +65,7 @@ async function buildVersionCategoryGeneratedIndexRoutes({
   }
 
   return Promise.all(
-    version.categoryGeneratedIndices.map(buildCategoryGeneratedIndexRoute),
+    categoryGeneratedIndices.map(buildCategoryGeneratedIndexRoute),
   );
 }
 
@@ -69,9 +73,12 @@ async function buildVersionDocRoutes({
   version,
   actions,
   options,
-}: BuildVersionRoutesParam): Promise<RouteConfig[]> {
+  docs = version.docs,
+}: BuildVersionRoutesParam & {
+  docs?: FullVersion['docs'];
+}): Promise<RouteConfig[]> {
   return Promise.all(
-    version.docs.map(async (doc) => {
+    docs.map(async (doc) => {
       await actions.createData(
         // Note that this created data path must be in sync with
         // metadataPath provided to mdx-loader.
@@ -100,14 +107,20 @@ async function buildVersionDocRoutes({
   );
 }
 
-async function buildVersionSidebarRoute(param: BuildVersionRoutesParam) {
+async function buildVersionSidebarRoute(
+  param: BuildVersionRoutesParam & {
+    path?: string;
+    docs?: FullVersion['docs'];
+    categoryGeneratedIndices?: FullVersion['categoryGeneratedIndices'];
+  },
+) {
   const [docRoutes, categoryGeneratedIndexRoutes] = await Promise.all([
     buildVersionDocRoutes(param),
     buildVersionCategoryGeneratedIndexRoutes(param),
   ]);
   const subRoutes = [...docRoutes, ...categoryGeneratedIndexRoutes];
   return {
-    path: param.version.path,
+    path: param.path ?? param.version.path,
     exact: false,
     component: param.options.docRootComponent,
     routes: subRoutes,
@@ -182,17 +195,8 @@ type BuildVersionRoutesParam = Omit<BuildAllRoutesParam, 'versions'> & {
 
 async function buildVersionRoutes(
   param: BuildVersionRoutesParam,
-): Promise<RouteConfig> {
+): Promise<RouteConfig[]> {
   const {version, options, actions, aliasedSource} = param;
-
-  async function buildVersionSubRoutes() {
-    const [sidebarRoute, tagsRoutes] = await Promise.all([
-      buildVersionSidebarRoute(param),
-      buildVersionTagsRoutes(param),
-    ]);
-
-    return [sidebarRoute, ...tagsRoutes];
-  }
 
   // The version metadata is provided to the whole version subtree through the
   // route context, see useDocsVersion()
@@ -204,21 +208,107 @@ async function buildVersionRoutes(
     return aliasedSource(modulePath);
   }
 
-  async function doBuildVersionRoutes(): Promise<RouteConfig> {
-    const [versionMetadataModulePath, subRoutes] = await Promise.all([
-      createVersionMetadataModule(),
-      buildVersionSubRoutes(),
+  async function buildLegacyVersionRoute(
+    versionMetadataModulePath: string,
+  ): Promise<RouteConfig> {
+    const [sidebarRoute, tagsRoutes] = await Promise.all([
+      buildVersionSidebarRoute(param),
+      buildVersionTagsRoutes(param),
     ]);
     return {
       path: version.path,
       exact: false,
       component: options.docVersionRootComponent,
-      routes: subRoutes,
+      routes: [sidebarRoute, ...tagsRoutes],
       context: {
         docsVersion: versionMetadataModulePath,
       },
       priority: version.routePriority,
     };
+  }
+
+  async function buildMultiRootVersionRoutes(
+    versionMetadataModulePath: string,
+  ): Promise<RouteConfig[]> {
+    const rootRoutes = await Promise.all(
+      version.registry.roots.map(async (root) => {
+        const rootPath = getRootRoutePath({
+          baseUrl: param.baseUrl,
+          rootBaseUrl: root.baseUrl,
+          versionPath: version.path,
+          routeBasePath: options.routeBasePath,
+        });
+        const rootDocIds = new Set(
+          version.registry.documents
+            .filter((document) => document.rootId === root.id)
+            .map((document) => document.id),
+        );
+        const sidebarRoute = await buildVersionSidebarRoute({
+          ...param,
+          path: rootPath,
+          docs: version.docs.filter((doc) => rootDocIds.has(doc.id)),
+          categoryGeneratedIndices: version.categoryGeneratedIndices.filter(
+            (index) =>
+              index.permalink === rootPath ||
+              index.permalink.startsWith(
+                rootPath.endsWith('/') ? rootPath : `${rootPath}/`,
+              ),
+          ),
+        });
+        return {
+          path: rootPath,
+          exact: false,
+          component: options.docsRootComponent,
+          routes: [
+            {
+              path: rootPath,
+              exact: false,
+              component: options.docVersionRootComponent,
+              routes: [sidebarRoute],
+              context: {
+                docsVersion: versionMetadataModulePath,
+              },
+              priority: version.routePriority,
+            },
+          ],
+          priority: version.routePriority,
+        };
+      }),
+    );
+
+    const tagsRoutes = await buildVersionTagsRoutes(param);
+    if (tagsRoutes.length === 0) {
+      return rootRoutes;
+    }
+    return [
+      ...rootRoutes,
+      {
+        path: version.path,
+        exact: false,
+        component: options.docsRootComponent,
+        routes: [
+          {
+            path: version.path,
+            exact: false,
+            component: options.docVersionRootComponent,
+            routes: tagsRoutes,
+            context: {
+              docsVersion: versionMetadataModulePath,
+            },
+            priority: version.routePriority,
+          },
+        ],
+        priority: version.routePriority,
+      },
+    ];
+  }
+
+  async function doBuildVersionRoutes(): Promise<RouteConfig[]> {
+    const versionMetadataModulePath = await createVersionMetadataModule();
+    if (version.registry.mode === 'multi-root') {
+      return buildMultiRootVersionRoutes(versionMetadataModulePath);
+    }
+    return [await buildLegacyVersionRoute(versionMetadataModulePath)];
   }
 
   try {
@@ -238,7 +328,7 @@ type BuildAllRoutesParam = Omit<CreateAllRoutesParam, 'actions'> & {
 export async function buildAllRoutes(
   param: BuildAllRoutesParam,
 ): Promise<RouteConfig[]> {
-  const subRoutes = await Promise.all(
+  const versionRouteGroups = await Promise.all(
     param.versions.map((version) =>
       buildVersionRoutes({
         ...param,
@@ -246,6 +336,16 @@ export async function buildAllRoutes(
       }),
     ),
   );
+  const subRoutes = versionRouteGroups.flat();
+  const multiRoot = param.versions.some(
+    (version) => version.registry.mode === 'multi-root',
+  );
+
+  // Multi-root documents live at each root baseUrl, so they cannot stay under
+  // routeBasePath. Legacy sites keep the shared parent route.
+  if (multiRoot) {
+    return subRoutes;
+  }
 
   // all docs routes are wrapped under a single parent route, this ensures
   // the theme layout never unmounts/remounts when navigating between versions

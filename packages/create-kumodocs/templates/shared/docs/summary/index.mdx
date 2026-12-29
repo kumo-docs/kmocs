@@ -1,0 +1,24 @@
+# Summary
+
+This site uses distributed `meta.json` files instead of a Sidebar configuration file.
+
+Each immediate child of `docs/` with a `meta.json` is a documentation root. Roots own their URL path, Navbar label, and document hierarchy.
+
+## Documentation roots
+
+- [Summary](/summary/)
+- [Application](/application/)
+- [API](/api/)
+- Guides is registered and reachable, but omitted from the Navbar with root `autoInclude: false`.
+
+## Raw Markdown
+
+Every registered Markdown or MDX document is also available as original source:
+
+| HTML                         | Raw                                   |
+| ---------------------------- | ------------------------------------- |
+| `/summary/`                  | `/summary/index.mdx`                  |
+| `/application/installation/` | `/application/installation/index.mdx` |
+| `/guides/`                   | `/guides/index.md`                    |
+
+Raw responses keep the original front matter and MDX. They are not compiled.

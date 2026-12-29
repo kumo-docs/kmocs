@@ -40,6 +40,26 @@ exports[`toGlobalDataVersion > generates the right docs, sidebars, and metadata 
   "path": "/current",
   "sidebars": {
     "another": {
+      "items": [
+        {
+          "collapsed": false,
+          "collapsible": true,
+          "href": "/current/generated-2",
+          "items": [
+            {
+              "className": undefined,
+              "customProps": undefined,
+              "docId": "doc",
+              "href": "/current/doc",
+              "label": undefined,
+              "type": "link",
+              "unlisted": undefined,
+            },
+          ],
+          "label": "Generated",
+          "type": "category",
+        },
+      ],
       "link": {
         "label": "Generated",
         "path": "/current/generated-2",
@@ -47,6 +67,35 @@ exports[`toGlobalDataVersion > generates the right docs, sidebars, and metadata 
     },
     "links": {},
     "tutorial": {
+      "items": [
+        {
+          "className": undefined,
+          "customProps": undefined,
+          "docId": "main",
+          "href": "/current/main",
+          "label": undefined,
+          "type": "link",
+          "unlisted": false,
+        },
+        {
+          "collapsed": false,
+          "collapsible": true,
+          "href": "/current/generated",
+          "items": [
+            {
+              "className": undefined,
+              "customProps": undefined,
+              "docId": "doc",
+              "href": "/current/doc",
+              "label": undefined,
+              "type": "link",
+              "unlisted": undefined,
+            },
+          ],
+          "label": "Generated",
+          "type": "category",
+        },
+      ],
       "link": {
         "label": "main",
         "path": "/current/main",

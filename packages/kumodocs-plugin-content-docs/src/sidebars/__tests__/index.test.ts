@@ -270,6 +270,10 @@ describe('loadSidebars', () => {
       });
 
       const items = result.defaultSidebar;
+      expect(items).toBeDefined();
+      if (!items) {
+        throw new Error('Expected a generated default sidebar');
+      }
       expect(
         items.map((item) =>
           item.type === 'category' ? item.label : item.type,
@@ -281,11 +285,14 @@ describe('loadSidebars', () => {
       );
 
       expect(foo?.type).toBe('category');
+      if (foo?.type !== 'category') {
+        throw new Error('Expected Foo Guide to be a category');
+      }
 
-      expect(foo?.collapsible).toBe(false);
-      expect(foo?.collapsed).toBe(false);
+      expect(foo.collapsible).toBe(false);
+      expect(foo.collapsed).toBe(false);
       expect(
-        foo?.items.map((item) => (item.type === 'doc' ? item.id : item.type)),
+        foo.items.map((item) => (item.type === 'doc' ? item.id : item.type)),
       ).toEqual(['foo/advanced', 'foo/extra', 'foo/intro']);
     } finally {
       await removeMetadataFixture(contentPath);
@@ -308,14 +315,17 @@ describe('loadSidebars', () => {
         } as VersionMetadata,
       });
 
-      const foo = result.defaultSidebar.find(
+      const foo = result.defaultSidebar?.find(
         (item) => item.type === 'category' && item.label === 'foo',
       );
 
       expect(foo?.type).toBe('category');
+      if (foo?.type !== 'category') {
+        throw new Error('Expected foo to be a category');
+      }
 
       expect(
-        foo?.items.map((item) => (item.type === 'doc' ? item.id : item.type)),
+        foo.items.map((item) => (item.type === 'doc' ? item.id : item.type)),
       ).toEqual(['foo/intro', 'foo/advanced', 'foo/extra']);
     } finally {
       await removeMetadataFixture(contentPath);
@@ -358,10 +368,13 @@ describe('loadSidebars', () => {
         );
 
       expect(foo?.type).toBe('category');
+      if (foo?.type !== 'category') {
+        throw new Error('Expected foo to be a category');
+      }
 
-      expect(foo?.label).toBe('Directory Title');
-      expect(foo?.collapsed).toBe(true);
-      expect(foo?.collapsible).toBe(true);
+      expect(foo.label).toBe('Directory Title');
+      expect(foo.collapsed).toBe(true);
+      expect(foo.collapsible).toBe(true);
     } finally {
       await removeMetadataFixture(contentPath);
     }

@@ -1,0 +1,11 @@
+{
+  "name": "Application",
+  "baseUrl": "/application",
+  "label": "Application",
+  "order": 2,
+  "raw": {
+    "files": {
+      "schema.json": "./schema.json"
+    }
+  }
+}

@@ -103,6 +103,26 @@ export function createServeRequestHandler({
             source: '**',
             headers: [{key: 'Content-Disposition', value: 'inline'}],
           },
+          {
+            source: '**/*.md',
+            headers: [
+              {
+                key: 'Content-Type',
+                value: 'text/markdown; charset=utf-8',
+              },
+              {key: 'X-Content-Type-Options', value: 'nosniff'},
+            ],
+          },
+          {
+            source: '**/*.mdx',
+            headers: [
+              {
+                key: 'Content-Type',
+                value: 'text/markdown; charset=utf-8',
+              },
+              {key: 'X-Content-Type-Options', value: 'nosniff'},
+            ],
+          },
           // The bundler adds a content hash to the names of these files
           // Overrides the Cache-Control set above, only for existing files
           {
