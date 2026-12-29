@@ -658,3 +658,96 @@ Implement related changes in batches. Generate real projects from the current de
 Avoid repetitive manual verification, unnecessary package publication, and treating verification as a substitute for implementation.
 
 Do not expand v0.7.0 into a UI improvement project. Complete and stabilize the core documentation architecture first; UI improvements belong to a subsequent, separately scoped effort.
+
+# Part IV — Agent Governance and Decision Control
+
+## 21. Decision Authority
+
+AI agents are responsible for implementation execution, not unilateral changes to product requirements or architectural direction.
+
+Agents may independently decide implementation details within the approved architecture, provided they do not change public behavior, architectural boundaries, or release scope.
+
+Human approval is required before:
+
+- Changing architectural boundaries or core abstractions.
+- Changing public APIs, configuration formats, or metadata semantics.
+- Changing document discovery, registration, or routing rules.
+- Changing backward compatibility requirements.
+- Introducing breaking changes.
+- Expanding or reducing release scope.
+- Resolving conflicting requirements through a change in intended behavior.
+
+Agents must never silently reinterpret requirements or turn assumptions into approved design decisions.
+
+## 22. Decision and Escalation Rules
+
+When encountering ambiguity, conflicting requirements, or an architectural decision outside their authority, agents must:
+
+1. Stop the affected implementation.
+2. Identify the exact issue and affected components.
+3. Explain the available approaches and their consequences.
+4. Recommend a solution where possible.
+5. Wait for explicit human confirmation before proceeding.
+
+Unrelated implementation work may continue if it does not depend on the pending decision.
+
+Do not block the entire project for non-blocking issues.
+
+## 23. Phase-Gate Review
+
+Implementation must follow the five phases defined in Part III.
+
+At the end of each phase, agents must provide a concise review containing:
+
+- Implementation results.
+- Changed packages and key files.
+- Important decisions and deviations.
+- Unresolved issues and known limitations.
+- Verification results.
+- Readiness for the next phase.
+
+The next phase may begin only when its required deliverables are complete and no unresolved decision blocks its implementation.
+
+Phase completion must be based on actual implementation evidence, not agent self-assessment alone.
+
+## 24. Decision Records
+
+Record decisions that affect subsequent implementation.
+
+Each record must identify:
+
+- Decision.
+- Reason.
+- Affected components.
+- Authority: independently determined or human-approved.
+- Implementation consequences.
+
+Do not repeatedly document routine coding choices.
+
+## 25. Execution Control Principles
+
+- Execute continuously within approved boundaries.
+- Implement related changes in batches.
+- Do not request approval for routine implementation details.
+- Do not independently redefine requirements or architecture.
+- Stop at decisions requiring human authority.
+- Preserve all approved decisions across subsequent phases.
+- Never report incomplete or unverified work as completed.
+
+**Core Principle: Agents control implementation execution; humans retain control over product requirements, architectural direction, and scope changes.**
+
+## 26. Language and Execution Efficiency
+
+English is the mandatory working language throughout implementation.
+
+Requirements:
+
+- Perform all reasoning, analysis, planning, and implementation in English.
+- Keep internal working notes, task breakdowns, decision records, and progress reports in English.
+- Write code, comments, identifiers, technical documentation, and generated project content in English.
+- Do not translate requirements, analysis, or implementation content into Chinese during execution.
+- Do not produce bilingual drafts or duplicate content in multiple languages.
+- Preserve existing Chinese content when modifying unrelated files; do not translate it unnecessarily.
+- Avoid translation and rephrasing work that does not contribute to implementation.
+
+**Execution Principle:** Work directly in English. Do not introduce an intermediate Chinese translation process. Prioritize implementation over translation, repetition, and unnecessary explanation.
