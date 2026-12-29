@@ -470,3 +470,179 @@ The defining capability is context-efficient documentation consumption: AI agent
 **v0.7.0 makes Kumodocs an agent-friendly documentation platform without forcing existing projects through a disruptive Sidebar migration.**
 
 Separate requirements from implementation
+
+# Part III — Agent Implementation and Verification
+
+## 18. Batch-Oriented Implementation
+
+AI agents must prioritize implementation efficiency and avoid excessive verification cycles.
+
+Requirements:
+
+- Group related changes by architectural component or implementation workstream.
+- Complete related implementation changes before comprehensive verification.
+- Avoid running the entire build and test suite after every individual modification.
+- Reuse existing build and test results when subsequent changes do not invalidate them.
+- Perform targeted checks only when necessary to identify blocking issues.
+- Reserve comprehensive integration verification for meaningful implementation boundaries.
+- Avoid unnecessary dependency installation, temporary projects, and repetitive validation.
+
+Full-project verification must not become the primary engineering workload.
+
+## 19. In-Repository Template Generation and Verification
+
+The development repository must provide a mechanism to generate and validate real documentation projects directly from the current source code.
+
+The purpose is to allow AI agents to verify template generation and generated project correctness without publishing a package or installing a released version.
+
+### 19.1 Generate from Current Source
+
+Provide a repeatable command or script that:
+
+- Executes the actual project template generation logic.
+- Uses the current development branch implementation.
+- Generates a complete documentation project.
+- Uses the new metadata-driven default template.
+- Does not depend on a previously published Kumodocs version.
+
+The generated project must represent what users would actually receive when creating a new project.
+
+### 19.2 Automated Structural Validation
+
+Provide programmatic checks for generated project artifacts.
+
+Validation must include:
+
+- Required files and directories exist.
+- Root `meta.json` files are present and valid.
+- Directory metadata follows the expected schema.
+- Metadata references resolve correctly.
+- Documentation roots are discoverable.
+- Directory hierarchy is correctly generated.
+- `autoInclude` settings are valid.
+- Default configuration does not depend on legacy `SidebarsConfig`.
+- Agent instruction files are generated where required.
+- No unexpected or missing template artifacts exist.
+
+### 19.3 Generated Project Build Validation
+
+Use the current development implementation to process the generated project.
+
+Verify:
+
+- Documentation discovery.
+- Multi-root registration.
+- Metadata parsing and composition.
+- Navbar generation.
+- HTML document generation.
+- Raw Markdown/MDX generation.
+- Directory index dual output.
+- `AGENT.md` inclusion.
+- Output paths and document route mappings.
+
+Validation must inspect actual generated artifacts rather than relying only on successful command execution.
+
+### 19.4 Programmatic Artifact Validation
+
+Provide automated assertions for generated output.
+
+Examples:
+
+- Every eligible source document has its expected HTML output.
+- Every eligible Markdown/MDX document has its corresponding Raw artifact.
+- Directory index documents generate both HTML and Raw MDX.
+- Raw content preserves the original source.
+- Every generated documentation root has valid metadata.
+- No stale or unexpected artifacts remain.
+- Generated routes resolve to the correct documents.
+- Generated metadata and navigation references are consistent.
+
+Validation should compare source documents, metadata, and build output against explicit expected results.
+
+### 19.5 Repeatable Verification Environment
+
+Template generation and validation must be repeatable.
+
+Requirements:
+
+- Use a dedicated generated-project directory inside the development repository.
+- Keep generated test artifacts separate from production source and release output.
+- Allow the generated project to be recreated from scratch.
+- Provide a single entry point for generation and validation.
+- Make validation failures identify the affected file, route, or artifact.
+- Avoid requiring manual inspection for checks that can be automated.
+
+### 19.6 Verification Workflow
+
+```text
+Current Development Source
+          |
+          v
+   Generate Template
+          |
+          v
+   Generated Project
+          |
+          v
+   Structural Validation
+          |
+          v
+   Process with Current Code
+          |
+          v
+   Generate Build Artifacts
+          |
+          v
+   Artifact Validation
+          |
+          v
+   Verification Report
+```
+
+This workflow must work entirely within the development repository.
+
+No package publication or stable release is required.
+
+## 20. Agent Execution Rules
+
+1. Inspect the existing implementation before modifying it.
+2. Understand dependencies and existing architectural conventions before making changes.
+3. Follow the defined v0.7.0 requirements and scope boundaries.
+4. Implement related changes in batches.
+5. Use the repository's own template generation mechanism to validate default templates.
+6. Verify generated artifacts programmatically whenever possible.
+7. Do not redesign or replace the existing Sidebar configuration in v0.7.0.
+8. Do not publish a package merely to verify template generation.
+9. Do not repeat full-project verification after every individual change.
+10. Reuse valid verification results unless affected code invalidates them.
+11. Perform comprehensive integration verification after implementation batches are complete.
+12. Do not claim a feature works solely because its source code compiles.
+13. Report implementation status and verification evidence separately.
+
+## 21. Delivery Requirements
+
+The implementation delivery must include:
+
+- Implemented features mapped to the corresponding requirements.
+- A list of changed packages and components.
+- Updated default project templates.
+- A repeatable in-repository template generation command or script.
+- A generated-project validation mechanism.
+- Automated metadata and directory structure validation.
+- Build validation using the current development implementation.
+- HTML and Raw artifact validation.
+- A machine-readable or clearly structured verification report.
+- Remaining limitations and unresolved issues.
+
+The final report must distinguish:
+
+- **Implemented** — functionality has been implemented.
+- **Verified** — functionality has been checked, with the verification scope and evidence identified.
+- **Not Verified** — functionality has not yet been verified.
+- **Known Limitations** — known gaps or constraints remain.
+
+### Execution Principle
+
+Implement related changes in batches. Generate real projects from the current development source, validate their structure and build artifacts programmatically, and perform comprehensive verification at meaningful integration boundaries.
+
+Avoid repetitive manual verification, unnecessary package publication, and treating verification as a substitute for implementation.
