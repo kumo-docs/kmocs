@@ -1,14 +1,22 @@
-下面是整合后的 **Kumodocs v0.7.0 Release Requirements**。将产品需求、架构约束、兼容性、验收标准和实施步骤分开，避免把设计目标与具体实施任务混在一起。
-
 # Kumodocs v0.7.0 — Agent-Oriented Documentation Architecture
+
+# Part I — Requirements
 
 ## 1. Release Objective
 
-Kumodocs v0.7.0 focuses on making documentation more accessible and context-efficient for AI agents while improving the organization and navigation experience for human readers.
+Kumodocs v0.7.0 focuses on establishing a distributed, metadata-driven documentation architecture that makes documentation more accessible and context-efficient for AI agents.
 
-The release introduces a distributed, metadata-driven documentation architecture with multi-root support, metadata-driven top navigation, and first-class Raw document delivery.
+The release introduces:
 
-The primary objective is to reduce unnecessary context consumption by AI agents.
+- Multi-root documentation support.
+- Distributed hierarchical metadata.
+- Metadata-driven top navigation.
+- A unified Document Registry.
+- First-class Raw document delivery.
+- Build-time HTML and Raw dual output.
+- An agent-oriented default project template.
+
+The primary objective is to reduce unnecessary context consumption by AI agents while establishing a reliable foundation for future documentation capabilities.
 
 Agents should be able to discover documentation structure, identify relevant sections, and retrieve individual source documents without loading entire documentation trees or parsing rendered HTML.
 
@@ -19,7 +27,9 @@ Core principles:
 - Keep configuration close to the documents it describes.
 - Retrieve individual documents instead of entire documentation trees.
 - Preserve original Markdown and MDX for agent consumption.
+- Use one unified discovery and registration mechanism.
 - Maintain backward compatibility with existing projects.
+- Prioritize core architecture over UI changes.
 
 ## 2. Multi-Root Documentation Architecture
 
@@ -43,7 +53,7 @@ Each root must have:
 
 Example:
 
-```
+```text
 docs/
 ├── summary/
 │   ├── meta.json
@@ -75,7 +85,7 @@ The metadata model follows hierarchical ownership:
 
 Example:
 
-```
+```text
 docs/
 └── application/
     ├── meta.json
@@ -116,7 +126,7 @@ The top navigation must be generated from documentation root metadata rather tha
 
 Example:
 
-```
+```text
 Summary | Application | API | Guides | GitHub
 ```
 
@@ -136,9 +146,11 @@ External links and special navigation items remain configurable through site-lev
 
 Navbar generation and Sidebar generation must be independent consumers of the documentation discovery system.
 
-## 5. Sidebar Compatibility and Future Direction
+This release only includes the functional changes required to generate documentation root navigation from metadata. It does not include Navbar visual redesign or unrelated navigation UI improvements.
 
-**The existing Sidebar configuration system is not being redesigned in v0.7.0.**
+## 5. Sidebar Compatibility
+
+The existing Sidebar configuration system is not being redesigned in v0.7.0.
 
 Current projects must continue to work with existing configurations, including:
 
@@ -149,39 +161,23 @@ Current projects must continue to work with existing configurations, including:
 Requirements for v0.7.0:
 
 - Preserve the existing Sidebar implementation.
+- Preserve existing Sidebar rendering and behavior.
 - Do not require existing projects to migrate.
 - Do not replace centralized Sidebar configuration in this release.
 - Do not introduce breaking changes to existing Sidebar configurations.
+- Do not require metadata-driven Sidebar generation.
 
 ### Future Direction
 
 Distributed `meta.json` will become the preferred documentation organization model.
 
-Future releases should progressively introduce metadata-driven Sidebar generation and gradually phase out centralized `SidebarsConfig`.
+Future releases may progressively introduce metadata-driven Sidebar generation and gradually phase out centralized `SidebarsConfig`.
 
 The long-term goal is for each directory to manage its own navigation structure, with the framework composing the complete documentation tree automatically.
 
 This migration must be gradual and backward compatible.
 
-## 6. Contextual Navigation Experience
-
-The intended navigation experience follows the general interaction model of modern documentation platforms such as Fumadocs.
-
-The top navigation selects the active documentation root. The Sidebar displays the corresponding documentation hierarchy.
-
-The navigation architecture should support:
-
-- Root-specific Sidebar content.
-- Hierarchical categories.
-- Category expansion and collapse.
-- Metadata-controlled ordering and visibility.
-- Appropriate sticky positioning.
-- Independent Sidebar scrolling.
-- A bottom-pinned final Sidebar item near the footer, where the layout permits.
-
-The existing Sidebar compatibility boundary in Section 5 applies throughout v0.7.0.
-
-## 7. Raw Document Delivery for AI Agents
+## 6. Raw Document Delivery for AI Agents
 
 Introduce first-class Raw document routes for retrieving original Markdown and MDX source.
 
@@ -209,12 +205,12 @@ Support `GET` and `HEAD`, with appropriate handling for missing or disabled docu
 
 Use appropriate response headers:
 
-```
+```http
 Content-Type: text/markdown; charset=utf-8
 X-Content-Type-Options: nosniff
 ```
 
-## 8. Build-Time HTML and Raw Dual Output
+## 7. Build-Time HTML and Raw Dual Output
 
 The build process must generate both HTML and Raw artifacts for every eligible registered Markdown/MDX document.
 
@@ -234,7 +230,7 @@ Requirements:
 
 Example source:
 
-```
+```text
 docs/
 └── application/
     ├── index.mdx
@@ -244,7 +240,7 @@ docs/
 
 Expected build output:
 
-```
+```text
 build/
 └── application/
     ├── index.html
@@ -259,7 +255,7 @@ build/
 
 The public Raw URL and physical output location may be mapped independently through the Document Registry.
 
-## 9. Document Registry
+## 8. Document Registry
 
 Introduce a unified Document Registry as the shared foundation for document discovery, routing, and build output.
 
@@ -279,7 +275,7 @@ HTML rendering and Raw delivery must consume the same Registry.
 
 Do not implement separate filesystem discovery or independent route mapping for HTML and Raw.
 
-## 10. AGENT.md and Agent Instructions
+## 9. AGENT.md and Agent Instructions
 
 Agent instruction files must be handled as part of the Raw document architecture.
 
@@ -292,7 +288,7 @@ Requirements:
 
 Agent instructions and documentation must be independently discoverable and retrievable without requiring agents to load the entire documentation tree.
 
-## 11. Agent Context Optimization
+## 10. Agent Context Optimization
 
 Context efficiency is a primary architectural requirement, not an incidental benefit.
 
@@ -321,7 +317,7 @@ This separation allows agents to inspect a relatively small amount of metadata b
 
 **The goal is to minimize irrelevant context, not merely to make documentation accessible to AI agents.**
 
-## 12. Default Project Template
+## 11. Default Project Template
 
 The default project template must adopt the new metadata-driven organization model.
 
@@ -348,7 +344,7 @@ Legacy Sidebar-based templates may remain available as an explicit compatibility
 
 **New projects adopt the new architecture by default; existing projects are not forced to migrate.**
 
-## 13. Backward Compatibility
+## 12. Backward Compatibility
 
 The release must avoid unnecessary breaking changes.
 
@@ -363,7 +359,7 @@ Requirements:
 
 Future Sidebar migration must be handled separately.
 
-## 14. Acceptance Criteria
+## 13. Acceptance Criteria
 
 | Area | Acceptance Criteria |
 | --- | --- |
@@ -374,7 +370,7 @@ Future Sidebar migration must be handled separately.
 | Discovery | Discovery is independent of navigation visibility. |
 | Navbar | Top navigation is generated from root metadata. |
 | External links | Site-level external navigation remains supported. |
-| Sidebar compatibility | Existing Sidebar implementation remains unchanged. |
+| Sidebar compatibility | Existing Sidebar implementation and configuration remain operational. |
 | Raw routes | Registered documents expose original Markdown/MDX. |
 | Directory indexes | Index documents generate both HTML and Raw output. |
 | Dual output | HTML and Raw artifacts are generated together. |
@@ -391,7 +387,7 @@ Future Sidebar migration must be handled separately.
 
 The following is the implementation organization for v0.7.0. It is separate from the product and architecture requirements above.
 
-## 15. Implementation Workstreams
+## 14. Implementation Workstreams
 
 ### Workstream 1 — Document Discovery and Metadata
 
@@ -416,6 +412,7 @@ The following is the implementation organization for v0.7.0. It is separate from
 - Support visibility and ordering.
 - Determine the active root from the current document.
 - Preserve site-level external navigation configuration.
+- Limit UI changes to what is strictly required for metadata-driven root navigation.
 
 ### Workstream 4 — Raw Documents and Build Output
 
@@ -434,13 +431,7 @@ The following is the implementation organization for v0.7.0. It is separate from
 - Demonstrate automatic inclusion and Raw access.
 - Update generated project documentation and CLI examples.
 
-### Workstream 6 — Documentation UI
-
-- Implement the contextual navigation experience within the existing Sidebar compatibility boundary.
-- Improve sidebar layout and scrolling.
-- Implement sticky and bottom-pinned layout behavior where applicable.
-
-### Workstream 7 — Integration and Release
+### Workstream 6 — Integration and Release
 
 - Integrate all workstreams.
 - Verify backward compatibility.
@@ -449,9 +440,10 @@ The following is the implementation organization for v0.7.0. It is separate from
 - Verify agent-oriented discovery and retrieval.
 - Prepare v0.7.0 release documentation.
 
-## 16. Implementation Constraints
+## 15. Implementation Constraints
 
-- Do not redesign the existing Sidebar system in v0.7.0.
+### Architecture Constraints
+
 - Do not introduce a second independent document discovery mechanism.
 - Do not duplicate HTML and Raw routing logic.
 - Do not make production Raw delivery depend on source directories.
@@ -459,7 +451,22 @@ The following is the implementation organization for v0.7.0. It is separate from
 - Do not turn future Sidebar migration into a v0.7.0 release requirement.
 - Avoid unnecessary abstractions and unrelated framework changes.
 
-## 17. Release Definition
+### UI Scope Exclusion
+
+UI redesign and visual improvements are explicitly excluded from v0.7.0.
+
+Requirements:
+
+- Do not redesign the existing Sidebar.
+- Do not modify Sidebar layout, scrolling behavior, sticky positioning, or item positioning.
+- Do not introduce unrelated UI changes.
+- Preserve the existing documentation UI and its configuration behavior.
+- Limit Navbar changes to the functionality required by metadata-driven root navigation.
+- Do not introduce visual improvements as additional implementation tasks or release acceptance criteria.
+
+UI improvements will be considered separately after the core documentation architecture has been implemented and stabilized.
+
+## 16. Release Definition
 
 Kumodocs v0.7.0 establishes a metadata-driven, multi-root, agent-oriented documentation architecture.
 
@@ -467,13 +474,15 @@ New projects use distributed metadata by default. Existing projects retain their
 
 The defining capability is context-efficient documentation consumption: AI agents can discover the structure, select the relevant section, and retrieve only the source documents they need.
 
+v0.7.0 prioritizes the underlying architecture and does not include documentation UI redesign.
+
 **v0.7.0 makes Kumodocs an agent-friendly documentation platform without forcing existing projects through a disruptive Sidebar migration.**
 
-Separate requirements from implementation
+---
 
 # Part III — Agent Implementation and Verification
 
-## 18. Batch-Oriented Implementation
+## 17. Batch-Oriented Implementation
 
 AI agents must prioritize implementation efficiency and avoid excessive verification cycles.
 
@@ -489,13 +498,13 @@ Requirements:
 
 Full-project verification must not become the primary engineering workload.
 
-## 19. In-Repository Template Generation and Verification
+## 18. In-Repository Template Generation and Verification
 
 The development repository must provide a mechanism to generate and validate real documentation projects directly from the current source code.
 
 The purpose is to allow AI agents to verify template generation and generated project correctness without publishing a package or installing a released version.
 
-### 19.1 Generate from Current Source
+### 18.1 Generate from Current Source
 
 Provide a repeatable command or script that:
 
@@ -507,7 +516,7 @@ Provide a repeatable command or script that:
 
 The generated project must represent what users would actually receive when creating a new project.
 
-### 19.2 Automated Structural Validation
+### 18.2 Automated Structural Validation
 
 Provide programmatic checks for generated project artifacts.
 
@@ -524,7 +533,7 @@ Validation must include:
 - Agent instruction files are generated where required.
 - No unexpected or missing template artifacts exist.
 
-### 19.3 Generated Project Build Validation
+### 18.3 Generated Project Build Validation
 
 Use the current development implementation to process the generated project.
 
@@ -542,7 +551,7 @@ Verify:
 
 Validation must inspect actual generated artifacts rather than relying only on successful command execution.
 
-### 19.4 Programmatic Artifact Validation
+### 18.4 Programmatic Artifact Validation
 
 Provide automated assertions for generated output.
 
@@ -559,7 +568,7 @@ Examples:
 
 Validation should compare source documents, metadata, and build output against explicit expected results.
 
-### 19.5 Repeatable Verification Environment
+### 18.5 Repeatable Verification Environment
 
 Template generation and validation must be repeatable.
 
@@ -572,38 +581,38 @@ Requirements:
 - Make validation failures identify the affected file, route, or artifact.
 - Avoid requiring manual inspection for checks that can be automated.
 
-### 19.6 Verification Workflow
+### 18.6 Verification Workflow
 
 ```text
 Current Development Source
           |
           v
-   Generate Template
+    Generate Template
           |
           v
-   Generated Project
+    Generated Project
           |
           v
-   Structural Validation
+    Structural Validation
           |
           v
-   Process with Current Code
+    Process with Current Code
           |
           v
-   Generate Build Artifacts
+    Generate Build Artifacts
           |
           v
-   Artifact Validation
+    Artifact Validation
           |
           v
-   Verification Report
+    Verification Report
 ```
 
 This workflow must work entirely within the development repository.
 
 No package publication or stable release is required.
 
-## 20. Agent Execution Rules
+## 19. Agent Execution Rules
 
 1. Inspect the existing implementation before modifying it.
 2. Understand dependencies and existing architectural conventions before making changes.
@@ -612,14 +621,15 @@ No package publication or stable release is required.
 5. Use the repository's own template generation mechanism to validate default templates.
 6. Verify generated artifacts programmatically whenever possible.
 7. Do not redesign or replace the existing Sidebar configuration in v0.7.0.
-8. Do not publish a package merely to verify template generation.
-9. Do not repeat full-project verification after every individual change.
-10. Reuse valid verification results unless affected code invalidates them.
-11. Perform comprehensive integration verification after implementation batches are complete.
-12. Do not claim a feature works solely because its source code compiles.
-13. Report implementation status and verification evidence separately.
+8. Do not introduce unrelated documentation UI changes.
+9. Do not publish a package merely to verify template generation.
+10. Do not repeat full-project verification after every individual change.
+11. Reuse valid verification results unless affected code invalidates them.
+12. Perform comprehensive integration verification after implementation batches are complete.
+13. Do not claim a feature works solely because its source code compiles.
+14. Report implementation status and verification evidence separately.
 
-## 21. Delivery Requirements
+## 20. Delivery Requirements
 
 The implementation delivery must include:
 
@@ -646,3 +656,5 @@ The final report must distinguish:
 Implement related changes in batches. Generate real projects from the current development source, validate their structure and build artifacts programmatically, and perform comprehensive verification at meaningful integration boundaries.
 
 Avoid repetitive manual verification, unnecessary package publication, and treating verification as a substitute for implementation.
+
+Do not expand v0.7.0 into a UI improvement project. Complete and stabilize the core documentation architecture first; UI improvements belong to a subsequent, separately scoped effort.
