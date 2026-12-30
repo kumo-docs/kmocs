@@ -605,7 +605,7 @@ describe('buildHttpsUrl', () => {
       'facebook',
       'kumodocs',
     );
-    expect(url).toBe('https://user:pass@github.com/kumo-docs/kumodocs.git');
+    expect(url).toBe('https://user:pass@github.com/facebook/kumodocs.git');
   });
   it('builds a normal http url with port', () => {
     const url = buildHttpsUrl(

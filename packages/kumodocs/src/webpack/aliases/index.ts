@@ -141,6 +141,7 @@ export async function loadKumodocsAliases(): Promise<ThemeAliases> {
 
   (await fs.readdir(dirPath))
     .filter((fileName) => extensions.includes(path.extname(fileName)))
+    .sort()
     .forEach((fileName) => {
       const fileNameWithoutExtension = path.basename(
         fileName,
