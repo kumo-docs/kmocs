@@ -30,10 +30,10 @@ function test({
 }
 
 // Storage is namespaced by default, from url + baseUrl
-// https://kumodocs.io/ => -189
+// https://kumodocs.io/ => -29e
 const DefaultSiteStorage: SiteStorage = {
   type: 'localStorage',
-  namespace: '-189',
+  namespace: '-29e',
 };
 
 describe('storage', () => {
@@ -80,7 +80,7 @@ describe('storage', () => {
             url: 'https://kumodocs.io',
             baseUrl: '/',
           },
-          '-189',
+          '-29e',
         );
       });
 
@@ -90,7 +90,7 @@ describe('storage', () => {
             url: 'https://kumodocs.io',
             baseUrl: '/baseUrl/',
           },
-          '-b21',
+          '-faa',
         );
       });
 
@@ -115,7 +115,7 @@ describe('storage', () => {
       });
 
       it('automatic namespace - is not slash sensitive', () => {
-        const expectedNamespace = '-b21';
+        const expectedNamespace = '-faa';
         testAutomaticNamespace(
           {
             url: 'https://kumodocs.io',

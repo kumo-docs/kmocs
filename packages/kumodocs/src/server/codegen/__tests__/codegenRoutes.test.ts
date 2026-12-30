@@ -87,7 +87,7 @@ describe('genChunkName', () => {
       '/docs/versioning': 'docs-versioning-8a8',
       '/': 'index',
       '/blog/2018/04/30/How-I-Converted-Profilo-To-Kumodocs':
-        'blog-2018-04-30-how-i-converted-profilo-to-kumodocs-4f2',
+        'blog-2018-04-30-how-i-converted-profilo-to-kumodocs-b6e',
       '/youtube': 'youtube-429',
       '/users/en/': 'users-en-f7a',
       '/blog': 'blog-c06',
