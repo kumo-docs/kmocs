@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-content-pages",
-  "version": "0.6.8",
+  "version": "0.7.0",
   "description": "Pages plugin for Kumodocs.",
   "main": "lib/index.js",
   "types": "src/plugin-content-pages.d.ts",

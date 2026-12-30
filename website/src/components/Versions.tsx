@@ -19,10 +19,10 @@ import {
 import Translate from '@kumodocs/Translate';
 import Link from '@kumodocs/Link';
 import CodeBlock from '@theme/CodeBlock';
-import versions from '@site/versions.json';
+import websitePackage from '@site/package.json';
 
 export const CurrentMajorVersionNumber = parseInt(
-  versions[0]!.split('.')[0]!,
+  websitePackage.version.split('.')[0]!,
   10,
 );
 
@@ -69,7 +69,9 @@ function useStableVersion(): string {
   ).name;
   return preferredVersion && preferredVersion !== 'current'
     ? preferredVersion
-    : lastVersion;
+    : lastVersion === 'current'
+      ? websitePackage.version
+      : lastVersion;
 }
 
 export function CanaryVersion(): ReactNode {

@@ -1,0 +1,17 @@
+{
+  "title": "Markdown Features",
+  "pages": [
+    "introduction",
+    "react",
+    "tabs",
+    "code-blocks",
+    "admonitions",
+    "toc",
+    "assets",
+    "links",
+    "plugins",
+    "math-equations",
+    "diagrams",
+    "head-metadata"
+  ]
+}

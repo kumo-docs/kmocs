@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/tsconfig",
-  "version": "0.6.8",
+  "version": "0.7.0",
   "description": "Base TypeScript configuration for Kumodocs websites",
   "main": "tsconfig.json",
   "publishConfig": {

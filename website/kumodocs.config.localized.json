@@ -1,7 +1,7 @@
 {
   "tagline": {
-    "en": "Build optimized websites quickly, focus on your content",
-    "fr": "Construisez rapidement des sites web optimisés, concentrez-vous sur votre contenu"
+    "en": "A React documentation framework with structured content, automatic navigation, and flexible delivery",
+    "fr": "Un framework React de documentation, avec un contenu structuré, une navigation automatique et une diffusion flexible"
   },
   "remarkRehypeOptions_footnotes": {
     "en": "Footnotes",

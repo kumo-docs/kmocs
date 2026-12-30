@@ -16,6 +16,7 @@ import useIsBrowser from '@kumodocs/useIsBrowser';
 import Translate from '@kumodocs/Translate';
 import Admonition from '@theme/Admonition';
 import CodeBlock from '@theme/CodeBlock';
+import websitePackage from '@site/package.json';
 
 const docsPluginId = undefined; // Default docs plugin instance
 
@@ -26,7 +27,9 @@ function PackageJson() {
   const versionName =
     latestVersion.name === 'current' && allVersions.length > 1
       ? allVersions[1]!.name
-      : latestVersion.name;
+      : latestVersion.name === 'current'
+        ? websitePackage.version
+        : latestVersion.name;
   return (
     <CodeBlock language="json" title="package.json">{`{
   "dependencies": {

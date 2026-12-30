@@ -1,6 +1,6 @@
 {
   "name": "argos",
-  "version": "0.6.8",
+  "version": "0.7.0",
   "description": "Argos visual diff tests",
   "license": "MIT",
   "private": true,

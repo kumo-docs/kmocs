@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "introduction",
+    "installation",
+    "configuration",
+    "playground",
+    "typescript-support",
+    "guides",
+    "blog",
+    "styling-layout",
+    "swizzling",
+    "static-assets",
+    "search",
+    "browser-support",
+    "seo",
+    "using-plugins",
+    "deployment",
+    "i18n",
+    "advanced",
+    "migration",
+    "cli",
+    "kumodocs-core",
+    "api"
+  ]
+}

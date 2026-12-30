@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/theme-search-algolia",
-  "version": "0.6.8",
+  "version": "0.7.0",
   "description": "Algolia search component for Kumodocs.",
   "main": "lib/index.js",
   "sideEffects": [
