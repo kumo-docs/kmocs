@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/types",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Common types for Kumodocs packages.",
   "types": "./src/index.d.ts",
   "publishConfig": {

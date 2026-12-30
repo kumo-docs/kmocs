@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-content-docs",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Docs plugin for Kumodocs.",
   "main": "lib/index.js",
   "sideEffects": false,

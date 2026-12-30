@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-client-redirects",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Client redirects plugin for Kumodocs.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",

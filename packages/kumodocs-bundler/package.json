@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/bundler",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Kumodocs util package to abstract the current bundler.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",

@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/eslint-plugin",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "ESLint plugin to enforce best Kumodocs practices.",
   "main": "lib/index.js",
   "keywords": [
