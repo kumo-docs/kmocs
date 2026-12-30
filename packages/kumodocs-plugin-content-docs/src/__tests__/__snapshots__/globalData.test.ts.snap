@@ -2,6 +2,7 @@
 
 exports[`toGlobalDataVersion > generates the right docs, sidebars, and metadata 1`] = `
 {
+  "directoryListings": [],
   "docs": [
     {
       "id": "main",

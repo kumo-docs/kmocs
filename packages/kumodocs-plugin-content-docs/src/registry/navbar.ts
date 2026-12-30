@@ -20,11 +20,13 @@ export function toNavbarRoots({
   baseUrl,
   versionPath,
   routeBasePath,
+  registeredIndexUrls = [],
 }: {
   registry: DocumentRegistry;
   baseUrl: string;
   versionPath: string;
   routeBasePath: string;
+  registeredIndexUrls?: string[];
 }): NavbarRoot[] {
   if (registry.mode !== 'multi-root') {
     return [];
@@ -44,7 +46,12 @@ export function toNavbarRoots({
       return {
         id: root.id,
         label: root.label,
-        path: getNavbarRootLandingPath({registry, root, activeBasePath}),
+        path: getNavbarRootLandingPath({
+          registry,
+          root,
+          activeBasePath,
+          registeredIndexUrls,
+        }),
         activeBasePath,
       };
     });
@@ -74,25 +81,43 @@ export function getRegistryRootPaths({
   );
 }
 
+function isRegisteredUrl(url: string, registeredUrls: string[]): boolean {
+  return registeredUrls.some((registeredUrl) => {
+    if (registeredUrl === url) {
+      return true;
+    }
+    const left = registeredUrl.endsWith('/')
+      ? registeredUrl.slice(0, -1)
+      : registeredUrl;
+    const right = url.endsWith('/') ? url.slice(0, -1) : url;
+    return left === right;
+  });
+}
+
 function getNavbarRootLandingPath({
   registry,
   root,
   activeBasePath,
+  registeredIndexUrls,
 }: {
   registry: DocumentRegistry;
   root: RegistryRoot;
   activeBasePath: string;
+  registeredIndexUrls: string[];
 }): string {
-  if (root.indexHtmlUrl) {
+  if (
+    root.indexHtmlUrl &&
+    isRegisteredUrl(root.indexHtmlUrl, registeredIndexUrls)
+  ) {
     return root.indexHtmlUrl;
   }
-  const hasDirectoryContent = registry.documents.some(
-    (document) => document.rootId === root.id && !document.draft,
-  );
-  if (hasDirectoryContent) {
+  if (isRegisteredUrl(root.htmlUrl, registeredIndexUrls)) {
     return root.htmlUrl;
   }
-  return activeBasePath;
+  const firstRegisteredDoc = registry.documents.find(
+    (document) => document.rootId === root.id && !document.draft,
+  );
+  return firstRegisteredDoc?.htmlUrl ?? activeBasePath;
 }
 
 function compareNavbarRoots(a: RegistryRoot, b: RegistryRoot): number {

@@ -13,13 +13,16 @@ import type {FullVersion} from './types';
 import type {
   CategoryGeneratedIndexMetadata,
   DocMetadata,
+  PropSidebarItem,
 } from '@kumodocs/plugin-content-docs';
 import type {
   GlobalVersion,
   GlobalSidebar,
   GlobalDoc,
+  GlobalDirectoryListing,
 } from '@kumodocs/plugin-content-docs/client';
 import type {Sidebars} from './sidebars/types';
+import type {RegistryDirectory} from './registry/types';
 
 function toGlobalDataDoc(doc: DocMetadata): GlobalDoc {
   return {
@@ -121,17 +124,170 @@ export function toGlobalDataVersion(
     indexPaths: version.registry.directories.flatMap((directory) =>
       directory.indexHtmlUrl ? [directory.indexHtmlUrl] : [],
     ),
+    directoryListings: getDirectoryListings(version),
   };
+}
+
+function getParentDirectory(
+  directory: string,
+  rootDirectory: string,
+): string | undefined {
+  if (directory === rootDirectory) {
+    return undefined;
+  }
+  const parent = directory.split('/').slice(0, -1).join('/');
+  if (!parent) {
+    return rootDirectory === '.' ? undefined : rootDirectory;
+  }
+  return parent;
+}
+
+export function getDirectoryListings(
+  version: FullVersion,
+): GlobalDirectoryListing[] {
+  const docsById = new Map(version.docs.map((doc) => [doc.id, doc]));
+  const draftIds = new Set(version.drafts.map((doc) => doc.id));
+  const generatedPermalinks = new Set(
+    version.categoryGeneratedIndices.map((index) => index.permalink),
+  );
+
+  return version.registry.directories.flatMap((directory) => {
+    const indexPath =
+      directory.indexHtmlUrl ??
+      (generatedPermalinks.has(directory.htmlUrl)
+        ? directory.htmlUrl
+        : undefined);
+    if (!indexPath) {
+      return [];
+    }
+    return [
+      {
+        path: indexPath,
+        items: getDirectDirectoryListingItems({
+          version,
+          directory,
+          docsById,
+          draftIds,
+          generatedPermalinks,
+        }),
+      },
+    ];
+  });
+}
+
+function getDirectDirectoryListingItems({
+  version,
+  directory,
+  docsById,
+  draftIds,
+  generatedPermalinks,
+}: {
+  version: FullVersion;
+  directory: RegistryDirectory;
+  docsById: Map<string, DocMetadata>;
+  draftIds: Set<string>;
+  generatedPermalinks: Set<string>;
+}): PropSidebarItem[] {
+  const root = version.registry.roots.find(
+    (entry) => entry.id === directory.rootId,
+  );
+  if (!root) {
+    return [];
+  }
+
+  const childDirectories = version.registry.directories.filter(
+    (entry) =>
+      entry.rootId === directory.rootId &&
+      entry.sidebarIncluded &&
+      getParentDirectory(entry.directory, root.directory) ===
+        directory.directory,
+  );
+  const childDocuments = version.registry.documents.filter((document) => {
+    if (
+      document.rootId !== directory.rootId ||
+      document.directory !== directory.directory ||
+      document.isDirectoryIndex ||
+      document.draft ||
+      draftIds.has(document.id) ||
+      !document.sidebarIncluded
+    ) {
+      return false;
+    }
+    const doc = docsById.get(document.id);
+    return Boolean(doc) && !doc?.unlisted;
+  });
+
+  const directoryItems: PropSidebarItem[] = childDirectories.flatMap(
+    (childDirectory) => {
+      const href =
+        childDirectory.indexHtmlUrl ??
+        (generatedPermalinks.has(childDirectory.htmlUrl)
+          ? childDirectory.htmlUrl
+          : version.registry.documents.find(
+              (document) =>
+                document.rootId === childDirectory.rootId &&
+                document.directory === childDirectory.directory &&
+                !document.draft &&
+                !draftIds.has(document.id) &&
+                document.sidebarIncluded,
+            )?.htmlUrl);
+      if (!href) {
+        return [];
+      }
+      return [
+        {
+          type: 'link',
+          label:
+            childDirectory.metadata?.label ??
+            childDirectory.metadata?.title ??
+            childDirectory.directory.split('/').at(-1) ??
+            childDirectory.directory,
+          href,
+        },
+      ];
+    },
+  );
+
+  const documentItems: PropSidebarItem[] = childDocuments.flatMap(
+    (document) => {
+      const doc = docsById.get(document.id);
+      if (!doc) {
+        return [];
+      }
+      return [
+        {
+          type: 'link',
+          label: doc.frontMatter.sidebar_label ?? doc.title,
+          href: document.htmlUrl,
+          docId: document.id,
+          unlisted: doc.unlisted,
+        },
+      ];
+    },
+  );
+
+  return [...directoryItems, ...documentItems];
 }
 
 export function toGlobalDataNavbarRoots(
   version: FullVersion,
   options: {baseUrl: string; routeBasePath: string},
 ): ReturnType<typeof toNavbarRoots> {
+  const registeredIndexUrls = [
+    ...version.docs
+      .filter((doc) =>
+        version.registry.documents.some(
+          (document) => document.id === doc.id && document.isDirectoryIndex,
+        ),
+      )
+      .map((doc) => doc.permalink),
+    ...version.categoryGeneratedIndices.map((index) => index.permalink),
+  ];
   return toNavbarRoots({
     registry: version.registry,
     baseUrl: options.baseUrl,
     versionPath: version.path,
     routeBasePath: options.routeBasePath,
+    registeredIndexUrls,
   });
 }

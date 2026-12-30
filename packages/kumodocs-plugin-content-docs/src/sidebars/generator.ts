@@ -243,8 +243,7 @@ Available doc IDs:
       const conventionalCategoryDocMetadata = conventionalCategoryDoc
         ? getDoc(conventionalCategoryDoc.id)
         : undefined;
-      // Own Directory Index is omitted from this Category's items. It is the
-      // default Category link unless a higher-priority link is configured.
+      // Own Directory Index is omitted from this Category's items.
       const items = allItems.filter(
         (item) =>
           !isOwnDirectoryIndexItem(item) &&
@@ -256,14 +255,7 @@ Available doc IDs:
               type: 'doc',
               id: categoryLinkedDoc.id, // We "remap" a potentially "local id" to a "qualified id"
             }
-          : categoryMetadata?.link !== undefined
-            ? categoryMetadata.link
-            : conventionalCategoryDoc
-              ? {
-                  type: 'doc',
-                  id: conventionalCategoryDoc.id,
-                }
-              : undefined;
+          : categoryMetadata?.link;
 
       const className =
         categoryMetadata?.className ??
@@ -336,15 +328,6 @@ Available doc IDs:
       return undefined;
     }
 
-    function directoryHasNestedContent(
-      dir: Dir,
-      indexDocId: string | undefined,
-    ): boolean {
-      return Object.values(dir).some(
-        (content) => typeof content !== 'string' || content !== indexDocId,
-      );
-    }
-
     function dirToItem(
       dir: Dir | string, // The directory item to be transformed.
       itemKey: string, // File/folder name; for categories, it's used to generate the next `relativePath`.
@@ -364,15 +347,9 @@ Available doc IDs:
       const directoryPath = getDirectoryPath(fullPath);
       const categoryMetadata = categoriesMetadata[directoryPath];
       const childIndexDocId = findDirectoryIndexDocId(dir, directoryPath);
-      const hasNestedContent = directoryHasNestedContent(dir, childIndexDocId);
-      // An index-only child directory stays a regular Doc in the parent Sidebar.
-      // Directories with nested content remain Categories so descendants keep
-      // their generated Sidebar association.
-      if (
-        childIndexDocId &&
-        categoryMetadata?.link === undefined &&
-        !hasNestedContent
-      ) {
+      // A child Directory Index is a regular Doc in the parent Sidebar,
+      // unless the child Category has an explicitly configured Link.
+      if (childIndexDocId && categoryMetadata?.link === undefined) {
         return createDocItem(childIndexDocId, fullPath, itemKey);
       }
       return createCategoryItem(dir, fullPath, itemKey);

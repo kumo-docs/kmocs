@@ -8,7 +8,7 @@
 import type {ComponentProps, ReactNode} from 'react';
 import clsx from 'clsx';
 import {
-  useCurrentSidebarSiblings,
+  useCurrentDirectoryListing,
   filterDocCardListItems,
 } from '@kumodocs/plugin-content-docs/client';
 import DocCard from '@theme/DocCard';
@@ -16,7 +16,7 @@ import type {Props} from '@theme/DocCardList';
 import styles from './styles.module.css';
 
 function DocCardListForCurrentSidebarCategory({className}: Props) {
-  const items = useCurrentSidebarSiblings();
+  const items = useCurrentDirectoryListing();
   return <DocCardList items={items} className={className} />;
 }
 

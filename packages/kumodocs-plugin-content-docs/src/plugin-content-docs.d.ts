@@ -537,6 +537,11 @@ declare module '@kumodocs/plugin-content-docs' {
     docsSidebars: PropSidebars;
     /** Docs contained in this version. */
     docs: PropVersionDocs;
+    /** Direct child listings for directory index pages. */
+    directoryListings?: {
+      path: string;
+      items: PropSidebar;
+    }[];
   };
 
   export type PropCategoryGeneratedIndex = Omit<

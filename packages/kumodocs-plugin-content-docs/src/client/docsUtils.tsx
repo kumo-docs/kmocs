@@ -151,6 +151,15 @@ export function useCurrentSidebarSiblings(): PropSidebarItem[] {
   return deepestCategory?.items ?? sidebar.items;
 }
 
+export function useCurrentDirectoryListing(): PropSidebarItem[] {
+  const {pathname} = useLocation();
+  const version = useDocsVersion();
+  const listing = version.directoryListings?.find((entry) =>
+    isSamePath(entry.path, pathname),
+  );
+  return listing?.items ?? [];
+}
+
 const isActive = (testedPath: string | undefined, activePath: string) =>
   typeof testedPath !== 'undefined' && isSamePath(testedPath, activePath);
 const containsActiveSidebarItem = (

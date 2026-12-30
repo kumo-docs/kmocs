@@ -715,6 +715,20 @@ exports[`simple website > content > data 1`] = `
     "badge": false,
     "banner": null,
     "className": "docs-version-current",
+    "directoryListings": [
+      {
+        "items": [
+          {
+            "docId": "unlisted-category/unlisted-category-doc",
+            "href": "/docs/unlisted-category/unlisted-category-doc",
+            "label": "unlisted-category-doc",
+            "type": "link",
+            "unlisted": false,
+          },
+        ],
+        "path": "/docs/unlisted-category/",
+      },
+    ],
     "docs": {
       "customLastUpdate": {
         "description": "Custom last update",
@@ -1016,6 +1030,20 @@ exports[`simple website > content > global data 1`] = `
       "path": "/docs",
       "versions": [
         {
+          "directoryListings": [
+            {
+              "items": [
+                {
+                  "docId": "unlisted-category/unlisted-category-doc",
+                  "href": "/docs/unlisted-category/unlisted-category-doc",
+                  "label": "unlisted-category-doc",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
+              "path": "/docs/unlisted-category/",
+            },
+          ],
           "docs": [
             {
               "id": "customLastUpdate",
@@ -2035,6 +2063,20 @@ exports[`simple website > content 5`] = `
       "path": "/docs",
       "versions": [
         {
+          "directoryListings": [
+            {
+              "items": [
+                {
+                  "docId": "unlisted-category/unlisted-category-doc",
+                  "href": "/docs/unlisted-category/unlisted-category-doc",
+                  "label": "unlisted-category-doc",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
+              "path": "/docs/unlisted-category/",
+            },
+          ],
           "docs": [
             {
               "id": "customLastUpdate",
@@ -3619,6 +3661,20 @@ exports[`versioned website (community) > content > data 1`] = `
     "badge": true,
     "banner": null,
     "className": "docs-version-1.0.0",
+    "directoryListings": [
+      {
+        "items": [
+          {
+            "docId": "team",
+            "href": "/community/team",
+            "label": "team",
+            "type": "link",
+            "unlisted": false,
+          },
+        ],
+        "path": "/community/",
+      },
+    ],
     "docs": {
       "team": {
         "description": "Team 1.0.0",
@@ -3650,6 +3706,20 @@ exports[`versioned website (community) > content > data 1`] = `
     "badge": true,
     "banner": "unreleased",
     "className": "docs-version-current",
+    "directoryListings": [
+      {
+        "items": [
+          {
+            "docId": "team",
+            "href": "/community/next/team",
+            "label": "Team title translated",
+            "type": "link",
+            "unlisted": false,
+          },
+        ],
+        "path": "/community/next/",
+      },
+    ],
     "docs": {
       "team": {
         "description": "Team current version (translated)",
@@ -3688,10 +3758,29 @@ exports[`versioned website (community) > content > global data 1`] = `
       "path": "/community",
       "versions": [
         {
+          "directoryListings": [
+            {
+              "items": [
+                {
+                  "docId": "team",
+                  "href": "/community/next/team",
+                  "label": "Team title translated",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
+              "path": "/community/next/",
+            },
+          ],
           "docs": [
             {
               "id": "team",
               "path": "/community/next/team",
+              "sidebar": "community",
+            },
+            {
+              "id": "/community/next/",
+              "path": "/community/next/",
               "sidebar": "community",
             },
           ],
@@ -3729,10 +3818,29 @@ exports[`versioned website (community) > content > global data 1`] = `
           },
         },
         {
+          "directoryListings": [
+            {
+              "items": [
+                {
+                  "docId": "team",
+                  "href": "/community/team",
+                  "label": "team",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
+              "path": "/community/",
+            },
+          ],
           "docs": [
             {
               "id": "team",
               "path": "/community/team",
+              "sidebar": "community",
+            },
+            {
+              "id": "/community/",
+              "path": "/community/",
               "sidebar": "community",
             },
           ],
@@ -3797,6 +3905,30 @@ exports[`versioned website (community) > content > route config 1`] = `
             "path": "/community/next",
             "routes": [
               {
+                "component": "@theme/DocCategoryGeneratedIndexPage",
+                "exact": true,
+                "path": "/community/next/",
+                "props": {
+                  "categoryGeneratedIndex": {
+                    "description": undefined,
+                    "image": undefined,
+                    "keywords": undefined,
+                    "navigation": {
+                      "next": {
+                        "permalink": "/community/next/team",
+                        "title": "Team title translated",
+                      },
+                      "previous": undefined,
+                    },
+                    "permalink": "/community/next/",
+                    "sidebar": "community",
+                    "slug": "/community/next/",
+                    "title": ".",
+                  },
+                },
+                "sidebar": "community",
+              },
+              {
                 "component": "@theme/DocItem",
                 "exact": true,
                 "metadata": {
@@ -3827,6 +3959,30 @@ exports[`versioned website (community) > content > route config 1`] = `
             "exact": false,
             "path": "/community",
             "routes": [
+              {
+                "component": "@theme/DocCategoryGeneratedIndexPage",
+                "exact": true,
+                "path": "/community/",
+                "props": {
+                  "categoryGeneratedIndex": {
+                    "description": undefined,
+                    "image": undefined,
+                    "keywords": undefined,
+                    "navigation": {
+                      "next": {
+                        "permalink": "/community/team",
+                        "title": "team",
+                      },
+                      "previous": undefined,
+                    },
+                    "permalink": "/community/",
+                    "sidebar": "community",
+                    "slug": "/community/",
+                    "title": ".",
+                  },
+                },
+                "sidebar": "community",
+              },
               {
                 "component": "@theme/DocItem",
                 "exact": true,
@@ -4544,6 +4700,7 @@ exports[`versioned website > content > data 1`] = `
     "badge": true,
     "banner": "unmaintained",
     "className": "docs-version-1.0.0",
+    "directoryListings": [],
     "docs": {
       "foo/bar": {
         "description": "Bar 1.0.0 !",
@@ -4621,6 +4778,7 @@ exports[`versioned website > content > data 1`] = `
     "badge": true,
     "banner": null,
     "className": "docs-version-1.0.1",
+    "directoryListings": [],
     "docs": {
       "foo/bar": {
         "description": "Bar 1.0.1 !",
@@ -4683,6 +4841,7 @@ exports[`versioned website > content > data 1`] = `
     "badge": true,
     "banner": "unreleased",
     "className": "docs-version-current",
+    "directoryListings": [],
     "docs": {
       "foo/bar": {
         "description": "This is next version of bar.",
@@ -4769,6 +4928,41 @@ exports[`versioned website > content > data 1`] = `
     "badge": true,
     "banner": "unmaintained",
     "className": "docs-version-withSlugs",
+    "directoryListings": [
+      {
+        "items": [
+          {
+            "docId": "rootAbsoluteSlug",
+            "href": "/docs/withSlugs/rootAbsoluteSlug",
+            "label": "rootAbsoluteSlug",
+            "type": "link",
+            "unlisted": false,
+          },
+          {
+            "docId": "rootRelativeSlug",
+            "href": "/docs/withSlugs/rootRelativeSlug",
+            "label": "rootRelativeSlug",
+            "type": "link",
+            "unlisted": false,
+          },
+          {
+            "docId": "rootResolvedSlug",
+            "href": "/docs/withSlugs/hey/rootResolvedSlug",
+            "label": "rootResolvedSlug",
+            "type": "link",
+            "unlisted": false,
+          },
+          {
+            "docId": "rootTryToEscapeSlug",
+            "href": "/docs/withSlugs/rootTryToEscapeSlug",
+            "label": "rootTryToEscapeSlug",
+            "type": "link",
+            "unlisted": false,
+          },
+        ],
+        "path": "/docs/withSlugs/",
+      },
+    ],
     "docs": {
       "rootAbsoluteSlug": {
         "description": "Lorem",
@@ -4857,6 +5051,7 @@ exports[`versioned website > content > global data 1`] = `
       "path": "/docs",
       "versions": [
         {
+          "directoryListings": [],
           "docs": [
             {
               "id": "foo/bar",
@@ -4948,6 +5143,7 @@ exports[`versioned website > content > global data 1`] = `
           },
         },
         {
+          "directoryListings": [],
           "docs": [
             {
               "id": "foo/bar",
@@ -5019,6 +5215,7 @@ exports[`versioned website > content > global data 1`] = `
           },
         },
         {
+          "directoryListings": [],
           "docs": [
             {
               "id": "foo/bar",
@@ -5104,6 +5301,41 @@ exports[`versioned website > content > global data 1`] = `
           },
         },
         {
+          "directoryListings": [
+            {
+              "items": [
+                {
+                  "docId": "rootAbsoluteSlug",
+                  "href": "/docs/withSlugs/rootAbsoluteSlug",
+                  "label": "rootAbsoluteSlug",
+                  "type": "link",
+                  "unlisted": false,
+                },
+                {
+                  "docId": "rootRelativeSlug",
+                  "href": "/docs/withSlugs/rootRelativeSlug",
+                  "label": "rootRelativeSlug",
+                  "type": "link",
+                  "unlisted": false,
+                },
+                {
+                  "docId": "rootResolvedSlug",
+                  "href": "/docs/withSlugs/hey/rootResolvedSlug",
+                  "label": "rootResolvedSlug",
+                  "type": "link",
+                  "unlisted": false,
+                },
+                {
+                  "docId": "rootTryToEscapeSlug",
+                  "href": "/docs/withSlugs/rootTryToEscapeSlug",
+                  "label": "rootTryToEscapeSlug",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
+              "path": "/docs/withSlugs/",
+            },
+          ],
           "docs": [
             {
               "id": "rootAbsoluteSlug",
@@ -5144,6 +5376,11 @@ exports[`versioned website > content > global data 1`] = `
               "id": "slugs/tryToEscapeSlug",
               "path": "/docs/withSlugs/tryToEscapeSlug",
               "sidebar": undefined,
+            },
+            {
+              "id": "/docs/withSlugs/",
+              "path": "/docs/withSlugs/",
+              "sidebar": "docs",
             },
           ],
           "draftIds": [],
@@ -5526,6 +5763,27 @@ exports[`versioned website > content > route config 1`] = `
             "exact": false,
             "path": "/docs/withSlugs",
             "routes": [
+              {
+                "component": "@theme/DocCategoryGeneratedIndexPage",
+                "exact": true,
+                "path": "/docs/withSlugs/",
+                "props": {
+                  "categoryGeneratedIndex": {
+                    "description": undefined,
+                    "image": undefined,
+                    "keywords": undefined,
+                    "navigation": {
+                      "next": undefined,
+                      "previous": undefined,
+                    },
+                    "permalink": "/docs/withSlugs/",
+                    "sidebar": "docs",
+                    "slug": "/docs/withSlugs/",
+                    "title": ".",
+                  },
+                },
+                "sidebar": "docs",
+              },
               {
                 "component": "@theme/DocItem",
                 "exact": true,

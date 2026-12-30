@@ -327,6 +327,37 @@ function getGeneratedSidebarDirectoryIndexDocIds(version: LoadedVersion): {
   );
 }
 
+function getRootSidebarName(
+  version: LoadedVersion,
+  root: LoadedVersion['registry']['roots'][number],
+): string | undefined {
+  if (version.registry.mode === 'multi-root' && version.sidebars[root.id]) {
+    return root.id;
+  }
+  if (version.sidebars.defaultSidebar) {
+    return 'defaultSidebar';
+  }
+  const sidebarNames = Object.keys(version.sidebars);
+  return sidebarNames[0];
+}
+
+function isRegisteredIndexPermalink(
+  permalink: string,
+  registeredPermalinks: Set<string>,
+): boolean {
+  if (registeredPermalinks.has(permalink)) {
+    return true;
+  }
+  const withoutTrailingSlash = permalink.endsWith('/')
+    ? permalink.slice(0, -1)
+    : permalink;
+  const withTrailingSlash = `${withoutTrailingSlash}/`;
+  return (
+    registeredPermalinks.has(withoutTrailingSlash) ||
+    registeredPermalinks.has(withTrailingSlash)
+  );
+}
+
 function getRootGeneratedIndexMetadataList({
   version,
   docs,
@@ -334,24 +365,33 @@ function getRootGeneratedIndexMetadataList({
   version: LoadedVersion;
   docs: FullVersion['docs'];
 }): FullVersion['categoryGeneratedIndices'] {
-  if (
-    typeof version.sidebarFilePath === 'string' ||
-    version.sidebarFilePath === false
-  ) {
-    return [];
-  }
-
   const docsById = createDocsByIdIndex(docs);
+  const registeredPermalinks = new Set(docs.map((doc) => doc.permalink));
+  const generatedRootIds = new Set<string>();
+
   return version.registry.roots.flatMap((root) => {
     if (root.indexDocId) {
       return [];
     }
-    const sidebarName =
-      version.registry.mode === 'multi-root' ? root.id : 'defaultSidebar';
+    if (generatedRootIds.has(root.id)) {
+      return [];
+    }
+    if (
+      isRegisteredIndexPermalink(root.htmlUrl, registeredPermalinks) ||
+      (root.indexHtmlUrl &&
+        isRegisteredIndexPermalink(root.indexHtmlUrl, registeredPermalinks))
+    ) {
+      return [];
+    }
+    const sidebarName = getRootSidebarName(version, root);
+    if (!sidebarName) {
+      return [];
+    }
     const sidebar = version.sidebars[sidebarName];
     if (!sidebar || sidebar.length === 0) {
       return [];
     }
+    generatedRootIds.add(root.id);
     const firstDocItem = sidebar.find((item) => item.type === 'doc');
     const firstDoc =
       firstDocItem?.type === 'doc' ? docsById[firstDocItem.id] : undefined;

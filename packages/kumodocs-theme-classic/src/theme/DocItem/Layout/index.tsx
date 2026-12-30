@@ -13,7 +13,7 @@ import {isSamePath} from '@kumodocs/theme-common/internal';
 import {
   findSidebarCategory,
   useActivePluginAndVersion,
-  useCurrentSidebarSiblings,
+  useCurrentDirectoryListing,
   useDoc,
   useDocsSidebar,
 } from '@kumodocs/plugin-content-docs/client';
@@ -86,15 +86,7 @@ function useIsCurrentDirectoryIndex(): boolean {
 }
 
 function DocItemDirectoryListing(): ReactNode {
-  const {pathname} = useLocation();
-  const items = useCurrentSidebarSiblings().filter(
-    (item) =>
-      !(
-        (item.type === 'link' || item.type === 'category') &&
-        typeof item.href !== 'undefined' &&
-        isSamePath(item.href, pathname)
-      ),
-  );
+  const items = useCurrentDirectoryListing();
   if (items.length === 0) {
     return null;
   }

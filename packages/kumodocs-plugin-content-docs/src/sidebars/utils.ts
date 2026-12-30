@@ -182,19 +182,24 @@ export function createSidebarsUtils(
   sidebars: Sidebars,
   directoryIndexDocIds: {[sidebarId: string]: string} = {},
 ): SidebarsUtils {
-  const sidebarNameToDocIds = _.mapValues(
-    collectSidebarsDocIds(sidebars),
-    (docIds, sidebarId) =>
-      prependDirectoryIndexDocId(docIds, directoryIndexDocIds[sidebarId]),
-  );
+  const sidebarNameToDocIds = collectSidebarsDocIds(sidebars);
   const sidebarNameToNavigationItems = collectSidebarsNavigations(sidebars);
 
-  // Reverse mapping
+  // Reverse mapping follows the final Sidebar tree first.
   const docIdToSidebarName = Object.fromEntries(
     Object.entries(sidebarNameToDocIds).flatMap(([sidebarName, docIds]) =>
       docIds.map((docId) => [docId, sidebarName]),
     ),
   );
+  // A directory index omitted from its own Sidebar still belongs to that
+  // directory Sidebar, even when the parent Sidebar lists it as a Doc item.
+  Object.entries(directoryIndexDocIds).forEach(([sidebarId, docId]) => {
+    docIdToSidebarName[docId] = sidebarId;
+    sidebarNameToDocIds[sidebarId] = prependDirectoryIndexDocId(
+      sidebarNameToDocIds[sidebarId] ?? [],
+      docId,
+    );
+  });
 
   function getFirstDocIdOfFirstSidebar(): string | undefined {
     return Object.values(sidebarNameToDocIds)[0]?.[0];

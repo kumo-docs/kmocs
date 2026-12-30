@@ -224,4 +224,85 @@ describe('multi-root Phase 2', () => {
     ]);
     expect(version.sidebars.application).toBeUndefined();
   });
+
+  it('uses explicit root indexes and does not generate automatic root indexes', async () => {
+    const {version} = await loadMultiRootSite();
+    const fullVersion = toFullVersion(version);
+
+    expect(
+      version.registry.roots.map((root) => root.indexDocId).sort(),
+    ).toEqual(['api/index', 'application/index', 'guides/index']);
+    expect(fullVersion.categoryGeneratedIndices).toEqual([]);
+  });
+
+  it('keeps navbar root links on registered index URLs', async () => {
+    const {globalData} = await loadMultiRootSite();
+
+    expect(globalData.navbarRoots?.map((root) => root.path)).toEqual([
+      '/application/',
+      '/api/',
+    ]);
+    expect(
+      globalData.navbarRoots?.some((root) => root.path === '/community'),
+    ).toBe(false);
+  });
+
+  it('registers each root index route once', async () => {
+    const {routes} = await loadMultiRootSite();
+    const routePaths = collectRoutePaths(routes);
+
+    expect(
+      routePaths.filter((routePath) => routePath === '/api/'),
+    ).toHaveLength(1);
+    expect(
+      routePaths.filter((routePath) => routePath === '/application/'),
+    ).toHaveLength(1);
+  });
+
+  it('lists only direct registry children on a directory index page', async () => {
+    const {version, globalData} = await loadMultiRootSite();
+    const listing = globalData.versions[0]?.directoryListings?.find(
+      (entry) => entry.path === '/application/',
+    );
+    const draftIds = new Set(version.drafts.map((doc) => doc.id));
+    const expectedLabels = version.registry.documents
+      .filter(
+        (document) =>
+          document.directory === 'application' &&
+          !document.isDirectoryIndex &&
+          document.sidebarIncluded &&
+          !document.draft &&
+          !draftIds.has(document.id),
+      )
+      .map((document) => {
+        const doc = version.docs.find((entry) => entry.id === document.id);
+        return doc?.title ?? document.id;
+      });
+
+    expect(listing?.items.map((item) => item.label)).toEqual(expectedLabels);
+    expect(
+      listing?.items.some(
+        (item) =>
+          item.label === 'Visible' ||
+          item.label === 'Secret' ||
+          item.label === 'Excluded',
+      ),
+    ).toBe(false);
+  });
+
+  it('does not disable explicit root index routes when a custom Sidebar is configured', async () => {
+    const {version, routes} = await loadMultiRootSite({
+      sidebarPath: path.join(siteDir, 'sidebars.js'),
+    });
+    const fullVersion = toFullVersion(version);
+    const routePaths = collectRoutePaths(routes);
+
+    expect(
+      version.registry.roots.every((root) => Boolean(root.indexDocId)),
+    ).toBe(true);
+    expect(fullVersion.categoryGeneratedIndices).toEqual([]);
+    expect(
+      routePaths.filter((routePath) => routePath === '/application/'),
+    ).toHaveLength(1);
+  });
 });

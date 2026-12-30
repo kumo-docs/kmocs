@@ -39,6 +39,7 @@ export {
   useDocRootMetadata,
   useCurrentSidebarCategory,
   useCurrentSidebarSiblings,
+  useCurrentDirectoryListing,
   filterDocCardListItems,
 } from './docsUtils';
 
@@ -107,6 +108,13 @@ export type GlobalVersion = {
   roots?: GlobalVersionRoot[];
   /** Directory Index HTML paths used to detect overview pages. */
   indexPaths?: string[];
+  /** Direct child listings for directory index pages, sourced from the Registry. */
+  directoryListings?: GlobalDirectoryListing[];
+};
+
+export type GlobalDirectoryListing = {
+  path: string;
+  items: PropSidebar;
 };
 
 export type GlobalVersionRoot = {
