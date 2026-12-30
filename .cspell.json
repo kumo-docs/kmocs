@@ -33,6 +33,7 @@
     "**/.kumodocs/**",
     "**/__fixtures__/**",
     "CHANGELOG.md",
+    "test.txt",
     "CHANGELOG-v*.md",
     "patches",
     "packages/kumodocs-theme-translations/locales",

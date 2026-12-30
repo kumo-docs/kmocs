@@ -13,8 +13,23 @@ import {
   ThemeClassNames,
 } from '@kumodocs/theme-common';
 import {useNavbarMobileSidebar} from '@kumodocs/theme-common/internal';
+import {getSidebarBreadcrumbs} from '@kumodocs/plugin-content-docs/client';
 import DocSidebarItems from '@theme/DocSidebarItems';
 import type {Props} from '@theme/DocSidebar/Mobile';
+import type {PropSidebarItem} from '@kumodocs/plugin-content-docs';
+
+// The navbar renders this menu outside DocsSidebarProvider.
+function getCurrentDirectoryItems(
+  sidebar: readonly PropSidebarItem[],
+  pathname: string,
+): readonly PropSidebarItem[] {
+  const ancestry = getSidebarBreadcrumbs({
+    sidebarItems: [...sidebar],
+    pathname,
+    onlyCategories: true,
+  });
+  return ancestry.at(-1)?.items ?? sidebar;
+}
 
 // eslint-disable-next-line react/function-component-definition
 const DocSidebarMobileSecondaryMenu: NavbarSecondaryMenuComponent<Props> = ({
@@ -22,17 +37,15 @@ const DocSidebarMobileSecondaryMenu: NavbarSecondaryMenuComponent<Props> = ({
   path,
 }) => {
   const mobileSidebar = useNavbarMobileSidebar();
+  const directoryItems = getCurrentDirectoryItems(sidebar, path);
+  const items = directoryItems.length > 0 ? [...directoryItems] : sidebar;
   return (
     <ul className={clsx(ThemeClassNames.docs.docSidebarMenu, 'menu__list')}>
       <DocSidebarItems
-        items={sidebar}
+        items={items}
         activePath={path}
         onItemClick={(item) => {
-          // Mobile sidebar should only be closed if the category has a link
-          if (item.type === 'category' && item.href) {
-            mobileSidebar.toggle();
-          }
-          if (item.type === 'link') {
+          if (item.type === 'category' || item.type === 'link') {
             mobileSidebar.toggle();
           }
         }}

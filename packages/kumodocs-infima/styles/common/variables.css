@@ -28,8 +28,11 @@
   --ifm-contrast-background-dark-value: 70%;
   --ifm-contrast-foreground-dark-value: 90%;
 
-  --ifm-color-primary: #3578e5;
+  --ifm-color-primary: #11cafb;
   --ifm-color-secondary: #ebedf0;
+  --kumo-color-brand: #11cafb;
+  --kumo-color-brand-secondary: #1168fb;
+  --kumo-color-hover: #d4a017;
   --ifm-color-success: #00a400;
   --ifm-color-info: #54c7ec;
   --ifm-color-warning: #ffba00;
@@ -42,14 +45,14 @@
   and --ifm-color-primary-light is
   color-mix(in srgb, var(--ifm-color-primary), white var(--ifm-light-value))
   */
-  --ifm-color-primary-dark: rgb(48 108 206);
-  --ifm-color-primary-darker: rgb(45 102 195);
-  --ifm-color-primary-darkest: rgb(37 84 160);
-  --ifm-color-primary-light: rgb(83 140 233);
-  --ifm-color-primary-lighter: rgb(114 161 237);
-  --ifm-color-primary-lightest: rgb(154 188 242);
-  --ifm-color-primary-contrast-background: rgb(235 242 252);
-  --ifm-color-primary-contrast-foreground: rgb(16 36 69);
+  --ifm-color-primary-dark: rgb(15 182 226);
+  --ifm-color-primary-darker: rgb(14 172 213);
+  --ifm-color-primary-darkest: rgb(12 141 176);
+  --ifm-color-primary-light: rgb(53 210 252);
+  --ifm-color-primary-lighter: rgb(88 218 252);
+  --ifm-color-primary-lightest: rgb(136 229 253);
+  --ifm-color-primary-contrast-background: rgb(232 248 254);
+  --ifm-color-primary-contrast-foreground: rgb(8 48 62);
 
   --ifm-color-secondary-dark: rgb(212 213 216);
   --ifm-color-secondary-darker: rgb(200 201 204);
@@ -124,12 +127,13 @@
   --ifm-color-emphasis-1000: var(--ifm-color-gray-1000);
 
   /* Base. */
-  --ifm-color-content: var(--ifm-color-emphasis-900);
-  --ifm-color-content-inverse: var(--ifm-color-emphasis-0);
+  --ifm-color-content: #111;
+  --ifm-color-content-inverse: #fff;
   --ifm-color-content-secondary: #525860;
 
-  --ifm-background-color: transparent; /* Body's background. */
-  --ifm-background-surface-color: var(--ifm-color-content-inverse);
+  --ifm-background-color: #f6f3ee; /* Body's background. */
+  --ifm-background-surface-color: #fbf9f6;
+  --kumo-docs-path-height: 2.75rem;
   --ifm-global-border-width: 1px;
   --ifm-global-radius: 0.4rem;
 

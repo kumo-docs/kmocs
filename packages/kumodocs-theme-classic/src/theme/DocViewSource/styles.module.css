@@ -1,0 +1,29 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+.viewSource {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  color: var(--ifm-font-color-base);
+  font-size: 0.875rem;
+  font-weight: var(--ifm-font-weight-semibold);
+  text-decoration: none;
+}
+
+.viewSource:hover {
+  color: var(--kumo-color-brand-secondary);
+  text-decoration: none;
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}

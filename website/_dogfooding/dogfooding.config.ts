@@ -9,6 +9,7 @@ import path from 'node:path';
 import RecmaMDXDisplayName from 'recma-mdx-displayname';
 import htmlPlayground from '../src/remark/htmlPlayground';
 import {isArgosBuild} from './argosBuild';
+import {githubBranch} from '../githubBranch';
 import type {PluginConfig, Plugin} from '@kumodocs/types';
 import type {Options as DocsOptions} from '@kumodocs/plugin-content-docs';
 import type {Options as BlogOptions} from '@kumodocs/plugin-content-blog';
@@ -45,7 +46,7 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
       id: 'docs-tests',
       routeBasePath: '/tests/docs',
       sidebarPath: '_dogfooding/docs-tests-sidebars.js',
-      editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website/',
+      editUrl: `https://github.com/kumo-docs/kumodocs/edit/${githubBranch}/website/`,
       versions: {
         current: {
           noIndex: !isArgosBuild,
@@ -88,7 +89,7 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
       id: 'multi-root-tests',
       path: '_dogfooding/_multi-root tests',
       routeBasePath: '/tests/multi-root',
-      editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website/',
+      editUrl: `https://github.com/kumo-docs/kumodocs/edit/${githubBranch}/website/`,
       versions: {
         current: {
           noIndex: !isArgosBuild,
@@ -103,7 +104,7 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
       id: 'infima',
       path: 'infima',
       routeBasePath: '/infima',
-      editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website/',
+      editUrl: `https://github.com/kumo-docs/kumodocs/edit/${githubBranch}/website/`,
       versions: {
         current: {
           noIndex: !isArgosBuild,
@@ -120,7 +121,7 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
       id: 'blog-tests',
       path: '_dogfooding/_blog tests',
       routeBasePath: '/tests/blog',
-      editUrl: 'https://github.com/kumo-docs/kumodocs/edit/main/website/',
+      editUrl: `https://github.com/kumo-docs/kumodocs/edit/${githubBranch}/website/`,
       postsPerPage: 3,
       blogSidebarCount: 'ALL',
       feedOptions: {
@@ -156,7 +157,7 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
       showLastUpdateTime: showLastUpdate,
       showLastUpdateAuthor: showLastUpdate,
       editUrl: ({pagesPath}) =>
-        `https://github.com/kumo-docs/kumodocs/edit/main/website/_dogfooding/_pages tests/${pagesPath}`,
+        `https://github.com/kumo-docs/kumodocs/edit/${githubBranch}/website/_dogfooding/_pages tests/${pagesPath}`,
     } satisfies PageOptions,
   ],
 

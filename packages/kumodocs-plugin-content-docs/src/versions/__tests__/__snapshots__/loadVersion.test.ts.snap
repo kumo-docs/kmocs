@@ -17,6 +17,7 @@ exports[`loadVersion > minimal site > can load current version 1`] = `
       "lastUpdatedAt": undefined,
       "lastUpdatedBy": undefined,
       "permalink": "/docs/hello",
+      "rawUrl": "/docs/hello.md",
       "sidebarPosition": undefined,
       "slug": "/hello",
       "source": "@site/docs/hello.md",

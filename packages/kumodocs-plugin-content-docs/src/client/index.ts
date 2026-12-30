@@ -31,6 +31,7 @@ export {
   isActiveSidebarItem,
   isVisibleSidebarItem,
   useVisibleSidebarItems,
+  getSidebarBreadcrumbs,
   useSidebarBreadcrumbs,
   useDocsVersionCandidates,
   useLayoutDoc,

@@ -66,6 +66,7 @@ describe('normalizeConfig', () => {
       tagline: 'my awesome site',
       organizationName: 'facebook',
       projectName: 'kumodocs',
+      githubBranch: 'master',
       githubHost: 'github.com',
       githubPort: '8000',
       customFields: {

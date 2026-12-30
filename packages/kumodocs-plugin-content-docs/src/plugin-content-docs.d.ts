@@ -443,6 +443,11 @@ declare module '@kumodocs/plugin-content-docs' {
     /** Full URL to this doc, with base URL and version path. */
     permalink: string;
     /**
+     * Full URL to this doc's original Markdown or MDX source, with base URL.
+     * Set from the Document Registry.
+     */
+    rawUrl?: string;
+    /**
      * Draft docs will be excluded for production environment.
      */
     draft: boolean;

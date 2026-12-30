@@ -27,13 +27,14 @@ export function applyRegistryToDocs({
       return registry.mode === 'multi-root' ? [] : [doc];
     }
     if (doc.permalink === registered.htmlUrl) {
-      return [doc];
+      return [{...doc, rawUrl: registered.rawUrl}];
     }
     return [
       {
         ...doc,
         permalink: registered.htmlUrl,
         slug: getDocSlugFromHtmlUrl(registered.htmlUrl, baseUrl),
+        rawUrl: registered.rawUrl,
       },
     ];
   });

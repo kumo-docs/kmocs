@@ -12,6 +12,7 @@ import rehypeKatex from 'rehype-katex';
 import configTabs from './src/remark/configTabs';
 
 import versions from './versions.json';
+import {githubBranch} from './githubBranch';
 import VersionsArchived from './versionsArchived.json';
 import {
   dogfoodingPluginInstances,
@@ -175,6 +176,7 @@ export default async function createConfigAsync() {
     tagline: getLocalizedConfigValue('tagline'),
     organizationName: 'meta',
     projectName: 'kumodocs',
+    githubBranch,
     baseUrl,
     baseUrlIssueBanner: true,
     url: 'https://kumodocs.io',
@@ -355,7 +357,7 @@ export default async function createConfigAsync() {
             if (locale !== defaultLocale) {
               return `https://crowdin.com/project/kumodocs-v2/${locale}`;
             }
-            return `https://github.com/kumo-docs/kumodocs/edit/main/website/${versionDocsDirPath}/${docPath}`;
+            return `https://github.com/kumo-docs/kumodocs/edit/${githubBranch}/website/${versionDocsDirPath}/${docPath}`;
           },
           remarkPlugins: [npm2yarn],
           editCurrentVersion: true,
@@ -492,7 +494,7 @@ export default async function createConfigAsync() {
               // We want users to submit updates to the upstream/next version!
               // Otherwise we risk losing the update on the next release.
               const nextVersionDocsDirPath = 'docs';
-              return `https://github.com/kumo-docs/kumodocs/edit/main/website/${nextVersionDocsDirPath}/${docPath}`;
+              return `https://github.com/kumo-docs/kumodocs/edit/${githubBranch}/website/${nextVersionDocsDirPath}/${docPath}`;
             },
             admonitions: {
               keywords: ['my-custom-admonition'],
@@ -537,7 +539,7 @@ export default async function createConfigAsync() {
               if (locale !== defaultLocale) {
                 return `https://crowdin.com/project/kumodocs-v2/${locale}`;
               }
-              return `https://github.com/kumo-docs/kumodocs/edit/main/website/${blogDirPath}/${blogPath}`;
+              return `https://github.com/kumo-docs/kumodocs/edit/${githubBranch}/website/${blogDirPath}/${blogPath}`;
             },
             remarkPlugins: [npm2yarn],
             postsPerPage: 5,
@@ -567,7 +569,7 @@ export default async function createConfigAsync() {
               if (locale !== defaultLocale) {
                 return `https://crowdin.com/project/kumodocs-v2/${locale}`;
               }
-              return `https://github.com/kumo-docs/kumodocs/edit/main/website/src/pages/${pagesPath}`;
+              return `https://github.com/kumo-docs/kumodocs/edit/${githubBranch}/website/src/pages/${pagesPath}`;
             },
             showLastUpdateAuthor: showLastUpdate,
             showLastUpdateTime: showLastUpdate,
@@ -685,14 +687,14 @@ export default async function createConfigAsync() {
             : undefined,
       },
       navbar: {
-        hideOnScroll: true,
+        hideOnScroll: false,
         title: 'Kumodocs',
         logo: {
           alt: '',
           src: 'img/kumodocs.svg',
           srcDark: 'img/kumodocs_keytar.svg',
-          width: 32,
-          height: 32,
+          width: 40,
+          height: 40,
         },
         items: [
           {

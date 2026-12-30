@@ -126,6 +126,7 @@ export const DEFAULT_CONFIG: Pick<
   | 'baseUrlIssueBanner'
   | 'staticDirectories'
   | 'markdown'
+  | 'githubBranch'
 > = {
   i18n: DEFAULT_I18N_CONFIG,
   storage: DEFAULT_STORAGE_CONFIG,
@@ -149,6 +150,7 @@ export const DEFAULT_CONFIG: Pick<
   baseUrlIssueBanner: true,
   staticDirectories: [DEFAULT_STATIC_DIR_NAME],
   markdown: DEFAULT_MARKDOWN_CONFIG,
+  githubBranch: 'main',
 };
 
 function createPluginSchema(theme: boolean) {
@@ -413,6 +415,7 @@ export const ConfigSchema = Joi.object<
     .default(DEFAULT_CONFIG.staticDirectories),
   projectName: Joi.string().allow(''),
   deploymentBranch: Joi.string().optional(),
+  githubBranch: Joi.string().default(DEFAULT_CONFIG.githubBranch),
   customFields: Joi.object().unknown().default(DEFAULT_CONFIG.customFields),
   githubHost: Joi.string(),
   githubPort: Joi.string(),
