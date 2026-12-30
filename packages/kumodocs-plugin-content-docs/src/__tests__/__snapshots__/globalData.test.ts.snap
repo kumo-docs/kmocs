@@ -33,11 +33,13 @@ exports[`toGlobalDataVersion > generates the right docs, sidebars, and metadata 
   "draftIds": [
     "some-draft-id",
   ],
+  "indexPaths": [],
   "isLast": true,
   "label": "Label",
   "mainDocId": "main",
   "name": "current",
   "path": "/current",
+  "roots": [],
   "sidebars": {
     "another": {
       "items": [

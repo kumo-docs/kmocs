@@ -158,6 +158,7 @@ describe('multi-root Phase 2', () => {
     expect(Object.keys(version.sidebars).sort()).toEqual([
       'api',
       'application',
+      'application/hidden',
       'guides',
     ]);
 
@@ -171,6 +172,9 @@ describe('multi-root Phase 2', () => {
       ]),
     );
     expect(applicationIds).not.toContain('application/index');
+    expect(
+      collectSidebarDocIds(version.sidebars['application/hidden'] ?? []),
+    ).toEqual(['application/hidden/visible']);
     expect(applicationIds).not.toContain('application/excluded');
     expect(applicationIds).not.toContain('application/hidden/secret');
     expect(applicationIds).not.toContain('guides/index');

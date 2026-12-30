@@ -105,6 +105,8 @@ export type GlobalVersion = {
   rootPaths?: string[];
   /** Documentation roots and their overview paths. */
   roots?: GlobalVersionRoot[];
+  /** Directory Index HTML paths used to detect overview pages. */
+  indexPaths?: string[];
 };
 
 export type GlobalVersionRoot = {

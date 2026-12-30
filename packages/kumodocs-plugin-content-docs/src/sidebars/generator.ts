@@ -166,9 +166,11 @@ Available doc IDs:
       const metadataPath = path.posix.join(autogenDir, fullPath);
       const categoryMetadata = categoriesMetadata[metadataPath];
       const directoryConfig = directoryMetadata[metadataPath];
-      const allItems = Object.entries(dir).map(([key, content]) =>
-        dirToItem(content, key, `${fullPath}/${key}`),
-      );
+      const allItems = Object.entries(dir)
+        .map(([key, content]) => dirToItem(content, key, `${fullPath}/${key}`))
+        .filter((item): item is WithPosition<NormalizedSidebarItem> =>
+          Boolean(item),
+        );
 
       // Try to match a doc inside the category folder,
       // using the "local id" (myDoc) or "qualified id" (dirName/myDoc)
@@ -185,8 +187,22 @@ Available doc IDs:
             return false;
           }
           const doc = getDoc(item.id);
-          return isCategoryIndex(toCategoryIndexMatcherParam(doc));
+          return (
+            doc.sourceDirName === metadataPath &&
+            isCategoryIndex(toCategoryIndexMatcherParam(doc))
+          );
         });
+      }
+
+      function isOwnDirectoryIndexItem(item: NormalizedSidebarItem): boolean {
+        if (item.type !== 'doc') {
+          return false;
+        }
+        const doc = getDoc(item.id);
+        return (
+          doc.sourceDirName === metadataPath &&
+          isCategoryIndex(toCategoryIndexMatcherParam(doc))
+        );
       }
 
       // In addition to the ID, this function also retrieves metadata of the
@@ -208,7 +224,7 @@ Available doc IDs:
         }
         const id = link
           ? (findDocByLocalId(link.id)?.id ?? getDoc(link.id).id)
-          : findConventionalCategoryDocLink()?.id;
+          : undefined;
         if (!id) {
           return undefined;
         }
@@ -223,9 +239,16 @@ Available doc IDs:
         };
       }
       const categoryLinkedDoc = getCategoryLinkedDocMetadata();
-      // If a doc is linked, remove it from the category subItems
+      const conventionalCategoryDoc = findConventionalCategoryDocLink();
+      const conventionalCategoryDocMetadata = conventionalCategoryDoc
+        ? getDoc(conventionalCategoryDoc.id)
+        : undefined;
+      // Own Directory Index belongs to this directory's Sidebar association,
+      // not to this Category's items or Category Link.
       const items = allItems.filter(
-        (item) => !(item.type === 'doc' && item.id === categoryLinkedDoc?.id),
+        (item) =>
+          !isOwnDirectoryIndexItem(item) &&
+          !(item.type === 'doc' && item.id === categoryLinkedDoc?.id),
       );
       const link: SidebarItemCategoryLinkConfig | null | undefined =
         categoryLinkedDoc
@@ -233,22 +256,22 @@ Available doc IDs:
               type: 'doc',
               id: categoryLinkedDoc.id, // We "remap" a potentially "local id" to a "qualified id"
             }
-          : categoryMetadata?.link !== undefined
-            ? categoryMetadata.link
-            : items.length > 0
-              ? {
-                  type: 'generated-index',
-                  slug: fullPath,
-                }
-              : undefined;
+          : categoryMetadata?.link;
 
       const className =
-        categoryMetadata?.className ?? categoryLinkedDoc?.className;
+        categoryMetadata?.className ??
+        categoryLinkedDoc?.className ??
+        conventionalCategoryDocMetadata?.frontMatter.sidebar_class_name;
       const customProps =
-        categoryMetadata?.customProps ?? categoryLinkedDoc?.customProps;
+        categoryMetadata?.customProps ??
+        categoryLinkedDoc?.customProps ??
+        conventionalCategoryDocMetadata?.frontMatter.sidebar_custom_props;
       const {filename, numberPrefix} = numberPrefixParser(folderName);
 
-      const key = categoryMetadata?.key ?? categoryLinkedDoc?.key;
+      const key =
+        categoryMetadata?.key ??
+        categoryLinkedDoc?.key ??
+        conventionalCategoryDocMetadata?.frontMatter.sidebar_key;
 
       return {
         type: 'category',
@@ -256,6 +279,8 @@ Available doc IDs:
           directoryConfig?.title ??
           categoryMetadata?.label ??
           categoryLinkedDoc?.label ??
+          conventionalCategoryDocMetadata?.frontMatter.sidebar_label ??
+          conventionalCategoryDocMetadata?.title ??
           filename,
         collapsible:
           directoryConfig?.collapsible ?? categoryMetadata?.collapsible,
@@ -266,6 +291,7 @@ Available doc IDs:
         position:
           categoryMetadata?.position ??
           categoryLinkedDoc?.position ??
+          conventionalCategoryDocMetadata?.sidebarPosition ??
           numberPrefix,
         source: folderName,
         ...(customProps !== undefined && {customProps}),
@@ -278,18 +304,62 @@ Available doc IDs:
         ...(link && {link}),
       };
     }
+    function getDirectoryPath(fullPath: string): string {
+      return autogenDir === '.'
+        ? fullPath
+        : path.posix.join(autogenDir, fullPath);
+    }
+
+    function findDirectoryIndexDocId(
+      dir: Dir,
+      directoryPath: string,
+    ): string | undefined {
+      for (const content of Object.values(dir)) {
+        if (typeof content !== 'string') {
+          continue;
+        }
+        const doc = getDoc(content);
+        if (
+          doc.sourceDirName === directoryPath &&
+          isCategoryIndex(toCategoryIndexMatcherParam(doc))
+        ) {
+          return doc.id;
+        }
+      }
+      return undefined;
+    }
+
     function dirToItem(
       dir: Dir | string, // The directory item to be transformed.
       itemKey: string, // File/folder name; for categories, it's used to generate the next `relativePath`.
       fullPath: string, // `dir`'s full path relative to the autogen dir.
-    ): WithPosition<NormalizedSidebarItem> {
-      return typeof dir === 'object'
-        ? createCategoryItem(dir, fullPath, itemKey)
-        : createDocItem(dir, fullPath, itemKey);
+    ): WithPosition<NormalizedSidebarItem> | undefined {
+      if (typeof dir !== 'object') {
+        const doc = getDoc(dir);
+        if (
+          doc.sourceDirName === autogenDir &&
+          isCategoryIndex(toCategoryIndexMatcherParam(doc))
+        ) {
+          return undefined;
+        }
+        return createDocItem(dir, fullPath, itemKey);
+      }
+
+      const directoryPath = getDirectoryPath(fullPath);
+      const categoryMetadata = categoriesMetadata[directoryPath];
+      const childIndexDocId = findDirectoryIndexDocId(dir, directoryPath);
+      // A child Directory Index is a regular Doc in the parent Sidebar,
+      // unless the child Category has an explicitly configured Link.
+      if (childIndexDocId && categoryMetadata?.link === undefined) {
+        return createDocItem(childIndexDocId, fullPath, itemKey);
+      }
+      return createCategoryItem(dir, fullPath, itemKey);
     }
-    return Object.entries(fsModel).map(([key, content]) =>
-      dirToItem(content, key, key),
-    );
+    return Object.entries(fsModel)
+      .map(([key, content]) => dirToItem(content, key, key))
+      .filter((item): item is WithPosition<NormalizedSidebarItem> =>
+        Boolean(item),
+      );
   }
 
   /**
@@ -318,6 +388,9 @@ Available doc IDs:
       return item.source ?? item.label;
     }
     if (item.type === 'doc') {
+      if (item.source && !item.source.includes('.')) {
+        return item.source;
+      }
       return getLocalDocId(item.id);
     }
     return item.type;

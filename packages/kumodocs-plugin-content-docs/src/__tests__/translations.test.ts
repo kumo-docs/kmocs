@@ -370,51 +370,45 @@ describe('translateLoadedContent', () => {
     // Doc titles are not, they come from the already translated MDX files
     expect(version.docs.map(({id, previous, next}) => ({id, previous, next})))
       .toMatchInlineSnapshot(`
-      [
-        {
-          "id": "doc1",
-          "next": {
-            "permalink": "/docs/doc2",
-            "title": "Second doc translatable (translated)",
+        [
+          {
+            "id": "doc1",
+            "next": {
+              "permalink": "/docs/doc2",
+              "title": "Second doc translatable (translated)",
+            },
+            "previous": undefined,
           },
-          "previous": {
-            "permalink": "/docs/category/getting-started-index-slug",
-            "title": "Getting started (translated)",
+          {
+            "id": "doc2",
+            "next": {
+              "permalink": "/docs/doc3",
+              "title": "doc3 title",
+            },
+            "previous": {
+              "permalink": "/docs/doc1",
+              "title": "doc1 title",
+            },
           },
-        },
-        {
-          "id": "doc2",
-          "next": {
-            "permalink": "/docs/doc3",
-            "title": "doc3 title",
+          {
+            "id": "doc3",
+            "next": undefined,
+            "previous": {
+              "permalink": "/docs/doc2",
+              "title": "Second doc translatable (translated)",
+            },
           },
-          "previous": {
-            "permalink": "/docs/doc1",
-            "title": "doc1 title",
+          {
+            "id": "doc4",
+            "next": undefined,
+            "previous": undefined,
           },
-        },
-        {
-          "id": "doc3",
-          "next": undefined,
-          "previous": {
-            "permalink": "/docs/doc2",
-            "title": "Second doc translatable (translated)",
+          {
+            "id": "doc5",
+            "next": undefined,
+            "previous": undefined,
           },
-        },
-        {
-          "id": "doc4",
-          "next": {
-            "permalink": "/docs/category/cat-with-key",
-            "title": "Category with key (translated)",
-          },
-          "previous": undefined,
-        },
-        {
-          "id": "doc5",
-          "next": undefined,
-          "previous": undefined,
-        },
-      ]
-    `);
+        ]
+      `);
   });
 });

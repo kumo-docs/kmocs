@@ -305,15 +305,26 @@ function getGeneratedSidebarDirectoryIndexDocIds(version: LoadedVersion): {
   ) {
     return {};
   }
-  if (version.registry.mode === 'multi-root') {
-    return Object.fromEntries(
-      version.registry.roots.flatMap((root) =>
-        root.indexDocId ? [[root.id, root.indexDocId]] : [],
-      ),
-    );
-  }
-  const root = version.registry.roots[0];
-  return root?.indexDocId ? {defaultSidebar: root.indexDocId} : {};
+  return Object.fromEntries(
+    version.registry.directories.flatMap((directory) => {
+      if (!directory.indexDocId) {
+        return [];
+      }
+      const root = version.registry.roots.find(
+        (entry) => entry.id === directory.rootId,
+      );
+      if (!root) {
+        return [];
+      }
+      const sidebarId =
+        directory.directory === root.directory
+          ? version.registry.mode === 'multi-root'
+            ? root.id
+            : 'defaultSidebar'
+          : directory.directory;
+      return [[sidebarId, directory.indexDocId]];
+    }),
+  );
 }
 
 function getRootGeneratedIndexMetadataList({

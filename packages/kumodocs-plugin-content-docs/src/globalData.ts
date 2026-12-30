@@ -118,6 +118,9 @@ export function toGlobalDataVersion(
       path: root.htmlUrl,
       ...(root.indexHtmlUrl && {indexPath: root.indexHtmlUrl}),
     })),
+    indexPaths: version.registry.directories.flatMap((directory) =>
+      directory.indexHtmlUrl ? [directory.indexHtmlUrl] : [],
+    ),
   };
 }
 

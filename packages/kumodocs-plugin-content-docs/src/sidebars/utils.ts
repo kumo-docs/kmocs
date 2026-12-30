@@ -102,9 +102,6 @@ export function collectSidebarNavigation(
   sidebar: Sidebar,
 ): SidebarNavigationItem[] {
   return flattenSidebarItems(sidebar).flatMap((item) => {
-    if (item.type === 'category' && item.link) {
-      return [item as SidebarNavigationItem];
-    }
     if (item.type === 'doc') {
       return [item];
     }
@@ -132,19 +129,6 @@ function prependDirectoryIndexDocId(
     return docIds;
   }
   return [directoryIndexDocId, ...docIds];
-}
-
-function prependDirectoryIndexNavigationItem(
-  items: SidebarNavigationItem[],
-  directoryIndexDocId: string | undefined,
-): SidebarNavigationItem[] {
-  if (
-    !directoryIndexDocId ||
-    items.some((item) => item.type === 'doc' && item.id === directoryIndexDocId)
-  ) {
-    return items;
-  }
-  return [{type: 'doc', id: directoryIndexDocId}, ...items];
 }
 
 export type SidebarNavigation = {
@@ -203,14 +187,7 @@ export function createSidebarsUtils(
     (docIds, sidebarId) =>
       prependDirectoryIndexDocId(docIds, directoryIndexDocIds[sidebarId]),
   );
-  const sidebarNameToNavigationItems = _.mapValues(
-    collectSidebarsNavigations(sidebars),
-    (items, sidebarId) =>
-      prependDirectoryIndexNavigationItem(
-        items,
-        directoryIndexDocIds[sidebarId],
-      ),
-  );
+  const sidebarNameToNavigationItems = collectSidebarsNavigations(sidebars);
 
   // Reverse mapping
   const docIdToSidebarName = Object.fromEntries(
@@ -295,14 +272,12 @@ export function createSidebarsUtils(
   }
 
   function getCategoryGeneratedIndexList(): SidebarItemCategoryWithGeneratedIndex[] {
-    return Object.values(sidebarNameToNavigationItems)
-      .flat()
-      .flatMap((item) => {
-        if (item.type === 'category' && item.link.type === 'generated-index') {
-          return [item as SidebarItemCategoryWithGeneratedIndex];
-        }
-        return [];
-      });
+    return Object.values(sidebars).flatMap((sidebar) =>
+      collectSidebarCategories(sidebar).filter(
+        (category): category is SidebarItemCategoryWithGeneratedIndex =>
+          category.link?.type === 'generated-index',
+      ),
+    );
   }
 
   /**
@@ -312,28 +287,18 @@ export function createSidebarsUtils(
   function getCategoryGeneratedIndexNavigation(
     categoryGeneratedIndexPermalink: string,
   ): SidebarNavigation {
-    function isCurrentCategoryGeneratedIndexItem(
-      item: SidebarNavigationItem,
-    ): boolean {
-      return (
-        item.type === 'category' &&
-        item.link.type === 'generated-index' &&
-        item.link.permalink === categoryGeneratedIndexPermalink
-      );
-    }
-
-    const sidebarName = Object.entries(sidebarNameToNavigationItems).find(
-      ([, navigationItems]) =>
-        navigationItems.find(isCurrentCategoryGeneratedIndexItem),
+    const sidebarName = Object.entries(sidebars).find(([, sidebar]) =>
+      collectSidebarCategories(sidebar).some(
+        (category) =>
+          category.link?.type === 'generated-index' &&
+          category.link.permalink === categoryGeneratedIndexPermalink,
+      ),
     )![0];
     const navigationItems = sidebarNameToNavigationItems[sidebarName]!;
-    const currentItemIndex = navigationItems.findIndex(
-      isCurrentCategoryGeneratedIndexItem,
-    );
     return {
       sidebarName,
-      previous: navigationItems[currentItemIndex - 1],
-      next: navigationItems[currentItemIndex + 1],
+      previous: undefined,
+      next: navigationItems[0],
     };
   }
 

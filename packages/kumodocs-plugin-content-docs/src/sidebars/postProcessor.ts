@@ -77,7 +77,14 @@ function postProcessSidebarItem(
       ) {
         return null;
       }
-      return category;
+      const {label, className, customProps} = category;
+      return {
+        type: 'doc',
+        id: category.link.id,
+        label,
+        ...(className && {className}),
+        ...(customProps && {customProps}),
+      };
     }
     // A non-collapsible category can't be collapsed!
     if (!category.collapsible) {

@@ -61,12 +61,15 @@ function useIsCurrentDirectoryIndex(): boolean {
   const {pathname} = useLocation();
   const sidebar = useDocsSidebar();
   const activeVersion = useActivePluginAndVersion()?.activeVersion;
-  const isRootIndex = Boolean(
+  const isRegisteredIndex = Boolean(
+    activeVersion?.indexPaths?.some((indexPath) =>
+      isSamePath(indexPath, pathname),
+    ) ||
     activeVersion?.roots?.some(
       (root) => root.indexPath && isSamePath(root.indexPath, pathname),
     ),
   );
-  if (isRootIndex) {
+  if (isRegisteredIndex) {
     return true;
   }
   if (!sidebar) {
