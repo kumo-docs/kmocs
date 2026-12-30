@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/theme-classic",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Classic theme for Kumodocs",
   "main": "lib/index.js",
   "types": "src/theme-classic.d.ts",

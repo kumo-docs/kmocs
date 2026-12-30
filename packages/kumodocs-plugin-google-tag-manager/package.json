@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-google-tag-manager",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Google Tag Manager (gtm.js) plugin for Kumodocs.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",

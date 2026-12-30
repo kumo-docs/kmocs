@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-pwa",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Kumodocs Plugin to add PWA support.",
   "main": "lib/index.js",
   "types": "src/plugin-pwa.d.ts",
