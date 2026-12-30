@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-debug",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "description": "Debug plugin for Kumodocs.",
   "main": "lib/index.js",
   "types": "src/plugin-debug.d.ts",

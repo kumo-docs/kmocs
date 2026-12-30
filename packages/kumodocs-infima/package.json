@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/infima",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "description": "Infima CSS framework, used by the Kumodocs classic theme.",
   "sideEffects": [
     "*.css"
