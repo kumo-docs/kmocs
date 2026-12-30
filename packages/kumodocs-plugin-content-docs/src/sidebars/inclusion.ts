@@ -133,11 +133,9 @@ function filterSidebarItem({
     }
     return [
       {
-        type: 'doc',
-        id: filteredLink.id,
-        label: item.label,
-        ...(item.className && {className: item.className}),
-        ...(item.customProps && {customProps: item.customProps}),
+        ...item,
+        items: [],
+        link: filteredLink,
       },
     ];
   }

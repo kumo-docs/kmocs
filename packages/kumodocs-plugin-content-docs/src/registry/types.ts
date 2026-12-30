@@ -22,6 +22,9 @@ export type RegistryRoot = {
   autoInclude: boolean;
   navbarIncluded: boolean;
   metadata: DirectoryMetadata;
+  htmlUrl: string;
+  indexDocId: string | undefined;
+  indexHtmlUrl: string | undefined;
 };
 
 export type RegistryDirectory = {
@@ -30,6 +33,9 @@ export type RegistryDirectory = {
   autoInclude: boolean;
   sidebarIncluded: boolean;
   metadata: DirectoryMetadata | undefined;
+  htmlUrl: string;
+  indexDocId: string | undefined;
+  indexHtmlUrl: string | undefined;
 };
 
 export type RegistryRawFile = {

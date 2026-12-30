@@ -22,6 +22,12 @@ import {filterSidebarsByAutoInclude} from '../sidebars/inclusion';
 import {buildDocumentRegistry} from '../registry';
 import {applyRegistryToDocs} from '../registry/apply';
 import {getRootRoutePath} from '../registry/urls';
+import type {
+  SidebarItem,
+  SidebarItemCategory,
+  Sidebars,
+  SidebarProcessorParams,
+} from '../sidebars/types';
 import type {TagsFile} from '@kumodocs/utils';
 import type {
   DocMetadataBase,
@@ -32,7 +38,6 @@ import type {
 import type {DocFile} from '../types';
 import type {LoadContext} from '@kumodocs/types';
 import type {DocumentRegistry} from '../registry/types';
-import type {Sidebars, SidebarProcessorParams} from '../sidebars/types';
 
 type LoadVersionParams = {
   context: LoadContext;
@@ -234,8 +239,12 @@ async function loadVersionSidebars({
   }
 
   const sidebars = await loadSidebars(undefined, sidebarProcessorParams);
-  return filterSidebarsByAutoInclude({
-    sidebars,
+  return applyGeneratedDirectoryPermalinks({
+    sidebars: filterSidebarsByAutoInclude({
+      sidebars,
+      registry,
+      sidebarDirectories: {defaultSidebar: '.'},
+    }),
     registry,
     sidebarDirectories: {defaultSidebar: '.'},
   });
@@ -297,11 +306,108 @@ async function loadGeneratedRootSidebars({
     Object.assign(sidebars, rootSidebars);
   }
 
-  return filterSidebarsByAutoInclude({
-    sidebars,
+  return applyGeneratedDirectoryPermalinks({
+    sidebars: filterSidebarsByAutoInclude({
+      sidebars,
+      registry,
+      sidebarDirectories,
+    }),
     registry,
     sidebarDirectories,
   });
+}
+
+function applyGeneratedDirectoryPermalinks({
+  sidebars,
+  registry,
+  sidebarDirectories,
+}: {
+  sidebars: Sidebars;
+  registry: DocumentRegistry;
+  sidebarDirectories: {[sidebarId: string]: string};
+}): Sidebars {
+  return _.mapValues(sidebars, (sidebar, sidebarId) =>
+    rewriteSidebarDirectoryPermalinks({
+      items: sidebar,
+      registry,
+      sidebarDirectory: sidebarDirectories[sidebarId] ?? '.',
+    }),
+  );
+}
+
+function rewriteSidebarDirectoryPermalinks({
+  items,
+  registry,
+  sidebarDirectory,
+}: {
+  items: Sidebars[string];
+  registry: DocumentRegistry;
+  sidebarDirectory: string;
+}): Sidebars[string] {
+  return items.map((item) =>
+    rewriteSidebarItemDirectoryPermalink({
+      item,
+      registry,
+      sidebarDirectory,
+    }),
+  );
+}
+
+function rewriteSidebarItemDirectoryPermalink({
+  item,
+  registry,
+  sidebarDirectory,
+}: {
+  item: SidebarItem;
+  registry: DocumentRegistry;
+  sidebarDirectory: string;
+}): SidebarItem {
+  if (item.type !== 'category' || item.link?.type !== 'generated-index') {
+    if (item.type === 'category') {
+      return {
+        ...item,
+        items: rewriteSidebarDirectoryPermalinks({
+          items: item.items,
+          registry,
+          sidebarDirectory,
+        }),
+      };
+    }
+    return item;
+  }
+
+  const directory = getGeneratedIndexDirectory({
+    sidebarDirectory,
+    slug: item.link.slug,
+  });
+  const registryDirectory = registry.directories.find(
+    (entry) => entry.directory === directory,
+  );
+  const rewritten: SidebarItemCategory = {
+    ...item,
+    items: rewriteSidebarDirectoryPermalinks({
+      items: item.items,
+      registry,
+      sidebarDirectory,
+    }),
+    link: registryDirectory
+      ? {...item.link, permalink: registryDirectory.htmlUrl}
+      : item.link,
+  };
+  return rewritten;
+}
+
+function getGeneratedIndexDirectory({
+  sidebarDirectory,
+  slug,
+}: {
+  sidebarDirectory: string;
+  slug: string;
+}): string {
+  if (sidebarDirectory === '.' || sidebarDirectory === '') {
+    return slug;
+  }
+  return `${sidebarDirectory}/${slug}`;
 }
 
 export async function loadVersion(

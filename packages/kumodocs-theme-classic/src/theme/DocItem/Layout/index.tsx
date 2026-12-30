@@ -7,8 +7,16 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
+import {useLocation} from '@kumodocs/router';
 import {useWindowSize} from '@kumodocs/theme-common';
-import {useDoc} from '@kumodocs/plugin-content-docs/client';
+import {isSamePath} from '@kumodocs/theme-common/internal';
+import {
+  findSidebarCategory,
+  useActivePluginAndVersion,
+  useCurrentSidebarSiblings,
+  useDoc,
+  useDocsSidebar,
+} from '@kumodocs/plugin-content-docs/client';
 import DocItemPaginator from '@theme/DocItem/Paginator';
 import DocVersionBanner from '@theme/DocVersionBanner';
 import DocVersionBadge from '@theme/DocVersionBadge';
@@ -17,6 +25,7 @@ import DocItemTOCMobile from '@theme/DocItem/TOC/Mobile';
 import DocItemTOCDesktop from '@theme/DocItem/TOC/Desktop';
 import DocItemContent from '@theme/DocItem/Content';
 import DocBreadcrumbs from '@theme/DocBreadcrumbs';
+import DocCardList from '@theme/DocCardList';
 import ContentVisibility from '@theme/ContentVisibility';
 import type {Props} from '@theme/DocItem/Layout';
 
@@ -48,9 +57,52 @@ function useDocTOC() {
   };
 }
 
+function useIsCurrentDirectoryIndex(): boolean {
+  const {pathname} = useLocation();
+  const sidebar = useDocsSidebar();
+  const activeVersion = useActivePluginAndVersion()?.activeVersion;
+  const isRootIndex = Boolean(
+    activeVersion?.roots?.some(
+      (root) => root.indexPath && isSamePath(root.indexPath, pathname),
+    ),
+  );
+  if (isRootIndex) {
+    return true;
+  }
+  if (!sidebar) {
+    return false;
+  }
+  return Boolean(
+    findSidebarCategory(
+      sidebar.items,
+      (category) =>
+        typeof category.href !== 'undefined' &&
+        isSamePath(category.href, pathname),
+    ),
+  );
+}
+
+function DocItemDirectoryListing(): ReactNode {
+  const {pathname} = useLocation();
+  const items = useCurrentSidebarSiblings().filter(
+    (item) =>
+      !(
+        (item.type === 'link' || item.type === 'category') &&
+        typeof item.href !== 'undefined' &&
+        isSamePath(item.href, pathname)
+      ),
+  );
+  if (items.length === 0) {
+    return null;
+  }
+  return <DocCardList items={items} className="margin-top--lg" />;
+}
+
 export default function DocItemLayout({children}: Props): ReactNode {
   const docTOC = useDocTOC();
   const {metadata} = useDoc();
+  const sidebar = useDocsSidebar();
+  const isDirectoryIndex = useIsCurrentDirectoryIndex();
   return (
     <div className="row">
       <div className={clsx('col', !docTOC.hidden && styles.docItemCol)}>
@@ -62,6 +114,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
             <DocVersionBadge />
             {docTOC.mobile}
             <DocItemContent>{children}</DocItemContent>
+            {isDirectoryIndex && sidebar && <DocItemDirectoryListing />}
             <DocItemFooter />
           </article>
           <DocItemPaginator />

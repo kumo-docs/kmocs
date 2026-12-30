@@ -124,6 +124,29 @@ export function collectSidebarsNavigations(sidebars: Sidebars): {
   return _.mapValues(sidebars, collectSidebarNavigation);
 }
 
+function prependDirectoryIndexDocId(
+  docIds: string[],
+  directoryIndexDocId: string | undefined,
+): string[] {
+  if (!directoryIndexDocId || docIds.includes(directoryIndexDocId)) {
+    return docIds;
+  }
+  return [directoryIndexDocId, ...docIds];
+}
+
+function prependDirectoryIndexNavigationItem(
+  items: SidebarNavigationItem[],
+  directoryIndexDocId: string | undefined,
+): SidebarNavigationItem[] {
+  if (
+    !directoryIndexDocId ||
+    items.some((item) => item.type === 'doc' && item.id === directoryIndexDocId)
+  ) {
+    return items;
+  }
+  return [{type: 'doc', id: directoryIndexDocId}, ...items];
+}
+
 export type SidebarNavigation = {
   sidebarName: string | undefined;
   previous: SidebarNavigationItem | undefined;
@@ -171,9 +194,23 @@ export type SidebarsUtils = {
   }) => void;
 };
 
-export function createSidebarsUtils(sidebars: Sidebars): SidebarsUtils {
-  const sidebarNameToDocIds = collectSidebarsDocIds(sidebars);
-  const sidebarNameToNavigationItems = collectSidebarsNavigations(sidebars);
+export function createSidebarsUtils(
+  sidebars: Sidebars,
+  directoryIndexDocIds: {[sidebarId: string]: string} = {},
+): SidebarsUtils {
+  const sidebarNameToDocIds = _.mapValues(
+    collectSidebarsDocIds(sidebars),
+    (docIds, sidebarId) =>
+      prependDirectoryIndexDocId(docIds, directoryIndexDocIds[sidebarId]),
+  );
+  const sidebarNameToNavigationItems = _.mapValues(
+    collectSidebarsNavigations(sidebars),
+    (items, sidebarId) =>
+      prependDirectoryIndexNavigationItem(
+        items,
+        directoryIndexDocIds[sidebarId],
+      ),
+  );
 
   // Reverse mapping
   const docIdToSidebarName = Object.fromEntries(

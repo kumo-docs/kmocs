@@ -10,6 +10,7 @@ import {posixPath} from '@kumodocs/utils';
 import {discoverWorkspace} from './discover';
 import {resolveAutoInclude, resolveRootNavbarInclude} from './inclusion';
 import {
+  getDirectoryHtmlUrl,
   getRegistryHtmlUrl,
   getRegistryOutputPaths,
   getRegistryRawUrl,
@@ -79,11 +80,29 @@ export async function buildDocumentRegistry({
   });
   assertNoRawUrlCollisions({documents, rawFiles});
 
+  const rootsWithIndex = attachRootIndexUrls({
+    context,
+    options,
+    versionMetadata,
+    workspaceMode: workspace.mode,
+    roots,
+    documents,
+  });
+  const directoriesWithIndex = attachDirectoryIndexUrls({
+    context,
+    options,
+    versionMetadata,
+    workspaceMode: workspace.mode,
+    roots: rootsWithIndex,
+    directories,
+    documents,
+  });
+
   return {
     mode: workspace.mode,
     workspacePath: workspace.workspacePath,
-    roots,
-    directories,
+    roots: rootsWithIndex,
+    directories: directoriesWithIndex,
     documents,
     rawFiles,
   };
@@ -117,6 +136,9 @@ function createRegistryRoots({
       autoInclude,
       navbarIncluded: autoInclude,
       metadata,
+      htmlUrl: '',
+      indexDocId: undefined,
+      indexHtmlUrl: undefined,
     };
   });
 }
@@ -159,6 +181,9 @@ function createRegistryDirectories({
         autoInclude,
         sidebarIncluded: autoInclude,
         metadata,
+        htmlUrl: '',
+        indexDocId: undefined,
+        indexHtmlUrl: undefined,
       };
     });
   });
@@ -249,6 +274,108 @@ function createRegistryDocuments({
     })
     .filter((document): document is RegistryDocument => document !== undefined)
     .sort((a, b) => a.relativeSource.localeCompare(b.relativeSource));
+}
+
+function attachRootIndexUrls({
+  context,
+  options,
+  versionMetadata,
+  workspaceMode,
+  roots,
+  documents,
+}: {
+  context: LoadContext;
+  options: PluginOptions;
+  versionMetadata: VersionMetadata;
+  workspaceMode: DiscoveredWorkspace['mode'];
+  roots: RegistryRoot[];
+  documents: RegistryDocument[];
+}): RegistryRoot[] {
+  return roots.map((root) => {
+    const htmlUrl = getDirectoryHtmlUrl({
+      mode: workspaceMode,
+      versionPath: versionMetadata.path,
+      baseUrl: context.baseUrl,
+      routeBasePath: options.routeBasePath,
+      rootBaseUrl: root.baseUrl,
+      rootDirectory: root.directory,
+      directory: root.directory,
+      options,
+    });
+    const indexDocument = findDirectoryIndexDocument({
+      documents,
+      rootId: root.id,
+      directory: root.directory,
+    });
+    return {
+      ...root,
+      htmlUrl: indexDocument?.htmlUrl ?? htmlUrl,
+      indexDocId: indexDocument?.id,
+      indexHtmlUrl: indexDocument?.htmlUrl,
+    };
+  });
+}
+
+function attachDirectoryIndexUrls({
+  context,
+  options,
+  versionMetadata,
+  workspaceMode,
+  roots,
+  directories,
+  documents,
+}: {
+  context: LoadContext;
+  options: PluginOptions;
+  versionMetadata: VersionMetadata;
+  workspaceMode: DiscoveredWorkspace['mode'];
+  roots: RegistryRoot[];
+  directories: RegistryDirectory[];
+  documents: RegistryDocument[];
+}): RegistryDirectory[] {
+  const rootsById = new Map(roots.map((root) => [root.id, root]));
+  return directories.map((directory) => {
+    const root = rootsById.get(directory.rootId)!;
+    const htmlUrl = getDirectoryHtmlUrl({
+      mode: workspaceMode,
+      versionPath: versionMetadata.path,
+      baseUrl: context.baseUrl,
+      routeBasePath: options.routeBasePath,
+      rootBaseUrl: root.baseUrl,
+      rootDirectory: root.directory,
+      directory: directory.directory,
+      options,
+    });
+    const indexDocument = findDirectoryIndexDocument({
+      documents,
+      rootId: directory.rootId,
+      directory: directory.directory,
+    });
+    return {
+      ...directory,
+      htmlUrl: indexDocument?.htmlUrl ?? htmlUrl,
+      indexDocId: indexDocument?.id,
+      indexHtmlUrl: indexDocument?.htmlUrl,
+    };
+  });
+}
+
+function findDirectoryIndexDocument({
+  documents,
+  rootId,
+  directory,
+}: {
+  documents: RegistryDocument[];
+  rootId: string;
+  directory: string;
+}): RegistryDocument | undefined {
+  return documents.find(
+    (document) =>
+      document.rootId === rootId &&
+      document.directory === directory &&
+      document.isDirectoryIndex &&
+      !document.draft,
+  );
 }
 
 function collectRootDirectories({

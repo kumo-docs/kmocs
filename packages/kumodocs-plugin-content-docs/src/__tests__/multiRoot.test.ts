@@ -166,11 +166,11 @@ describe('multi-root Phase 2', () => {
     );
     expect(applicationIds).toEqual(
       expect.arrayContaining([
-        'application/index',
         'application/installation',
         'application/hidden/visible',
       ]),
     );
+    expect(applicationIds).not.toContain('application/index');
     expect(applicationIds).not.toContain('application/excluded');
     expect(applicationIds).not.toContain('application/hidden/secret');
     expect(applicationIds).not.toContain('guides/index');

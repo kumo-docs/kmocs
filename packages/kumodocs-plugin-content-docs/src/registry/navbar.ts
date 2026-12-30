@@ -83,14 +83,16 @@ function getNavbarRootLandingPath({
   root: RegistryRoot;
   activeBasePath: string;
 }): string {
-  const rootDocuments = registry.documents.filter(
+  if (root.indexHtmlUrl) {
+    return root.indexHtmlUrl;
+  }
+  const hasDirectoryContent = registry.documents.some(
     (document) => document.rootId === root.id && !document.draft,
   );
-  const indexDocument = rootDocuments.find(
-    (document) =>
-      document.isDirectoryIndex && document.directory === root.directory,
-  );
-  return indexDocument?.htmlUrl ?? rootDocuments[0]?.htmlUrl ?? activeBasePath;
+  if (hasDirectoryContent) {
+    return root.htmlUrl;
+  }
+  return activeBasePath;
 }
 
 function compareNavbarRoots(a: RegistryRoot, b: RegistryRoot): number {

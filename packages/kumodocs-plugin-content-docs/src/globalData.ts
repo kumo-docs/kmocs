@@ -44,23 +44,47 @@ function toGlobalDataGeneratedIndex(
   };
 }
 
+function getGeneratedSidebarDirectoryLink(
+  version: FullVersion,
+  sidebarId: string,
+): {label: string; path: string} | undefined {
+  if (
+    typeof version.sidebarFilePath === 'string' ||
+    version.sidebarFilePath === false
+  ) {
+    return undefined;
+  }
+  const root =
+    version.registry.mode === 'multi-root'
+      ? version.registry.roots.find((entry) => entry.id === sidebarId)
+      : version.registry.roots[0];
+  if (!root) {
+    return undefined;
+  }
+  return {
+    label: root.label,
+    path: root.indexHtmlUrl ?? root.htmlUrl,
+  };
+}
+
 function toGlobalSidebars(
   sidebars: Sidebars,
   version: FullVersion,
 ): {[sidebarId: string]: GlobalSidebar} {
   return _.mapValues(sidebars, (sidebar, sidebarId) => {
     const firstLink = version.sidebarsUtils.getFirstLink(sidebarId);
-    if (!firstLink) {
+    const directoryLink = getGeneratedSidebarDirectoryLink(version, sidebarId);
+    if (!firstLink && !directoryLink) {
       return {};
     }
     return {
       items: toSidebarsProp(version)[sidebarId],
-      link: {
+      link: directoryLink ?? {
         path:
-          firstLink.type === 'generated-index'
-            ? firstLink.permalink
-            : version.docs.find((doc) => doc.id === firstLink.id)!.permalink,
-        label: firstLink.label,
+          firstLink!.type === 'generated-index'
+            ? firstLink!.permalink
+            : version.docs.find((doc) => doc.id === firstLink!.id)!.permalink,
+        label: firstLink!.label,
       },
     };
   });
@@ -89,6 +113,11 @@ export function toGlobalDataVersion(
     draftIds: version.drafts.map((doc) => doc.id),
     sidebars: toGlobalSidebars(version.sidebars, version),
     ...(rootPaths.length > 0 && {rootPaths}),
+    roots: version.registry.roots.map((root) => ({
+      id: root.id,
+      path: root.htmlUrl,
+      ...(root.indexHtmlUrl && {indexPath: root.indexHtmlUrl}),
+    })),
   };
 }
 

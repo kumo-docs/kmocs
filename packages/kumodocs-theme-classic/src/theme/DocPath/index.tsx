@@ -12,7 +12,9 @@ import {
   findFirstSidebarItemLink,
   getSidebarBreadcrumbs,
   isVisibleSidebarItem,
+  useActivePluginAndVersion,
   useDocsSidebar,
+  type GlobalVersionRoot,
 } from '@kumodocs/plugin-content-docs/client';
 import Link from '@kumodocs/Link';
 import {translate} from '@kumodocs/Translate';
@@ -51,20 +53,40 @@ function getSidebarDirectoryHref(items: PropSidebar): string | undefined {
   return undefined;
 }
 
+function getRootOverviewHref({
+  sidebarName,
+  sidebarItems,
+  roots,
+}: {
+  sidebarName: string;
+  sidebarItems: PropSidebar;
+  roots: GlobalVersionRoot[] | undefined;
+}): string | undefined {
+  const root =
+    roots?.find((entry) => entry.id === sidebarName) ??
+    (roots?.length === 1 ? roots[0] : undefined);
+  if (root) {
+    return root.indexPath ?? root.path;
+  }
+  return getSidebarDirectoryHref(sidebarItems);
+}
+
 function getDocPathSegments({
   sidebarName,
   sidebarItems,
   ancestry,
   pathname,
+  roots,
 }: {
   sidebarName: string;
   sidebarItems: PropSidebar;
   ancestry: PropSidebarItemCategory[];
   pathname: string;
+  roots: GlobalVersionRoot[] | undefined;
 }): DocPathSegment[] {
   const rootSegment: DocPathSegment = {
     label: sidebarName,
-    href: getSidebarDirectoryHref(sidebarItems),
+    href: getRootOverviewHref({sidebarName, sidebarItems, roots}),
     siblings: getVisibleSidebarCategories(sidebarItems, pathname),
     current: ancestry.length === 0,
   };
@@ -86,6 +108,7 @@ function getDocPathSegments({
 export default function DocPath(): ReactNode {
   const sidebar = useDocsSidebar();
   const {pathname} = useLocation();
+  const roots = useActivePluginAndVersion()?.activeVersion?.roots;
   if (!sidebar) {
     return null;
   }
@@ -100,6 +123,7 @@ export default function DocPath(): ReactNode {
     sidebarItems: sidebar.items,
     ancestry,
     pathname,
+    roots,
   });
 
   return (

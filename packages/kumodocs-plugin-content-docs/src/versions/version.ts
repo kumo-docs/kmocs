@@ -14,9 +14,9 @@ import {
   getVersionMetadataPaths,
   readVersionNames,
 } from './files';
-import {createSidebarsUtils} from '../sidebars/utils';
+import {createSidebarsUtils, toDocNavigationLink} from '../sidebars/utils';
 import {getCategoryGeneratedIndexMetadataList} from '../categoryGeneratedIndex';
-import {addDocNavigation} from '../docs';
+import {addDocNavigation, createDocsByIdIndex} from '../docs';
 import type {FullVersion} from '../types';
 import type {LoadContext} from '@kumodocs/types';
 import type {
@@ -272,17 +272,94 @@ export async function readVersionsMetadata({
 }
 
 export function toFullVersion(version: LoadedVersion): FullVersion {
-  const sidebarsUtils = createSidebarsUtils(version.sidebars);
+  const directoryIndexDocIds = getGeneratedSidebarDirectoryIndexDocIds(version);
+  const sidebarsUtils = createSidebarsUtils(
+    version.sidebars,
+    directoryIndexDocIds,
+  );
+  const docs = addDocNavigation({docs: version.docs, sidebarsUtils});
   return {
     ...version,
     // Computed after translateContent, from the translated sidebar labels
-    docs: addDocNavigation({docs: version.docs, sidebarsUtils}),
+    docs,
     sidebarsUtils,
-    categoryGeneratedIndices: getCategoryGeneratedIndexMetadataList({
-      docs: version.docs,
-      sidebarsUtils,
-    }),
+    categoryGeneratedIndices: [
+      ...getCategoryGeneratedIndexMetadataList({
+        docs,
+        sidebarsUtils,
+      }),
+      ...getRootGeneratedIndexMetadataList({
+        version,
+        docs,
+      }),
+    ],
   };
+}
+
+function getGeneratedSidebarDirectoryIndexDocIds(version: LoadedVersion): {
+  [sidebarId: string]: string;
+} {
+  if (
+    typeof version.sidebarFilePath === 'string' ||
+    version.sidebarFilePath === false
+  ) {
+    return {};
+  }
+  if (version.registry.mode === 'multi-root') {
+    return Object.fromEntries(
+      version.registry.roots.flatMap((root) =>
+        root.indexDocId ? [[root.id, root.indexDocId]] : [],
+      ),
+    );
+  }
+  const root = version.registry.roots[0];
+  return root?.indexDocId ? {defaultSidebar: root.indexDocId} : {};
+}
+
+function getRootGeneratedIndexMetadataList({
+  version,
+  docs,
+}: {
+  version: LoadedVersion;
+  docs: FullVersion['docs'];
+}): FullVersion['categoryGeneratedIndices'] {
+  if (
+    typeof version.sidebarFilePath === 'string' ||
+    version.sidebarFilePath === false
+  ) {
+    return [];
+  }
+
+  const docsById = createDocsByIdIndex(docs);
+  return version.registry.roots.flatMap((root) => {
+    if (root.indexDocId) {
+      return [];
+    }
+    const sidebarName =
+      version.registry.mode === 'multi-root' ? root.id : 'defaultSidebar';
+    const sidebar = version.sidebars[sidebarName];
+    if (!sidebar || sidebar.length === 0) {
+      return [];
+    }
+    const firstDocItem = sidebar.find((item) => item.type === 'doc');
+    const firstDoc =
+      firstDocItem?.type === 'doc' ? docsById[firstDocItem.id] : undefined;
+    return [
+      {
+        title: root.label,
+        description: undefined,
+        image: undefined,
+        keywords: undefined,
+        slug: root.htmlUrl,
+        permalink: root.htmlUrl,
+        sidebar: sidebarName,
+        navigation: {
+          previous: undefined,
+          next: firstDoc ? toDocNavigationLink(firstDoc) : undefined,
+        },
+      },
+    ];
+  });
 }
 
 export function getVersionFromSourceFilePath(

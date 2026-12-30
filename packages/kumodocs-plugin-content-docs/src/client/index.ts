@@ -103,6 +103,14 @@ export type GlobalVersion = {
   sidebars?: {[sidebarId: string]: GlobalSidebar};
   /** Multi-root HTML path prefixes for this version. */
   rootPaths?: string[];
+  /** Documentation roots and their overview paths. */
+  roots?: GlobalVersionRoot[];
+};
+
+export type GlobalVersionRoot = {
+  id: string;
+  path: string;
+  indexPath?: string;
 };
 
 export type GlobalSidebar = {

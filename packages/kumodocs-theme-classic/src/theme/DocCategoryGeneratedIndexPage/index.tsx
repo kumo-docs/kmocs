@@ -7,7 +7,7 @@
 
 import type {ReactNode} from 'react';
 import {PageMetadata} from '@kumodocs/theme-common';
-import {useCurrentSidebarCategory} from '@kumodocs/plugin-content-docs/client';
+import {useCurrentSidebarSiblings} from '@kumodocs/plugin-content-docs/client';
 import useBaseUrl from '@kumodocs/useBaseUrl';
 import DocCardList from '@theme/DocCardList';
 import DocPaginator from '@theme/DocPaginator';
@@ -36,7 +36,7 @@ function DocCategoryGeneratedIndexPageMetadata({
 function DocCategoryGeneratedIndexPageContent({
   categoryGeneratedIndex,
 }: Props): ReactNode {
-  const category = useCurrentSidebarCategory();
+  const items = useCurrentSidebarSiblings();
   return (
     <div className={styles.generatedIndexPage}>
       <DocVersionBanner />
@@ -51,7 +51,9 @@ function DocCategoryGeneratedIndexPageContent({
         )}
       </header>
       <article className="margin-top--lg">
-        <DocCardList items={category.items} className={styles.list} />
+        {items.length > 0 && (
+          <DocCardList items={items} className={styles.list} />
+        )}
       </article>
       <footer className="margin-top--md">
         <DocPaginator

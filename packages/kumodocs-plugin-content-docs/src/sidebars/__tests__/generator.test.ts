@@ -527,4 +527,157 @@ describe('DefaultSidebarItemsGenerator', () => {
       - intro]
     `);
   });
+
+  it('omits a root index.md from generated sidebar items', async () => {
+    const sidebarSlice = await testDefaultSidebarItemsGenerator({
+      docs: [
+        {
+          id: 'index',
+          source: '@site/docs/index.md',
+          sourceDirName: '.',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Home',
+        },
+        {
+          id: 'intro',
+          source: '@site/docs/intro.md',
+          sourceDirName: '.',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Intro',
+        },
+      ],
+    });
+
+    expect(sidebarSlice).toEqual([{type: 'doc', id: 'intro'}]);
+  });
+
+  it('omits a root index.mdx from generated sidebar items', async () => {
+    const sidebarSlice = await testDefaultSidebarItemsGenerator({
+      docs: [
+        {
+          id: 'index',
+          source: '@site/docs/index.mdx',
+          sourceDirName: '.',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Home',
+        },
+        {
+          id: 'intro',
+          source: '@site/docs/intro.md',
+          sourceDirName: '.',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Intro',
+        },
+      ],
+    });
+
+    expect(sidebarSlice).toEqual([{type: 'doc', id: 'intro'}]);
+  });
+
+  it('omits a nested index and keeps the category link', async () => {
+    const sidebarSlice = await testDefaultSidebarItemsGenerator({
+      docs: [
+        {
+          id: 'guides/index',
+          source: '@site/docs/guides/index.md',
+          sourceDirName: 'guides',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Guides',
+        },
+        {
+          id: 'guides/intro',
+          source: '@site/docs/guides/intro.md',
+          sourceDirName: 'guides',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Intro',
+        },
+      ],
+    });
+
+    expect(sidebarSlice).toEqual([
+      {
+        type: 'category',
+        label: 'Guides',
+        collapsible: undefined,
+        collapsed: undefined,
+        items: [{type: 'doc', id: 'guides/intro'}],
+        link: {type: 'doc', id: 'guides/index'},
+      },
+    ]);
+  });
+
+  it('returns no sidebar items for an index-only root', async () => {
+    const sidebarSlice = await testDefaultSidebarItemsGenerator({
+      docs: [
+        {
+          id: 'index',
+          source: '@site/docs/index.md',
+          sourceDirName: '.',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Home',
+        },
+      ],
+    });
+
+    expect(sidebarSlice).toEqual([]);
+  });
+
+  it('keeps an index-only nested folder as a category', async () => {
+    const sidebarSlice = await testDefaultSidebarItemsGenerator({
+      docs: [
+        {
+          id: 'guides/index',
+          source: '@site/docs/guides/index.md',
+          sourceDirName: 'guides',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Guides',
+        },
+      ],
+    });
+
+    expect(sidebarSlice).toEqual([
+      {
+        type: 'category',
+        label: 'Guides',
+        collapsible: undefined,
+        collapsed: undefined,
+        items: [],
+        link: {type: 'doc', id: 'guides/index'},
+      },
+    ]);
+  });
+
+  it('adds a generated-index link for a nested folder without an index', async () => {
+    const sidebarSlice = await testDefaultSidebarItemsGenerator({
+      docs: [
+        {
+          id: 'guides/intro',
+          source: '@site/docs/guides/intro.md',
+          sourceDirName: 'guides',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Intro',
+        },
+      ],
+    });
+
+    expect(sidebarSlice).toEqual([
+      {
+        type: 'category',
+        label: 'guides',
+        collapsible: undefined,
+        collapsed: undefined,
+        items: [{type: 'doc', id: 'guides/intro'}],
+        link: {type: 'generated-index', slug: 'guides'},
+      },
+    ]);
+  });
 });
