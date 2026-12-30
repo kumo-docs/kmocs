@@ -578,7 +578,7 @@ describe('DefaultSidebarItemsGenerator', () => {
     expect(sidebarSlice).toEqual([{type: 'doc', id: 'intro'}]);
   });
 
-  it('includes a child directory index as a regular doc in the parent sidebar', async () => {
+  it('keeps a child directory with an index and nested docs as a category', async () => {
     const sidebarSlice = await testDefaultSidebarItemsGenerator({
       docs: [
         {
@@ -600,7 +600,16 @@ describe('DefaultSidebarItemsGenerator', () => {
       ],
     });
 
-    expect(sidebarSlice).toEqual([{type: 'doc', id: 'guides/index'}]);
+    expect(sidebarSlice).toEqual([
+      {
+        type: 'category',
+        label: 'Guides',
+        collapsible: undefined,
+        collapsed: undefined,
+        items: [{type: 'doc', id: 'guides/intro'}],
+        link: {type: 'doc', id: 'guides/index'},
+      },
+    ]);
   });
 
   it('keeps a child directory index out of its own sidebar', async () => {
@@ -646,7 +655,14 @@ describe('DefaultSidebarItemsGenerator', () => {
     });
 
     expect(sidebarSlice).toEqual([
-      {type: 'doc', id: 'guides/advanced/index'},
+      {
+        type: 'category',
+        label: 'Advanced',
+        collapsible: undefined,
+        collapsed: undefined,
+        items: [{type: 'doc', id: 'guides/advanced/config'}],
+        link: {type: 'doc', id: 'guides/advanced/index'},
+      },
       {type: 'doc', id: 'guides/intro'},
     ]);
   });
@@ -706,6 +722,116 @@ describe('DefaultSidebarItemsGenerator', () => {
         collapsible: undefined,
         collapsed: undefined,
         items: [{type: 'doc', id: 'guides/intro'}],
+      },
+    ]);
+  });
+
+  it('preserves nested documents and nested subdirectories under an index category', async () => {
+    const sidebarSlice = await testDefaultSidebarItemsGenerator({
+      docs: [
+        {
+          id: 'guides/index',
+          source: '@site/docs/guides/index.mdx',
+          sourceDirName: 'guides',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Guides',
+        },
+        {
+          id: 'guides/intro',
+          source: '@site/docs/guides/intro.md',
+          sourceDirName: 'guides',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Intro',
+        },
+        {
+          id: 'guides/advanced/index',
+          source: '@site/docs/guides/advanced/index.mdx',
+          sourceDirName: 'guides/advanced',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Advanced',
+        },
+        {
+          id: 'guides/advanced/config',
+          source: '@site/docs/guides/advanced/config.md',
+          sourceDirName: 'guides/advanced',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Config',
+        },
+      ],
+    });
+
+    expect(sidebarSlice).toEqual([
+      {
+        type: 'category',
+        label: 'Guides',
+        collapsible: undefined,
+        collapsed: undefined,
+        items: [
+          {
+            type: 'category',
+            label: 'Advanced',
+            collapsible: undefined,
+            collapsed: undefined,
+            items: [{type: 'doc', id: 'guides/advanced/config'}],
+            link: {type: 'doc', id: 'guides/advanced/index'},
+          },
+          {type: 'doc', id: 'guides/intro'},
+        ],
+        link: {type: 'doc', id: 'guides/index'},
+      },
+    ]);
+  });
+
+  it('keeps an explicit category link over the conventional index document', async () => {
+    const sidebarSlice = await testDefaultSidebarItemsGenerator({
+      categoriesMetadata: {
+        guides: {
+          link: {
+            type: 'doc',
+            id: 'guides/intro',
+          },
+        },
+      },
+      docs: [
+        {
+          id: 'guides/index',
+          source: '@site/docs/guides/index.mdx',
+          sourceDirName: 'guides',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Guides',
+        },
+        {
+          id: 'guides/intro',
+          source: '@site/docs/guides/intro.md',
+          sourceDirName: 'guides',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Intro',
+        },
+        {
+          id: 'guides/setup',
+          source: '@site/docs/guides/setup.md',
+          sourceDirName: 'guides',
+          sidebarPosition: undefined,
+          frontMatter: {},
+          title: 'Setup',
+        },
+      ],
+    });
+
+    expect(sidebarSlice).toEqual([
+      {
+        type: 'category',
+        label: 'Intro',
+        collapsible: undefined,
+        collapsed: undefined,
+        items: [{type: 'doc', id: 'guides/setup'}],
+        link: {type: 'doc', id: 'guides/intro'},
       },
     ]);
   });
