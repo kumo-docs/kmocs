@@ -2,6 +2,8 @@
 
 This website is built using [Kumodocs](https://kumodocs.io/), a modern static website generator.
 
+Documentation is organized as multiple roots under `docs/`. Each root and nested directory keeps its own `meta.json`.
+
 ## Installation
 
 ```bash
@@ -26,6 +28,8 @@ npm run build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+Registered Markdown and MDX documents are also written as original Raw files, for example `build/summary/index.mdx`.
+
 ## Deployment
 
 Using SSH:
@@ -40,4 +44,4 @@ Not using SSH:
 GIT_USER=<Your GitHub username> npm run deploy
 ```
 
-If you are using GitHub Pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.

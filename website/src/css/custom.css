@@ -12,13 +12,12 @@
   See css var + hsl color palette technique:
   https://blog.maximeheckel.com/posts/the-power-of-composition-with-css-variables/
    */
-  --site-primary-hue-saturation: 167 68%;
-  --site-primary-hue-saturation-light: 167 56%; /* do we really need this extra one? */
+  --site-primary-hue-saturation: 193 98%;
+  --site-primary-hue-saturation-light: 193 90%;
   --site-color-feedback-background: #f0f8ff;
   --kumodocs-highlighted-code-line-bg: rgb(0 0 0 / 10%);
-  /* Use a darker color to ensure contrast, ideally we don't need important */
-  --ifm-breadcrumb-color-active: var(--ifm-color-primary-darker) !important;
-  --ifm-menu-color-active: var(--ifm-color-primary-darker) !important;
+  --ifm-breadcrumb-color-active: var(--ifm-font-color-base) !important;
+  --ifm-menu-color-active: var(--ifm-font-color-base) !important;
 }
 
 html[data-theme='dark'] {
@@ -31,18 +30,14 @@ html[data-theme='dark'] {
  * other properties here.
  */
 [data-theme='light'] {
-  --ifm-color-primary: hsl(var(--site-primary-hue-saturation) 30%);
-  --ifm-color-primary-dark: hsl(var(--site-primary-hue-saturation) 26%);
-  --ifm-color-primary-darker: hsl(var(--site-primary-hue-saturation) 23%);
-  --ifm-color-primary-darkest: hsl(var(--site-primary-hue-saturation) 17%);
+  --ifm-color-primary: #11cafb;
+  --ifm-color-primary-dark: #0fb6e2;
+  --ifm-color-primary-darker: #0eacd5;
+  --ifm-color-primary-darkest: #0c8db0;
 
-  --ifm-color-primary-light: hsl(var(--site-primary-hue-saturation-light) 39%);
-  --ifm-color-primary-lighter: hsl(
-    var(--site-primary-hue-saturation-light) 47%
-  );
-  --ifm-color-primary-lightest: hsl(
-    var(--site-primary-hue-saturation-light) 58%
-  );
+  --ifm-color-primary-light: #35d2fc;
+  --ifm-color-primary-lighter: #58dafc;
+  --ifm-color-primary-lightest: #88e5fd;
 }
 
 /*
@@ -50,18 +45,14 @@ html[data-theme='dark'] {
  * other properties here.
  */
 [data-theme='dark'] {
-  --ifm-color-primary: hsl(var(--site-primary-hue-saturation) 45%);
-  --ifm-color-primary-dark: hsl(var(--site-primary-hue-saturation) 41%);
-  --ifm-color-primary-darker: hsl(var(--site-primary-hue-saturation) 38%);
-  --ifm-color-primary-darkest: hsl(var(--site-primary-hue-saturation) 32%);
+  --ifm-color-primary: #11cafb;
+  --ifm-color-primary-dark: #0fb6e2;
+  --ifm-color-primary-darker: #0eacd5;
+  --ifm-color-primary-darkest: #0c8db0;
 
-  --ifm-color-primary-light: hsl(var(--site-primary-hue-saturation-light) 54%);
-  --ifm-color-primary-lighter: hsl(
-    var(--site-primary-hue-saturation-light) 62%
-  );
-  --ifm-color-primary-lightest: hsl(
-    var(--site-primary-hue-saturation-light) 73%
-  );
+  --ifm-color-primary-light: #35d2fc;
+  --ifm-color-primary-lighter: #58dafc;
+  --ifm-color-primary-lightest: #88e5fd;
 }
 
 .header-github-link::before {

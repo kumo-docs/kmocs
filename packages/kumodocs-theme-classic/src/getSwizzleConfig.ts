@@ -191,12 +191,27 @@ export default function getSwizzleConfig(): SwizzleConfig {
         description:
           'The DocItem TOC is not directly swizzle-able, but you can swizzle its sub-components.',
       },
+      DocPath: {
+        actions: {
+          eject: 'unsafe',
+          wrap: 'safe',
+        },
+        description: 'The docs directory path with sibling directory dropdowns',
+      },
       DocSidebar: {
         actions: {
           eject: 'unsafe', // Too much technical code in sidebar, not very safe atm
           wrap: 'safe',
         },
         description: 'The sidebar component on docs pages',
+      },
+      DocViewSource: {
+        actions: {
+          eject: 'safe',
+          wrap: 'safe',
+        },
+        description:
+          'The docs View Source link shown above the table of contents',
       },
       Footer: {
         actions: {

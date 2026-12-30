@@ -30,12 +30,14 @@ import {
 } from './versions/version';
 import cliDocs from './cli';
 import {VERSIONS_JSON_FILE} from './constants';
-import {toGlobalDataVersion} from './globalData';
+import {toGlobalDataNavbarRoots, toGlobalDataVersion} from './globalData';
 import {
   translateLoadedContent,
   getLoadedContentTranslationFiles,
 } from './translations';
 import {createAllRoutes} from './routes';
+import {writeRawBuildArtifacts} from './raw/build';
+import {createRawDevMiddleware} from './raw/middleware';
 
 import {createContentHelpers} from './contentHelpers';
 import {loadVersion} from './versions/loadVersion';
@@ -47,7 +49,7 @@ import type {
 } from '@kumodocs/plugin-content-docs';
 import type {LoadContext, Plugin} from '@kumodocs/types';
 import type {FullVersion} from './types';
-import type {RuleSetRule} from 'webpack';
+import type {Configuration, RuleSetRule} from 'webpack';
 
 // MDX loader is not 100% deterministic, leading to cache invalidation issue
 // This permits to invalidate the MDX loader cache entries when content changes
@@ -216,6 +218,7 @@ export default async function pluginContentDocs(
             tags: options.tags,
           }),
           `${version.contentPath}/**/${CategoryMetadataFilenamePattern}`,
+          `${version.contentPath}/**/meta.json`,
         ];
         if (typeof version.sidebarFilePath === 'string') {
           result.unshift(version.sidebarFilePath);
@@ -258,14 +261,36 @@ export default async function pluginContentDocs(
         aliasedSource,
       });
 
+      const lastVersion = versions.find((version) => version.isLast)!;
+      const navbarRoots = toGlobalDataNavbarRoots(lastVersion, {
+        baseUrl,
+        routeBasePath: options.routeBasePath,
+      });
+
       actions.setGlobalData({
         path: normalizeUrl([baseUrl, options.routeBasePath]),
-        versions: versions.map(toGlobalDataVersion),
+        versions: versions.map((version) =>
+          toGlobalDataVersion(version, {
+            baseUrl,
+            routeBasePath: options.routeBasePath,
+          }),
+        ),
         breadcrumbs: options.breadcrumbs,
+        ...(navbarRoots.length > 0 && {navbarRoots}),
       });
     },
 
-    configureWebpack() {
+    async postBuild({outDir, content}) {
+      await writeRawBuildArtifacts({
+        outDir,
+        content,
+        siteDir,
+        includeDrafts: env !== 'production',
+        manifestPath: path.join(dataDir, 'raw-manifest.json'),
+      });
+    },
+
+    configureWebpack(_config, isServer, _utils, content) {
       return {
         ignoreWarnings: [
           // Suppress warnings about non-existing of versions file.
@@ -281,7 +306,22 @@ export default async function pluginContentDocs(
         module: {
           rules: [docsMDXLoaderRule],
         },
-      };
+        ...(!isServer && {
+          devServer: {
+            setupMiddlewares(middlewares: unknown[]): unknown[] {
+              middlewares.unshift({
+                name: `kumodocs-raw-docs-${pluginId}`,
+                middleware: createRawDevMiddleware({
+                  content,
+                  siteDir,
+                  baseUrl,
+                }),
+              });
+              return middlewares;
+            },
+          },
+        }),
+      } as Configuration;
     },
   };
 }

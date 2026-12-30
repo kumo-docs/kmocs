@@ -1,0 +1,7 @@
+{
+  "name": "Guides",
+  "baseUrl": "/guides",
+  "label": "Guides",
+  "order": 4,
+  "autoInclude": false
+}

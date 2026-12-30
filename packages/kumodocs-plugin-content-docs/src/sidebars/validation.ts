@@ -183,6 +183,14 @@ const directoryMetadataSchema = Joi.object<DirectoryMetadata>({
   pages: Joi.array().items(Joi.string()),
   defaultOpen: Joi.boolean(),
   collapsible: Joi.boolean(),
+  name: Joi.string(),
+  baseUrl: Joi.string(),
+  autoInclude: Joi.boolean(),
+  label: Joi.string(),
+  order: Joi.number(),
+  raw: Joi.object({
+    files: Joi.object().pattern(Joi.string(), Joi.string()),
+  }),
 });
 
 export function validateDirectoryMetadata(

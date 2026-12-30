@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/mdx-loader",
-  "version": "0.6.8",
+  "version": "0.7.2",
   "description": "Kumodocs Loader for MDX",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",

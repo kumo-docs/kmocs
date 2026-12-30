@@ -11,6 +11,7 @@ import {
   useAllPluginInstancesData,
   usePluginData,
 } from '@kumodocs/useGlobalData';
+import {DEFAULT_PLUGIN_ID} from '@kumodocs/constants';
 
 import {
   getActivePlugin,
@@ -30,6 +31,7 @@ export {
   isActiveSidebarItem,
   isVisibleSidebarItem,
   useVisibleSidebarItems,
+  getSidebarBreadcrumbs,
   useSidebarBreadcrumbs,
   useDocsVersionCandidates,
   useLayoutDoc,
@@ -99,6 +101,8 @@ export type GlobalVersion = {
   /** Unversioned IDs. In development, this list is empty. */
   draftIds: string[];
   sidebars?: {[sidebarId: string]: GlobalSidebar};
+  /** Multi-root HTML path prefixes for this version. */
+  rootPaths?: string[];
 };
 
 export type GlobalSidebar = {
@@ -108,10 +112,17 @@ export type GlobalSidebar = {
   };
   items?: PropSidebar;
 };
+export type GlobalNavbarRoot = {
+  id: string;
+  label: string;
+  path: string;
+  activeBasePath: string;
+};
 export type GlobalPluginData = {
   path: string;
   versions: GlobalVersion[];
   breadcrumbs: boolean;
+  navbarRoots?: GlobalNavbarRoot[];
 };
 export type DocVersionSuggestions = {
   /** Suggest the latest version */
@@ -149,6 +160,15 @@ export const useDocsData = (pluginId: string | undefined): GlobalPluginData => {
 };
 
 // TODO this feature should be provided by kumodocs core
+export function useDocsNavbarRoots(): GlobalNavbarRoot[] {
+  const data = useAllDocsData();
+  const activePlugin = useActivePlugin();
+  if (activePlugin) {
+    return activePlugin.pluginData.navbarRoots ?? [];
+  }
+  return data[DEFAULT_PLUGIN_ID]?.navbarRoots ?? [];
+}
+
 export function useActivePlugin(
   options: UseDataOptions = {},
 ): ActivePlugin | undefined {

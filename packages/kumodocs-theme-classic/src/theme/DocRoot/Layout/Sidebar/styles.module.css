@@ -18,7 +18,7 @@
   .docSidebarContainer {
     display: block;
     width: var(--doc-sidebar-width);
-    margin-top: calc(-1 * var(--ifm-navbar-height));
+    margin-top: 0;
     border-right: 1px solid var(--ifm-toc-border-color);
     will-change: width;
     transition: width var(--ifm-transition-fast) ease;
@@ -31,9 +31,11 @@
   }
 
   .sidebarViewport {
-    top: 0;
+    top: calc(var(--ifm-navbar-height) + var(--kumo-docs-path-height));
     position: sticky;
     height: 100%;
-    max-height: 100vh;
+    max-height: calc(
+      100vh - var(--ifm-navbar-height) - var(--kumo-docs-path-height)
+    );
   }
 }

@@ -72,10 +72,10 @@ export const COLOR_SHADES: Shades = {
   },
 };
 
-export const LIGHT_PRIMARY_COLOR = '#2e8555';
-export const DARK_PRIMARY_COLOR = '#25c2a0';
-export const LIGHT_BACKGROUND_COLOR = '#ffffff';
-export const DARK_BACKGROUND_COLOR = '#181920';
+export const LIGHT_PRIMARY_COLOR = '#11cafb';
+export const DARK_PRIMARY_COLOR = '#11cafb';
+export const LIGHT_BACKGROUND_COLOR = '#f6f3ee';
+export const DARK_BACKGROUND_COLOR = '#1f1f1f';
 
 // sessionStorage allows resetting everything next time users visit the site
 export const lightStorage = createStorageSlot('ifm-theme-colors-light', {

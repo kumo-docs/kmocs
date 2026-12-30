@@ -234,6 +234,14 @@ export type KumodocsConfig = {
    */
   deploymentBranch?: string;
   /**
+   * The GitHub branch that contains the documentation source. Edit links and
+   * other GitHub source URLs use this branch.
+   *
+   * @see https://kumodocs.io/docs/api/kumodocs-config#githubBranch
+   * @default "main"
+   */
+  githubBranch: string;
+  /**
    * The hostname of your server. Useful if you are using GitHub Enterprise. You
    * don't need this if you are not using the `kumodocs deploy` command.
    *

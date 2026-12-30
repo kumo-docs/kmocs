@@ -1,0 +1,7 @@
+{
+  "name": "Summary",
+  "baseUrl": "/summary",
+  "label": "Summary",
+  "order": 1,
+  "autoInclude": true
+}

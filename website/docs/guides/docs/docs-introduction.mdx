@@ -14,24 +14,25 @@ Check the [Docs Plugin API Reference documentation](./../../api/plugins/plugin-c
 
 :::
 
-Your site's documentation is organized by four levels, from lowest to highest:
+Your site's documentation is organized by five levels, from lowest to highest:
 
 1. Individual pages.
-2. Sidebars.
-3. Versions.
-4. Plugin instances.
+2. Documentation roots and [directory metadata](./docs-metadata.mdx).
+3. Sidebars.
+4. Versions.
+5. Plugin instances.
 
-The guide will introduce them in that order: starting from [how individual pages can be configured](./docs-create-doc.mdx), to [how to create a sidebar or multiple ones](./sidebar/index.mdx), to [how to create and manage versions](./versioning.mdx), to [how to use multiple docs plugin instances](./docs-multi-instance.mdx).
-
-## Docs-only mode {/* #docs-only-mode */}
+The guide will introduce them in that order: starting from [how individual pages can be configured](./docs-create-doc.mdx), to [how directory metadata organizes roots](./docs-metadata.mdx), to [how to create a sidebar or multiple ones](./sidebar/index.mdx), to [how to create and manage versions](./versioning.mdx), to [how to use multiple docs plugin instances](./docs-multi-instance.mdx).
 
 A freshly initialized Kumodocs site has the following structure:
 
 ```
 example.com/                                -> generated from `src/pages/index.js`
 
-example.com/docs/intro                      -> generated from `docs/intro.md`
-example.com/docs/tutorial-basics/...        -> generated from `docs/tutorial-basics/...`
+example.com/summary/                        -> generated from `docs/summary/index.mdx`
+example.com/application/                    -> generated from `docs/application/index.mdx`
+example.com/application/installation/       -> generated from `docs/application/installation/index.mdx`
+example.com/api/                            -> generated from `docs/api/index.md`
 ...
 
 example.com/blog/2021/08/26/welcome         -> generated from `blog/2021-08-26-welcome/index.md`
@@ -39,7 +40,20 @@ example.com/blog/2021/08/01/mdx-blog-post   -> generated from `blog/2021-08-01-m
 ...
 ```
 
-All docs will be served under the subroute `docs/`. But what if **your site only has docs**, or you want to prioritize your docs by putting them at the root?
+Each immediate child of `docs/` with a `meta.json` is a documentation root. The root `baseUrl` becomes the public URL prefix. Navbar items and Sidebars are generated from that metadata.
+
+Sites that keep a Sidebar configuration file, and whose docs workspace has no child root `meta.json`, continue to serve docs under the plugin `routeBasePath`:
+
+```
+example.com/docs/intro                      -> generated from `docs/intro.md`
+example.com/docs/tutorial-basics/...        -> generated from `docs/tutorial-basics/...`
+```
+
+## Docs-only mode {/* #docs-only-mode */}
+
+A new multi-root site already serves documentation at each root `baseUrl`. The homepage can stay at `src/pages/index.js`, or you can point readers at a root such as `/summary/`.
+
+Sites whose docs workspace has no child root `meta.json` serve docs under `docs/` by default. To put those docs at the site root, set `routeBasePath: '/'`.
 
 Assume that you have the following in your configuration:
 

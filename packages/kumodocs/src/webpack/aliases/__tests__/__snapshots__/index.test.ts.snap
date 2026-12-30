@@ -17,10 +17,10 @@ exports[`getKumodocsAliases > returns appropriate webpack aliases 1`] = `
   "@kumodocs/router": "<PROJECT_ROOT>/packages/kumodocs/src/client/exports/router.ts",
   "@kumodocs/useBaseUrl": "<PROJECT_ROOT>/packages/kumodocs/src/client/exports/useBaseUrl.ts",
   "@kumodocs/useBrokenLinks": "<PROJECT_ROOT>/packages/kumodocs/src/client/exports/useBrokenLinks.ts",
-  "@kumodocs/useKumodocsContext": "<PROJECT_ROOT>/packages/kumodocs/src/client/exports/useKumodocsContext.ts",
   "@kumodocs/useGlobalData": "<PROJECT_ROOT>/packages/kumodocs/src/client/exports/useGlobalData.ts",
   "@kumodocs/useIsBrowser": "<PROJECT_ROOT>/packages/kumodocs/src/client/exports/useIsBrowser.ts",
   "@kumodocs/useIsomorphicLayoutEffect": "<PROJECT_ROOT>/packages/kumodocs/src/client/exports/useIsomorphicLayoutEffect.tsx",
+  "@kumodocs/useKumodocsContext": "<PROJECT_ROOT>/packages/kumodocs/src/client/exports/useKumodocsContext.ts",
   "@kumodocs/useRouteContext": "<PROJECT_ROOT>/packages/kumodocs/src/client/exports/useRouteContext.tsx",
 }
 `;

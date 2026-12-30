@@ -1,0 +1,137 @@
+---
+id: metadata
+description: Organize documentation with directory metadata, generated navigation, and Raw Markdown.
+slug: /docs-metadata
+---
+
+# Directory metadata
+
+New Kumodocs sites organize documentation with distributed `meta.json` files. Each immediate child directory of the docs workspace that contains a `meta.json` is a documentation root.
+
+```bash
+docs
+├── summary
+│   ├── index.mdx
+│   └── meta.json
+├── application
+│   ├── installation
+│   │   ├── index.mdx
+│   │   └── meta.json
+│   ├── index.mdx
+│   └── meta.json
+└── api
+    ├── index.md
+    └── meta.json
+```
+
+Kumodocs discovers these roots automatically. Markdown files cannot live directly under a multi-root workspace.
+
+## Root metadata {/* #root-metadata */}
+
+A root `meta.json` declares the root identity and public URL:
+
+```json title="docs/application/meta.json"
+{
+  "name": "Application",
+  "baseUrl": "/application",
+  "label": "Application",
+  "order": 2,
+  "autoInclude": true
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `name` | Root name. Required. |
+| `baseUrl` | Public URL prefix for the root. Required. |
+| `label` | Navbar label. Defaults to `name`. |
+| `order` | Navbar order. Roots without `order` sort after ordered roots, then by label. |
+| `autoInclude` | Whether the root appears in generated Navbar items. Defaults to `true`. |
+
+A document such as `docs/application/installation.mdx` is served at `/application/installation/`.
+
+## Nested directory metadata {/* #nested-directory-metadata */}
+
+Nested directories can also declare `meta.json`. They own their immediate children and cannot declare root-only fields (`name`, `baseUrl`, `label`, `order`).
+
+```json title="docs/application/installation/meta.json"
+{
+  "title": "Installation"
+}
+```
+
+Existing Sidebar directory fields such as `title`, `pages`, `defaultOpen`, and `collapsible` remain available.
+
+## Automatic inclusion {/* #automatic-inclusion */}
+
+`autoInclude` controls generated Navbar and Sidebar membership. It does not unregister a document.
+
+- Root `autoInclude` controls Navbar inclusion only.
+- Nested directory `autoInclude` is inherited by child directories and documents.
+- Document front matter `autoInclude` overrides the inherited directory value.
+
+```json title="docs/application/internal/meta.json"
+{
+  "title": "Internal",
+  "autoInclude": false
+}
+```
+
+```md title="docs/application/notes.mdx"
+---
+autoInclude: false
+---
+
+# Application notes
+```
+
+Documents excluded from generated navigation stay available by direct HTML and Raw URL.
+
+## Generated Navbar and Sidebar {/* #generated-navbar-and-sidebar */}
+
+When `sidebarPath` is unset, Kumodocs generates:
+
+- Navbar items from roots whose `autoInclude` is `true`
+- One filesystem Sidebar per root
+
+Configured `themeConfig.navbar.items` stay in place. Generated root items are prepended to that list.
+
+The current document selects the active root. Switching roots changes the active documentation section and Sidebar.
+
+## Raw Markdown {/* #raw-markdown */}
+
+Every registered Markdown or MDX document is also published as original source. Raw responses keep the original front matter and MDX.
+
+| HTML                         | Raw                                   |
+| ---------------------------- | ------------------------------------- |
+| `/application/`              | `/application/index.mdx`              |
+| `/application/installation/` | `/application/installation/index.mdx` |
+| `/application/notes`         | `/application/notes.mdx`              |
+
+Directory index documents use `index.md` or `index.mdx` under the HTML path. Other documents append the source extension to the HTML URL.
+
+Production Raw output excludes drafts.
+
+### Extra Raw files {/* #extra-raw-files */}
+
+A directory `meta.json` can publish extra files next to the Markdown documents:
+
+```json title="docs/application/meta.json"
+{
+  "name": "Application",
+  "baseUrl": "/application",
+  "raw": {
+    "files": {
+      "schema.json": "./schema.json"
+    }
+  }
+}
+```
+
+`raw.files` maps a public path relative to the directory URL to a source path relative to that directory. Nested directory metadata can declare the same field.
+
+## Sites with a Sidebar configuration file {/* #sites-with-a-sidebar-configuration-file */}
+
+A docs workspace with no child root `meta.json` keeps the existing Sidebar model. Documents stay under the plugin `routeBasePath`, usually `/docs/`. Configure [`sidebarPath`](./sidebar/index.mdx) to keep a `SidebarsConfig` file.
+
+See [Sidebar](./sidebar/index.mdx) for Sidebar configuration, and the [docs plugin API](../../api/plugins/plugin-content-docs.mdx) for the full option list.

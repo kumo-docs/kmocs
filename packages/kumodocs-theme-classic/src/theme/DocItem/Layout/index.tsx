@@ -26,11 +26,13 @@ import styles from './styles.module.css';
  * Decide if the toc should be rendered, on mobile or desktop viewports
  */
 function useDocTOC() {
-  const {frontMatter, toc} = useDoc();
+  const {frontMatter, toc, metadata} = useDoc();
   const windowSize = useWindowSize();
 
   const hidden = frontMatter.hide_table_of_contents;
-  const canRender = !hidden && toc.length > 0;
+  const canRenderTOC = !hidden && toc.length > 0;
+  const canRenderViewSource = Boolean(metadata.rawUrl);
+  const canRender = canRenderTOC || canRenderViewSource;
 
   const mobile = canRender ? <DocItemTOCMobile /> : undefined;
 
@@ -40,7 +42,7 @@ function useDocTOC() {
     ) : undefined;
 
   return {
-    hidden,
+    hidden: !canRender,
     mobile,
     desktop,
   };

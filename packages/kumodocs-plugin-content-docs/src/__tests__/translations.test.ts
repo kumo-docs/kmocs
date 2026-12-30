@@ -137,6 +137,14 @@ function createSampleVersion(
         },
       ],
     },
+    registry: {
+      mode: 'legacy',
+      workspacePath: '',
+      roots: [],
+      directories: [],
+      documents: [],
+      rawFiles: [],
+    },
     ...version,
   };
 }

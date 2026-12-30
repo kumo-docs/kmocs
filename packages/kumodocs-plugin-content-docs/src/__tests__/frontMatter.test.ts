@@ -408,6 +408,22 @@ describe('validateDocFrontMatter draft', () => {
   });
 });
 
+describe('validateDocFrontMatter autoInclude', () => {
+  testField({
+    prefix: 'autoInclude',
+    validFrontMatters: [{autoInclude: true}, {autoInclude: false}],
+    convertibleFrontMatter: [
+      [{autoInclude: 'true'}, {autoInclude: true}],
+      [{autoInclude: 'false'}, {autoInclude: false}],
+    ],
+    invalidFrontMatters: [
+      [{autoInclude: 'yes'}, 'must be a boolean'],
+      [{autoInclude: 'no'}, 'must be a boolean'],
+      [{autoInclude: ''}, 'must be a boolean'],
+    ],
+  });
+});
+
 describe('validateDocFrontMatter unlisted', () => {
   testField({
     prefix: 'unlisted',

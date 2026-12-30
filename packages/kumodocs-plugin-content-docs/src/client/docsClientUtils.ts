@@ -30,14 +30,7 @@ export function getActivePlugin(
   const activeEntry = Object.entries(allPluginData)
     // Route sorting: '/android/foo' should match '/android' instead of '/'
     .sort((a, b) => b[1].path.localeCompare(a[1].path))
-    .find(
-      ([, pluginData]) =>
-        !!matchPath(pathname, {
-          path: pluginData.path,
-          exact: false,
-          strict: false,
-        }),
-    );
+    .find(([, pluginData]) => pluginMatchesPathname(pluginData, pathname));
 
   const activePlugin: ActivePlugin | undefined = activeEntry
     ? {pluginId: activeEntry[0], pluginData: activeEntry[1]}
@@ -79,14 +72,43 @@ export function getActiveVersion(
     return 0;
   });
 
-  return sortedVersions.find(
-    (version) =>
-      !!matchPath(pathname, {
-        path: version.path,
-        exact: false,
-        strict: false,
-      }),
+  return sortedVersions.find((version) =>
+    versionMatchesPathname(version, pathname),
   );
+}
+
+function pluginMatchesPathname(
+  pluginData: GlobalPluginData,
+  pathname: string,
+): boolean {
+  if (pathMatches(pathname, pluginData.path)) {
+    return true;
+  }
+  return pluginData.versions.some((version) =>
+    (version.rootPaths ?? []).some((rootPath) =>
+      pathMatches(pathname, rootPath),
+    ),
+  );
+}
+
+function versionMatchesPathname(
+  version: GlobalVersion,
+  pathname: string,
+): boolean {
+  if (pathMatches(pathname, version.path)) {
+    return true;
+  }
+  return (version.rootPaths ?? []).some((rootPath) =>
+    pathMatches(pathname, rootPath),
+  );
+}
+
+function pathMatches(pathname: string, path: string): boolean {
+  return !!matchPath(pathname, {
+    path,
+    exact: false,
+    strict: false,
+  });
 }
 
 export function getActiveDocContext(

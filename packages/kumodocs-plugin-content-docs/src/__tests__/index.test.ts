@@ -276,6 +276,7 @@ describe('simple website', () => {
           "docs/**/*.{md,mdx}",
           "docs/tags.yml",
           "docs/**/_category_.{json,yml,yaml}",
+          "docs/**/meta.json",
         ]
       `);
     });
@@ -290,6 +291,7 @@ describe('simple website', () => {
           "i18n/en/kumodocs-plugin-content-docs/current/tags.yml",
           "docs/tags.yml",
           "docs/**/_category_.{json,yml,yaml}",
+          "docs/**/meta.json",
         ]
       `);
     });
@@ -429,18 +431,22 @@ describe('versioned website', () => {
           "docs/**/*.{md,mdx}",
           "docs/tags.yml",
           "docs/**/_category_.{json,yml,yaml}",
+          "docs/**/meta.json",
           "versioned_sidebars/version-1.0.1-sidebars.json",
           "versioned_docs/version-1.0.1/**/*.{md,mdx}",
           "versioned_docs/version-1.0.1/tags.yml",
           "versioned_docs/version-1.0.1/**/_category_.{json,yml,yaml}",
+          "versioned_docs/version-1.0.1/**/meta.json",
           "versioned_sidebars/version-1.0.0-sidebars.json",
           "versioned_docs/version-1.0.0/**/*.{md,mdx}",
           "versioned_docs/version-1.0.0/tags.yml",
           "versioned_docs/version-1.0.0/**/_category_.{json,yml,yaml}",
+          "versioned_docs/version-1.0.0/**/meta.json",
           "versioned_sidebars/version-withSlugs-sidebars.json",
           "versioned_docs/version-withSlugs/**/*.{md,mdx}",
           "versioned_docs/version-withSlugs/tags.yml",
           "versioned_docs/version-withSlugs/**/_category_.{json,yml,yaml}",
+          "versioned_docs/version-withSlugs/**/meta.json",
         ]
       `);
     });
@@ -455,24 +461,28 @@ describe('versioned website', () => {
           "i18n/en/kumodocs-plugin-content-docs/current/tags.yml",
           "docs/tags.yml",
           "docs/**/_category_.{json,yml,yaml}",
+          "docs/**/meta.json",
           "versioned_sidebars/version-1.0.1-sidebars.json",
           "i18n/en/kumodocs-plugin-content-docs/version-1.0.1/**/*.{md,mdx}",
           "versioned_docs/version-1.0.1/**/*.{md,mdx}",
           "i18n/en/kumodocs-plugin-content-docs/version-1.0.1/tags.yml",
           "versioned_docs/version-1.0.1/tags.yml",
           "versioned_docs/version-1.0.1/**/_category_.{json,yml,yaml}",
+          "versioned_docs/version-1.0.1/**/meta.json",
           "versioned_sidebars/version-1.0.0-sidebars.json",
           "i18n/en/kumodocs-plugin-content-docs/version-1.0.0/**/*.{md,mdx}",
           "versioned_docs/version-1.0.0/**/*.{md,mdx}",
           "i18n/en/kumodocs-plugin-content-docs/version-1.0.0/tags.yml",
           "versioned_docs/version-1.0.0/tags.yml",
           "versioned_docs/version-1.0.0/**/_category_.{json,yml,yaml}",
+          "versioned_docs/version-1.0.0/**/meta.json",
           "versioned_sidebars/version-withSlugs-sidebars.json",
           "i18n/en/kumodocs-plugin-content-docs/version-withSlugs/**/*.{md,mdx}",
           "versioned_docs/version-withSlugs/**/*.{md,mdx}",
           "i18n/en/kumodocs-plugin-content-docs/version-withSlugs/tags.yml",
           "versioned_docs/version-withSlugs/tags.yml",
           "versioned_docs/version-withSlugs/**/_category_.{json,yml,yaml}",
+          "versioned_docs/version-withSlugs/**/meta.json",
         ]
       `);
     });
@@ -614,10 +624,12 @@ describe('versioned website (community)', () => {
           "community/**/*.{md,mdx}",
           "community/tags.yml",
           "community/**/_category_.{json,yml,yaml}",
+          "community/**/meta.json",
           "community_versioned_sidebars/version-1.0.0-sidebars.json",
           "community_versioned_docs/version-1.0.0/**/*.{md,mdx}",
           "community_versioned_docs/version-1.0.0/tags.yml",
           "community_versioned_docs/version-1.0.0/**/_category_.{json,yml,yaml}",
+          "community_versioned_docs/version-1.0.0/**/meta.json",
         ]
       `);
     });
@@ -632,12 +644,14 @@ describe('versioned website (community)', () => {
           "i18n/en/kumodocs-plugin-content-docs-community/current/tags.yml",
           "community/tags.yml",
           "community/**/_category_.{json,yml,yaml}",
+          "community/**/meta.json",
           "community_versioned_sidebars/version-1.0.0-sidebars.json",
           "i18n/en/kumodocs-plugin-content-docs-community/version-1.0.0/**/*.{md,mdx}",
           "community_versioned_docs/version-1.0.0/**/*.{md,mdx}",
           "i18n/en/kumodocs-plugin-content-docs-community/version-1.0.0/tags.yml",
           "community_versioned_docs/version-1.0.0/tags.yml",
           "community_versioned_docs/version-1.0.0/**/_category_.{json,yml,yaml}",
+          "community_versioned_docs/version-1.0.0/**/meta.json",
         ]
       `);
     });

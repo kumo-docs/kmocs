@@ -698,6 +698,18 @@ declare module '@theme/DocItem/Footer' {
   export default function DocItemFooter(): ReactNode;
 }
 
+declare module '@theme/DocPath' {
+  import type {ReactNode} from 'react';
+
+  export default function DocPath(): ReactNode;
+}
+
+declare module '@theme/DocViewSource' {
+  import type {ReactNode} from 'react';
+
+  export default function DocViewSource(): ReactNode;
+}
+
 declare module '@theme/DocRoot/Layout' {
   import type {ReactNode} from 'react';
 

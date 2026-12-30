@@ -1,6 +1,6 @@
 {
   "name": "kumodocs-classic-template",
-  "version": "0.6.8",
+  "version": "0.7.2",
   "private": true,
   "scripts": {
     "kumodocs": "kumodocs",

@@ -10,20 +10,21 @@ type Feature = {
 
 const features: Feature[] = [
   {
-    title: '内容驱动',
+    title: 'Distributed metadata',
     description:
-      '以 Markdown 和 MDX 管理文档内容，目录结构由 Sidebar 配置统一驱动。',
-    code: 'docs/**/*.md',
+      'Each documentation root and nested directory owns a meta.json file next to the documents it describes.',
+    code: 'docs/**/meta.json',
   },
   {
-    title: '可扩展主题',
+    title: 'Generated navigation',
     description:
-      '基于 React 组件体系定制页面、布局和交互，同时保留文档站点能力。',
-    code: 'src/theme/**',
+      'The Navbar is generated from root metadata. Each active root gets a filesystem Sidebar without a SidebarsConfig file.',
+    code: 'autoInclude',
   },
   {
-    title: '自动化构建',
-    description: '通过静态构建生成可部署站点，适合版本化文档与持续集成。',
+    title: 'HTML and Raw output',
+    description:
+      'Builds emit rendered HTML and the original Markdown or MDX so agents can retrieve one document at a time.',
     code: 'kumodocs build',
   },
 ];

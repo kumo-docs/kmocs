@@ -8,6 +8,7 @@
 import _ from 'lodash';
 import {getMainDocId} from './docs';
 import {toSidebarsProp} from './props';
+import {getRegistryRootPaths, toNavbarRoots} from './registry/navbar';
 import type {FullVersion} from './types';
 import type {
   CategoryGeneratedIndexMetadata,
@@ -65,7 +66,17 @@ function toGlobalSidebars(
   });
 }
 
-export function toGlobalDataVersion(version: FullVersion): GlobalVersion {
+export function toGlobalDataVersion(
+  version: FullVersion,
+  options: {baseUrl: string; routeBasePath: string},
+): GlobalVersion {
+  const rootPaths = getRegistryRootPaths({
+    registry: version.registry,
+    baseUrl: options.baseUrl,
+    versionPath: version.path,
+    routeBasePath: options.routeBasePath,
+  });
+
   return {
     name: version.versionName,
     label: version.label,
@@ -77,5 +88,18 @@ export function toGlobalDataVersion(version: FullVersion): GlobalVersion {
       .concat(version.categoryGeneratedIndices.map(toGlobalDataGeneratedIndex)),
     draftIds: version.drafts.map((doc) => doc.id),
     sidebars: toGlobalSidebars(version.sidebars, version),
+    ...(rootPaths.length > 0 && {rootPaths}),
   };
+}
+
+export function toGlobalDataNavbarRoots(
+  version: FullVersion,
+  options: {baseUrl: string; routeBasePath: string},
+): ReturnType<typeof toNavbarRoots> {
+  return toNavbarRoots({
+    registry: version.registry,
+    baseUrl: options.baseUrl,
+    versionPath: version.path,
+    routeBasePath: options.routeBasePath,
+  });
 }

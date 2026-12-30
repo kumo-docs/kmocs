@@ -5,7 +5,7 @@
 {
   "extends": "@kumodocs/tsconfig",
   "compilerOptions": {
-    // Node.js types, for Node.js code (kumodocs.config.ts, sidebars.ts...)
+    // Node.js types, for Node.js code (kumodocs.config.ts...)
     "types": ["node"]
   }
 }

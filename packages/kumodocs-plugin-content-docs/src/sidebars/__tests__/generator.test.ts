@@ -28,6 +28,7 @@ describe('DefaultSidebarItemsGenerator', () => {
       },
       docs: [],
       categoriesMetadata: {},
+      directoryMetadata: {},
       ...params,
     });
   }
@@ -104,6 +105,7 @@ describe('DefaultSidebarItemsGenerator', () => {
       ],
       isCategoryIndex: () => false,
       categoriesMetadata: {},
+      directoryMetadata: {},
     });
 
     expect(sidebarSlice).toMatchSnapshot();
@@ -139,6 +141,7 @@ describe('DefaultSidebarItemsGenerator', () => {
           },
         },
       },
+      directoryMetadata: {},
       docs: [
         {
           id: 'intro',
@@ -248,6 +251,7 @@ describe('DefaultSidebarItemsGenerator', () => {
           },
         },
       },
+      directoryMetadata: {},
       docs: [
         {
           id: 'doc1',
@@ -346,6 +350,7 @@ describe('DefaultSidebarItemsGenerator', () => {
           link: null,
         },
       },
+      directoryMetadata: {},
       docs: [
         {
           id: 'parent/doc1',
@@ -418,6 +423,7 @@ describe('DefaultSidebarItemsGenerator', () => {
         contentPath: '',
       },
       categoriesMetadata: {},
+      directoryMetadata: {},
       docs: [
         {
           id: 'intro',
@@ -503,6 +509,7 @@ describe('DefaultSidebarItemsGenerator', () => {
             },
           },
         },
+        directoryMetadata: {},
         docs: [
           {
             id: 'intro',

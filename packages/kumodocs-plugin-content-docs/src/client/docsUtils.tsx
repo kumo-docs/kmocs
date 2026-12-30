@@ -208,13 +208,13 @@ export function useVisibleSidebarItems(
   );
 }
 
-function getSidebarBreadcrumbs(param: {
+export function getSidebarBreadcrumbs(param: {
   sidebarItems: PropSidebar;
   pathname: string;
   onlyCategories: true;
 }): PropSidebarItemCategory[];
 
-function getSidebarBreadcrumbs(param: {
+export function getSidebarBreadcrumbs(param: {
   sidebarItems: PropSidebar;
   pathname: string;
 }): PropSidebarBreadcrumbsItem[];
@@ -223,7 +223,7 @@ function getSidebarBreadcrumbs(param: {
  * Get the sidebar the breadcrumbs for a given pathname
  * Ordered from top to bottom
  */
-function getSidebarBreadcrumbs({
+export function getSidebarBreadcrumbs({
   sidebarItems,
   pathname,
   onlyCategories = false,

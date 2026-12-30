@@ -1,6 +1,6 @@
 {
   "name": "root",
-  "version": "0.6.8",
+  "version": "0.7.2",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -11,6 +11,7 @@
     "start:website:blogOnly": "pnpm --filter website start:blogOnly",
     "start:website:deployPreview": "cross-env NETLIFY=true CONTEXT='deploy-preview' pnpm --filter website start",
     "examples:generate": "node admin/scripts/generateExamples.js",
+    "verify:template": "node admin/scripts/verifyTemplate.ts",
     "build": "pnpm build:packages && pnpm build:website",
     "build:packages": "pnpm --filter \"./packages/*\" run build",
     "build:website": "pnpm --filter website build",

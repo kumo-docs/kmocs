@@ -180,7 +180,7 @@ describe('createServeRequestHandler', () => {
         //file                      301 /file → 200 file.html
         /%E0%A4%A                   400 Bad Request
         /%00                        400 Bad Request
-        /..%2Fkumodocs.config.js  400 Bad Request"
+        /..%2Fkumodocs.config.js    400 Bad Request"
       `);
     });
 
@@ -247,7 +247,7 @@ describe('createServeRequestHandler', () => {
         //file                      301 /file → 301 /file/ → 200 file.html
         /%E0%A4%A                   301 /%E0%A4%A/ → 400 Bad Request
         /%00                        400 Bad Request
-        /..%2Fkumodocs.config.js  400 Bad Request"
+        /..%2Fkumodocs.config.js    400 Bad Request"
       `);
     });
 
@@ -314,7 +314,7 @@ describe('createServeRequestHandler', () => {
         //file                      301 /file → 200 file.html
         /%E0%A4%A                   400 Bad Request
         /%00                        400 Bad Request
-        /..%2Fkumodocs.config.js  400 Bad Request"
+        /..%2Fkumodocs.config.js    400 Bad Request"
       `);
     });
   });
@@ -383,7 +383,7 @@ describe('createServeRequestHandler', () => {
         /base//file                      301 /base/file → 200 file.html
         /base/%E0%A4%A                   400 Bad Request
         /base/%00                        400 Bad Request
-        /base/..%2Fkumodocs.config.js  400 Bad Request"
+        /base/..%2Fkumodocs.config.js    400 Bad Request"
       `);
     });
 
@@ -450,7 +450,7 @@ describe('createServeRequestHandler', () => {
         /base//file                      301 /base/file → 301 /base/file/ → 200 file.html
         /base/%E0%A4%A                   301 /base/%E0%A4%A/ → 400 Bad Request
         /base/%00                        400 Bad Request
-        /base/..%2Fkumodocs.config.js  400 Bad Request"
+        /base/..%2Fkumodocs.config.js    400 Bad Request"
       `);
     });
 
@@ -517,7 +517,7 @@ describe('createServeRequestHandler', () => {
         /base//file                      301 /base/file → 200 file.html
         /base/%E0%A4%A                   400 Bad Request
         /base/%00                        400 Bad Request
-        /base/..%2Fkumodocs.config.js  400 Bad Request"
+        /base/..%2Fkumodocs.config.js    400 Bad Request"
       `);
     });
 

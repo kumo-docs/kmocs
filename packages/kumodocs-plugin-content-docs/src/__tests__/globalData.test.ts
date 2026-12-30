@@ -95,35 +95,46 @@ describe('toGlobalDataVersion', () => {
     };
     const sidebarsUtils = createSidebarsUtils(sidebars);
     expect(
-      toGlobalDataVersion({
-        versionName: 'current',
-        label: 'Label',
-        isLast: true,
-        path: '/current',
-        docs,
-        drafts: [
-          {
-            id: 'some-draft-id',
-            permalink: '/current/draft',
-            sidebar: undefined,
-          },
-        ] as DocMetadata[],
-        sidebars,
-        categoryGeneratedIndices: getCategoryGeneratedIndexMetadataList({
+      toGlobalDataVersion(
+        {
+          versionName: 'current',
+          label: 'Label',
+          isLast: true,
+          path: '/current',
           docs,
+          drafts: [
+            {
+              id: 'some-draft-id',
+              permalink: '/current/draft',
+              sidebar: undefined,
+            },
+          ] as DocMetadata[],
+          sidebars,
+          categoryGeneratedIndices: getCategoryGeneratedIndexMetadataList({
+            docs,
+            sidebarsUtils,
+          }),
           sidebarsUtils,
-        }),
-        sidebarsUtils,
-        banner: 'unreleased',
-        badge: true,
-        className: 'current-cls',
-        tagsPath: '/current/tags',
-        contentPath: '',
-        contentPathLocalized: '',
-        sidebarFilePath: '',
-        routePriority: 0.5,
-        noIndex: false,
-      }),
+          banner: 'unreleased',
+          badge: true,
+          className: 'current-cls',
+          tagsPath: '/current/tags',
+          contentPath: '',
+          contentPathLocalized: '',
+          sidebarFilePath: '',
+          routePriority: 0.5,
+          noIndex: false,
+          registry: {
+            mode: 'legacy',
+            workspacePath: '',
+            roots: [],
+            directories: [],
+            documents: [],
+            rawFiles: [],
+          },
+        },
+        {baseUrl: '/', routeBasePath: 'docs'},
+      ),
     ).toMatchSnapshot();
   });
 });

@@ -21,8 +21,8 @@ export type FeatureItem = {
 const FEATURES: FeatureItem[] = [
   {
     title: translate({
-      message: 'Powered by MDX',
-      id: 'homepage.features.powered-by-mdx.title',
+      message: 'Metadata-Driven Documentation',
+      id: 'homepage.features.metadata-driven.title',
     }),
     image: {
       src: '/img/undraw_typewriter.svg',
@@ -30,36 +30,17 @@ const FEATURES: FeatureItem[] = [
       height: 717.96,
     },
     text: (
-      <Translate id="homepage.features.powered-by-mdx.text">
-        Save time and focus on text documents. Simply write docs and blog posts
-        with MDX, and Kumodocs builds them into static HTML files ready to be
-        served. You can even embed React components in your Markdown thanks to
-        MDX.
+      <Translate id="homepage.features.metadata-driven.text">
+        Organize documentation with directory meta.json files. Control titles,
+        order, and automatic inclusion from the same structure as the docs
+        themselves.
       </Translate>
     ),
   },
   {
     title: translate({
-      message: 'Built Using React',
-      id: 'homepage.features.built-using-react.title',
-    }),
-    image: {
-      src: '/img/undraw_react.svg',
-      width: 1108,
-      height: 731.18,
-    },
-    text: (
-      <Translate id="homepage.features.built-using-react.text">
-        Extend and customize your project&apos;s layout by writing React
-        components. Leverage the pluggable architecture, and design your own
-        site while reusing the same data created by Kumodocs plugins.
-      </Translate>
-    ),
-  },
-  {
-    title: translate({
-      message: 'Ready for Translations',
-      id: 'homepage.features.ready-for-translations.title',
+      message: 'Multi-root Documentation',
+      id: 'homepage.features.multi-root.title',
     }),
     image: {
       src: '/img/undraw_around_the_world.svg',
@@ -67,16 +48,34 @@ const FEATURES: FeatureItem[] = [
       height: 776.59,
     },
     text: (
-      <Translate id="homepage.features.ready-for-translations.text">
-        Localization comes out-of-the-box. Use git, Crowdin, or any other
-        translation manager to translate your docs and deploy them individually.
+      <Translate id="homepage.features.multi-root.text">
+        Host several documentation roots in one website. Each root keeps its own
+        public URL prefix, Navbar item, and Sidebar.
       </Translate>
     ),
   },
   {
     title: translate({
-      message: 'Document Versioning',
-      id: 'homepage.features.document-versioning.title',
+      message: 'Automatic Navigation',
+      id: 'homepage.features.automatic-navigation.title',
+    }),
+    image: {
+      src: '/img/undraw_react.svg',
+      width: 1108,
+      height: 731.18,
+    },
+    text: (
+      <Translate id="homepage.features.automatic-navigation.text">
+        Leave sidebarPath unset to generate defaultSidebar from the filesystem.
+        The docs Sidebar shows the current directory Path and its direct
+        children.
+      </Translate>
+    ),
+  },
+  {
+    title: translate({
+      message: 'Raw Markdown Delivery',
+      id: 'homepage.features.raw-markdown.title',
     }),
     image: {
       src: '/img/undraw_version_control.svg',
@@ -84,16 +83,16 @@ const FEATURES: FeatureItem[] = [
       height: 693.31,
     },
     text: (
-      <Translate id="homepage.features.document-versioning.text">
-        Support users on all versions of your project. Document versioning helps
-        you keep documentation in sync with project releases.
+      <Translate id="homepage.features.raw-markdown.text">
+        Every published page keeps its rendered HTML URL and a Raw Markdown or
+        MDX URL. View Source opens the original document.
       </Translate>
     ),
   },
   {
     title: translate({
-      message: 'Content Search',
-      id: 'homepage.features.content-search.title',
+      message: 'AI Agent Ready',
+      id: 'homepage.features.ai-agent-ready.title',
     }),
     image: {
       src: '/img/undraw_algolia.svg',
@@ -101,9 +100,26 @@ const FEATURES: FeatureItem[] = [
       height: 736.21,
     },
     text: (
-      <Translate id="homepage.features.content-search.text">
-        Make it easy for your community to find what they need in your
-        documentation. We proudly support Algolia documentation search.
+      <Translate id="homepage.features.ai-agent-ready.text">
+        Agents can read llms.txt, llms-full.txt, and Raw document URLs to
+        discover and retrieve the published documentation set.
+      </Translate>
+    ),
+  },
+  {
+    title: translate({
+      message: 'React Customization',
+      id: 'homepage.features.react-customization.title',
+    }),
+    image: {
+      src: '/img/undraw_react.svg',
+      width: 1108,
+      height: 731.18,
+    },
+    text: (
+      <Translate id="homepage.features.react-customization.text">
+        Customize the site with React components, theme overrides, and MDX. The
+        docs UI already includes Path, the table of contents, and View Source.
       </Translate>
     ),
   },

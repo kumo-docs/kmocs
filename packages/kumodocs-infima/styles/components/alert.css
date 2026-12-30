@@ -10,11 +10,11 @@
   --ifm-alert-border-color: inherit; /* Set a default which will be overridden later. */
   --ifm-alert-border-radius: var(--ifm-global-radius);
   --ifm-alert-border-width: 0px; /* For users that want to easily add a border */
-  --ifm-alert-border-left-width: 5px;
+  --ifm-alert-border-left-width: 3px;
   --ifm-alert-color: var(--ifm-font-color-base);
   --ifm-alert-padding-horizontal: var(--ifm-spacing-horizontal);
   --ifm-alert-padding-vertical: var(--ifm-spacing-vertical);
-  --ifm-alert-shadow: var(--ifm-global-shadow-lw);
+  --ifm-alert-shadow: none;
 }
 
 .alert--primary {

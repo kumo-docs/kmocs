@@ -1,0 +1,12 @@
+{
+  "name": "Application",
+  "baseUrl": "/tests/multi-root/application",
+  "label": "Application",
+  "order": 1,
+  "autoInclude": true,
+  "raw": {
+    "files": {
+      "schema.json": "./schema.json"
+    }
+  }
+}

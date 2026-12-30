@@ -6,6 +6,7 @@
  */
 
 import {describe, expect, it} from 'vitest';
+import {DOCUSAURUS_VERSION} from '@kumodocs/utils';
 import DefaultSSGTemplate from '../ssgTemplate.html';
 import {
   compileSSGTemplate,
@@ -38,7 +39,7 @@ function createParams(overrides: Partial<SSGParams> = {}): SSGParams {
     postBodyTags: '<script>/* post-body */</script>',
     outDir: '/build',
     baseUrl: '/base/',
-    DOCUSAURUS_VERSION: '4.0.0',
+    DOCUSAURUS_VERSION,
     serverBundlePath: '/server.js',
     ssgTemplateContent: DefaultSSGTemplate,
     ...overrides,

@@ -1,0 +1,7 @@
+{
+  "name": "API",
+  "baseUrl": "/api",
+  "label": "API",
+  "order": 3,
+  "autoInclude": true
+}

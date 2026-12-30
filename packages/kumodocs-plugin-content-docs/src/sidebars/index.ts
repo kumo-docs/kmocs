@@ -152,14 +152,15 @@ export async function loadSidebars(
   options: SidebarProcessorParams,
 ): Promise<Sidebars> {
   try {
-    const sidebarsConfig = await loadSidebarsFileUnsafe(sidebarFilePath);
+    const sidebarsConfig =
+      options.sidebarsConfig ?? (await loadSidebarsFileUnsafe(sidebarFilePath));
     const normalizedSidebars = normalizeSidebars(sidebarsConfig);
     validateSidebars(normalizedSidebars);
     const categoriesMetadata = await readCategoriesMetadata(
       options.version.contentPath,
     );
     const directoryMetadata =
-      typeof sidebarFilePath === 'undefined'
+      typeof sidebarFilePath === 'undefined' || options.sidebarsConfig
         ? await readDirectoryMetadata(options.version.contentPath)
         : {};
     const processedSidebars = await processSidebars(

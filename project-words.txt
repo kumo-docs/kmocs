@@ -142,6 +142,11 @@ keycap
 Keytar
 keytar
 Knapen
+Kumo
+kumo
+Kumodocs
+kumodocs
+kumose
 Lamana
 Lifecycles
 lifecycles
@@ -195,6 +200,7 @@ noflash
 noicon
 nojekyll
 noninteractive
+nosniff
 npmjs
 opensearch
 opensearchdescription
@@ -251,6 +257,7 @@ Recma
 recma
 redirections
 redwoodjs
+rekumodocs
 Reloadable
 reloadable
 renderable
@@ -357,6 +364,10 @@ Walke
 webfactory
 webstorm
 Wolcott
+Workstream
+workstream
+Workstreams
+workstreams
 Worktree
 worktree
 worktrees

@@ -1,0 +1,114 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+.path {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  z-index: calc(var(--ifm-z-index-fixed) - 1);
+  display: flex;
+  align-items: center;
+  min-height: var(--kumo-docs-path-height);
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-background-surface-color);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.separator::before {
+  content: '/';
+  color: var(--ifm-color-emphasis-500);
+}
+
+.segment {
+  position: relative;
+}
+
+.segmentLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ifm-font-color-base);
+  font-weight: var(--ifm-font-weight-normal);
+  text-decoration: none;
+}
+
+.segmentCurrent .segmentLabel {
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.segmentLabel:hover {
+  color: var(--kumo-color-brand-secondary);
+  text-decoration: none;
+}
+
+.dropdownToggle {
+  border: 0;
+  background: transparent;
+  color: var(--ifm-color-emphasis-600);
+  cursor: pointer;
+  padding: 0.15rem 0.25rem;
+}
+
+.dropdownToggle::before {
+  content: '';
+  display: block;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.dropdownToggle:hover,
+.dropdownToggle[aria-expanded='true'] {
+  color: var(--kumo-color-brand-secondary);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 2;
+  min-width: 12rem;
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+.dropdownLink {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.dropdownLink:hover,
+.dropdownLinkActive {
+  color: var(--ifm-font-color-base);
+  font-weight: var(--ifm-font-weight-bold);
+  text-decoration: none;
+  box-shadow: inset 2px 0 0 var(--kumo-color-brand);
+}

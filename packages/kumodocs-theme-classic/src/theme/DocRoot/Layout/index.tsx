@@ -10,6 +10,7 @@ import {useDocsSidebar} from '@kumodocs/plugin-content-docs/client';
 import BackToTopButton from '@theme/BackToTopButton';
 import DocRootLayoutSidebar from '@theme/DocRoot/Layout/Sidebar';
 import DocRootLayoutMain from '@theme/DocRoot/Layout/Main';
+import DocPath from '@theme/DocPath';
 import type {Props} from '@theme/DocRoot/Layout';
 
 import styles from './styles.module.css';
@@ -20,6 +21,7 @@ export default function DocRootLayout({children}: Props): ReactNode {
   return (
     <div className={styles.docsWrapper}>
       <BackToTopButton />
+      {sidebar && <DocPath />}
       <div className={styles.docRoot}>
         {sidebar && (
           <DocRootLayoutSidebar

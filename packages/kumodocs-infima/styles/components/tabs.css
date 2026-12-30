@@ -7,8 +7,8 @@
 
 :root {
   --ifm-tabs-color: var(--ifm-font-color-secondary);
-  --ifm-tabs-color-active: var(--ifm-color-primary);
-  --ifm-tabs-color-active-border: var(--ifm-tabs-color-active);
+  --ifm-tabs-color-active: var(--ifm-font-color-base);
+  --ifm-tabs-color-active-border: var(--kumo-color-brand);
   --ifm-tabs-padding-horizontal: 1rem;
   --ifm-tabs-padding-vertical: 1rem;
 }

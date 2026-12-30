@@ -13,6 +13,7 @@ import {
   useScrollPosition,
 } from '@kumodocs/theme-common/internal';
 import {translate} from '@kumodocs/Translate';
+import {useCurrentSidebarSiblings} from '@kumodocs/plugin-content-docs/client';
 import DocSidebarItems from '@theme/DocSidebarItems';
 import type {Props} from '@theme/DocSidebar/Desktop/Content';
 
@@ -39,6 +40,8 @@ export default function DocSidebarDesktopContent({
   className,
 }: Props): ReactNode {
   const showAnnouncementBar = useShowAnnouncementBar();
+  const directoryItems = useCurrentSidebarSiblings();
+  const items = directoryItems.length > 0 ? directoryItems : sidebar;
 
   return (
     <nav
@@ -54,7 +57,7 @@ export default function DocSidebarDesktopContent({
         className,
       )}>
       <ul className={clsx(ThemeClassNames.docs.docSidebarMenu, 'menu__list')}>
-        <DocSidebarItems items={sidebar} activePath={path} level={1} />
+        <DocSidebarItems items={items} activePath={path} level={1} />
       </ul>
     </nav>
   );

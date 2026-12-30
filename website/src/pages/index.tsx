@@ -43,7 +43,7 @@ function HeroBanner() {
               __html: translate({
                 id: 'homepage.hero.title',
                 message:
-                  'Build <b>optimized</b> websites <b>quickly</b>, focus on your <b>content</b>',
+                  'A <b>React</b> documentation framework for <b>structured</b> content, <b>multiple roots</b>, automatic navigation, flexible delivery, and customizable themes',
                 description:
                   'Home page hero title, can contain simple html tags',
               }),
@@ -191,11 +191,7 @@ function FeaturesContainer() {
       </div>
       <div className="row">
         {secondRow.map((feature, idx) => (
-          <Feature
-            feature={feature}
-            key={idx}
-            className={clsx('col--4', idx === 0 && 'col--offset-2')}
-          />
+          <Feature feature={feature} key={idx} className="col--4" />
         ))}
       </div>
     </div>
@@ -269,6 +265,20 @@ export default function Home(): ReactNode {
         <HeroBanner />
         <div className={styles.section}>
           <FeaturesContainer />
+          <div className="container margin-top--xl">
+            <Heading as="h2" className="text--center">
+              <Translate>See the documentation experience</Translate>
+            </Heading>
+            <p className="text--center">
+              <Link to="/docs">Overview</Link>
+              {' · '}
+              <Link to="/docs/sidebar">Path + Direct Children</Link>
+              {' · '}
+              <Link to="/docs/docs-metadata">Metadata-driven navigation</Link>
+              {' · '}
+              <Link to="/tests/docs/tests/kumo-sky">Kumo Sky Theme</Link>
+            </p>
+          </div>
           <VideoContainer />
         </div>
         <TweetsSection />

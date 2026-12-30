@@ -1,0 +1,223 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+import {describe, expect, it} from 'vitest';
+import path from 'node:path';
+import {loadContext} from '@kumodocs/core/src/server/site';
+import {normalizePluginOptions} from '@kumodocs/utils-validation';
+import pluginContentDocs from '../index';
+import {validateOptions} from '../options';
+import {getActivePlugin, getActiveVersion} from '../client/docsClientUtils';
+import {toFullVersion} from '../versions/version';
+import type {Validate} from '@kumodocs/types';
+import type {Options, PluginOptions} from '@kumodocs/plugin-content-docs';
+import type {GlobalPluginData} from '@kumodocs/plugin-content-docs/client';
+import type {SidebarItem} from '../sidebars/types';
+
+const siteDir = path.join(__dirname, '__fixtures__', 'multi-root-site');
+
+async function loadMultiRootSite({
+  sidebarPath,
+}: {
+  sidebarPath?: string;
+} = {}) {
+  const context = await loadContext({siteDir});
+  const plugin = await pluginContentDocs(
+    context,
+    validateOptions({
+      validate: normalizePluginOptions as Validate<Options, PluginOptions>,
+      options: {
+        sidebarPath,
+      },
+    }),
+  );
+  const content = await plugin.loadContent!();
+  const addedRoutes: {path: string; sidebar?: string}[] = [];
+  let globalData: GlobalPluginData | undefined;
+
+  await plugin.contentLoaded!({
+    content,
+    actions: {
+      addRoute: (route) => {
+        addedRoutes.push(route);
+      },
+      createData: async (name) => name,
+      setGlobalData: (data) => {
+        globalData = data as GlobalPluginData;
+      },
+    },
+  });
+
+  return {
+    version: content.loadedVersions[0]!,
+    routes: addedRoutes,
+    globalData: globalData!,
+  };
+}
+
+function collectSidebarDocIds(items: SidebarItem[]): string[] {
+  return items.flatMap((item) => {
+    if (item.type === 'doc' || item.type === 'ref') {
+      return [item.id];
+    }
+    if (item.type === 'category') {
+      return collectSidebarDocIds(item.items);
+    }
+    return [];
+  });
+}
+
+function collectRoutePaths(
+  routes: {path: string; routes?: {path: string; routes?: unknown[]}[]}[],
+): string[] {
+  return routes.flatMap((route) => [
+    route.path,
+    ...collectRoutePaths(
+      (route.routes ?? []) as {
+        path: string;
+        routes?: {path: string; routes?: unknown[]}[];
+      }[],
+    ),
+  ]);
+}
+
+describe('multi-root Phase 2', () => {
+  it('serves HTML routes from registry URLs and keeps excluded docs reachable', async () => {
+    const {version} = await loadMultiRootSite();
+    const permalinks = Object.fromEntries(
+      version.docs.map((doc) => [doc.id, doc.permalink]),
+    );
+
+    expect(permalinks).toMatchObject({
+      'application/index': '/application/',
+      'application/installation': '/application/installation',
+      'application/excluded': '/application/excluded',
+      'application/hidden/secret': '/application/hidden/secret',
+      'application/hidden/visible': '/application/hidden/visible',
+      'guides/index': '/guides/',
+      'api/index': '/api/',
+    });
+
+    const excluded = version.registry.documents.find(
+      (document) => document.id === 'application/excluded',
+    );
+    expect(excluded).toMatchObject({
+      htmlUrl: '/application/excluded',
+      rawUrl: '/application/excluded.md',
+      sidebarIncluded: false,
+    });
+  });
+
+  it('generates Navbar roots from metadata, order, and root autoInclude', async () => {
+    const {globalData} = await loadMultiRootSite();
+
+    expect(globalData.navbarRoots).toEqual([
+      {
+        id: 'application',
+        label: 'Application',
+        path: '/application/',
+        activeBasePath: '/application',
+      },
+      {
+        id: 'api',
+        label: 'API',
+        path: '/api/',
+        activeBasePath: '/api',
+      },
+    ]);
+    expect(globalData.navbarRoots?.some((root) => root.id === 'guides')).toBe(
+      false,
+    );
+  });
+
+  it('matches the active plugin, version, and Navbar root from the current document', async () => {
+    const {globalData} = await loadMultiRootSite();
+    const pluginData = {default: globalData};
+
+    expect(
+      getActivePlugin(pluginData, '/application/installation')?.pluginId,
+    ).toBe('default');
+    expect(
+      getActiveVersion(globalData, '/application/installation')?.name,
+    ).toBe('current');
+    expect(
+      globalData.navbarRoots?.find((root) =>
+        '/application/installation'.startsWith(root.activeBasePath),
+      )?.id,
+    ).toBe('application');
+    expect(getActivePlugin(pluginData, '/guides/')?.pluginId).toBe('default');
+  });
+
+  it('generates one filesystem Sidebar per root and applies autoInclude', async () => {
+    const {version} = await loadMultiRootSite();
+
+    expect(Object.keys(version.sidebars).sort()).toEqual([
+      'api',
+      'application',
+      'guides',
+    ]);
+
+    const applicationIds = collectSidebarDocIds(
+      version.sidebars.application ?? [],
+    );
+    expect(applicationIds).toEqual(
+      expect.arrayContaining([
+        'application/index',
+        'application/installation',
+        'application/hidden/visible',
+      ]),
+    );
+    expect(applicationIds).not.toContain('application/excluded');
+    expect(applicationIds).not.toContain('application/hidden/secret');
+    expect(applicationIds).not.toContain('guides/index');
+
+    const applicationDoc = version.docs.find(
+      (doc) => doc.id === 'application/installation',
+    );
+    expect(applicationDoc?.permalink).toBe('/application/installation');
+
+    const fullVersion = toFullVersion(version);
+    expect(
+      fullVersion.docs.find((doc) => doc.id === 'application/installation')
+        ?.sidebar,
+    ).toBe('application');
+    expect(
+      fullVersion.docs.find((doc) => doc.id === 'guides/index')?.sidebar,
+    ).toBe('guides');
+  });
+
+  it('creates HTML routes for each root, including excluded documents', async () => {
+    const {routes} = await loadMultiRootSite();
+    const routePaths = collectRoutePaths(routes);
+
+    expect(routePaths).toEqual(
+      expect.arrayContaining([
+        '/application',
+        '/application/',
+        '/application/installation',
+        '/application/excluded',
+        '/application/hidden/secret',
+        '/guides',
+        '/guides/',
+        '/api',
+        '/api/',
+      ]),
+    );
+  });
+
+  it('renders only the configured Sidebar when sidebarPath is set', async () => {
+    const {version} = await loadMultiRootSite({
+      sidebarPath: path.join(siteDir, 'sidebars.js'),
+    });
+
+    expect(Object.keys(version.sidebars)).toEqual(['docs']);
+    expect(collectSidebarDocIds(version.sidebars.docs ?? [])).toEqual([
+      'application/index',
+    ]);
+    expect(version.sidebars.application).toBeUndefined();
+  });
+});

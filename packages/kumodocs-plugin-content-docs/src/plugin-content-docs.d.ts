@@ -406,6 +406,11 @@ declare module '@kumodocs/plugin-content-docs' {
     draft?: boolean;
     /** Should this doc be accessible but hidden in production builds? */
     unlisted?: boolean;
+    /**
+     * Controls automatic Sidebar inclusion for this document.
+     * When omitted, the document inherits the resolved parent directory value.
+     */
+    autoInclude?: boolean;
     /** Allows overriding the last updated author and/or date. */
     last_update?: FrontMatterLastUpdate;
   };
@@ -437,6 +442,11 @@ declare module '@kumodocs/plugin-content-docs' {
     slug: string;
     /** Full URL to this doc, with base URL and version path. */
     permalink: string;
+    /**
+     * Full URL to this doc's original Markdown or MDX source, with base URL.
+     * Set from the Document Registry.
+     */
+    rawUrl?: string;
     /**
      * Draft docs will be excluded for production environment.
      */
@@ -560,6 +570,7 @@ declare module '@kumodocs/plugin-content-docs' {
     docs: DocMetadataBase[];
     drafts: DocMetadataBase[];
     sidebars: import('./sidebars/types').Sidebars;
+    registry: import('./registry/types').DocumentRegistry;
   };
 
   export type LoadedContent = {

@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/stylelint-copyright",
-  "version": "0.6.8",
+  "version": "0.7.2",
   "description": "Stylelint plugin to check CSS files for a copyright header.",
   "main": "lib/index.js",
   "type": "module",
@@ -13,6 +13,9 @@
     "type": "git",
     "url": "https://github.com/kumo-docs/kumodocs.git",
     "directory": "packages/stylelint-copyright"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "stylelint": "catalog:",
