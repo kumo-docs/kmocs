@@ -46,8 +46,8 @@ export async function askPreferredLanguage(): Promise<
       name: 'language',
       message: 'Which language do you want to use?',
       choices: [
-        {title: logger.bold('JavaScript'), value: 'javascript'},
         {title: logger.bold('TypeScript'), value: 'typescript'},
+        {title: logger.bold('JavaScript'), value: 'javascript'},
       ],
     },
     {

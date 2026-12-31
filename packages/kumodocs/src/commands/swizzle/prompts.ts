@@ -130,8 +130,8 @@ export async function askSwizzlePreferredLanguage(): Promise<
   'javascript' | 'typescript'
 > {
   const choices: Choice[] = [
-    {title: logger.bold('JavaScript'), value: 'javascript'},
     {title: logger.bold('TypeScript'), value: 'typescript'},
+    {title: logger.bold('JavaScript'), value: 'javascript'},
     {title: logger.yellow('[Exit]'), value: '[Exit]'},
   ];
 

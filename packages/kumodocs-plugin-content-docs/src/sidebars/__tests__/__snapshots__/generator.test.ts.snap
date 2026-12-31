@@ -7,70 +7,15 @@ exports[`DefaultSidebarItemsGenerator > generates complex nested sidebar 1`] = `
     "type": "doc",
   },
   {
-    "collapsed": undefined,
-    "collapsible": undefined,
-    "items": [
-      {
-        "id": "tutorial1",
-        "type": "doc",
-      },
-      {
-        "id": "tutorial2",
-        "type": "doc",
-      },
-    ],
-    "label": "Tutorials",
-    "link": {
-      "id": "tutorials-index",
-      "type": "doc",
-    },
-    "type": "category",
-  },
-  {
-    "collapsed": false,
-    "collapsible": undefined,
-    "customProps": {
-      "description": "foo",
-    },
-    "items": [
-      {
-        "className": "foo",
-        "id": "guide1",
-        "type": "doc",
-      },
-      {
-        "collapsed": undefined,
-        "collapsible": undefined,
-        "items": [
-          {
-            "id": "nested-guide",
-            "type": "doc",
-          },
-        ],
-        "key": "SubGuides-category-unique-key",
-        "label": "SubGuides (metadata file label)",
-        "link": {
-          "description": "subGuides-description",
-          "slug": "subGuides-generated-index-slug",
-          "title": "subGuides-title",
-          "type": "generated-index",
-        },
-        "type": "category",
-      },
-      {
-        "id": "guide2",
-        "type": "doc",
-      },
-    ],
-    "label": "Guides",
-    "link": {
-      "id": "guides-index",
-      "type": "doc",
-    },
-    "type": "category",
+    "id": "tutorials-index",
+    "type": "doc",
   },
   {
     "id": "end",
+    "type": "doc",
+  },
+  {
+    "id": "guides-index",
     "type": "doc",
   },
 ]
@@ -173,24 +118,8 @@ exports[`DefaultSidebarItemsGenerator > respects custom isCategoryIndex 1`] = `
     "type": "doc",
   },
   {
-    "collapsed": undefined,
-    "collapsible": undefined,
-    "items": [
-      {
-        "id": "tutorial1",
-        "type": "doc",
-      },
-      {
-        "id": "tutorial2",
-        "type": "doc",
-      },
-    ],
-    "label": "Tutorials",
-    "link": {
-      "id": "tutorials-index",
-      "type": "doc",
-    },
-    "type": "category",
+    "id": "tutorials-index",
+    "type": "doc",
   },
   {
     "collapsed": undefined,

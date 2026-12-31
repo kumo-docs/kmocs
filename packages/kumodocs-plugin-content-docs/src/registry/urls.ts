@@ -7,7 +7,9 @@
 
 import path from 'node:path';
 import {normalizeUrl, posixPath} from '@kumodocs/utils';
+import {addLeadingSlash, addTrailingSlash} from '@kumodocs/utils-common';
 import getSlug from '../slug';
+import {stripPathNumberPrefixes} from '../numberPrefix';
 import {isCategoryIndex, toCategoryIndexMatcherParam} from '../docs';
 import type {
   DocMetadataBase,
@@ -94,6 +96,66 @@ export function getRawOutputPath({
 
 export function isRegistryDirectoryIndex(doc: DocMetadataBase): boolean {
   return isCategoryIndex(toCategoryIndexMatcherParam(doc));
+}
+
+export function getDirectoryHtmlUrl({
+  mode,
+  versionPath,
+  baseUrl,
+  routeBasePath,
+  rootBaseUrl,
+  rootDirectory,
+  directory,
+  options,
+}: {
+  mode: WorkspaceMode;
+  versionPath: string;
+  baseUrl: string;
+  routeBasePath: string;
+  rootBaseUrl: string;
+  rootDirectory: string;
+  directory: string;
+  options: Pick<PluginOptions, 'numberPrefixParser'>;
+}): string {
+  const relativeSlug = getDirectoryRelativeSlug({
+    rootDirectory,
+    directory,
+    options,
+  });
+  if (mode === 'legacy') {
+    return normalizeUrl([versionPath, relativeSlug]);
+  }
+  const versionSuffix = getVersionPathSuffix({
+    versionPath,
+    baseUrl,
+    routeBasePath,
+  });
+  return normalizeUrl([baseUrl, rootBaseUrl, versionSuffix, relativeSlug]);
+}
+
+function getDirectoryRelativeSlug({
+  rootDirectory,
+  directory,
+  options,
+}: {
+  rootDirectory: string;
+  directory: string;
+  options: Pick<PluginOptions, 'numberPrefixParser'>;
+}): string {
+  const relativeDirectory =
+    rootDirectory === '.'
+      ? directory
+      : directory === rootDirectory
+        ? '.'
+        : directory.slice(rootDirectory.length + 1);
+  if (relativeDirectory === '.' || relativeDirectory === '') {
+    return '/';
+  }
+  return addLeadingSlash(
+    addTrailingSlash(
+      stripPathNumberPrefixes(relativeDirectory, options.numberPrefixParser),
+    ),
+  );
 }
 
 function getRootRelativeSlug({

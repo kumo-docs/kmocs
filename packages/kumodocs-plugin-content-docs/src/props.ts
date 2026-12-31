@@ -7,6 +7,7 @@
 
 import _ from 'lodash';
 import {createDocsByIdIndex} from './docs';
+import {getDirectoryListings} from './globalData';
 import type {FullVersion, VersionTag, VersionTags} from './types';
 import type {
   SidebarItemDoc,
@@ -173,6 +174,7 @@ export function toVersionMetadataProp(
     isLast: version.isLast,
     docsSidebars: toSidebarsProp(version),
     docs: toVersionDocsProp(version),
+    directoryListings: getDirectoryListings(version),
   };
 }
 

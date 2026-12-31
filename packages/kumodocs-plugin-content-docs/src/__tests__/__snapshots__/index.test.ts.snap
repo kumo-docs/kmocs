@@ -205,8 +205,8 @@ exports[`simple website > content > data 1`] = `
     "lastUpdatedAt": undefined,
     "lastUpdatedBy": undefined,
     "next": {
-      "permalink": "/docs/unlisted-category/",
-      "title": "unlisted-category-index",
+      "permalink": "/docs/unlisted-category/unlisted-category-doc",
+      "title": "unlisted-category-doc",
     },
     "permalink": "/docs/foo/bazSlug.html",
     "previous": {
@@ -666,15 +666,9 @@ exports[`simple website > content > data 1`] = `
     "id": "unlisted-category/unlisted-category-index",
     "lastUpdatedAt": undefined,
     "lastUpdatedBy": undefined,
-    "next": {
-      "permalink": "/docs/unlisted-category/unlisted-category-doc",
-      "title": "unlisted-category-doc",
-    },
+    "next": undefined,
     "permalink": "/docs/unlisted-category/",
-    "previous": {
-      "permalink": "/docs/foo/bazSlug.html",
-      "title": "baz pagination_label",
-    },
+    "previous": undefined,
     "rawUrl": "/docs/unlisted-category/index.md",
     "sidebar": "docs",
     "sidebarPosition": undefined,
@@ -698,13 +692,13 @@ exports[`simple website > content > data 1`] = `
     "lastUpdatedAt": undefined,
     "lastUpdatedBy": undefined,
     "next": {
-      "permalink": "/docs/category/slugs",
-      "title": "Slugs",
+      "permalink": "/docs/rootAbsoluteSlug",
+      "title": "rootAbsoluteSlug",
     },
     "permalink": "/docs/unlisted-category/unlisted-category-doc",
     "previous": {
-      "permalink": "/docs/unlisted-category/",
-      "title": "unlisted-category-index",
+      "permalink": "/docs/foo/bazSlug.html",
+      "title": "baz pagination_label",
     },
     "rawUrl": "/docs/unlisted-category/unlisted-category-doc.md",
     "sidebar": "docs",
@@ -721,6 +715,20 @@ exports[`simple website > content > data 1`] = `
     "badge": false,
     "banner": null,
     "className": "docs-version-current",
+    "directoryListings": [
+      {
+        "items": [
+          {
+            "docId": "unlisted-category/unlisted-category-doc",
+            "href": "/docs/unlisted-category/unlisted-category-doc",
+            "label": "unlisted-category-doc",
+            "type": "link",
+            "unlisted": false,
+          },
+        ],
+        "path": "/docs/unlisted-category/",
+      },
+    ],
     "docs": {
       "customLastUpdate": {
         "description": "Custom last update",
@@ -1022,6 +1030,20 @@ exports[`simple website > content > global data 1`] = `
       "path": "/docs",
       "versions": [
         {
+          "directoryListings": [
+            {
+              "items": [
+                {
+                  "docId": "unlisted-category/unlisted-category-doc",
+                  "href": "/docs/unlisted-category/unlisted-category-doc",
+                  "label": "unlisted-category-doc",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
+              "path": "/docs/unlisted-category/",
+            },
+          ],
           "docs": [
             {
               "id": "customLastUpdate",
@@ -1140,11 +1162,20 @@ exports[`simple website > content > global data 1`] = `
             },
           ],
           "draftIds": [],
+          "indexPaths": [
+            "/docs/unlisted-category/",
+          ],
           "isLast": true,
           "label": "Next",
           "mainDocId": "hello",
           "name": "current",
           "path": "/docs",
+          "roots": [
+            {
+              "id": ".",
+              "path": "/docs/",
+            },
+          ],
           "sidebars": {
             "docs": {
               "items": [
@@ -1496,13 +1527,10 @@ exports[`simple website > content > route config 1`] = `
                     "keywords": undefined,
                     "navigation": {
                       "next": {
-                        "permalink": "/docs/rootAbsoluteSlug",
-                        "title": "rootAbsoluteSlug",
+                        "permalink": "/docs/foo/bar",
+                        "title": "Bar",
                       },
-                      "previous": {
-                        "permalink": "/docs/unlisted-category/unlisted-category-doc",
-                        "title": "unlisted-category-doc",
-                      },
+                      "previous": undefined,
                     },
                     "permalink": "/docs/category/slugs",
                     "sidebar": "docs",
@@ -1792,8 +1820,8 @@ exports[`simple website > content 1`] = `
   "lastUpdatedAt": undefined,
   "lastUpdatedBy": undefined,
   "next": {
-    "permalink": "/docs/unlisted-category/",
-    "title": "unlisted-category-index",
+    "permalink": "/docs/unlisted-category/unlisted-category-doc",
+    "title": "unlisted-category-doc",
   },
   "permalink": "/docs/foo/bazSlug.html",
   "previous": {
@@ -2035,6 +2063,20 @@ exports[`simple website > content 5`] = `
       "path": "/docs",
       "versions": [
         {
+          "directoryListings": [
+            {
+              "items": [
+                {
+                  "docId": "unlisted-category/unlisted-category-doc",
+                  "href": "/docs/unlisted-category/unlisted-category-doc",
+                  "label": "unlisted-category-doc",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
+              "path": "/docs/unlisted-category/",
+            },
+          ],
           "docs": [
             {
               "id": "customLastUpdate",
@@ -2153,11 +2195,20 @@ exports[`simple website > content 5`] = `
             },
           ],
           "draftIds": [],
+          "indexPaths": [
+            "/docs/unlisted-category/",
+          ],
           "isLast": true,
           "label": "Next",
           "mainDocId": "hello",
           "name": "current",
           "path": "/docs",
+          "roots": [
+            {
+              "id": ".",
+              "path": "/docs/",
+            },
+          ],
           "sidebars": {
             "docs": {
               "items": [
@@ -2323,6 +2374,46 @@ exports[`simple website > content 5`] = `
 
 exports[`site with custom sidebar items generator > sidebar is autogenerated according to a custom sidebarItemsGenerator 1`] = `
 {
+  "3-API": [
+    {
+      "id": "API/api-overview",
+      "type": "doc",
+    },
+    {
+      "id": "API/api-end",
+      "type": "doc",
+    },
+  ],
+  "3-API/01_Core APIs": [
+    {
+      "id": "API/api-overview",
+      "type": "doc",
+    },
+    {
+      "id": "API/api-end",
+      "type": "doc",
+    },
+  ],
+  "3-API/02_Extension APIs": [
+    {
+      "id": "API/api-overview",
+      "type": "doc",
+    },
+    {
+      "id": "API/api-end",
+      "type": "doc",
+    },
+  ],
+  "Guides": [
+    {
+      "id": "API/api-overview",
+      "type": "doc",
+    },
+    {
+      "id": "API/api-end",
+      "type": "doc",
+    },
+  ],
   "defaultSidebar": [
     {
       "id": "API/api-overview",
@@ -2338,6 +2429,96 @@ exports[`site with custom sidebar items generator > sidebar is autogenerated acc
 
 exports[`site with custom sidebar items generator > sidebarItemsGenerator can wrap/enhance/sort/reverse the default sidebar generator 1`] = `
 {
+  "3-API": [
+    {
+      "id": "API/api-end",
+      "type": "doc",
+    },
+    {
+      "collapsed": true,
+      "collapsible": true,
+      "items": [
+        {
+          "id": "API/Extension APIs/Theme API",
+          "type": "doc",
+        },
+        {
+          "id": "API/Extension APIs/Plugin API",
+          "type": "doc",
+        },
+      ],
+      "label": "Extension APIs (label from _category_.yml)",
+      "link": undefined,
+      "type": "category",
+    },
+    {
+      "collapsed": true,
+      "collapsible": true,
+      "items": [
+        {
+          "id": "API/Core APIs/Server API",
+          "type": "doc",
+        },
+        {
+          "id": "API/Core APIs/Client API",
+          "type": "doc",
+        },
+      ],
+      "label": "Core APIs",
+      "link": undefined,
+      "type": "category",
+    },
+    {
+      "id": "API/api-overview",
+      "type": "doc",
+    },
+  ],
+  "3-API/01_Core APIs": [
+    {
+      "id": "API/Core APIs/Server API",
+      "type": "doc",
+    },
+    {
+      "id": "API/Core APIs/Client API",
+      "type": "doc",
+    },
+  ],
+  "3-API/02_Extension APIs": [
+    {
+      "id": "API/Extension APIs/Theme API",
+      "type": "doc",
+    },
+    {
+      "id": "API/Extension APIs/Plugin API",
+      "type": "doc",
+    },
+  ],
+  "Guides": [
+    {
+      "id": "Guides/guide5",
+      "type": "doc",
+    },
+    {
+      "id": "Guides/guide4",
+      "type": "doc",
+    },
+    {
+      "id": "Guides/guide3",
+      "type": "doc",
+    },
+    {
+      "id": "Guides/guide2.5",
+      "type": "doc",
+    },
+    {
+      "id": "Guides/guide2",
+      "type": "doc",
+    },
+    {
+      "id": "Guides/guide1",
+      "type": "doc",
+    },
+  ],
   "defaultSidebar": [
     {
       "collapsed": true,
@@ -2668,12 +2849,9 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
     "title": "Guide 2",
   },
   "permalink": "/docs/Guides/guide1",
-  "previous": {
-    "permalink": "/docs/installation",
-    "title": "Installation",
-  },
+  "previous": undefined,
   "rawUrl": "/docs/Guides/guide1.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "Guides",
   "sidebarPosition": 1,
   "slug": "/Guides/guide1",
   "source": "@site/docs/Guides/z-guide1.md",
@@ -2706,7 +2884,7 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
     "title": "Guide 1",
   },
   "rawUrl": "/docs/Guides/guide2.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "Guides",
   "sidebarPosition": 2,
   "slug": "/Guides/guide2",
   "source": "@site/docs/Guides/02-guide2.md",
@@ -2740,7 +2918,7 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
     "title": "Guide 2",
   },
   "rawUrl": "/docs/Guides/guide2.5.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "Guides",
   "sidebarPosition": 2.5,
   "slug": "/Guides/guide2.5",
   "source": "@site/docs/Guides/0-guide2.5.md",
@@ -2774,7 +2952,7 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
     "title": "Guide 2.5",
   },
   "rawUrl": "/docs/Guides/guide3.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "Guides",
   "sidebarPosition": 3,
   "slug": "/Guides/guide3",
   "source": "@site/docs/Guides/guide3.md",
@@ -2807,7 +2985,7 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
     "title": "Guide 3",
   },
   "rawUrl": "/docs/Guides/guide4.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "Guides",
   "sidebarPosition": undefined,
   "slug": "/Guides/guide4",
   "source": "@site/docs/Guides/a-guide4.md",
@@ -2830,17 +3008,14 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
   "id": "Guides/guide5",
   "lastUpdatedAt": undefined,
   "lastUpdatedBy": undefined,
-  "next": {
-    "permalink": "/docs/API/api-overview",
-    "title": "API Overview",
-  },
+  "next": undefined,
   "permalink": "/docs/Guides/guide5",
   "previous": {
     "permalink": "/docs/Guides/guide4",
     "title": "Guide 4",
   },
   "rawUrl": "/docs/Guides/guide5.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "Guides",
   "sidebarPosition": undefined,
   "slug": "/Guides/guide5",
   "source": "@site/docs/Guides/b-guide5.md",
@@ -2866,12 +3041,9 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
     "title": "Client API",
   },
   "permalink": "/docs/API/api-overview",
-  "previous": {
-    "permalink": "/docs/Guides/guide5",
-    "title": "Guide 5",
-  },
+  "previous": undefined,
   "rawUrl": "/docs/API/api-overview.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "3-API",
   "sidebarPosition": 0,
   "slug": "/API/api-overview",
   "source": "@site/docs/3-API/00_api-overview.md",
@@ -2897,12 +3069,9 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
     "title": "Server API",
   },
   "permalink": "/docs/API/Core APIs/Client API",
-  "previous": {
-    "permalink": "/docs/API/api-overview",
-    "title": "API Overview",
-  },
+  "previous": undefined,
   "rawUrl": "/docs/API/Core APIs/Client API.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "3-API/01_Core APIs",
   "sidebarPosition": 0,
   "slug": "/API/Core APIs/Client API",
   "source": "@site/docs/3-API/01_Core APIs/0 --- Client API.md",
@@ -2923,17 +3092,14 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
   "id": "API/Core APIs/Server API",
   "lastUpdatedAt": undefined,
   "lastUpdatedBy": undefined,
-  "next": {
-    "permalink": "/docs/API/Extension APIs/Plugin API",
-    "title": "Plugin API",
-  },
+  "next": undefined,
   "permalink": "/docs/API/Core APIs/Server API",
   "previous": {
     "permalink": "/docs/API/Core APIs/Client API",
     "title": "Client API",
   },
   "rawUrl": "/docs/API/Core APIs/Server API.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "3-API/01_Core APIs",
   "sidebarPosition": 1,
   "slug": "/API/Core APIs/Server API",
   "source": "@site/docs/3-API/01_Core APIs/1 --- Server API.md",
@@ -2959,12 +3125,9 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
     "title": "Theme API",
   },
   "permalink": "/docs/API/Extension APIs/Plugin API",
-  "previous": {
-    "permalink": "/docs/API/Core APIs/Server API",
-    "title": "Server API",
-  },
+  "previous": undefined,
   "rawUrl": "/docs/API/Extension APIs/Plugin API.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "3-API/02_Extension APIs",
   "sidebarPosition": 0,
   "slug": "/API/Extension APIs/Plugin API",
   "source": "@site/docs/3-API/02_Extension APIs/0. Plugin API.md",
@@ -2985,17 +3148,14 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
   "id": "API/Extension APIs/Theme API",
   "lastUpdatedAt": undefined,
   "lastUpdatedBy": undefined,
-  "next": {
-    "permalink": "/docs/API/api-end",
-    "title": "API End",
-  },
+  "next": undefined,
   "permalink": "/docs/API/Extension APIs/Theme API",
   "previous": {
     "permalink": "/docs/API/Extension APIs/Plugin API",
     "title": "Plugin API",
   },
   "rawUrl": "/docs/API/Extension APIs/Theme API.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "3-API/02_Extension APIs",
   "sidebarPosition": 1,
   "slug": "/API/Extension APIs/Theme API",
   "source": "@site/docs/3-API/02_Extension APIs/1. Theme API.md",
@@ -3023,7 +3183,7 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
     "title": "Theme API",
   },
   "rawUrl": "/docs/API/api-end.md",
-  "sidebar": "defaultSidebar",
+  "sidebar": "3-API",
   "sidebarPosition": 3,
   "slug": "/API/api-end",
   "source": "@site/docs/3-API/03_api-end.md",
@@ -3037,6 +3197,96 @@ exports[`site with full autogenerated sidebar > docs in fully generated sidebar 
 
 exports[`site with full autogenerated sidebar > sidebar is fully autogenerated 1`] = `
 {
+  "3-API": [
+    {
+      "id": "API/api-overview",
+      "type": "doc",
+    },
+    {
+      "collapsed": true,
+      "collapsible": true,
+      "items": [
+        {
+          "id": "API/Core APIs/Client API",
+          "type": "doc",
+        },
+        {
+          "id": "API/Core APIs/Server API",
+          "type": "doc",
+        },
+      ],
+      "label": "Core APIs",
+      "link": undefined,
+      "type": "category",
+    },
+    {
+      "collapsed": true,
+      "collapsible": true,
+      "items": [
+        {
+          "id": "API/Extension APIs/Plugin API",
+          "type": "doc",
+        },
+        {
+          "id": "API/Extension APIs/Theme API",
+          "type": "doc",
+        },
+      ],
+      "label": "Extension APIs (label from _category_.yml)",
+      "link": undefined,
+      "type": "category",
+    },
+    {
+      "id": "API/api-end",
+      "type": "doc",
+    },
+  ],
+  "3-API/01_Core APIs": [
+    {
+      "id": "API/Core APIs/Client API",
+      "type": "doc",
+    },
+    {
+      "id": "API/Core APIs/Server API",
+      "type": "doc",
+    },
+  ],
+  "3-API/02_Extension APIs": [
+    {
+      "id": "API/Extension APIs/Plugin API",
+      "type": "doc",
+    },
+    {
+      "id": "API/Extension APIs/Theme API",
+      "type": "doc",
+    },
+  ],
+  "Guides": [
+    {
+      "id": "Guides/guide1",
+      "type": "doc",
+    },
+    {
+      "id": "Guides/guide2",
+      "type": "doc",
+    },
+    {
+      "id": "Guides/guide2.5",
+      "type": "doc",
+    },
+    {
+      "id": "Guides/guide3",
+      "type": "doc",
+    },
+    {
+      "id": "Guides/guide4",
+      "type": "doc",
+    },
+    {
+      "id": "Guides/guide5",
+      "type": "doc",
+    },
+  ],
   "defaultSidebar": [
     {
       "id": "getting-started",
@@ -3411,6 +3661,20 @@ exports[`versioned website (community) > content > data 1`] = `
     "badge": true,
     "banner": null,
     "className": "docs-version-1.0.0",
+    "directoryListings": [
+      {
+        "items": [
+          {
+            "docId": "team",
+            "href": "/community/team",
+            "label": "team",
+            "type": "link",
+            "unlisted": false,
+          },
+        ],
+        "path": "/community/",
+      },
+    ],
     "docs": {
       "team": {
         "description": "Team 1.0.0",
@@ -3442,6 +3706,20 @@ exports[`versioned website (community) > content > data 1`] = `
     "badge": true,
     "banner": "unreleased",
     "className": "docs-version-current",
+    "directoryListings": [
+      {
+        "items": [
+          {
+            "docId": "team",
+            "href": "/community/next/team",
+            "label": "Team title translated",
+            "type": "link",
+            "unlisted": false,
+          },
+        ],
+        "path": "/community/next/",
+      },
+    ],
     "docs": {
       "team": {
         "description": "Team current version (translated)",
@@ -3480,19 +3758,45 @@ exports[`versioned website (community) > content > global data 1`] = `
       "path": "/community",
       "versions": [
         {
+          "directoryListings": [
+            {
+              "items": [
+                {
+                  "docId": "team",
+                  "href": "/community/next/team",
+                  "label": "Team title translated",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
+              "path": "/community/next/",
+            },
+          ],
           "docs": [
             {
               "id": "team",
               "path": "/community/next/team",
               "sidebar": "community",
             },
+            {
+              "id": "/community/next/",
+              "path": "/community/next/",
+              "sidebar": "community",
+            },
           ],
           "draftIds": [],
+          "indexPaths": [],
           "isLast": false,
           "label": "Next",
           "mainDocId": "team",
           "name": "current",
           "path": "/community/next",
+          "roots": [
+            {
+              "id": ".",
+              "path": "/community/next/",
+            },
+          ],
           "sidebars": {
             "community": {
               "items": [
@@ -3514,19 +3818,45 @@ exports[`versioned website (community) > content > global data 1`] = `
           },
         },
         {
+          "directoryListings": [
+            {
+              "items": [
+                {
+                  "docId": "team",
+                  "href": "/community/team",
+                  "label": "team",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
+              "path": "/community/",
+            },
+          ],
           "docs": [
             {
               "id": "team",
               "path": "/community/team",
               "sidebar": "community",
             },
+            {
+              "id": "/community/",
+              "path": "/community/",
+              "sidebar": "community",
+            },
           ],
           "draftIds": [],
+          "indexPaths": [],
           "isLast": true,
           "label": "1.0.0",
           "mainDocId": "team",
           "name": "1.0.0",
           "path": "/community",
+          "roots": [
+            {
+              "id": ".",
+              "path": "/community/",
+            },
+          ],
           "sidebars": {
             "community": {
               "items": [
@@ -3575,6 +3905,30 @@ exports[`versioned website (community) > content > route config 1`] = `
             "path": "/community/next",
             "routes": [
               {
+                "component": "@theme/DocCategoryGeneratedIndexPage",
+                "exact": true,
+                "path": "/community/next/",
+                "props": {
+                  "categoryGeneratedIndex": {
+                    "description": undefined,
+                    "image": undefined,
+                    "keywords": undefined,
+                    "navigation": {
+                      "next": {
+                        "permalink": "/community/next/team",
+                        "title": "Team title translated",
+                      },
+                      "previous": undefined,
+                    },
+                    "permalink": "/community/next/",
+                    "sidebar": "community",
+                    "slug": "/community/next/",
+                    "title": ".",
+                  },
+                },
+                "sidebar": "community",
+              },
+              {
                 "component": "@theme/DocItem",
                 "exact": true,
                 "metadata": {
@@ -3605,6 +3959,30 @@ exports[`versioned website (community) > content > route config 1`] = `
             "exact": false,
             "path": "/community",
             "routes": [
+              {
+                "component": "@theme/DocCategoryGeneratedIndexPage",
+                "exact": true,
+                "path": "/community/",
+                "props": {
+                  "categoryGeneratedIndex": {
+                    "description": undefined,
+                    "image": undefined,
+                    "keywords": undefined,
+                    "navigation": {
+                      "next": {
+                        "permalink": "/community/team",
+                        "title": "team",
+                      },
+                      "previous": undefined,
+                    },
+                    "permalink": "/community/",
+                    "sidebar": "community",
+                    "slug": "/community/",
+                    "title": ".",
+                  },
+                },
+                "sidebar": "community",
+              },
               {
                 "component": "@theme/DocItem",
                 "exact": true,
@@ -4322,6 +4700,7 @@ exports[`versioned website > content > data 1`] = `
     "badge": true,
     "banner": "unmaintained",
     "className": "docs-version-1.0.0",
+    "directoryListings": [],
     "docs": {
       "foo/bar": {
         "description": "Bar 1.0.0 !",
@@ -4399,6 +4778,7 @@ exports[`versioned website > content > data 1`] = `
     "badge": true,
     "banner": null,
     "className": "docs-version-1.0.1",
+    "directoryListings": [],
     "docs": {
       "foo/bar": {
         "description": "Bar 1.0.1 !",
@@ -4461,6 +4841,7 @@ exports[`versioned website > content > data 1`] = `
     "badge": true,
     "banner": "unreleased",
     "className": "docs-version-current",
+    "directoryListings": [],
     "docs": {
       "foo/bar": {
         "description": "This is next version of bar.",
@@ -4547,6 +4928,41 @@ exports[`versioned website > content > data 1`] = `
     "badge": true,
     "banner": "unmaintained",
     "className": "docs-version-withSlugs",
+    "directoryListings": [
+      {
+        "items": [
+          {
+            "docId": "rootAbsoluteSlug",
+            "href": "/docs/withSlugs/rootAbsoluteSlug",
+            "label": "rootAbsoluteSlug",
+            "type": "link",
+            "unlisted": false,
+          },
+          {
+            "docId": "rootRelativeSlug",
+            "href": "/docs/withSlugs/rootRelativeSlug",
+            "label": "rootRelativeSlug",
+            "type": "link",
+            "unlisted": false,
+          },
+          {
+            "docId": "rootResolvedSlug",
+            "href": "/docs/withSlugs/hey/rootResolvedSlug",
+            "label": "rootResolvedSlug",
+            "type": "link",
+            "unlisted": false,
+          },
+          {
+            "docId": "rootTryToEscapeSlug",
+            "href": "/docs/withSlugs/rootTryToEscapeSlug",
+            "label": "rootTryToEscapeSlug",
+            "type": "link",
+            "unlisted": false,
+          },
+        ],
+        "path": "/docs/withSlugs/",
+      },
+    ],
     "docs": {
       "rootAbsoluteSlug": {
         "description": "Lorem",
@@ -4635,6 +5051,7 @@ exports[`versioned website > content > global data 1`] = `
       "path": "/docs",
       "versions": [
         {
+          "directoryListings": [],
           "docs": [
             {
               "id": "foo/bar",
@@ -4668,11 +5085,18 @@ exports[`versioned website > content > global data 1`] = `
             },
           ],
           "draftIds": [],
+          "indexPaths": [],
           "isLast": false,
           "label": "Next",
           "mainDocId": "hello",
           "name": "current",
           "path": "/docs/next",
+          "roots": [
+            {
+              "id": ".",
+              "path": "/docs/next/",
+            },
+          ],
           "sidebars": {
             "docs": {
               "items": [
@@ -4719,6 +5143,7 @@ exports[`versioned website > content > global data 1`] = `
           },
         },
         {
+          "directoryListings": [],
           "docs": [
             {
               "id": "foo/bar",
@@ -4732,11 +5157,18 @@ exports[`versioned website > content > global data 1`] = `
             },
           ],
           "draftIds": [],
+          "indexPaths": [],
           "isLast": true,
           "label": "1.0.1",
           "mainDocId": "hello",
           "name": "1.0.1",
           "path": "/docs",
+          "roots": [
+            {
+              "id": ".",
+              "path": "/docs/",
+            },
+          ],
           "sidebars": {
             "VersionedSideBarNameDoesNotMatter/docs": {
               "items": [
@@ -4783,6 +5215,7 @@ exports[`versioned website > content > global data 1`] = `
           },
         },
         {
+          "directoryListings": [],
           "docs": [
             {
               "id": "foo/bar",
@@ -4801,11 +5234,18 @@ exports[`versioned website > content > global data 1`] = `
             },
           ],
           "draftIds": [],
+          "indexPaths": [],
           "isLast": false,
           "label": "1.0.0",
           "mainDocId": "hello",
           "name": "1.0.0",
           "path": "/docs/1.0.0",
+          "roots": [
+            {
+              "id": ".",
+              "path": "/docs/1.0.0/",
+            },
+          ],
           "sidebars": {
             "docs": {
               "items": [
@@ -4861,6 +5301,41 @@ exports[`versioned website > content > global data 1`] = `
           },
         },
         {
+          "directoryListings": [
+            {
+              "items": [
+                {
+                  "docId": "rootAbsoluteSlug",
+                  "href": "/docs/withSlugs/rootAbsoluteSlug",
+                  "label": "rootAbsoluteSlug",
+                  "type": "link",
+                  "unlisted": false,
+                },
+                {
+                  "docId": "rootRelativeSlug",
+                  "href": "/docs/withSlugs/rootRelativeSlug",
+                  "label": "rootRelativeSlug",
+                  "type": "link",
+                  "unlisted": false,
+                },
+                {
+                  "docId": "rootResolvedSlug",
+                  "href": "/docs/withSlugs/hey/rootResolvedSlug",
+                  "label": "rootResolvedSlug",
+                  "type": "link",
+                  "unlisted": false,
+                },
+                {
+                  "docId": "rootTryToEscapeSlug",
+                  "href": "/docs/withSlugs/rootTryToEscapeSlug",
+                  "label": "rootTryToEscapeSlug",
+                  "type": "link",
+                  "unlisted": false,
+                },
+              ],
+              "path": "/docs/withSlugs/",
+            },
+          ],
           "docs": [
             {
               "id": "rootAbsoluteSlug",
@@ -4902,13 +5377,25 @@ exports[`versioned website > content > global data 1`] = `
               "path": "/docs/withSlugs/tryToEscapeSlug",
               "sidebar": undefined,
             },
+            {
+              "id": "/docs/withSlugs/",
+              "path": "/docs/withSlugs/",
+              "sidebar": "docs",
+            },
           ],
           "draftIds": [],
+          "indexPaths": [],
           "isLast": false,
           "label": "withSlugs",
           "mainDocId": "rootAbsoluteSlug",
           "name": "withSlugs",
           "path": "/docs/withSlugs",
+          "roots": [
+            {
+              "id": ".",
+              "path": "/docs/withSlugs/",
+            },
+          ],
           "sidebars": {
             "docs": {
               "items": [
@@ -5276,6 +5763,27 @@ exports[`versioned website > content > route config 1`] = `
             "exact": false,
             "path": "/docs/withSlugs",
             "routes": [
+              {
+                "component": "@theme/DocCategoryGeneratedIndexPage",
+                "exact": true,
+                "path": "/docs/withSlugs/",
+                "props": {
+                  "categoryGeneratedIndex": {
+                    "description": undefined,
+                    "image": undefined,
+                    "keywords": undefined,
+                    "navigation": {
+                      "next": undefined,
+                      "previous": undefined,
+                    },
+                    "permalink": "/docs/withSlugs/",
+                    "sidebar": "docs",
+                    "slug": "/docs/withSlugs/",
+                    "title": ".",
+                  },
+                },
+                "sidebar": "docs",
+              },
               {
                 "component": "@theme/DocItem",
                 "exact": true,

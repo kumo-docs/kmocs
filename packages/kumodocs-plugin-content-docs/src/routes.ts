@@ -42,8 +42,10 @@ function createDocRouteMetadata(docMeta: DocMetadata): RouteMetadata {
 async function buildVersionCategoryGeneratedIndexRoutes({
   version,
   options,
+  docs = version.docs,
   categoryGeneratedIndices = version.categoryGeneratedIndices,
 }: BuildVersionRoutesParam & {
+  docs?: FullVersion['docs'];
   categoryGeneratedIndices?: FullVersion['categoryGeneratedIndices'];
 }): Promise<RouteConfig[]> {
   async function buildCategoryGeneratedIndexRoute(
@@ -64,8 +66,21 @@ async function buildVersionCategoryGeneratedIndexRoutes({
     };
   }
 
+  const registeredDocPermalinks = new Set(docs.map((doc) => doc.permalink));
+  const seenPermalinks = new Set<string>();
+  const uniqueGeneratedIndices = categoryGeneratedIndices.filter((index) => {
+    if (
+      registeredDocPermalinks.has(index.permalink) ||
+      seenPermalinks.has(index.permalink)
+    ) {
+      return false;
+    }
+    seenPermalinks.add(index.permalink);
+    return true;
+  });
+
   return Promise.all(
-    categoryGeneratedIndices.map(buildCategoryGeneratedIndexRoute),
+    uniqueGeneratedIndices.map(buildCategoryGeneratedIndexRoute),
   );
 }
 

@@ -150,7 +150,7 @@ export const DEFAULT_CONFIG: Pick<
   baseUrlIssueBanner: true,
   staticDirectories: [DEFAULT_STATIC_DIR_NAME],
   markdown: DEFAULT_MARKDOWN_CONFIG,
-  githubBranch: 'main',
+  githubBranch: 'master',
 };
 
 function createPluginSchema(theme: boolean) {

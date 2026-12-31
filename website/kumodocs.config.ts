@@ -790,12 +790,12 @@ export default async function createConfigAsync() {
         ],
         logo: {
           alt: 'Meta Open Source Logo',
-          src: '/img/meta_opensource_logo_negative.svg',
-          href: 'https://opensource.fb.com',
+          src: '/img/kumo-open-source-nagtive.svg',
+          href: 'https://docs.kumose.cc',
           width: 480,
           height: 103,
         },
-        copyright: `Copyright © ${new Date().getFullYear()} Meta Platforms, Inc. Built with Kumodocs.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Kumo Platforms, Inc. Built with Kumodocs.`,
       },
     } satisfies ThemeConfig,
   } satisfies Config;

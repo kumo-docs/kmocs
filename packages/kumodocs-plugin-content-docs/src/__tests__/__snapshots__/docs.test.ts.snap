@@ -217,17 +217,11 @@ exports[`simple site > custom pagination - development 1`] = `
     {
       "id": "unlisted-category/unlisted-category-doc",
       "next": undefined,
-      "prev": {
-        "permalink": "/docs/unlisted-category/",
-        "title": "unlisted-category-index",
-      },
+      "prev": undefined,
     },
     {
       "id": "unlisted-category/unlisted-category-index",
-      "next": {
-        "permalink": "/docs/unlisted-category/unlisted-category-doc",
-        "title": "unlisted-category-doc",
-      },
+      "next": undefined,
       "prev": {
         "permalink": "/docs/tryToEscapeSlug",
         "title": "tryToEscapeSlug",
@@ -336,20 +330,8 @@ exports[`simple site > custom pagination - development 1`] = `
         "type": "category",
       },
       {
-        "collapsed": false,
-        "collapsible": true,
-        "items": [
-          {
-            "id": "unlisted-category/unlisted-category-doc",
-            "type": "doc",
-          },
-        ],
-        "label": "unlisted-category-index",
-        "link": {
-          "id": "unlisted-category/unlisted-category-index",
-          "type": "doc",
-        },
-        "type": "category",
+        "id": "unlisted-category/unlisted-category-index",
+        "type": "doc",
       },
     ],
   },
@@ -671,20 +653,8 @@ exports[`simple site > custom pagination - production 1`] = `
         "type": "category",
       },
       {
-        "collapsed": false,
-        "collapsible": true,
-        "items": [
-          {
-            "id": "unlisted-category/unlisted-category-doc",
-            "type": "doc",
-          },
-        ],
-        "label": "unlisted-category-index",
-        "link": {
-          "id": "unlisted-category/unlisted-category-index",
-          "type": "doc",
-        },
-        "type": "category",
+        "id": "unlisted-category/unlisted-category-index",
+        "type": "doc",
       },
     ],
   },

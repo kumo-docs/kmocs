@@ -102,9 +102,6 @@ export function collectSidebarNavigation(
   sidebar: Sidebar,
 ): SidebarNavigationItem[] {
   return flattenSidebarItems(sidebar).flatMap((item) => {
-    if (item.type === 'category' && item.link) {
-      return [item as SidebarNavigationItem];
-    }
     if (item.type === 'doc') {
       return [item];
     }
@@ -122,6 +119,16 @@ export function collectSidebarsNavigations(sidebars: Sidebars): {
   [sidebarId: string]: SidebarNavigationItem[];
 } {
   return _.mapValues(sidebars, collectSidebarNavigation);
+}
+
+function prependDirectoryIndexDocId(
+  docIds: string[],
+  directoryIndexDocId: string | undefined,
+): string[] {
+  if (!directoryIndexDocId || docIds.includes(directoryIndexDocId)) {
+    return docIds;
+  }
+  return [directoryIndexDocId, ...docIds];
 }
 
 export type SidebarNavigation = {
@@ -171,16 +178,28 @@ export type SidebarsUtils = {
   }) => void;
 };
 
-export function createSidebarsUtils(sidebars: Sidebars): SidebarsUtils {
+export function createSidebarsUtils(
+  sidebars: Sidebars,
+  directoryIndexDocIds: {[sidebarId: string]: string} = {},
+): SidebarsUtils {
   const sidebarNameToDocIds = collectSidebarsDocIds(sidebars);
   const sidebarNameToNavigationItems = collectSidebarsNavigations(sidebars);
 
-  // Reverse mapping
+  // Reverse mapping follows the final Sidebar tree first.
   const docIdToSidebarName = Object.fromEntries(
     Object.entries(sidebarNameToDocIds).flatMap(([sidebarName, docIds]) =>
       docIds.map((docId) => [docId, sidebarName]),
     ),
   );
+  // A directory index omitted from its own Sidebar still belongs to that
+  // directory Sidebar, even when the parent Sidebar lists it as a Doc item.
+  Object.entries(directoryIndexDocIds).forEach(([sidebarId, docId]) => {
+    docIdToSidebarName[docId] = sidebarId;
+    sidebarNameToDocIds[sidebarId] = prependDirectoryIndexDocId(
+      sidebarNameToDocIds[sidebarId] ?? [],
+      docId,
+    );
+  });
 
   function getFirstDocIdOfFirstSidebar(): string | undefined {
     return Object.values(sidebarNameToDocIds)[0]?.[0];
@@ -258,14 +277,12 @@ export function createSidebarsUtils(sidebars: Sidebars): SidebarsUtils {
   }
 
   function getCategoryGeneratedIndexList(): SidebarItemCategoryWithGeneratedIndex[] {
-    return Object.values(sidebarNameToNavigationItems)
-      .flat()
-      .flatMap((item) => {
-        if (item.type === 'category' && item.link.type === 'generated-index') {
-          return [item as SidebarItemCategoryWithGeneratedIndex];
-        }
-        return [];
-      });
+    return Object.values(sidebars).flatMap((sidebar) =>
+      collectSidebarCategories(sidebar).filter(
+        (category): category is SidebarItemCategoryWithGeneratedIndex =>
+          category.link?.type === 'generated-index',
+      ),
+    );
   }
 
   /**
@@ -275,28 +292,18 @@ export function createSidebarsUtils(sidebars: Sidebars): SidebarsUtils {
   function getCategoryGeneratedIndexNavigation(
     categoryGeneratedIndexPermalink: string,
   ): SidebarNavigation {
-    function isCurrentCategoryGeneratedIndexItem(
-      item: SidebarNavigationItem,
-    ): boolean {
-      return (
-        item.type === 'category' &&
-        item.link.type === 'generated-index' &&
-        item.link.permalink === categoryGeneratedIndexPermalink
-      );
-    }
-
-    const sidebarName = Object.entries(sidebarNameToNavigationItems).find(
-      ([, navigationItems]) =>
-        navigationItems.find(isCurrentCategoryGeneratedIndexItem),
+    const sidebarName = Object.entries(sidebars).find(([, sidebar]) =>
+      collectSidebarCategories(sidebar).some(
+        (category) =>
+          category.link?.type === 'generated-index' &&
+          category.link.permalink === categoryGeneratedIndexPermalink,
+      ),
     )![0];
     const navigationItems = sidebarNameToNavigationItems[sidebarName]!;
-    const currentItemIndex = navigationItems.findIndex(
-      isCurrentCategoryGeneratedIndexItem,
-    );
     return {
       sidebarName,
-      previous: navigationItems[currentItemIndex - 1],
-      next: navigationItems[currentItemIndex + 1],
+      previous: undefined,
+      next: navigationItems[0],
     };
   }
 

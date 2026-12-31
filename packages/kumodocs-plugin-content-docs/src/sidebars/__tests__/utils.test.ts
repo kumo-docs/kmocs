@@ -219,13 +219,10 @@ describe('createSidebarsUtils', () => {
         displayedSidebar: undefined,
         unlistedIds: new Set(),
       }),
-    ).toMatchObject({
+    ).toEqual({
       sidebarName: 'sidebar3',
       previous: undefined,
-      next: {
-        type: 'category',
-        label: 'S3 SubCategory',
-      },
+      next: undefined,
     });
     expect(
       getDocNavigation({
@@ -233,12 +230,9 @@ describe('createSidebarsUtils', () => {
         displayedSidebar: undefined,
         unlistedIds: new Set(),
       }),
-    ).toMatchObject({
+    ).toEqual({
       sidebarName: 'sidebar3',
-      previous: {
-        type: 'category',
-        label: 'S3 SubSubCategory',
-      },
+      previous: undefined,
       next: {
         type: 'doc',
         id: 'doc7',
@@ -296,13 +290,10 @@ describe('createSidebarsUtils', () => {
       getCategoryGeneratedIndexNavigation('/s3-subcategory-index-permalink'),
     ).toMatchObject({
       sidebarName: 'sidebar3',
-      previous: {
-        type: 'category',
-        label: 'S3 Category',
-      },
+      previous: undefined,
       next: {
-        type: 'category',
-        label: 'S3 SubSubCategory',
+        type: 'doc',
+        id: 'doc6',
       },
     });
 
@@ -310,10 +301,7 @@ describe('createSidebarsUtils', () => {
       getCategoryGeneratedIndexNavigation('/s3-subsubcategory-index-permalink'),
     ).toMatchObject({
       sidebarName: 'sidebar3',
-      previous: {
-        type: 'category',
-        label: 'S3 SubCategory',
-      },
+      previous: undefined,
       next: {
         type: 'doc',
         id: 'doc6',

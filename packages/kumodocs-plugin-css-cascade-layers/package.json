@@ -1,6 +1,6 @@
 {
   "name": "@kumodocs/plugin-css-cascade-layers",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "description": "CSS Cascade Layer plugin for Kumodocs.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
