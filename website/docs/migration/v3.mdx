@@ -15,9 +15,7 @@ The main breaking change is the upgrade from MDX v1 to MDX v3. Read the [**MDX v
 
 :::tip Before upgrading
 
-Before upgrading, we recommend [**preparing your site for Kumodocs v3**](/blog/preparing-your-site-for-kumodocs-v3). There are changes that you can already **handle incrementally, under Kumodocs v2**. Doing so will help reduce the work needed to finally upgrade to Kumodocs v3.
-
-For complex sites, we also recommend to set up [**visual regression tests**](/blog/upgrading-frontend-dependencies-with-confidence-using-visual-regression-testing), a good way to ensure your site stays visually identical. Kumodocs v3 mainly upgrades dependencies, and is not expected to produce any visual changes.
+Before upgrading, we recommend **preparing your site for Kumodocs v3**. There are changes that you can already **handle incrementally, under Kumodocs v2**. Doing so will help reduce the work needed to finally upgrade to Kumodocs v3.
 
 :::
 
@@ -117,17 +115,9 @@ Some documents that compiled successfully under Kumodocs v2 might now **fail to 
 
 Run [`npx kumodocs-mdx-checker`](https://github.com/slorber/kumodocs-mdx-checker) on your site to get a list of files that will now fail to compile under Kumodocs v3.
 
-This command is also a good way to estimate the amount of work to be done to make your content compatible. Remember most of this work can be executed ahead of the upgrade by [preparing your content for Kumodocs v3](/blog/preparing-your-site-for-kumodocs-v3).
-
 :::
 
 Other documents might also **render differently**.
-
-:::tip Use visual regression tests
-
-For large sites where a manual review of all pages is complicated, we recommend you to setup [visual regression tests](https://kumodocs.io/blog/upgrading-frontend-dependencies-with-confidence-using-visual-regression-testing).
-
-:::
 
 Upgrading MDX comes with all the breaking changes documented on the [MDX v2](https://mdxjs.com/blog/v2/) and [MDX v3](https://mdxjs.com/blog/v3/) release blog posts. Most breaking changes come from MDX v2, and MDX v3 is a relatively small release. The [MDX v2 migration guide](https://mdxjs.com/migrating/v2/) has a section on how to [update MDX files](https://mdxjs.com/migrating/v2/#update-mdx-files) that will be particularly relevant to us. Also make sure to read the [Troubleshooting MDX](https://mdxjs.com/docs/troubleshooting-mdx/) page that can help you interpret common MDX error messages.
 
@@ -149,8 +139,6 @@ To obtain a compilation behavior similar to what Kumodocs v2 uses, please turn o
 - Use `remark-gfm`
 - Use `remark-directive`
 
-![Screenshot of the MDX playground's options panel, with only the "Use `MDX`", "Use `remark-gfm`", and "Use `remark-directive`" options checked](@site/blog/2023/09-29-preparing-your-site-for-kumodocs-v3/img/mdx2-playground-options.png)
-
 </details>
 
 Using the two MDX playgrounds side-by-side, you will soon notice that some content is compiled differently or fails to compile in v2.
@@ -171,19 +159,9 @@ npx kumodocs-mdx-checker
 
 For each compilation issue, the CLI will log the file path and a line number to look at.
 
-![Screenshot of the terminal showing an example MDX checker CLI output, with a few error messages](@site/blog/2023/09-29-preparing-your-site-for-kumodocs-v3/img/mdx-checker-output.png)
-
 :::tip
 
 Use this CLI to estimate of how much work will be required to make your content compatible with MDX v3.
-
-:::
-
-:::warning
-
-This CLI is a best effort, and will **only report compilation errors**.
-
-It will not report subtle compilation changes that do not produce errors but can affect how your content is displayed. To catch these problems, we recommend using [visual regression tests](/blog/upgrading-frontend-dependencies-with-confidence-using-visual-regression-testing).
 
 :::
 

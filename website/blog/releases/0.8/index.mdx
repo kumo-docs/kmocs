@@ -1,25 +1,233 @@
 ---
 title: Kumodocs 0.8.0
 tags: [release]
-image: ./img/social-card.png
+image: ./img/kumo-open-source.svg
 date: 2026-12-30T20:00
 ---
 
-We are happy to announce **Kumodocs 0.8.0**.
+We are excited to announce **Kumodocs 0.8.0** — a major milestone in the evolution of Kumodocs from its Docusaurus origins into an independent documentation platform.
 
-This is the current Kumodocs package version. The website, the published packages, and `package.json` all use `0.8.0`.
+This release introduces a redesigned documentation architecture built around structured content, flexible documentation roots, predictable routing, and direct Markdown access.
 
-![Kumodocs blog post social card](./img/social-card.png)
+But there is a bigger idea behind these changes.
+
+**Documentation should be designed not only for people to read, but also for AI to consume efficiently.**
+
+As AI agents become an increasingly important part of software development, documentation is no longer just a collection of web pages. It is also a knowledge source that AI systems need to discover, retrieve, and understand.
+
+Kumodocs aims to make that knowledge easier to access, with less unnecessary content, less context overhead, and more useful tokens.
+
+![Kumodocs blog post social card](./img/kumo-open-source.svg)
 
 {/* truncate */}
 
-## Install {/* #install */}
+## What's New
 
-Create a new site with the Kumodocs initializer, or upgrade an existing site to `0.8.0`:
+### An Independent Documentation Platform
+
+Kumodocs is moving beyond its Docusaurus heritage with its own package identity, configuration conventions, runtime integration, and documentation architecture.
+
+This transition establishes the foundation for developing Kumodocs as an independent platform rather than maintaining a collection of upstream customizations.
+
+Our goal is to provide a cohesive documentation system that can evolve according to Kumodocs' own product direction.
+
+### A Unified Document Registry
+
+At the core of this release is a unified **Document Registry**.
+
+Instead of treating documentation as a collection of loosely connected Markdown files and sidebar configurations, Kumodocs introduces a structured representation of documents, directories, and documentation roots.
+
+This provides a consistent foundation for:
+
+- Discovering and registering documentation content.
+- Resolving document and directory relationships.
+- Managing document metadata and visibility.
+- Generating navigation and directory index pages.
+- Resolving documentation routes consistently.
+
+The registry separates content structure from its presentation, making the documentation architecture easier to extend and integrate with other tools.
+
+### Multiple Documentation Roots
+
+Kumodocs now supports multiple documentation roots, each with independent routing and sidebar configuration.
+
+This makes it possible to organize different documentation areas within one site without forcing them into a single directory hierarchy or navigation structure.
+
+For example, a project can maintain separate documentation roots for:
+
+- Product documentation.
+- API references.
+- Developer guides.
+- Tutorials and knowledge bases.
+
+Each root maintains its own URL base and navigation configuration while sharing the same underlying documentation infrastructure.
+
+### Structured Directory Metadata
+
+Directories can define their own metadata through `meta.json`.
+
+This introduces an explicit directory structure that can be used for documentation discovery, organization, navigation, and directory index generation.
+
+Combined with inherited `autoInclude` settings, it provides more predictable control over how documents participate in generated navigation.
+
+### Automatic Directory Index Pages
+
+Kumodocs can generate directory index pages from the registered documentation structure.
+
+These pages provide an entry point for navigating a documentation directory, including its direct subdirectories and documents.
+
+Explicit index documents remain supported, allowing authors to provide their own landing page content whenever needed.
+
+Importantly, directory page content is independent of sidebar navigation. A directory can present its contents without relying on the current sidebar configuration.
+
+### Direct Raw Markdown Access
+
+Documentation is no longer limited to its rendered HTML representation.
+
+Kumodocs introduces direct Raw Markdown routes, allowing tools and applications to retrieve the original Markdown content of a document.
+
+This is one of the most important foundations for AI-oriented documentation consumption.
+
+Instead of requiring an AI system to download an HTML page, remove navigation elements, interpret presentation markup, and extract the actual content, it can retrieve the Markdown document directly.
+
+Raw access also follows explicit content visibility rules:
+
+- Draft documents are excluded from production Raw routes.
+- Development environments retain their existing draft visibility behavior.
+- Unlisted and navigation-excluded documents remain accessible through Raw routes when they are not drafts.
+
+This keeps content access independent from whether a document appears in the site's navigation.
+
+## Designed for Both Humans and AI
+
+Documentation serves two audiences: people who read and learn, and AI systems that retrieve and process knowledge.
+
+Kumodocs provides both with access to the same underlying documentation, without forcing AI agents to process unnecessary website presentation.
+
+### Example: Accessing the Getting Started Guide
+
+Suppose a developer or an AI agent needs to read the Getting Started guide.
+
+**For humans**
+
+Open the documentation website in a browser:
+
+```text
+https://example.com/docs/getting-started
+```
+
+The page provides the complete reading experience, including navigation, layout, formatting, code highlighting, and links to related documentation.
+
+**For AI agents**
+
+Retrieve the original Markdown directly:
+
+```text
+https://example.com/docs/getting-started.md
+```
+
+Instead of downloading and parsing the entire HTML page, the agent receives the actual documentation content:
+
+````markdown
+# Getting Started
+
+Install Kumodocs:
+
+npm install @kumodocs/core
+
+Create your configuration:
+
+```ts
+export default {
+  // Configuration
+};
+```
+````
+
+Start the development server:
+
+npm run start
+
+````
+
+The agent gets the technical information directly, without spending tokens on navigation menus, page layouts, scripts, or other presentation elements.
+
+### Less Context, More Useful Tokens
+
+AI agents operate within limited context windows. Every unnecessary token competes with the information needed to complete a task.
+
+Traditional documentation websites are optimized for human browsing. Their rendered pages often contain much more than the actual knowledge an AI agent needs.
+
+By providing direct Markdown access, Kumodocs helps reduce this unnecessary processing overhead.
+
+The benefits include:
+
+- **Less noise:** Avoid downloading and processing unrelated presentation elements.
+- **Less context overhead:** Reduce unnecessary content in the agent's input.
+- **More useful tokens:** Preserve more of the context budget for technical explanations, code, and task-specific information.
+- **More efficient retrieval:** Access the original documentation without first extracting it from rendered HTML.
+
+The objective is not simply to make documentation readable by AI. It is to make documentation more efficient to consume within the limited context available to AI systems.
+
+### Structured Knowledge, More Efficient Retrieval
+
+Direct Markdown access solves the content delivery problem. The Document Registry provides the structural foundation.
+
+Documents, directories, metadata, and documentation roots have explicit relationships.
+
+This gives external tools a more consistent way to discover documentation and navigate its structure without depending entirely on rendered HTML or sidebar presentation.
+
+For AI-powered workflows, this provides a foundation for more systematic documentation discovery and retrieval.
+
+### Navigation Is Not the Same as Knowledge Access
+
+Human navigation and machine retrieval have different requirements.
+
+A document may be intentionally excluded from a sidebar while still being valuable to an AI-powered workflow.
+
+Kumodocs separates navigation inclusion from document accessibility, allowing eligible unlisted and navigation-excluded documents to remain accessible through Raw Markdown routes.
+
+This makes documentation more flexible as a knowledge source without requiring every document to appear in human-facing navigation.
+
+### Write Once, Serve Twice
+
+The same Markdown document serves both audiences:
+
+- Humans access the rendered HTML page.
+- AI systems access the original Markdown.
+- Both consume the same source content.
+
+There is no need to maintain separate human-readable and AI-readable versions of the same documentation.
+
+This also helps avoid inconsistencies between different representations of the same knowledge.
+
+**One source of truth. Two ways to consume it.**
+
+## Our Direction
+
+Kumodocs is a documentation platform, not an AI agent framework or an MCP service.
+
+We do not aim to build another agent orchestration layer or dictate which models and tools developers should use.
+
+Instead, we focus on the layer that comes before all of those capabilities: delivering high-quality documentation in a format that both people and machines can consume efficiently.
+
+Whether documentation is accessed by a developer, an AI coding assistant, a retrieval system, or an autonomous agent, the objective remains the same:
+
+**Less noise. Less wasted context. More useful tokens. Better access to knowledge.**
+
+We believe documentation should become a first-class, machine-readable knowledge source — not just a website that happens to contain technical information.
+
+Kumodocs 0.8.0 is an important step toward that vision.
+
+## Install
+
+Create a new site with the Kumodocs initializer:
 
 ```bash
 npx create-kumodocs@0.8.0 my-website classic
-```
+````
+
+To upgrade an existing site, update the corresponding packages:
 
 ```json title="package.json"
 {
@@ -30,10 +238,21 @@ npx create-kumodocs@0.8.0 my-website classic
 }
 ```
 
-## Documentation {/* #documentation */}
+Make sure all installed `@kumodocs/*` packages use compatible versions.
 
-The documentation for this version is available at [/docs](/docs). Start with [Introduction](/docs/) and [Installation](/docs/installation).
+## Documentation
 
-## Versioning {/* #versioning */}
+The documentation for this version is available at [/docs](/docs).
 
-This website publishes the current documentation only. Release notes for Kumodocs 0.8.0 live on this page.
+Start with:
+
+- [Introduction](/docs/)
+- [Installation](/docs/installation)
+
+## Versioning
+
+Kumodocs 0.8.0 is the current package version.
+
+The website, published packages, and package manifests use version `0.8.0`.
+
+This website publishes the current documentation only. Release notes for Kumodocs 0.8.0 are maintained on this page.
