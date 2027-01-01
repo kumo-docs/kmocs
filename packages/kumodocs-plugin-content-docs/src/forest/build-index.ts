@@ -34,7 +34,7 @@ export function buildIndex(forest: ForestRoot): void {
   const rawIndex = new Map<string, RouterEntity>();
 
   for (const root of forest.roots) {
-    indexEntity(root, sourceIndex, htmlIndex, rawIndex);
+    indexEntity(root, undefined, sourceIndex, htmlIndex, rawIndex);
   }
 
   forest.forest.clear();
@@ -56,6 +56,7 @@ export function buildIndex(forest: ForestRoot): void {
 
 function indexEntity(
   entity: RouterEntity,
+  parent: RouterEntity | undefined,
   sourceIndex: Map<string, RouterEntity>,
   htmlIndex: Map<string, RouterEntity>,
   rawIndex: Map<string, RouterEntity>,
@@ -66,19 +67,28 @@ function indexEntity(
     }
 
     addIndex(rawIndex, entity.rawUrl, entity, 'Raw URL');
-  } else if (entity.hasHtmlUrl()) {
-    if (entity.isFile() && entity.hasRawUrl()) {
-      addIndex(rawIndex, entity.rawUrl, entity, 'Raw URL');
-    }
-    addIndex(htmlIndex, entity.htmlUrl, entity, 'HTML URL');
+  } else {
+    if (entity.isFile()) {
+      if (entity.hasRawUrl()) {
+        addIndex(rawIndex, entity.rawUrl, entity, 'Raw URL');
+      }
 
-    if (entity.fileName) {
-      addIndex(sourceIndex, entity.fileName, entity, 'source path');
+      if (entity.fileName) {
+        addIndex(sourceIndex, entity.fileName, entity, 'source path');
+      }
+    }
+
+    // A Category Index document shares its directory's HTML route.
+    // Keep the directory as the HTML lookup result.
+    const isCategoryIndex = parent?.indexEntity === entity;
+
+    if (entity.hasHtmlUrl() && !isCategoryIndex) {
+      addIndex(htmlIndex, entity.htmlUrl, entity, 'HTML URL');
     }
   }
 
   for (const child of entity.children) {
-    indexEntity(child, sourceIndex, htmlIndex, rawIndex);
+    indexEntity(child, entity, sourceIndex, htmlIndex, rawIndex);
   }
 }
 

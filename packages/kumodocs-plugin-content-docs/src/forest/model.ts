@@ -34,7 +34,7 @@ export type RouterTypes = (typeof routerTypes)[keyof typeof routerTypes];
 // Raw resource declaration.
 //
 // A Raw entry can describe either a single file or a directory.
-// The actual filesystem type is determined by the registry.
+// The actual filesystem type is determined during Forest scanning.
 //
 // File:
 //   router + location + optional mime
@@ -71,7 +71,7 @@ export interface RawMeta {
 // pages explicitly selects document children.
 // raw explicitly declares additional Raw resources.
 // Runtime fields such as type, fileName, children and URLs
-// are managed by the registry and must not be overwritten by Meta.
+// are managed by Forest processing and must not be overwritten by Meta.
 export interface RouterMeta {
   router?: string;
   label?: string;
@@ -122,7 +122,7 @@ export class RouterEntity {
   // Display label.
   label = '';
 
-  // Entity type determined by the registry.
+  // Entity type determined by Forest processing.
   // This value is not configurable through meta.json.
   type: RouterTypes = routerTypes.File;
 

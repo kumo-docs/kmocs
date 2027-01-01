@@ -21,7 +21,7 @@
 // 2. Assign the entity order from ParseContext.
 // 3. Inherit hidden state from the parent entity.
 // 4. Inherit rootUrl from the parent entity.
-// 5. Resolve the effective baseUrl in ParseContext.
+// 5. Validate the Workspace Root baseUrl supplied by ParseContext.
 // 6. Return the constructed RouterEntity.
 //
 // Entity construction:
@@ -33,13 +33,11 @@
 // - The root entity uses its own router as rootUrl.
 // - Child entities inherit rootUrl from their parent entity.
 //
-// Settings inheritance:
+// Workspace Root settings:
 //
-// - baseUrl inherits from the parent ParseContext when omitted.
-// - An explicitly declared baseUrl overrides the inherited value.
-// - The effective baseUrl is stored in ParseContext for subsequent
-//   child processing.
-// - A valid baseUrl must exist after inheritance.
+// - baseUrl is supplied by the Workspace Root configuration.
+// - Child directories inherit the same baseUrl through ParseContext.
+// - Directory Meta cannot override the Workspace Root baseUrl.
 //
 // This module does not:
 //

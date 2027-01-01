@@ -69,7 +69,7 @@ function buildHtmlUrls(
 }
 
 // Generate Raw URLs for every Markdown/MDX page declared in pages.
-// Directory Index documents use the Registry index-file convention.
+// Category Index documents use their directory's HTML route.
 function buildDocumentRawUrl(
   entity: RouterEntity,
   isDirectoryIndex: boolean,
