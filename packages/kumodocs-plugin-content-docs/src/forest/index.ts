@@ -38,6 +38,7 @@ import {buildIndex} from './build-index';
 import {buildRawUrl, buildUrl} from './build-url';
 import {ParseContext} from './parse-context';
 import {scanDir} from './scan-dir';
+import {parseWorkspace} from './parse-workspace';
 
 import {ForestRoot} from './model';
 import type {RouterEntity} from './model';
@@ -47,6 +48,12 @@ export {buildRawUrl, buildUrl} from './build-url';
 export {buildEntity} from './build-entity';
 export {parseMeta} from './parse-meta';
 export {scanDir} from './scan-dir';
+export {parseWorkspace} from './parse-workspace';
+export type {
+  WorkspaceConfig,
+  WorkspaceRootConfig,
+  ResolvedWorkspaceRoot,
+} from './parse-workspace';
 export {scanRawDir} from './scan-raw-dir';
 
 export {ForestRoot, RouterEntity, routerTypes} from './model';
@@ -59,51 +66,43 @@ export {ParseContext} from './parse-context';
 ///////////////////////////////////////////////////////////////////////
 // Forest configuration
 
-export interface ForestRootConfig {
-  workingDir: string;
-  dirPath: string;
-  baseUrl: string;
+///////////////////////////////////////////////////////////////////////
+// Forest configuration
+
+export interface BuildForestOptions {
+  workDir: string;
   resolveFileEntity: (
     pagePath: string,
     context: ParseContext,
   ) => Promise<RouterEntity | undefined>;
 }
 
-export interface BuildForestOptions {
-  roots: ForestRootConfig[];
-}
-
 ///////////////////////////////////////////////////////////////////////
 // Forest construction
 
-// Build the complete Forest from all configured document roots.
+// Build the complete Forest from the explicitly configured Workspace.
 export async function buildForest(
   options: BuildForestOptions,
 ): Promise<ForestRoot> {
-  const forest = new ForestRoot();
+  const workDir = path.resolve(options.workDir);
+  const workspace = await parseWorkspace(workDir);
+  const forest = new ForestRoot({
+    workingDir: workDir,
+  });
 
-  for (const config of options.roots) {
-    if (!config.baseUrl) {
-      throw new Error(
-        `Forest baseUrl is required for root "${config.dirPath}".`,
-      );
-    }
-
-    const workingDir = path.resolve(config.workingDir);
-    const dirPath = path.resolve(config.dirPath);
-
+  for (const config of workspace.roots) {
     const root = await scanDir(
-      workingDir,
-      dirPath,
+      workDir,
+      config.dirPath,
       config.baseUrl,
-      config.resolveFileEntity,
+      options.resolveFileEntity,
     );
 
     forest.roots.push(root);
 
     const context = new ParseContext({
-      workingDir,
-      dirPath,
+      workingDir: workDir,
+      dirPath: config.dirPath,
       baseUrl: config.baseUrl,
     });
 
