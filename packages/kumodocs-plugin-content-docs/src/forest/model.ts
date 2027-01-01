@@ -136,6 +136,14 @@ export class RouterEntity {
   // Whether this directory contains index.md or index.mdx.
   hasIndex?: boolean;
 
+  // The directory's associated index document.
+  indexEntity?: RouterEntity;
+
+  // Effective base URL inherited or overridden by this entity.
+
+  // Workspace Root display name.
+  workspaceName?: string;
+
   // Whether this entity is hidden from the public sidebar.
   hidden?: boolean;
 

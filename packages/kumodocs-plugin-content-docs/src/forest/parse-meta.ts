@@ -303,6 +303,7 @@ function validateMetaStructure(meta: RouterMeta, context: ParseContext): void {
     'defaultOpen',
     'collapsible',
     'appendChildrenToIndex',
+    'position',
     'description',
     'redirect',
     'raw',
@@ -464,6 +465,10 @@ function validateMetaSemantics(meta: RouterMeta, context: ParseContext): void {
   }
 
   if (meta.redirect !== undefined) {
+    if (meta.redirect.trim().length === 0) {
+      fail('"redirect" must not be empty');
+    }
+
     if (meta.pages !== undefined) {
       fail('"redirect" cannot be declared together with "pages"');
     }

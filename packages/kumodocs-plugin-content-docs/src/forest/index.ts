@@ -98,6 +98,7 @@ export async function buildForest(
       options.resolveFileEntity,
     );
 
+    root.workspaceName = config.name;
     forest.roots.push(root);
 
     const context = new ParseContext({
@@ -214,6 +215,24 @@ export function getRawEntityByUrl(
   url: string,
 ): RouterEntity | undefined {
   return forest.forestRawUrl.get(url);
+}
+
+// Return Workspace Roots eligible for Navbar inclusion.
+export function getNavbarRoots(forest: ForestRoot): RouterEntity[] {
+  return forest.roots
+    .filter((root) => !root.hidden && root.navbarIncluded !== false)
+    .sort((a, b) => {
+      const orderA = a.order ?? 0;
+      const orderB = b.order ?? 0;
+
+      if (orderA !== orderB) {
+        return orderA - orderB;
+      }
+
+      return (a.workspaceName ?? a.label).localeCompare(
+        b.workspaceName ?? b.label,
+      );
+    });
 }
 
 export function getSidebar(

@@ -67,6 +67,9 @@ function indexEntity(
 
     addIndex(rawIndex, entity.rawUrl, entity, 'Raw URL');
   } else if (entity.hasHtmlUrl()) {
+    if (entity.isFile() && entity.hasRawUrl()) {
+      addIndex(rawIndex, entity.rawUrl, entity, 'Raw URL');
+    }
     addIndex(htmlIndex, entity.htmlUrl, entity, 'HTML URL');
 
     if (entity.fileName) {

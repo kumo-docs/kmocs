@@ -35,6 +35,7 @@
 //
 
 import path from 'node:path';
+import {fs} from '@kumodocs/fs';
 import {ParseContext} from './parse-context';
 import {parseMeta} from './parse-meta';
 import {buildEntity} from './build-entity';
@@ -60,6 +61,7 @@ export async function scanDir(
 
   rootContext.workingDir = workingDir;
   rootContext.dirPath = path.resolve(dirPath);
+  rootContext.rootDir = rootContext.dirPath;
   rootContext.baseUrl = baseUrl;
   rootContext.order = -1;
 
@@ -88,10 +90,28 @@ export async function scanDir(
     for (const [order, page] of (meta.pages ?? []).entries()) {
       const pagePath = path.resolve(context.dirPath, page);
 
+      await assertPagePathWithinRoot(context.rootDir, pagePath);
+
       const fileEntity = await resolveFileEntity(pagePath, context);
 
       if (fileEntity) {
         fileEntity.order = order;
+
+        const sourceName = path.posix.basename(
+          fileEntity.fileName.replace(/\\/g, '/'),
+        );
+
+        if (sourceName === 'index.md' || sourceName === 'index.mdx') {
+          if (entity.indexEntity) {
+            throw new Error(
+              `Directory "${context.dirPath}" declares more than one index document.`,
+            );
+          }
+
+          entity.hasIndex = true;
+          entity.indexEntity = fileEntity;
+        }
+
         entity.children.push(fileEntity);
         continue;
       }
@@ -100,6 +120,7 @@ export async function scanDir(
 
       childContext.workingDir = context.workingDir;
       childContext.dirPath = pagePath;
+      childContext.rootDir = context.rootDir;
       childContext.baseUrl = context.baseUrl;
       childContext.parent = entity;
       childContext.order = order;
@@ -123,4 +144,56 @@ export async function scanDir(
   }
 
   return rootEntity;
+}
+
+// Ensure a declared page remains inside its Workspace Root.
+// Check both the lexical path and the resolved filesystem path so
+// that parent traversal and symlink traversal cannot escape the Root.
+async function assertPagePathWithinRoot(
+  rootDir: string,
+  pagePath: string,
+): Promise<void> {
+  const root = path.resolve(rootDir);
+  const target = path.resolve(pagePath);
+
+  const relative = path.relative(root, target);
+
+  if (
+    relative === '..' ||
+    relative.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relative)
+  ) {
+    throw new Error(
+      `Page path "${pagePath}" escapes Workspace Root "${root}".`,
+    );
+  }
+
+  let realRoot: string;
+  let realTarget: string;
+
+  try {
+    [realRoot, realTarget] = await Promise.all([
+      fs.realpath(root),
+      fs.realpath(target),
+    ]);
+  } catch (error) {
+    throw new Error(
+      `Cannot resolve page path "${pagePath}": ${
+        error instanceof Error ? error.message : String(error)
+      }`,
+      {cause: error},
+    );
+  }
+
+  const realRelative = path.relative(realRoot, realTarget);
+
+  if (
+    realRelative === '..' ||
+    realRelative.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(realRelative)
+  ) {
+    throw new Error(
+      `Page path "${pagePath}" resolves outside Workspace Root "${root}".`,
+    );
+  }
 }

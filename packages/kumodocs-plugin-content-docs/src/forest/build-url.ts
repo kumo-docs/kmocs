@@ -13,54 +13,34 @@
 // limitations under the License.
 //
 // file: build-url.ts
-//
-// Build HTML and Raw URLs for RouterEntity instances.
-//
-// Processing:
-// 1. Generate the root HTML URL from baseUrl and rootUrl.
-// 2. Traverse the document RouterEntity tree.
-// 3. Generate each document entity's HTML URL from its router hierarchy.
-// 4. Traverse each declared Raw resource tree.
-// 5. Generate Raw URLs from the Raw router hierarchy.
-// 6. Store generated URLs in RouterEntity.
-//
-// Responsibilities:
-// - Generate HTML URLs for document entities.
-// - Generate Raw URLs for Raw File entities.
-// - Preserve declared routers as public URL identifiers.
-// - Keep physical file locations out of URL generation.
-//
 
 import {normalizeUrl} from '@kumodocs/utils';
 
+import {getEntityBaseUrl} from './entity-context';
 import type {RouterEntity} from './model';
 import type {ParseContext} from './parse-context';
 
-// Build HTML URLs for the document RouterEntity tree.
+// Build HTML URLs while preserving the effective baseUrl of each directory.
+// rootUrl is inherited from the forest root and is never replaced by baseUrl.
 export function buildUrl(entity: RouterEntity, context: ParseContext): void {
-  const rootUrl = normalizeUrl([context.baseUrl, entity.rootUrl]);
-
-  entity.htmlUrl = rootUrl;
-
-  for (const child of entity.children) {
-    if (child.isRawResource()) {
-      continue;
-    }
-
-    buildHtmlUrl(child, rootUrl);
-  }
+  buildHtmlUrl(entity, context.baseUrl, []);
 }
 
-// Build HTML URLs recursively from the document router hierarchy.
-function buildHtmlUrl(entity: RouterEntity, parentUrl: string): void {
-  entity.htmlUrl = normalizeUrl([parentUrl, entity.router]);
+function buildHtmlUrl(
+  entity: RouterEntity,
+  inheritedBaseUrl: string,
+  routeSegments: string[],
+): void {
+  const baseUrl = getEntityBaseUrl(entity, inheritedBaseUrl);
+
+  entity.htmlUrl = normalizeUrl([baseUrl, entity.rootUrl, ...routeSegments]);
 
   for (const child of entity.children) {
     if (child.isRawResource()) {
       continue;
     }
 
-    buildHtmlUrl(child, entity.htmlUrl);
+    buildHtmlUrl(child, baseUrl, [...routeSegments, child.router]);
   }
 }
 

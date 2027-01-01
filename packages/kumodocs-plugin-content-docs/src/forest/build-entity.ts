@@ -52,6 +52,7 @@
 
 // Build a RouterEntity from validated Meta and the current context.
 import {RouterEntity, routerTypes} from './model';
+import {setEntityBaseUrl} from './entity-context';
 import type {RouterMeta} from './model';
 import type {ParseContext} from './parse-context';
 
@@ -109,6 +110,10 @@ function inheritEntitySettings(
   if (!context.baseUrl) {
     throw new Error('Forest baseUrl is required.');
   }
+
+  setEntityBaseUrl(entity, context.baseUrl);
+
+  entity.baseUrl = context.baseUrl;
 }
 
 // Convert an error into a readable message.

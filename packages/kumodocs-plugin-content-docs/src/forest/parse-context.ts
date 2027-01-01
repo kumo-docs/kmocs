@@ -22,6 +22,9 @@ export class ParseContext extends ForestSettings {
   // Current directory being parsed.
   dirPath = '';
 
+  // Physical boundary of the current Workspace Root.
+  rootDir = '';
+
   // Parent entity of the current directory.
   parent?: RouterEntity;
 

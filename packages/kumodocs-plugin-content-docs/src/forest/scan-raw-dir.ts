@@ -57,7 +57,7 @@ export async function scanRawDir(
 
   for (const [order, raw] of (meta.raw ?? []).entries()) {
     const targetPath = path.resolve(context.dirPath, raw.location);
-    assertRawPathWithin(context.dirPath, targetPath, raw.router);
+    await assertRawPathWithin(context.dirPath, targetPath, raw.router);
 
     let targetStat;
     try {
@@ -198,12 +198,14 @@ function createRawFileEntity(
   });
 }
 
-function assertRawPathWithin(
+async function assertRawPathWithin(
   basePath: string,
   targetPath: string,
   router: string,
-): void {
-  const relativePath = path.relative(basePath, targetPath);
+): Promise<void> {
+  const base = path.resolve(basePath);
+  const target = path.resolve(targetPath);
+  const relativePath = path.relative(base, target);
 
   if (
     relativePath === '..' ||
@@ -212,7 +214,40 @@ function assertRawPathWithin(
   ) {
     throw new Error(
       `Raw resource "${router}" resolves outside its declaring directory: ` +
-        `"${targetPath}" is not within "${basePath}".`,
+        `"${target}" is not within "${base}".`,
+    );
+  }
+
+  // Reject symlinks in intermediate path components as well as
+  // the final target. Checking only lstat(target) is insufficient.
+  let current = base;
+
+  for (const segment of relativePath.split(path.sep).filter(Boolean)) {
+    current = path.join(current, segment);
+
+    const stat = await fs.lstat(current);
+
+    if (stat.isSymbolicLink()) {
+      throw new Error(
+        `Raw resource "${router}" contains a symbolic link: "${current}".`,
+      );
+    }
+  }
+
+  const [realBase, realTarget] = await Promise.all([
+    fs.realpath(base),
+    fs.realpath(target),
+  ]);
+
+  const realRelative = path.relative(realBase, realTarget);
+
+  if (
+    realRelative === '..' ||
+    realRelative.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(realRelative)
+  ) {
+    throw new Error(
+      `Raw resource "${router}" resolves outside its declaring directory.`,
     );
   }
 }
