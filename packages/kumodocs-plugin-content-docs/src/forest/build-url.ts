@@ -40,7 +40,15 @@ import type {ParseContext} from './parse-context';
 export function buildUrl(entity: RouterEntity, context: ParseContext): void {
   const rootUrl = normalizeUrl([context.baseUrl, entity.rootUrl]);
 
-  buildHtmlUrl(entity, rootUrl);
+  entity.htmlUrl = rootUrl;
+
+  for (const child of entity.children) {
+    if (child.isRawResource()) {
+      continue;
+    }
+
+    buildHtmlUrl(child, rootUrl);
+  }
 }
 
 // Build HTML URLs recursively from the document router hierarchy.

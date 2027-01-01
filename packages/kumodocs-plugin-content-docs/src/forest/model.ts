@@ -14,6 +14,8 @@
 //
 // file: model.ts
 
+import {ForestSettings} from './forest-settings';
+
 ///////////////////////////////////////////////////////////////////////
 // Router types
 
@@ -88,18 +90,6 @@ export interface RouterMeta {
   redirect?: string;
 
   raw?: RawMeta[];
-}
-
-///////////////////////////////////////////////////////////////////////
-// Forest settings
-
-// Shared settings for a document forest.
-export class ForestSettings {
-  // Site deployment base URL.
-  baseUrl = '';
-
-  // Absolute working directory containing the document sources.
-  workingDir = '';
 }
 
 ///////////////////////////////////////////////////////////////////////

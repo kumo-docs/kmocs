@@ -57,7 +57,25 @@ export async function scanRawDir(
 
   for (const [order, raw] of (meta.raw ?? []).entries()) {
     const targetPath = path.resolve(context.dirPath, raw.location);
-    const targetStat = await fs.stat(targetPath);
+    assertRawPathWithin(context.dirPath, targetPath, raw.router);
+
+    let targetStat;
+    try {
+      targetStat = await fs.lstat(targetPath);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      throw new Error(
+        `Raw resource "${raw.router}" at "${raw.location}" ` +
+          `does not exist in "${context.dirPath}": ${detail}`,
+        {cause: error},
+      );
+    }
+
+    if (targetStat.isSymbolicLink()) {
+      throw new Error(
+        `Raw resource "${raw.router}" at "${raw.location}" must not be a symbolic link.`,
+      );
+    }
 
     if (targetStat.isFile()) {
       entities.push(
@@ -73,7 +91,9 @@ export async function scanRawDir(
     }
 
     if (!targetStat.isDirectory()) {
-      continue;
+      throw new Error(
+        `Raw resource "${raw.router}" at "${raw.location}" is neither a regular file nor a directory.`,
+      );
     }
 
     const options: ScanOptions = {
@@ -118,6 +138,12 @@ async function scanDirectory(
       continue;
     }
 
+    if (entry.isSymbolicLink()) {
+      throw new Error(
+        `Symbolic link "${entryPath}" is not supported inside Raw resources.`,
+      );
+    }
+
     if (entry.isDirectory()) {
       entities.push(
         new RouterEntity({
@@ -134,7 +160,9 @@ async function scanDirectory(
     }
 
     if (!entry.isFile()) {
-      continue;
+      throw new Error(
+        `Unsupported filesystem entry "${entryPath}" inside Raw resources.`,
+      );
     }
 
     if (options.glob && !matchesAny(options.glob, entry.name, relativePath)) {
@@ -168,6 +196,25 @@ function createRawFileEntity(
     RawResource: true,
     mime: mime ?? getMimeType(fileName),
   });
+}
+
+function assertRawPathWithin(
+  basePath: string,
+  targetPath: string,
+  router: string,
+): void {
+  const relativePath = path.relative(basePath, targetPath);
+
+  if (
+    relativePath === '..' ||
+    relativePath.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relativePath)
+  ) {
+    throw new Error(
+      `Raw resource "${router}" resolves outside its declaring directory: ` +
+        `"${targetPath}" is not within "${basePath}".`,
+    );
+  }
 }
 
 function matchesAny(

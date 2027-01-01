@@ -134,7 +134,7 @@ function buildRawUrls(entity: RouterEntity): void {
 // Forest navigation
 
 // Find the parent entity of the specified Forest entity.
-function findParentEntity(
+export function getParentEntity(
   forest: ForestRoot,
   target: RouterEntity,
 ): RouterEntity | undefined {
@@ -192,11 +192,35 @@ function findParentEntity(
 // - Provide Sidebar entries for the current location.
 // - Apply Sidebar visibility rules.
 // - Preserve the Forest entity hierarchy and ordering.
+// Find a document entity by its source path relative to workingDir.
+export function getEntityByFileName(
+  forest: ForestRoot,
+  fileName: string,
+): RouterEntity | undefined {
+  return forest.forest.get(fileName);
+}
+
+// Find a document entity by its generated HTML URL.
+export function getEntityByUrl(
+  forest: ForestRoot,
+  url: string,
+): RouterEntity | undefined {
+  return forest.forestUrl.get(url);
+}
+
+// Find a Raw File entity by its generated Raw URL.
+export function getRawEntityByUrl(
+  forest: ForestRoot,
+  url: string,
+): RouterEntity | undefined {
+  return forest.forestRawUrl.get(url);
+}
+
 export function getSidebar(
   forest: ForestRoot,
   current: RouterEntity,
 ): RouterEntity[] {
-  const owner = current.isFile() ? findParentEntity(forest, current) : current;
+  const owner = current.isFile() ? getParentEntity(forest, current) : current;
 
   if (!owner) {
     return [];
@@ -223,7 +247,7 @@ export function getSiblings(
   forest: ForestRoot,
   entity: RouterEntity,
 ): RouterEntity[] {
-  const parent = findParentEntity(forest, entity);
+  const parent = getParentEntity(forest, entity);
 
   if (!parent) {
     return [];
