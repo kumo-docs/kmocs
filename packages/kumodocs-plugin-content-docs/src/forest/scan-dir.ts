@@ -1,0 +1,120 @@
+// Copyright (C) 2026 Kumo inc. and its affiliates. All Rights Reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// file: scan-dir.ts
+//
+// Scan the document directory and build the RouterEntity tree using
+// breadth-first traversal.
+//
+// Processing:
+// 1. Receive the document root directory and its initial settings.
+// 2. Create the root ParseContext and scan the root directory.
+// 3. Parse the Meta and build the RouterEntity for each directory.
+// 4. Process declared pages in their original order.
+// 5. Create and configure a ParseContext for each child directory.
+// 6. Append child entities to their parent entity.
+// 7. Enqueue child directories for subsequent breadth-first processing.
+// 8. Return the completed root RouterEntity tree.
+//
+// Responsibilities:
+// - Construct and configure ParseContext instances.
+// - Coordinate breadth-first document directory scanning.
+// - Preserve the declaration order of pages.
+// - Build the parent-child relationships between RouterEntity instances.
+//
+
+import path from 'node:path';
+import {ParseContext} from './parse-context';
+import {parseMeta} from './parse-meta';
+import {buildEntity} from './build-entity';
+import type {RouterEntity, RouterMeta} from './model';
+
+interface ScanTask {
+  context: ParseContext;
+  meta: RouterMeta;
+  entity: RouterEntity;
+}
+
+export async function scanDir(
+  workingDir: string,
+  dirPath: string,
+  baseUrl: string,
+  resolveFileEntity: (
+    pagePath: string,
+    context: ParseContext,
+  ) => Promise<RouterEntity | undefined>,
+): Promise<RouterEntity> {
+  const rootContext = new ParseContext();
+
+  rootContext.workingDir = workingDir;
+  rootContext.dirPath = path.resolve(dirPath);
+  rootContext.baseUrl = baseUrl;
+  rootContext.order = -1;
+
+  const rootMeta = await parseMeta(rootContext);
+  const rootEntity = buildEntity(rootMeta, rootContext);
+
+  const queue: ScanTask[] = [
+    {
+      context: rootContext,
+      meta: rootMeta,
+      entity: rootEntity,
+    },
+  ];
+
+  let head = 0;
+
+  while (head < queue.length) {
+    const task = queue[head++];
+
+    if (!task) {
+      continue;
+    }
+
+    const {context, meta, entity} = task;
+
+    for (const [order, page] of (meta.pages ?? []).entries()) {
+      const pagePath = path.resolve(context.dirPath, page);
+
+      const fileEntity = await resolveFileEntity(pagePath, context);
+
+      if (fileEntity) {
+        fileEntity.order = order;
+        entity.children.push(fileEntity);
+        continue;
+      }
+
+      const childContext = new ParseContext();
+
+      childContext.workingDir = context.workingDir;
+      childContext.dirPath = pagePath;
+      childContext.baseUrl = context.baseUrl;
+      childContext.parent = entity;
+      childContext.order = order;
+
+      const childMeta = await parseMeta(childContext);
+      const childEntity = buildEntity(childMeta, childContext);
+
+      entity.children.push(childEntity);
+
+      queue.push({
+        context: childContext,
+        meta: childMeta,
+        entity: childEntity,
+      });
+    }
+  }
+
+  return rootEntity;
+}
