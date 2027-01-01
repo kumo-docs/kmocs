@@ -51,7 +51,7 @@
 // - Generate HTML URLs or Raw URLs.
 
 // Build a RouterEntity from validated Meta and the current context.
-import {RouterEntity} from './model';
+import {RouterEntity, routerTypes} from './model';
 import type {RouterMeta} from './model';
 import type {ParseContext} from './parse-context';
 
@@ -59,12 +59,22 @@ export function buildEntity(
   meta: RouterMeta,
   context: ParseContext,
 ): RouterEntity {
+  const type =
+    meta.redirect !== undefined
+      ? routerTypes.Redirector
+      : context.parent
+        ? routerTypes.Directory
+        : routerTypes.Root;
+
   const entity = new RouterEntity({
+    type,
     router: meta.router ?? '',
     label: meta.label ?? '',
     appendChildrenToIndex: meta.appendChildrenToIndex,
+    navbarIncluded: meta.navbarIncluded,
     defaultOpen: meta.defaultOpen,
     collapsible: meta.collapsible,
+    position: meta.position,
     description: meta.description,
     redirect: meta.redirect,
   });

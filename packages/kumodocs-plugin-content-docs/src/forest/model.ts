@@ -74,7 +74,6 @@ export interface RouterMeta {
   router?: string;
   label?: string;
   baseUrl?: string;
-  order?: number;
 
   pages?: string[];
 

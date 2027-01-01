@@ -299,6 +299,7 @@ function validateMetaStructure(meta: RouterMeta, context: ParseContext): void {
     'baseUrl',
     'pages',
     'hidden',
+    'navbarIncluded',
     'defaultOpen',
     'collapsible',
     'appendChildrenToIndex',
@@ -331,6 +332,7 @@ function validateMetaStructure(meta: RouterMeta, context: ParseContext): void {
 
   const booleanFields = [
     'hidden',
+    'navbarIncluded',
     'defaultOpen',
     'collapsible',
     'appendChildrenToIndex',
@@ -342,6 +344,10 @@ function validateMetaStructure(meta: RouterMeta, context: ParseContext): void {
     if (field !== undefined && typeof field !== 'boolean') {
       fail(`"${key}" must be a boolean`);
     }
+  }
+
+  if (value.position !== undefined && typeof value.position !== 'number') {
+    fail('"position" must be a number');
   }
 
   if (value.pages !== undefined) {
