@@ -90,7 +90,7 @@ export async function buildForest(
     workingDir: workDir,
   });
 
-  for (const config of workspace.roots) {
+  for (const [rootOrder, config] of workspace.roots.entries()) {
     const root = await scanDir(
       workDir,
       config.dirPath,
@@ -99,6 +99,7 @@ export async function buildForest(
     );
 
     root.workspaceName = config.name;
+    root.order = rootOrder;
     forest.roots.push(root);
 
     const context = new ParseContext({
@@ -225,13 +226,7 @@ export function getNavbarRoots(forest: ForestRoot): RouterEntity[] {
       const orderA = a.order ?? 0;
       const orderB = b.order ?? 0;
 
-      if (orderA !== orderB) {
-        return orderA - orderB;
-      }
-
-      return (a.workspaceName ?? a.label).localeCompare(
-        b.workspaceName ?? b.label,
-      );
+      return orderA - orderB;
     });
 }
 

@@ -16,8 +16,8 @@
 // file: forest-settings.ts
 
 export class ForestSettings {
-  // Site deployment base URL.
-  // Example: https://docs.kumose.cc/
+  // Workspace Root URL path prefix.
+  // Example: /docs/guide
   baseUrl = '';
 
   // Working directory used as the root for resolving document paths.

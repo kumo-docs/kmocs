@@ -75,7 +75,6 @@ export interface RawMeta {
 export interface RouterMeta {
   router?: string;
   label?: string;
-  baseUrl?: string;
 
   pages?: string[];
 
@@ -133,13 +132,11 @@ export class RouterEntity {
   // Whether to append the selected children list to the index page.
   appendChildrenToIndex?: boolean;
 
-  // Whether this directory contains index.md or index.mdx.
+  // Whether this directory contains a Category Index document.
   hasIndex?: boolean;
 
   // The directory's associated index document.
   indexEntity?: RouterEntity;
-
-  // Effective base URL inherited or overridden by this entity.
 
   // Workspace Root display name.
   workspaceName?: string;

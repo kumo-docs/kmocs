@@ -52,7 +52,6 @@
 
 // Build a RouterEntity from validated Meta and the current context.
 import {RouterEntity, routerTypes} from './model';
-import {setEntityBaseUrl} from './entity-context';
 import type {RouterMeta} from './model';
 import type {ParseContext} from './parse-context';
 
@@ -105,15 +104,11 @@ function inheritEntitySettings(
 
   entity.rootUrl = context.parent?.rootUrl ?? entity.router;
 
-  context.baseUrl = meta.baseUrl ?? context.baseUrl;
-
+  // baseUrl is defined by the Workspace Root and remains
+  // immutable throughout the document tree.
   if (!context.baseUrl) {
-    throw new Error('Forest baseUrl is required.');
+    throw new Error('Workspace Root baseUrl is required.');
   }
-
-  setEntityBaseUrl(entity, context.baseUrl);
-
-  entity.baseUrl = context.baseUrl;
 }
 
 // Convert an error into a readable message.

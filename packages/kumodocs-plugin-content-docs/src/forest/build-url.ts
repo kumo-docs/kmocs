@@ -14,34 +14,79 @@
 //
 // file: build-url.ts
 
+import path from 'node:path';
 import {normalizeUrl} from '@kumodocs/utils';
 
-import {getEntityBaseUrl} from './entity-context';
 import type {RouterEntity} from './model';
 import type {ParseContext} from './parse-context';
 
-// Build HTML URLs while preserving the effective baseUrl of each directory.
-// rootUrl is inherited from the forest root and is never replaced by baseUrl.
+// baseUrl belongs to the Workspace Root.
+// rootUrl belongs to the document tree and is inherited by descendants.
 export function buildUrl(entity: RouterEntity, context: ParseContext): void {
-  buildHtmlUrl(entity, context.baseUrl, []);
+  if (!context.baseUrl) {
+    throw new Error('Workspace Root baseUrl is required.');
+  }
+
+  const rootUrl = entity.rootUrl;
+
+  if (!rootUrl) {
+    throw new Error('Document tree rootUrl is required.');
+  }
+
+  buildHtmlUrls(entity, context.baseUrl, rootUrl, []);
 }
 
-function buildHtmlUrl(
+function buildHtmlUrls(
   entity: RouterEntity,
-  inheritedBaseUrl: string,
+  baseUrl: string,
+  rootUrl: string,
   routeSegments: string[],
 ): void {
-  const baseUrl = getEntityBaseUrl(entity, inheritedBaseUrl);
-
-  entity.htmlUrl = normalizeUrl([baseUrl, entity.rootUrl, ...routeSegments]);
+  entity.rootUrl = rootUrl;
+  entity.htmlUrl = normalizeUrl([baseUrl, rootUrl, ...routeSegments]);
 
   for (const child of entity.children) {
     if (child.isRawResource()) {
       continue;
     }
 
-    buildHtmlUrl(child, baseUrl, [...routeSegments, child.router]);
+    const isDirectoryIndex = entity.indexEntity === child;
+
+    const childSegments = isDirectoryIndex
+      ? routeSegments
+      : [...routeSegments, child.router];
+
+    child.rootUrl = rootUrl;
+    child.htmlUrl = normalizeUrl([baseUrl, rootUrl, ...childSegments]);
+
+    if (child.isFile()) {
+      buildDocumentRawUrl(child, isDirectoryIndex);
+      continue;
+    }
+
+    buildHtmlUrls(child, baseUrl, rootUrl, childSegments);
   }
+}
+
+// Generate Raw URLs for every Markdown/MDX page declared in pages.
+// Directory Index documents use the Registry index-file convention.
+function buildDocumentRawUrl(
+  entity: RouterEntity,
+  isDirectoryIndex: boolean,
+): void {
+  const sourcePath = entity.fileName.replace(/\\/g, '/');
+  const extension = path.posix.extname(sourcePath).toLowerCase();
+
+  if (extension !== '.md' && extension !== '.mdx') {
+    return;
+  }
+
+  if (isDirectoryIndex) {
+    entity.rawUrl = normalizeUrl([entity.htmlUrl, `index${extension}`]);
+    return;
+  }
+
+  entity.rawUrl = `${entity.htmlUrl.replace(/\/$/, '')}${extension}`;
 }
 
 // Build Raw URLs for a declared Raw resource tree.
@@ -49,7 +94,6 @@ export function buildRawUrl(entity: RouterEntity, parent: RouterEntity): void {
   buildRawUrlTree(entity, parent.htmlUrl);
 }
 
-// Build Raw URLs recursively from the Raw router hierarchy.
 function buildRawUrlTree(entity: RouterEntity, parentUrl: string): void {
   const currentUrl = normalizeUrl([parentUrl, entity.router]);
 

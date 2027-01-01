@@ -36,6 +36,7 @@
 
 import path from 'node:path';
 import {fs} from '@kumodocs/fs';
+import {isCategoryIndex} from '../category-index';
 import {ParseContext} from './parse-context';
 import {parseMeta} from './parse-meta';
 import {buildEntity} from './build-entity';
@@ -97,11 +98,29 @@ export async function scanDir(
       if (fileEntity) {
         fileEntity.order = order;
 
-        const sourceName = path.posix.basename(
-          fileEntity.fileName.replace(/\\/g, '/'),
+        const sourcePath = fileEntity.fileName.replace(/\\/g, '/');
+        const source = path.posix.parse(sourcePath);
+
+        const relativeDirectory = path.relative(
+          context.rootDir,
+          context.dirPath,
         );
 
-        if (sourceName === 'index.md' || sourceName === 'index.mdx') {
+        const directories =
+          relativeDirectory === ''
+            ? ['.']
+            : relativeDirectory.split(path.sep).reverse();
+
+        const isMarkdown = source.ext === '.md' || source.ext === '.mdx';
+
+        if (
+          isMarkdown &&
+          isCategoryIndex({
+            fileName: source.name,
+            extension: source.ext,
+            directories,
+          })
+        ) {
           if (entity.indexEntity) {
             throw new Error(
               `Directory "${context.dirPath}" declares more than one index document.`,

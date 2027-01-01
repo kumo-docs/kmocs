@@ -296,7 +296,6 @@ function validateMetaStructure(meta: RouterMeta, context: ParseContext): void {
   const allowedKeys = new Set([
     'router',
     'label',
-    'baseUrl',
     'pages',
     'hidden',
     'navbarIncluded',
@@ -315,13 +314,7 @@ function validateMetaStructure(meta: RouterMeta, context: ParseContext): void {
     }
   }
 
-  const stringFields = [
-    'router',
-    'label',
-    'baseUrl',
-    'description',
-    'redirect',
-  ] as const;
+  const stringFields = ['router', 'label', 'description', 'redirect'] as const;
 
   for (const key of stringFields) {
     const field = value[key];
