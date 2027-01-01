@@ -48,7 +48,7 @@ function buildHtmlUrl(entity: RouterEntity, parentUrl: string): void {
   entity.htmlUrl = normalizeUrl([parentUrl, entity.router]);
 
   for (const child of entity.children) {
-    if (child.isRawFile()) {
+    if (child.isRawResource()) {
       continue;
     }
 
@@ -65,7 +65,7 @@ export function buildRawUrl(entity: RouterEntity, parent: RouterEntity): void {
 function buildRawUrlTree(entity: RouterEntity, parentUrl: string): void {
   const currentUrl = normalizeUrl([parentUrl, entity.router]);
 
-  if (entity.isRawFile()) {
+  if (entity.isRawResource() && entity.isFile()) {
     entity.rawUrl = currentUrl;
     return;
   }

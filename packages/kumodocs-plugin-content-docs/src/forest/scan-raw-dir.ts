@@ -90,6 +90,7 @@ export async function scanRawDir(
         type: routerTypes.Directory,
         order,
         hidden: raw.hidden !== false,
+        RawResource: true,
         children: await scanDirectory(targetPath, options),
       }),
     );
@@ -125,6 +126,7 @@ async function scanDirectory(
           label: entry.name,
           type: routerTypes.Directory,
           order: entryOrder,
+          RawResource: true,
           children: await scanDirectory(entryPath, options),
         }),
       );
@@ -163,7 +165,7 @@ function createRawFileEntity(
     type: routerTypes.File,
     order,
     hidden,
-    RawFile: true,
+    RawResource: true,
     mime: mime ?? getMimeType(fileName),
   });
 }

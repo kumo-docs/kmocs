@@ -38,6 +38,7 @@ import path from 'node:path';
 import {ParseContext} from './parse-context';
 import {parseMeta} from './parse-meta';
 import {buildEntity} from './build-entity';
+import {scanRawDir} from './scan-raw-dir';
 import type {RouterEntity, RouterMeta} from './model';
 
 interface ScanTask {
@@ -114,6 +115,11 @@ export async function scanDir(
         entity: childEntity,
       });
     }
+
+    // Raw resources belong to the current document directory.
+    // They are scanned independently from the declared document pages.
+    const rawEntities = await scanRawDir(context, meta);
+    entity.children.push(...rawEntities);
   }
 
   return rootEntity;

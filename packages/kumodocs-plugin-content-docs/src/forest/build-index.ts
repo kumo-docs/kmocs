@@ -60,7 +60,7 @@ function indexEntity(
   htmlIndex: Map<string, RouterEntity>,
   rawIndex: Map<string, RouterEntity>,
 ): void {
-  if (entity.isRawFile()) {
+  if (entity.isRawResource() && entity.isFile()) {
     if (!entity.hasRawUrl()) {
       throw new Error(`Raw URL is missing for entity "${entity.router}".`);
     }

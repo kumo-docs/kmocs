@@ -154,8 +154,8 @@ export class RouterEntity {
   navbarIncluded?: boolean;
 
   // Marks an entity as a Raw resource.
-  // Raw resources are not ordinary document pages.
-  RawFile?: boolean;
+  // Both Raw files and Raw directories carry this marker.
+  RawResource?: boolean;
 
   // MIME type of a Raw file, supplied by its parent Raw declaration
   // or inferred from its file extension.
@@ -208,8 +208,8 @@ export class RouterEntity {
     return this.type === routerTypes.Root;
   }
 
-  isRawFile(): boolean {
-    return this.RawFile === true;
+  isRawResource(): boolean {
+    return this.RawResource === true;
   }
 
   ///////////////////////////////////////////////////////////////////
