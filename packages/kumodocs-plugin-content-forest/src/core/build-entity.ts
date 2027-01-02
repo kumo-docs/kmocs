@@ -21,7 +21,7 @@
 // 2. Assign the entity order from ParseContext.
 // 3. Inherit hidden state from the parent entity.
 // 4. Inherit rootUrl from the parent entity.
-// 5. Validate the Workspace Root baseUrl supplied by ParseContext.
+// 5. Validate the Space spaceUrl supplied by ParseContext.
 // 6. Return the constructed RouterEntity.
 //
 // Entity construction:
@@ -102,10 +102,10 @@ function inheritEntitySettings(
 
   entity.rootUrl = context.parent?.rootUrl ?? entity.router;
 
-  // baseUrl is defined by the Workspace Root and remains
-  // immutable throughout the document tree.
-  if (!context.baseUrl) {
-    throw new Error('Workspace Root baseUrl is required.');
+  // spaceUrl is assigned by LocaleRoot and remains
+  // immutable throughout the Space document tree.
+  if (!context.spaceUrl) {
+    throw new Error('Space spaceUrl is required.');
   }
 }
 

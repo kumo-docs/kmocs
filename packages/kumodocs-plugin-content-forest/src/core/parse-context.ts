@@ -19,6 +19,9 @@ import {ForestSettings} from './forest-settings';
 import type {RouterEntity} from './model';
 
 export class ParseContext extends ForestSettings {
+  // Complete URL of the current Space.
+  // Assigned by the Workspace LocaleRoot; not concatenated here.
+  spaceUrl = '';
   // Current directory being parsed.
   dirPath = '';
 

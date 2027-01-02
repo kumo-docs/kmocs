@@ -26,9 +26,9 @@
 // Duplicate keys are rejected to prevent entities from being silently
 // overwritten.
 
-import type {ForestRoot, RouterEntity} from './model';
+import type {SpaceRoot, RouterEntity} from './model';
 
-export function buildIndex(forest: ForestRoot): void {
+export function buildIndex(forest: SpaceRoot): void {
   const sourceIndex = new Map<string, RouterEntity>();
   const htmlIndex = new Map<string, RouterEntity>();
   const rawIndex = new Map<string, RouterEntity>();

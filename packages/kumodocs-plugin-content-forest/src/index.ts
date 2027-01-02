@@ -38,7 +38,15 @@ export {parseWorkspace} from './core/parse-workspace';
 
 export {scanRawDir} from './core/scan-raw-dir';
 
-export {ForestRoot, RouterEntity, routerTypes} from './core/model';
+export {SpaceRoot, RouterEntity, routerTypes} from './core/model';
+
+export {
+  ForestRoot,
+  VersionsRoot,
+  VersionRoot,
+  I18nRoot,
+  LocaleRoot,
+} from './core/workspace-model';
 
 export type {
   BuildForestOptions,

@@ -23,8 +23,8 @@ import type {ParseContext} from './parse-context';
 // baseUrl belongs to the Workspace Root.
 // rootUrl belongs to the document tree and is inherited by descendants.
 export function buildUrl(entity: RouterEntity, context: ParseContext): void {
-  if (!context.baseUrl) {
-    throw new Error('Workspace Root baseUrl is required.');
+  if (!context.spaceUrl) {
+    throw new Error('Space spaceUrl is required.');
   }
 
   const rootUrl = entity.rootUrl;
@@ -33,17 +33,17 @@ export function buildUrl(entity: RouterEntity, context: ParseContext): void {
     throw new Error('Document tree rootUrl is required.');
   }
 
-  buildHtmlUrls(entity, context.baseUrl, rootUrl, []);
+  buildHtmlUrls(entity, context.spaceUrl, rootUrl, []);
 }
 
 function buildHtmlUrls(
   entity: RouterEntity,
-  baseUrl: string,
+  spaceUrl: string,
   rootUrl: string,
   routeSegments: string[],
 ): void {
   entity.rootUrl = rootUrl;
-  entity.htmlUrl = normalizeUrl([baseUrl, rootUrl, ...routeSegments]);
+  entity.htmlUrl = normalizeUrl([spaceUrl, rootUrl, ...routeSegments]);
 
   for (const child of entity.children) {
     if (child.isRawResource()) {
@@ -64,7 +64,7 @@ function buildHtmlUrls(
       continue;
     }
 
-    buildHtmlUrls(child, baseUrl, rootUrl, childSegments);
+    buildHtmlUrls(child, spaceUrl, rootUrl, childSegments);
   }
 }
 

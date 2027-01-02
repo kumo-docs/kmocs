@@ -69,7 +69,7 @@ interface ScanTask {
 export async function scanDir(
   workingDir: string,
   dirPath: string,
-  baseUrl: string,
+  spaceUrl: string,
   resolveFileEntity: (
     pagePath: string,
     context: ParseContext,
@@ -80,7 +80,7 @@ export async function scanDir(
   rootContext.workingDir = workingDir;
   rootContext.dirPath = path.resolve(dirPath);
   rootContext.rootDir = rootContext.dirPath;
-  rootContext.baseUrl = baseUrl;
+  rootContext.spaceUrl = spaceUrl;
   rootContext.order = -1;
 
   const rootMeta = await parseMeta(rootContext);
@@ -156,7 +156,7 @@ export async function scanDir(
       childContext.workingDir = context.workingDir;
       childContext.dirPath = pagePath;
       childContext.rootDir = context.rootDir;
-      childContext.baseUrl = context.baseUrl;
+      childContext.spaceUrl = context.spaceUrl;
       childContext.parent = entity;
       childContext.order = order;
 

@@ -40,7 +40,7 @@ import {ParseContext} from './parse-context';
 import {scanDir} from './scan-dir';
 import {parseWorkspace} from './parse-workspace';
 
-import {ForestRoot} from './model';
+import {SpaceRoot} from './model';
 import type {RouterEntity} from './model';
 
 export {buildIndex} from './build-index';
@@ -56,7 +56,14 @@ export type {
 } from './parse-workspace';
 export {scanRawDir} from './scan-raw-dir';
 
-export {ForestRoot, RouterEntity, routerTypes} from './model';
+export {SpaceRoot, RouterEntity, routerTypes} from './model';
+export {
+  ForestRoot,
+  VersionsRoot,
+  VersionRoot,
+  I18nRoot,
+  LocaleRoot,
+} from './workspace-model';
 
 export type {RawMeta, RouterMeta, RouterTypes} from './model';
 
@@ -83,10 +90,10 @@ export interface BuildForestOptions {
 // Build the complete Forest from the explicitly configured Workspace.
 export async function buildForest(
   options: BuildForestOptions,
-): Promise<ForestRoot> {
+): Promise<SpaceRoot> {
   const workDir = path.resolve(options.workDir);
   const workspace = await parseWorkspace(workDir);
-  const forest = new ForestRoot({
+  const forest = new SpaceRoot({
     workingDir: workDir,
   });
 
@@ -105,7 +112,7 @@ export async function buildForest(
     const context = new ParseContext({
       workingDir: workDir,
       dirPath: config.dirPath,
-      baseUrl: config.baseUrl,
+      spaceUrl: config.baseUrl,
     });
 
     buildUrl(root, context);
@@ -137,7 +144,7 @@ function buildRawUrls(entity: RouterEntity): void {
 
 // Find the parent entity of the specified Forest entity.
 export function getParentEntity(
-  forest: ForestRoot,
+  forest: SpaceRoot,
   target: RouterEntity,
 ): RouterEntity | undefined {
   function findParent(entity: RouterEntity): RouterEntity | undefined {
@@ -196,7 +203,7 @@ export function getParentEntity(
 // - Preserve the Forest entity hierarchy and ordering.
 // Find a document entity by its source path relative to workingDir.
 export function getEntityByFileName(
-  forest: ForestRoot,
+  forest: SpaceRoot,
   fileName: string,
 ): RouterEntity | undefined {
   return forest.forest.get(fileName);
@@ -204,7 +211,7 @@ export function getEntityByFileName(
 
 // Find a document entity by its generated HTML URL.
 export function getEntityByUrl(
-  forest: ForestRoot,
+  forest: SpaceRoot,
   url: string,
 ): RouterEntity | undefined {
   return forest.forestUrl.get(url);
@@ -212,7 +219,7 @@ export function getEntityByUrl(
 
 // Find a Raw File entity by its generated Raw URL.
 export function getRawEntityByUrl(
-  forest: ForestRoot,
+  forest: SpaceRoot,
   url: string,
 ): RouterEntity | undefined {
   return forest.forestRawUrl.get(url);
@@ -231,7 +238,7 @@ export function getNavbarRoots(forest: ForestRoot): RouterEntity[] {
 }
 
 export function getSidebar(
-  forest: ForestRoot,
+  forest: SpaceRoot,
   current: RouterEntity,
 ): RouterEntity[] {
   const owner = current.isFile() ? getParentEntity(forest, current) : current;
@@ -258,7 +265,7 @@ export function getSidebar(
 // - Preserve the Forest entity hierarchy and ordering.
 // - Keep structural queries independent of Sidebar visibility rules.
 export function getSiblings(
-  forest: ForestRoot,
+  forest: SpaceRoot,
   entity: RouterEntity,
 ): RouterEntity[] {
   const parent = getParentEntity(forest, entity);

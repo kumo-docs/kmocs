@@ -16,10 +16,6 @@
 // file: forest-settings.ts
 
 export class ForestSettings {
-  // Workspace Root URL path prefix.
-  // Example: /docs/guide
-  baseUrl = '';
-
   // Working directory used as the root for resolving document paths.
   workingDir = '';
 

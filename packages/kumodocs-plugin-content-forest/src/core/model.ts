@@ -272,8 +272,8 @@ export class RouterEntity {
 //
 // The maps provide direct lookup by source path and generated URL.
 // They are indexes of RouterEntity instances, not separate entity trees.
-export class ForestRoot extends ForestSettings {
-  // Top-level document roots.
+export class SpaceRoot extends ForestSettings {
+  // Top-level document roots belonging to this Space.
   roots: RouterEntity[] = [];
 
   // Key: file path relative to workingDir.
@@ -288,7 +288,11 @@ export class ForestRoot extends ForestSettings {
   // Value: corresponding Raw RouterEntity.
   forestRawUrl = new Map<string, RouterEntity>();
 
-  constructor(values?: Partial<ForestRoot>) {
+  // Complete URL prefix assigned by the parent LocaleRoot.
+  // Space URL is independent of the physical directory structure.
+  spaceUrl = '';
+
+  constructor(values?: Partial<SpaceRoot>) {
     super();
     Object.assign(this, values);
   }
