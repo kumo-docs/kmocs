@@ -36,12 +36,29 @@
 
 import path from 'node:path';
 import {fs} from '@kumodocs/fs';
-import {isCategoryIndex} from '../category-index';
 import {ParseContext} from './parse-context';
 import {parseMeta} from './parse-meta';
 import {buildEntity} from './build-entity';
 import {scanRawDir} from './scan-raw-dir';
 import type {RouterEntity, RouterMeta} from './model';
+
+// Generic directory index matching belongs to Forest.
+// Docs-specific Category Index metadata remains in the Docs package.
+function isForestCategoryIndex({
+  fileName,
+  directories,
+}: {
+  fileName: string;
+  directories: string[];
+}): boolean {
+  const eligibleDocIndexNames = [
+    'index',
+    'readme',
+    directories[0]?.toLowerCase(),
+  ];
+
+  return eligibleDocIndexNames.includes(fileName.toLowerCase());
+}
 
 interface ScanTask {
   context: ParseContext;
@@ -115,9 +132,8 @@ export async function scanDir(
 
         if (
           isMarkdown &&
-          isCategoryIndex({
+          isForestCategoryIndex({
             fileName: source.name,
-            extension: source.ext,
             directories,
           })
         ) {

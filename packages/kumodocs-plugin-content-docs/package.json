@@ -53,7 +53,8 @@
     "schema-dts": "catalog:",
     "tslib": "catalog:",
     "utility-types": "catalog:",
-    "webpack": "catalog:"
+    "webpack": "catalog:",
+    "@kumodocs/plugin-content-forest": "workspace:*"
   },
   "devDependencies": {
     "@total-typescript/shoehorn": "catalog:dev",

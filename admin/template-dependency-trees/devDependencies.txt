@@ -1,6 +1,6 @@
 Legend: production dependency, optional only, dev only
 
-kumodocs-classic-typescript-template@0.6.8 packages/create-kumodocs/templates/classic-typescript (PRIVATE)
+kumodocs-classic-typescript-template@0.8.0 packages/create-kumodocs/templates/classic-typescript (PRIVATE)
 │
 │   devDependencies:
 ├── @kumodocs/module-type-aliases@link:../../../kumodocs-module-type-aliases

@@ -1,0 +1,38 @@
+{
+  "name": "@kumodocs/plugin-content-forest",
+  "version": "0.8.0",
+  "description": "Forest data model and filesystem scanning for Kumodocs.",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./*": {
+      "types": "./lib/*.d.ts",
+      "default": "./lib/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kumo-docs/kumodocs.git",
+    "directory": "packages/kumodocs-plugin-content-forest"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@kumodocs/fs": "workspace:*",
+    "@kumodocs/utils": "workspace:*",
+    "tslib": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

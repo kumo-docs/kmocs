@@ -1,6 +1,6 @@
 Legend: production dependency, optional only, dev only
 
-kumodocs-classic-typescript-template@0.6.8 packages/create-kumodocs/templates/classic-typescript (PRIVATE)
+kumodocs-classic-typescript-template@0.8.0 packages/create-kumodocs/templates/classic-typescript (PRIVATE)
 │
 │   dependencies:
 ├─┬ @kumodocs/core@link:../../../kumodocs
@@ -1567,6 +1567,10 @@ kumodocs-classic-typescript-template@0.6.8 packages/create-kumodocs/templates/cl
 │ │ │ └── @types/react-router@5.1.20 [deduped]
 │ │ ├── react@19.3.1
 │ │ └── react-dom@19.3.1 [deduped]
+│ ├─┬ @kumodocs/plugin-content-forest@link:../../../kumodocs-plugin-content-forest
+│ │ ├── @kumodocs/fs@link:../../../kumodocs-fs [deduped]
+│ │ ├── @kumodocs/utils@link:../../../kumodocs-utils [deduped]
+│ │ └── tslib@2.8.1
 │ ├─┬ @kumodocs/theme-common@link:../../../kumodocs-theme-common
 │ │ ├── @kumodocs/mdx-loader@link:../../../kumodocs-mdx-loader [deduped]
 │ │ ├── @kumodocs/module-type-aliases@link:../../../kumodocs-module-type-aliases [deduped]
@@ -1941,4 +1945,4 @@ kumodocs-classic-typescript-template@0.6.8 packages/create-kumodocs/templates/cl
 ├── react@19.3.1
 └── react-dom@19.3.1 [deduped]
 
-1937 packages
+1941 packages
