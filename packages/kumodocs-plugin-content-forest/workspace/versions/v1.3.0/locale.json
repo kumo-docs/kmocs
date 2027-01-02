@@ -1,0 +1,5 @@
+{
+  "default": "auto",
+  "fallback": "en",
+  "locales": ["en", "cn", "ja"]
+}

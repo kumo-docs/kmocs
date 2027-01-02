@@ -1,0 +1,21 @@
+{
+  "default_version": "v1.3.0",
+  "fallback": "v1.3.0",
+  "default_locale": "auto",
+  "fallback_locale": "en",
+  "versions": [
+    {
+      "version": "v1.3.0",
+      "lts": true
+    },
+    {
+      "version": "v1.2.0",
+      "lts": false
+    },
+    {
+      "version": "v1.1.0",
+      "lts": false,
+      "deprecate": true
+    }
+  ]
+}
